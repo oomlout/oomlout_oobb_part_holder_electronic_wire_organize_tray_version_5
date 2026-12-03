@@ -4,7 +4,7 @@ max_plates_per_file: 9
 total_plates: 1
 files:
 - file: working.3mf
-  sha256: b1b785613fbfe0ce74bba24efb37ab764e5e7751f5ce8218881b2451a9734e63
+  sha256: 3395e8118e7c24794b0c1f8de622a5033a06854ce937482ce16dcb96c78c00a9
   plates:
   - plate: 1
     catalogue_plate: 1
@@ -13,7 +13,7 @@ files:
     source_stls:
     - parts/oobb_part_wire_trunking_upright_3_width_16_height_27_mm_depth/3dpr.stl
     source_sha256:
-    - 320a933855143b51b332e095371271357cf841105c3f86a684cf96a99d178a98
+    - 12fb8e92fb1bac8779eb11e83dbd915a62e415c5b84776ecf68b93392c849a76
     objects:
     - name: Base
       filament: 2
@@ -21,9 +21,11 @@ files:
       filament: 2
     - name: Puzzle key
       filament: 2
-    printed_pieces: 3
-    notes: Stand the base on its recessed end. Print the lid roof down and the loose
-      key flat.
+    - name: M3 screw joiner
+      filament: 2
+    printed_pieces: 4
+    notes: Stand the base on its recessed end. Print the lid roof down, the key flat
+      and the screw joiner countersinks down.
 print_setup:
   printer: Bambu Lab P1S
   nozzle_diameter_mm: 0.4
@@ -47,13 +49,13 @@ template: source_file/print_profiles/default.3mf
 template_sha256: 2dbe41cec9ed16e34dbe2c74a136f2b2d7bc7ec4a4ba0353d2cfd04c581c8d9e
 slice_validation:
 - file: working.3mf
-  sha256: b1b785613fbfe0ce74bba24efb37ab764e5e7751f5ce8218881b2451a9734e63
+  sha256: 3395e8118e7c24794b0c1f8de622a5033a06854ce937482ce16dcb96c78c00a9
   slicer: Bambu Studio 02.09.02.62
   plates:
   - plate: 1
-    objects: 3
+    objects: 4
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 4978354
+    gcode_bytes: 5006210
     warnings: ''

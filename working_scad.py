@@ -3,6 +3,7 @@ import oobb
 import yaml
 import os
 import scad_help
+from working_trunking import get_trunking_screw_joiner
 from working_trunking_upright import (
     get_trunking_upright, get_trunking_upright_cap, get_trunking_upright_link,
     get_trunking_upright_junction, get_trunking_upright_junction_cap,

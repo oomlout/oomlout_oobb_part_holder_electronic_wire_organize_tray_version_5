@@ -9,8 +9,10 @@ oobb_details:
   scad_companions: &id001
   - cap
   - link
+  - screw_joiner
   scad_shared_recipes: &id002
     link: get_trunking_upright_link
+    screw_joiner: get_trunking_screw_joiner
   taxonomy_1: oobb
   taxonomy_2: part
   taxonomy_3: wire_trunking_upright

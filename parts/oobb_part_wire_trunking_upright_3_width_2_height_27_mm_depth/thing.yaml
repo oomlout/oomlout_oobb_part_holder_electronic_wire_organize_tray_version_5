@@ -38,7 +38,7 @@ id_no_type: oobb_part_wire_trunking_upright_3_width_2_height_27_mm_depth
 id_oobb: oobb_part_wire_trunking_upright_3_width_2_height_27_mm_depth
 kwargs:
   depth: 27
-  filter: ''
+  filter: wire_trunking_upright
   height: 2
   modes:
   - 3dpr
@@ -49,8 +49,10 @@ kwargs:
   scad_companions:
   - cap
   - link
+  - screw_joiner
   scad_shared_recipes:
     link: get_trunking_upright_link
+    screw_joiner: get_trunking_screw_joiner
   slice_profiles: true
   taxonomy_1: oobb
   taxonomy_2: part
@@ -89,8 +91,10 @@ oobb_details:
   scad_companions: &id003
   - cap
   - link
+  - screw_joiner
   scad_shared_recipes: &id004
     link: get_trunking_upright_link
+    screw_joiner: get_trunking_screw_joiner
   taxonomy_1: oobb
   taxonomy_2: part
   taxonomy_3: wire_trunking_upright
@@ -124,8 +128,10 @@ oomlout_ai_roboclick_1:
         scad_companions: &id001
         - cap
         - link
+        - screw_joiner
         scad_shared_recipes: &id002
           link: get_trunking_upright_link
+          screw_joiner: get_trunking_screw_joiner
         taxonomy_1: oobb
         taxonomy_2: part
         taxonomy_3: wire_trunking_upright
@@ -309,6 +315,7 @@ thing:
           end_gap: 0.2
           end_length: 15.0
           end_notch: 3.0
+          fixing_top: 4.0
           fixings:
           - 15.0
           flare: 3.0
@@ -325,7 +332,7 @@ thing:
           lap_gap: 0.3
           length: 30.0
           lid_depth: 7.5
-          lifter: 3.6
+          lifter: 2.349999999999999
           piece: run
           preload: 1.5
           radius: 7
@@ -345,21 +352,22 @@ thing:
           \   lid_depth, barb, hook_gap, flare, preload, end_gap, end_length, radius,\
           \ lap, lap_gap,\n                        key_neck, key_head, key_t, key_gap,\
           \ key_bump, key_x, end_notch, end_clearance,\n                        stations=[],\
-          \ ports=[]) {\n    eps = 0.02;\n    side = width/2;\n    run_style = piece==\"\
-          run\" || piece==\"run_lid\";\n    finger_height = depth-sill;\n    free_slope\
-          \ = flare/finger_height;\n    seated_slope = (flare-preload)/finger_height;\n\
-          \    fit_slope = run_style ? seated_slope : 0;\n    nose_gap = run_style\
-          \ ? 0 : end_clearance;\n    inner_lid = side + (finger_height-1.85)*fit_slope\
-          \ + barb + (run_style ? hook_gap : end_clearance);\n    outer_lid = inner_lid\
-          \ + skirt;\n    // Intersect the 45 degree lid ramp with the wall at its\
-          \ fitted inclination.\n    ramp_start = run_style ? 1.9 : 1.5;\n    tip_drop\
-          \ = (ramp_start + inner_lid - side - nose_gap - finger_height*fit_slope)/(1-fit_slope);\n\
-          \    tip = side + (finger_height-tip_drop)*fit_slope + nose_gap;\n    pad_top\
-          \ = key_t + 0.15;\n    neck = key_neck/2;\n    head = key_head/2;\n    head_start\
-          \ = 1.2 + head - neck;\n    head_end = head_start + 1.4;\n    nose = head_end\
-          \ + head;\n    pad_length = nose + key_gap + 1.1 + pad_top - floor_t;\n\
-          \    cover_top = depth + 2*roof + lap_gap;\n    cover_outer = side + (finger_height-1.85)*seated_slope\
-          \ + barb + hook_gap + 2*skirt + lap_gap;\n    assert(length > gap && depth\
+          \ ports=[], fixing_top=5.3) {\n    eps = 0.02;\n    side = width/2;\n  \
+          \  run_style = piece==\"run\" || piece==\"run_lid\";\n    finger_height\
+          \ = depth-sill;\n    free_slope = flare/finger_height;\n    seated_slope\
+          \ = (flare-preload)/finger_height;\n    fit_slope = run_style ? seated_slope\
+          \ : 0;\n    nose_gap = run_style ? 0 : end_clearance;\n    inner_lid = side\
+          \ + (finger_height-1.85)*fit_slope + barb + (run_style ? hook_gap : end_clearance);\n\
+          \    outer_lid = inner_lid + skirt;\n    // Intersect the 45 degree lid\
+          \ ramp with the wall at its fitted inclination.\n    ramp_start = run_style\
+          \ ? 1.9 : 1.5;\n    tip_drop = (ramp_start + inner_lid - side - nose_gap\
+          \ - finger_height*fit_slope)/(1-fit_slope);\n    tip = side + (finger_height-tip_drop)*fit_slope\
+          \ + nose_gap;\n    pad_top = key_t + 0.15;\n    neck = key_neck/2;\n   \
+          \ head = key_head/2;\n    head_start = 1.2 + head - neck;\n    head_end\
+          \ = head_start + 1.4;\n    nose = head_end + head;\n    pad_length = nose\
+          \ + key_gap + 1.1 + pad_top - floor_t;\n    cover_top = depth + 2*roof +\
+          \ lap_gap;\n    cover_outer = side + (finger_height-1.85)*seated_slope +\
+          \ barb + hook_gap + 2*skirt + lap_gap;\n    assert(length > gap && depth\
           \ > sill && sill > floor_t && width > key_head + 2*wall + 4);\n    assert(flare\
           \ >= preload && preload > 0 && free_slope < 1);\n    assert(barb > hook_gap\
           \ && tip_drop + 0.2 + 0.39*(inner_lid-tip) <= lid_depth-roof);\n    assert(key_bump\
@@ -411,8 +419,8 @@ thing:
           \    }\n    module socket() {\n        translate([0,0,-eps]) linear_extrude(pad_top+2*eps)\
           \ puzzle_plan(key_gap);\n        for (sx=[-1,1],sy=[-1,1]) scale([sx,sy,1])\n\
           \            translate([head-eps,head_start,0.25])\n                cube([key_bump+0.14,head_end-head_start,1.55]);\n\
-          \    }\n    module fixing_boss() {\n        root = 5.4+lifter-floor_t;\n\
-          \        across_run([[-root,floor_t-eps],[-5.3,lifter],[5.3,lifter],[root,floor_t-eps]],10.4);\n\
+          \    }\n    module fixing_boss() {\n        root = fixing_top+0.1+lifter-floor_t;\n\
+          \        across_run([[-root,floor_t-eps],[-fixing_top,lifter],[fixing_top,lifter],[root,floor_t-eps]],10.4);\n\
           \    }\n    module run() {\n        // Extrude each U as one outline so\
           \ the flat wall and barb share vertices.\n        function face(drop) =\
           \ side + (finger_height-drop)*free_slope;\n        finger = [[side,0],[side,sill],[face(2.35),depth-2.35],\n\
@@ -425,15 +433,9 @@ thing:
           \       translate([key_x,0,0]) pad();\n                translate([key_x,length,0])\
           \ mirror([0,1,0]) pad();\n                translate([key_x,length,0]) key();\n\
           \                for (y=fixings) translate([0,y,0]) fixing_boss();\n   \
-          \         }\n            translate([key_x,0,0]) socket();\n            //\
-          \ Incline internal slots along the print axis: each next finger grows from\
-          \ the sill.\n            if (length >= 7*15)\n                for (start=[4*15\
-          \ : 5*15 : length-3*gap]) {\n                    setback = depth-sill;\n\
-          \                    across_run([[start-setback,sill],[start+gap-setback,sill],\n\
-          \                                [start+gap+eps,depth+eps],[start+eps,depth+eps]],\n\
-          \                               width+2*(flare+barb+wall));\n          \
-          \      }\n        }\n    }\n    module run_lid() {\n        a = -length/2+end_gap;\n\
-          \        b = length/2-end_gap;\n        translate([-outer_lid,a,0]) cube([2*outer_lid,b-a,roof]);\n\
+          \         }\n            translate([key_x,0,0]) socket();\n        }\n \
+          \   }\n    module run_lid() {\n        a = -length/2+end_gap;\n        b\
+          \ = length/2-end_gap;\n        translate([-outer_lid,a,0]) cube([2*outer_lid,b-a,roof]);\n\
           \        for (s=[-1,1]) scale([s,1,1]) {\n            translate([inner_lid,a,0])\
           \ cube([skirt,b-a,lid_depth]);\n            hook(a,b);\n        }\n    }\n\
           \    // Set the upper rear wall inwards so the wrapped lid still ends at\
@@ -679,7 +681,7 @@ thing:
         shape: cylinder
         type: negative
     - - objects:
-        - - depth: 3.6
+        - - depth: 2.349999999999999
             h: 1.7
             inclusion: laser
             pos:
@@ -690,39 +692,39 @@ thing:
             r2: 2.4
             shape: cylinder
             type: positive
-        - - depth: 3.6
-            h: 3.6
+        - - depth: 2.349999999999999
+            h: 2.349999999999999
             inclusion: laser
             pos:
             - 0
             - 0
-            - -3.6
+            - -2.349999999999999
             r: 1.5
             radius: 1.5
             shape: cylinder
             type: positive
-          - depth: 3.6
-            h: 3.6
+          - depth: 2.349999999999999
+            h: 2.349999999999999
             inclusion: 3dpr
             pos:
             - 0
             - 0
-            - -3.6
+            - -2.349999999999999
             r: 1.5
             shape: cylinder
             type: positive
-          - depth: 3.6
-            h: 3.6
+          - depth: 2.349999999999999
+            h: 2.349999999999999
             inclusion: 'true'
             pos:
             - 0
             - 0
-            - -3.6
+            - -2.349999999999999
             r: 1.5
             radius: 1.5
             shape: cylinder
             type: positive
-        - - depth: 3.6
+        - - depth: 2.349999999999999
             h: 1.9
             inclusion: 3dpr
             pos:
@@ -733,39 +735,39 @@ thing:
             r2: 3.6
             shape: cylinder
             type: positive
-        - - depth: 3.6
-            h: 3.6
+        - - depth: 2.349999999999999
+            h: 2.349999999999999
             inclusion: laser
             pos:
             - 0
             - 0
-            - -3.6
+            - -2.349999999999999
             r: 1.8
             radius: 1.8
             shape: cylinder
             type: positive
-          - depth: 3.6
-            h: 3.6
+          - depth: 2.349999999999999
+            h: 2.349999999999999
             inclusion: 3dpr
             pos:
             - 0
             - 0
-            - -3.6
+            - -2.349999999999999
             r: 1.8
             shape: cylinder
             type: positive
-          - depth: 3.6
-            h: 3.6
+          - depth: 2.349999999999999
+            h: 2.349999999999999
             inclusion: 'true'
             pos:
             - 0
             - 0
-            - -3.6
+            - -2.349999999999999
             r: 1.8
             radius: 1.8
             shape: cylinder
             type: positive
-        - - depth: 3.6
+        - - depth: 2.349999999999999
             h: 1.7
             inclusion: 'true'
             pos:
@@ -776,34 +778,34 @@ thing:
             r2: 2.9
             shape: cylinder
             type: positive
-        - - depth: 3.6
-            h: 3.6
+        - - depth: 2.349999999999999
+            h: 2.349999999999999
             inclusion: laser
             pos:
             - 0
             - 0
-            - -3.6
+            - -2.349999999999999
             r: 1.5
             radius: 1.5
             shape: cylinder
             type: positive
-          - depth: 3.6
-            h: 3.6
+          - depth: 2.349999999999999
+            h: 2.349999999999999
             inclusion: 3dpr
             pos:
             - 0
             - 0
-            - -3.6
+            - -2.349999999999999
             r: 1.5
             shape: cylinder
             type: positive
-          - depth: 3.6
-            h: 3.6
+          - depth: 2.349999999999999
+            h: 2.349999999999999
             inclusion: 'true'
             pos:
             - 0
             - 0
-            - -3.6
+            - -2.349999999999999
             r: 1.5
             radius: 1.5
             shape: cylinder
@@ -811,7 +813,7 @@ thing:
         pos:
         - 0
         - 15.0
-        - 3.6
+        - 2.349999999999999
         rot:
         - 0
         - 0
@@ -837,6 +839,7 @@ thing:
       end_gap: 0.2
       end_length: 15.0
       end_notch: 3.0
+      fixing_top: 4.0
       fixings:
       - 15.0
       flare: 3.0
@@ -853,7 +856,7 @@ thing:
       lap_gap: 0.3
       length: 30.0
       lid_depth: 7.5
-      lifter: 3.6
+      lifter: 2.349999999999999
       piece: run
       preload: 1.5
       radius: 7
@@ -872,15 +875,16 @@ thing:
       \ gap, sill, wall, floor_t, roof, skirt,\n                        lid_depth,\
       \ barb, hook_gap, flare, preload, end_gap, end_length, radius, lap, lap_gap,\n\
       \                        key_neck, key_head, key_t, key_gap, key_bump, key_x,\
-      \ end_notch, end_clearance,\n                        stations=[], ports=[])\
-      \ {\n    eps = 0.02;\n    side = width/2;\n    run_style = piece==\"run\" ||\
-      \ piece==\"run_lid\";\n    finger_height = depth-sill;\n    free_slope = flare/finger_height;\n\
-      \    seated_slope = (flare-preload)/finger_height;\n    fit_slope = run_style\
-      \ ? seated_slope : 0;\n    nose_gap = run_style ? 0 : end_clearance;\n    inner_lid\
-      \ = side + (finger_height-1.85)*fit_slope + barb + (run_style ? hook_gap : end_clearance);\n\
-      \    outer_lid = inner_lid + skirt;\n    // Intersect the 45 degree lid ramp\
-      \ with the wall at its fitted inclination.\n    ramp_start = run_style ? 1.9\
-      \ : 1.5;\n    tip_drop = (ramp_start + inner_lid - side - nose_gap - finger_height*fit_slope)/(1-fit_slope);\n\
+      \ end_notch, end_clearance,\n                        stations=[], ports=[],\
+      \ fixing_top=5.3) {\n    eps = 0.02;\n    side = width/2;\n    run_style = piece==\"\
+      run\" || piece==\"run_lid\";\n    finger_height = depth-sill;\n    free_slope\
+      \ = flare/finger_height;\n    seated_slope = (flare-preload)/finger_height;\n\
+      \    fit_slope = run_style ? seated_slope : 0;\n    nose_gap = run_style ? 0\
+      \ : end_clearance;\n    inner_lid = side + (finger_height-1.85)*fit_slope +\
+      \ barb + (run_style ? hook_gap : end_clearance);\n    outer_lid = inner_lid\
+      \ + skirt;\n    // Intersect the 45 degree lid ramp with the wall at its fitted\
+      \ inclination.\n    ramp_start = run_style ? 1.9 : 1.5;\n    tip_drop = (ramp_start\
+      \ + inner_lid - side - nose_gap - finger_height*fit_slope)/(1-fit_slope);\n\
       \    tip = side + (finger_height-tip_drop)*fit_slope + nose_gap;\n    pad_top\
       \ = key_t + 0.15;\n    neck = key_neck/2;\n    head = key_head/2;\n    head_start\
       \ = 1.2 + head - neck;\n    head_end = head_start + 1.4;\n    nose = head_end\
@@ -936,8 +940,8 @@ thing:
       \    }\n    module socket() {\n        translate([0,0,-eps]) linear_extrude(pad_top+2*eps)\
       \ puzzle_plan(key_gap);\n        for (sx=[-1,1],sy=[-1,1]) scale([sx,sy,1])\n\
       \            translate([head-eps,head_start,0.25])\n                cube([key_bump+0.14,head_end-head_start,1.55]);\n\
-      \    }\n    module fixing_boss() {\n        root = 5.4+lifter-floor_t;\n   \
-      \     across_run([[-root,floor_t-eps],[-5.3,lifter],[5.3,lifter],[root,floor_t-eps]],10.4);\n\
+      \    }\n    module fixing_boss() {\n        root = fixing_top+0.1+lifter-floor_t;\n\
+      \        across_run([[-root,floor_t-eps],[-fixing_top,lifter],[fixing_top,lifter],[root,floor_t-eps]],10.4);\n\
       \    }\n    module run() {\n        // Extrude each U as one outline so the\
       \ flat wall and barb share vertices.\n        function face(drop) = side + (finger_height-drop)*free_slope;\n\
       \        finger = [[side,0],[side,sill],[face(2.35),depth-2.35],\n         \
@@ -950,23 +954,16 @@ thing:
       \   translate([key_x,0,0]) pad();\n                translate([key_x,length,0])\
       \ mirror([0,1,0]) pad();\n                translate([key_x,length,0]) key();\n\
       \                for (y=fixings) translate([0,y,0]) fixing_boss();\n       \
-      \     }\n            translate([key_x,0,0]) socket();\n            // Incline\
-      \ internal slots along the print axis: each next finger grows from the sill.\n\
-      \            if (length >= 7*15)\n                for (start=[4*15 : 5*15 :\
-      \ length-3*gap]) {\n                    setback = depth-sill;\n            \
-      \        across_run([[start-setback,sill],[start+gap-setback,sill],\n      \
-      \                          [start+gap+eps,depth+eps],[start+eps,depth+eps]],\n\
-      \                               width+2*(flare+barb+wall));\n              \
-      \  }\n        }\n    }\n    module run_lid() {\n        a = -length/2+end_gap;\n\
-      \        b = length/2-end_gap;\n        translate([-outer_lid,a,0]) cube([2*outer_lid,b-a,roof]);\n\
-      \        for (s=[-1,1]) scale([s,1,1]) {\n            translate([inner_lid,a,0])\
-      \ cube([skirt,b-a,lid_depth]);\n            hook(a,b);\n        }\n    }\n \
-      \   // Set the upper rear wall inwards so the wrapped lid still ends at the\
-      \ one-unit datum.\n    end_outer = outer_lid-side;\n    rear = end_length-end_outer;\n\
-      \    // The lid can move towards the run until its locating tabs clear the open\
-      \ notches.\n    base_rear = rear-(end_notch-end_clearance);\n    rim_start =\
-      \ depth-1.85-barb;\n    taper_start = rim_start-(end_length-base_rear);\n  \
-      \  assert(run_style || (base_rear>radius && taper_start>floor_t && radius>wall\
+      \     }\n            translate([key_x,0,0]) socket();\n        }\n    }\n  \
+      \  module run_lid() {\n        a = -length/2+end_gap;\n        b = length/2-end_gap;\n\
+      \        translate([-outer_lid,a,0]) cube([2*outer_lid,b-a,roof]);\n       \
+      \ for (s=[-1,1]) scale([s,1,1]) {\n            translate([inner_lid,a,0]) cube([skirt,b-a,lid_depth]);\n\
+      \            hook(a,b);\n        }\n    }\n    // Set the upper rear wall inwards\
+      \ so the wrapped lid still ends at the one-unit datum.\n    end_outer = outer_lid-side;\n\
+      \    rear = end_length-end_outer;\n    // The lid can move towards the run until\
+      \ its locating tabs clear the open notches.\n    base_rear = rear-(end_notch-end_clearance);\n\
+      \    rim_start = depth-1.85-barb;\n    taper_start = rim_start-(end_length-base_rear);\n\
+      \    assert(run_style || (base_rear>radius && taper_start>floor_t && radius>wall\
       \ && end_notch<rear-radius));\n    module end_base() {\n        difference()\
       \ {\n            union() {\n                difference() {\n               \
       \     end_loft([[0,end_length,0],[taper_start,end_length,0],[rim_start,base_rear,0],\n\
@@ -1093,14 +1090,14 @@ thing:
     radius_name: m3
     shape: oobb_hole
     type: negative
-  - depth: 3.6
+  - depth: 2.349999999999999
     hole: true
     nut_include: false
     overhang: false
     pos:
     - 0
     - 15.0
-    - 3.6
+    - 2.349999999999999
     radius_name: m3
     shape: oobb_screw_countersunk
     type: negative
@@ -1114,7 +1111,7 @@ thing:
 
     key_neck_key_head_key_t_key_gap_key_bump_key_x_end_notch_end_clearance_
 
-    stations=_ports=){
+    stations=_ports=_fixing_top=5.3){
 
     eps=0.02;
 
@@ -1311,9 +1308,9 @@ thing:
 
     modulefixing_boss(){
 
-    root=5.4+lifter-floor_t;
+    root=fixing_top+0.1+lifter-floor_t;
 
-    across_run(-root_floor_t-eps_-5.3_lifter_5.3_lifter_root_floor_t-eps_10.4);
+    across_run(-root_floor_t-eps_-fixing_top_lifter_fixing_top_lifter_root_floor_t-eps_10.4);
 
     }
 
@@ -1354,22 +1351,6 @@ thing:
     }
 
     translate(key_x_0_0)socket();
-
-    //inclineinternalslotsalongtheprintaxis:eachnextfingergrowsfromthesill.
-
-    if(length>=7*15)
-
-    for(start=4*15:5*15:length-3*gap){
-
-    setback=depth-sill;
-
-    across_run(start-setback_sill_start+gap-setback_sill_
-
-    start+gap+eps_depth+eps_start+eps_depth+eps_
-
-    width+2*(flare+barb+wall));
-
-    }
 
     }
 
@@ -1616,16 +1597,17 @@ thing:
 
     }
 
-    _source_{''piece'':''run''_''width'':45.0_''length'':30.0_''depth'':27_''fixings'':15.0_''lifter'':3.6_''gap'':15.0_''sill'':7.5_''wall'':1.6_''floor_t'':1.6_''roof'':1.6_''skirt'':1.6_''lid_depth'':7.5_''barb'':2.25_''hook_gap'':0.2_''flare'':3.0_''preload'':1.5_''end_gap'':0.2_''end_length'':15.0_''radius'':7_''lap'':3.0_''lap_gap'':0.3_''key_neck'':4.0_''key_head'':9.0_''key_t'':2.2_''key_gap'':0.2_''key_bump'':0.35_''key_x'':11.25_''end_notch'':3.0_''end_clearance'':0.5}_module_kwargs'
+    _source_{''piece'':''run''_''width'':45.0_''length'':30.0_''depth'':27_''fixings'':15.0_''lifter'':2.349999999999999_''fixing_top'':4.0_''gap'':15.0_''sill'':7.5_''wall'':1.6_''floor_t'':1.6_''roof'':1.6_''skirt'':1.6_''lid_depth'':7.5_''barb'':2.25_''hook_gap'':0.2_''flare'':3.0_''preload'':1.5_''end_gap'':0.2_''end_length'':15.0_''radius'':7_''lap'':3.0_''lap_gap'':0.3_''key_neck'':4.0_''key_head'':9.0_''key_t'':2.2_''key_gap'':0.2_''key_bump'':0.35_''key_x'':11.25_''end_notch'':3.0_''end_clearance'':0.5}_module_kwargs'
   - oobb_cube_center_shape_positive_type_0.0_4.425_0_pos_7.300000000000001_8.85_3.6_size
   - oobb_nut_shape_negative_type_m3_radius_name_3.0_depth_0.0_5.0_0_pos_bottom_zz_0_0_90_rot
   - oobb_hole_shape_negative_type_m3_radius_name_3.6_depth_0.0_5.0_0_pos
   - oobb_cube_center_shape_positive_type_0.0_25.575_0_pos_7.300000000000001_8.85_3.6_size
   - oobb_nut_shape_negative_type_m3_radius_name_3.0_depth_0.0_25.0_0_pos_bottom_zz_0_0_90_rot
   - oobb_hole_shape_negative_type_m3_radius_name_3.6_depth_0.0_25.0_0_pos
-  - oobb_screw_countersunk_shape_negative_type_m3_radius_name_3.6_depth_0_15.0_3.6_pos_top_zz_true_hole_false_nut_include_false_overhang
+  - oobb_screw_countersunk_shape_negative_type_m3_radius_name_2.349999999999999_depth_0_15.0_2.349999999999999_pos_top_zz_true_hole_false_nut_include_false_overhang
   depth: 27
-  description: default trunking upright 3x2x0
+  description: C:\gh\oomlout oobb part holder electronic wire organize tray version
+    5 trunking upright 3x2x0
   description_extra: 27_depth
   description_main: 3_width_2_height
   directory: parts/oobb_part_wire_trunking_upright_3_width_2_height_27_mm_depth
@@ -1635,9 +1617,10 @@ thing:
   id_no_class: oobb_part_wire_trunking_upright_3_width_2_height_27_mm_depth
   id_no_size: oobb_part_wire_trunking_upright_3_width_2_height_27_mm_depth
   id_no_type: oobb_part_wire_trunking_upright_3_width_2_height_27_mm_depth
+  id_oobb: oobb_part_wire_trunking_upright_3_width_2_height_27_mm_depth
   kwargs:
     depth: 27
-    filter: ''
+    filter: wire_trunking_upright
     height: 2
     modes:
     - 3dpr
@@ -1649,8 +1632,10 @@ thing:
     scad_companions:
     - cap
     - link
+    - screw_joiner
     scad_shared_recipes:
       link: get_trunking_upright_link
+      screw_joiner: get_trunking_screw_joiner
     slice_profiles: true
     taxonomy_1: oobb
     taxonomy_2: part
@@ -1679,9 +1664,10 @@ thing:
   name_no_size: Oobb Part Wire Trunking Upright 3 Width 2 Height 27 Mm Depth
   name_no_type: Oobb Part Wire Trunking Upright 3 Width 2 Height 27 Mm Depth
   name_proper: Oobb Part Wire Trunking Upright 3 Width 2 Height 27 Mm Depth
-  name_short: Default Trunking Upright 3x2x27 Depth
+  name_short: C:\Gh\Oomlout Holder Electronic Wire
   name_space: oobb part wire trunking upright 3 width 2 height 27 mm depth
-  name_text: Oobb Part Default Trunking Upright 3 Width 2 Height 27 Depth
+  name_text: Oobb Part C:\Gh\Oomlout Oobb Part Holder Electronic Wire Organize Tray
+    Version 5 Trunking Upright 3 Width 2 Height 27 Depth
   name_upper: OOBB PART WIRE TRUNKING UPRIGHT 3 WIDTH 2 HEIGHT 27 MM DEPTH
   oobb_details:
     depth: 27
@@ -1692,8 +1678,10 @@ thing:
     scad_companions: &id007
     - cap
     - link
+    - screw_joiner
     scad_shared_recipes: &id008
       link: get_trunking_upright_link
+      screw_joiner: get_trunking_screw_joiner
     taxonomy_1: oobb
     taxonomy_2: part
     taxonomy_3: wire_trunking_upright
@@ -1727,8 +1715,10 @@ thing:
           scad_companions: &id005
           - cap
           - link
+          - screw_joiner
           scad_shared_recipes: &id006
             link: get_trunking_upright_link
+            screw_joiner: get_trunking_screw_joiner
           taxonomy_1: oobb
           taxonomy_2: part
           taxonomy_3: wire_trunking_upright
@@ -1767,10 +1757,11 @@ thing:
     retries_until_complete: 0
   oomp_key: oomp_oobb_part_wire_trunking_upright_3_width_2_height_27_mm_depth
   part_number: ''
+  project_name: C:\gh\oomlout_oobb_part_holder_electronic_wire_organize_tray_version_5
   scad_companions: *id007
   scad_shared_recipes: *id008
   short_name: ''
-  size: default_trunking_upright
+  size: C:\gh\oomlout_oobb_part_holder_electronic_wire_organize_tray_version_5_trunking_upright
   slice_profiles: true
   taxonomy_1: oobb
   taxonomy_10: ''

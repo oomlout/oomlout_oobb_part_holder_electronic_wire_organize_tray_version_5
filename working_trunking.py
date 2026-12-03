@@ -65,6 +65,22 @@ def countersink(thing, pos, **kwargs):
     oobb.append_full(thing, pos=pos, **kwargs)
 
 
+def get_trunking_screw_joiner(thing, **kwargs):
+    joint = joint_dimensions(**kwargs)
+    roof = kwargs.get("link_thickness_mm", 2.0)
+    drop = kwargs.get("link_skirt_depth_mm", joint.boss_height - joint.floor - joint.link_clearance)
+    if roof < 1.9 or min(joint.link_width / 2, joint.joint_inset, joint.link_end_margin) <= 3.6:
+        raise ValueError("Leave room for both M3 countersunk heads in the screw joiner")
+    if not 0 < drop < joint.boss_height - joint.floor:
+        raise ValueError("The screw joiner skirt must clear the channel floor")
+    # Print the screw-head face on the bed, with the pocket for both nut pads facing up.
+    box(thing, [joint.link_width, joint.link_length, roof + drop], [0, 0, 0])
+    pocket = [joint.link_width - 2 * joint.link_wall, joint.link_length - 2 * joint.link_wall, drop + 0.1]
+    box(thing, pocket, [0, 0, roof], type="negative")
+    for y in (-joint.joint_inset, joint.joint_inset):
+        countersink(thing, [0, y, 0], depth=roof, rot=[180, 0, 0])
+
+
 def place_for_print(thing, **kwargs):
     angle = kwargs.get("print_angle", 45)
     pos = kwargs.get("pos", [0, 0, 0])

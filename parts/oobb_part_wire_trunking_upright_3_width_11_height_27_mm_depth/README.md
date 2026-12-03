@@ -4,7 +4,7 @@ AI-generated images and instructions. Errors possible.
 
 ## Summary
 
-A straight channel with outward-flared fingers, a full-length clip-over lid and an offset puzzle tongue.
+A straight channel with outward-flared walls, a full-length clip-over lid and one cable-entry position in the last 15 mm at the puzzle tongue.
 
 ![Production geometry, angled and top views](./studio.png)
 
@@ -29,8 +29,10 @@ oobb_details:
   scad_companions: &id001
   - cap
   - link
+  - screw_joiner
   scad_shared_recipes: &id002
     link: get_trunking_upright_link
+    screw_joiner: get_trunking_screw_joiner
   taxonomy_1: oobb
   taxonomy_2: part
   taxonomy_3: wire_trunking_upright
@@ -66,7 +68,7 @@ width: 3
 
 ## Parts
 
-One [base](./3dpr_base.stl), one [lid](./3dpr_cap.stl) and one [puzzle key](./3dpr_link.stl). [Combined print STL](3dpr.stl) · [Editable OpenSCAD model](./3dpr.scad)
+One [base](./3dpr_base.stl), one [lid](./3dpr_cap.stl), one [puzzle key](./3dpr_link.stl) and one [M3 screw joiner](./3dpr_screw_joiner.stl). [Combined print STL](3dpr.stl) · [Editable OpenSCAD model](./3dpr.scad)
 
 ### Print plates
 
@@ -76,10 +78,10 @@ Bambu Lab P1S · 0.4 mm nozzle · PLA
 
 | Plate | Design | Pieces | Print notes |
 | --- | --- | --- | --- |
-| 1 | Straight run (45 mm wide, 27 mm high, 165 mm long) | 3 | Stand the base on its recessed end. Print the lid roof down and the loose key flat. |
+| 1 | Straight run (45 mm wide, 27 mm high, 165 mm long) | 4 | Stand the base on its recessed end. Print the lid roof down, the key flat and the screw joiner countersinks down. |
 
 [Plate details (YAML)](plates.yaml)
 
 ## Assembly
 
-Lower the tongue into the next floor socket. Use the loose key when joining two matching recessed ends. Fasten the base, route the wires and press the lid along both edges. The centreline M3 nut pockets are 5 mm back from each seam. Insert nuts from below before mounting if needed.
+Lower the tongue into the next floor socket. Use the loose key when joining two matching recessed ends. Fasten the base, route the wires and press the lid along both edges. To secure a seam with screws, insert an M3 nut from below into each facing centreline pad before mounting. Seat the screw joiner over the pads, skirt down, and tighten two M3 countersunk screws from above.

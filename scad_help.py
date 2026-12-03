@@ -188,16 +188,20 @@ def export_print_stl(path, openscad):
                     "--export-format", "binstl", str(path)], check=True)
 
 
-def save_trunking_primary(path, base_path, cap_path, link_path, **kwargs):
-    """Keep the base, channel lid and shared joiner separately printable from this file."""
+def save_trunking_primary(path, base_path, cap_path, link_path, screw_path, **kwargs):
+    """Lay out the base, lid, puzzle key and countersunk screw joiner."""
+    from working_trunking import joint_dimensions
     from working_trunking_upright import upright_offsets
 
     offset, joiner_offset = upright_offsets(**kwargs)
+    gap = kwargs.get("print_gap_mm", 6)
+    key_radius = kwargs.get("key_head_width_mm", 9.0) / 2 + kwargs.get("key_detent_mm", 0.35)
+    screw_offset = [joiner_offset[0] - key_radius - gap - joint_dimensions(**kwargs).link_width / 2, 0, 0]
     save_type = kwargs.get("save_type", "all")
     handed_end = kwargs.get("trunking_kind") == "upright_end"
     definitions = []
     libraries = {}
-    for name, source in (("base", base_path), ("cap", cap_path), ("joiner", link_path)):
+    for name, source in (("base", base_path), ("cap", cap_path), ("joiner", link_path), ("screw_joiner", screw_path)):
         lines = []
         for line in source.read_text(encoding="utf-8").splitlines():
             match = re.fullmatch(r'\s*use\s*<([^>]*trunking_(?:loft|upright)\.scad)>;\s*', line)
@@ -215,14 +219,16 @@ def save_trunking_primary(path, base_path, cap_path, link_path, **kwargs):
     if handed_end:
         end_selector = "// Mirror the end base to close the recessed end of a run with the flat key.\nat_socket_end = false;\n"
     placement = (
-        '// Each body is in print orientation. Select joiner to print extra copies.\n'
-        'piece = "all"; // [all, both, base, cap, joiner]\n'
+        '// Each body is in print orientation. The joiner selector prints the loose puzzle key.\n'
+        'piece = "all"; // [all, both, base, cap, joiner, screw_joiner]\n'
         f'{end_selector}'
         'if (piece == "base" || piece == "both" || piece == "all") trunking_base();\n'
         'if (piece == "cap") trunking_cap();\n'
         f'if (piece == "both" || piece == "all") translate({offset}) trunking_cap();\n'
         'if (piece == "joiner") trunking_joiner();\n'
         f'if (piece == "all") translate({joiner_offset}) trunking_joiner();\n'
+        'if (piece == "screw_joiner") trunking_screw_joiner();\n'
+        f'if (piece == "all") translate({screw_offset}) trunking_screw_joiner();\n'
     )
     path.write_text("\n\n".join([placement, *libraries.values(), *definitions]) + "\n", encoding="utf-8")
     if save_type == "all":
@@ -250,7 +256,7 @@ def save_print_set(folder, mode, base, recipe, companions, **kwargs):
             save_print_piece(stage / f"{mode}_{name}.scad", companion["components"], **options)
         if paired:
             save_trunking_primary(stage / "3dpr.scad", base_path, stage / "3dpr_cap.scad", stage / "3dpr_link.scad",
-                                  **dict(kwargs, openscad=openscad))
+                                  stage / "3dpr_screw_joiner.scad", **dict(kwargs, openscad=openscad))
         preview = getattr(working_scad, f"{recipe.__name__}_preview", None)
         if preview and mode == "3dpr" and save_type == "all":
             preview(stage, **dict(kwargs, mode=mode, openscad=openscad))

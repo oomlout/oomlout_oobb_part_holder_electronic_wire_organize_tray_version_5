@@ -37,13 +37,14 @@ def main(**kwargs):
         source = Path("parts") / part_id / "3dpr.stl"
         bodies = sorted(trimesh.load_mesh(ROOT / source).split(only_watertight=False, repair=False),
                         key=lambda body: body.bounds[0, 0])
-        if len(bodies) != 3 or not all(body.is_volume for body in bodies):
-            raise ValueError(f"Expected three printable solids in {source}")
-        key, base, lid = bodies
+        if len(bodies) != 4 or not all(body.is_volume for body in bodies):
+            raise ValueError(f"Expected four printable solids in {source}")
+        screw_joiner, key, base, lid = bodies
         note = "Stand the base on its recessed end." if record["trunking_kind"] == "upright_run" else "Print the base floor down."
-        plates.append(SummaryPlate(part_id=part_id, name=title, pieces=[("Base", base), ("Snap lid", lid), ("Puzzle key", key)],
-                                   source_stls=[source.as_posix()], keep_layout=True, filaments=[2,2,2],
-                                   notes=note + " Print the lid roof down and the loose key flat."))
+        pieces = [("Base", base), ("Snap lid", lid), ("Puzzle key", key), ("M3 screw joiner", screw_joiner)]
+        plates.append(SummaryPlate(part_id=part_id, name=title, pieces=pieces,
+                                   source_stls=[source.as_posix()], keep_layout=True, filaments=[2] * len(pieces),
+                                   notes=note + " Print the lid roof down, the key flat and the screw joiner countersinks down."))
     indexes = publish_print_projects(plates=plates, repo_root=ROOT, title="OOBB slotted wire trunking",
                                      description="Straight cable runs and snap-lid fittings with offset puzzle joints.",
                                      template=ROOT / "source_file/print_profiles/default.3mf",

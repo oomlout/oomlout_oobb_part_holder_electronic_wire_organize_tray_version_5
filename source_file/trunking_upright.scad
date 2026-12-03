@@ -2,7 +2,7 @@
 module trunking_upright(piece, width, length, depth, fixings, lifter, gap, sill, wall, floor_t, roof, skirt,
                         lid_depth, barb, hook_gap, flare, preload, end_gap, end_length, radius, lap, lap_gap,
                         key_neck, key_head, key_t, key_gap, key_bump, key_x, end_notch, end_clearance,
-                        stations=[], ports=[]) {
+                        stations=[], ports=[], fixing_top=5.3) {
     eps = 0.02;
     side = width/2;
     run_style = piece=="run" || piece=="run_lid";
@@ -102,8 +102,8 @@ module trunking_upright(piece, width, length, depth, fixings, lifter, gap, sill,
                 cube([key_bump+0.14,head_end-head_start,1.55]);
     }
     module fixing_boss() {
-        root = 5.4+lifter-floor_t;
-        across_run([[-root,floor_t-eps],[-5.3,lifter],[5.3,lifter],[root,floor_t-eps]],10.4);
+        root = fixing_top+0.1+lifter-floor_t;
+        across_run([[-root,floor_t-eps],[-fixing_top,lifter],[fixing_top,lifter],[root,floor_t-eps]],10.4);
     }
     module run() {
         // Extrude each U as one outline so the flat wall and barb share vertices.
@@ -124,14 +124,6 @@ module trunking_upright(piece, width, length, depth, fixings, lifter, gap, sill,
                 for (y=fixings) translate([0,y,0]) fixing_boss();
             }
             translate([key_x,0,0]) socket();
-            // Incline internal slots along the print axis: each next finger grows from the sill.
-            if (length >= 7*15)
-                for (start=[4*15 : 5*15 : length-3*gap]) {
-                    setback = depth-sill;
-                    across_run([[start-setback,sill],[start+gap-setback,sill],
-                                [start+gap+eps,depth+eps],[start+eps,depth+eps]],
-                               width+2*(flare+barb+wall));
-                }
         }
     }
     module run_lid() {

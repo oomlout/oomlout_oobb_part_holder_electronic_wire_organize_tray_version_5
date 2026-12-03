@@ -36,11 +36,12 @@ class UprightTrunkingTests(unittest.TestCase):
         def unpack(suffix, kind):
             primary = folder / f"oobb_part_wire_trunking_upright_{suffix}" / "3dpr.stl"
             bodies = trimesh.load_mesh(primary).split(only_watertight=False)
-            self.assertEqual(len(bodies), 3)
+            self.assertEqual(len(bodies), 4)
             for body in bodies:
                 self.assertTrue(body.is_volume)
                 self.assertAlmostEqual(body.bounds[0, 2], 0, places=5)
-            base, cap, key = sorted(bodies, key=lambda body: body.extents[2], reverse=True)
+            screw, key, base, cap = sorted(bodies, key=lambda body: body.bounds[0, 0])
+            self.assertLess(screw.bounds[1, 0], key.bounds[0, 0])
             self.assertLess(key.bounds[1, 0], base.bounds[0, 0])
             self.assertLess(base.bounds[1, 0], cap.bounds[0, 0])
             cap_offset, key_offset = upright_offsets(trunking_kind=kind)
@@ -80,26 +81,27 @@ class UprightTrunkingTests(unittest.TestCase):
                 radii = np.linalg.norm(rings[0] - [0, y], axis=1)
                 np.testing.assert_allclose(radii, radius, atol=0.009)
 
-    def test_run_lengths_and_intermediate_slots(self):
+    def test_all_run_lengths_have_one_terminal_entry(self):
         folders = Path(__file__).resolve().parents[1] / "parts"
         for units in (2, 3, 4, 5, 7, 9, 11, 15, 16):
             with self.subTest(units=units):
                 folder = folders / f"oobb_part_wire_trunking_upright_3_width_{units}_height_27_mm_depth"
                 parts = trimesh.load_mesh(folder / "3dpr.stl").split(only_watertight=False)
-                self.assertEqual(len(parts), 3)
-                key, base, lid = sorted(parts, key=lambda body: body.bounds[0, 0])
+                self.assertEqual(len(parts), 4)
+                screw, key, base, lid = sorted(parts, key=lambda body: body.bounds[0, 0])
                 self.assertTrue(all(body.is_volume for body in parts))
                 self.assertAlmostEqual(base.extents[2], units*15+9.15, places=3)
                 self.assertLess(base.extents[2], 250)
                 self.assertAlmostEqual(lid.extents[1], units*15-0.4, places=3)
                 model = rotated(translated(base, [0, -13.5, 0]), -pi/2, [1, 0, 0])
-                for edge in range(60, units*15-45+1, 75):
-                    for z in (9, 20, 25):
-                        x = 22.5 + 3*(z-7.5)/19.5 - 0.8
-                        start = edge-(27-z)
-                        ys = (start-0.3, start+0.3, start+14.7, start+15.3)
-                        self.assertEqual(model.contains([[x, y, z] for y in ys]).tolist(),
-                                         [True, False, False, True])
+                length = units * 15
+                stations = np.arange(0.5, length, 1.0)
+                for z in (8, 16, 25):
+                    wall_centre = 22.5 + 3*(z-7.5)/19.5 - 0.8
+                    for x in (-wall_centre, wall_centre):
+                        occupied = model.contains([[x, y, z] for y in stations])
+                        np.testing.assert_array_equal(occupied, stations < length-15)
+                self.assertTrue(model.contains([[22, length-0.5, 7.4]])[0])
                 if units==2:
                     self.assertFalse(model.contains([[0, 15, 0.8]])[0])
                     self.assertTrue(model.contains([[2.7, 5, 3.2]])[0])
@@ -119,6 +121,34 @@ class UprightTrunkingTests(unittest.TestCase):
         for receiver, direction in ((self.run_base, 1), (other_end, -1)):
             self.assertLess(overlap(receiver, self.key), 0.001)
             self.assertGreater(overlap(translated(receiver, [0, direction, 0]), self.key), 1)
+
+    def test_screw_joiner_seats_over_every_port(self):
+        from working_3mf import designs
+        from working_trunking_fittings import fitting_plan
+
+        parts = Path(__file__).resolve().parents[1] / "parts"
+        for record, part_id, _ in designs():
+            folder = parts / part_id
+            base = trimesh.load_mesh(folder / "3dpr_base.stl")
+            screw = trimesh.load_mesh(folder / "3dpr_screw_joiner.stl")
+            np.testing.assert_allclose(screw.extents, [9.4, 19.8, 3.75], atol=0.001)
+            for y in (-5, 5):
+                self.assertEqual(screw.contains([[0,y,1.95], [2.7,y,0.1], [2.7,y,1.8]]).tolist(),
+                                 [False, False, True])
+            seated = translated(rotated(screw, pi, [1, 0, 0]), [0, 0, 5.6])
+            kind = record["trunking_kind"].removeprefix("upright_")
+            if kind == "run":
+                base = rotated(translated(base, [0, -13.5, 0]), -pi/2, [1, 0, 0])
+                ports = [(0, 0, 0, -1), (0, 15*record["height"], 0, 1)]
+            elif kind == "end":
+                ports = [(0, 0, 0, -1)]
+            else:
+                _, ports = fitting_plan(kind)
+            for x, y, dx, dy in ports:
+                with self.subTest(part=part_id, port=(x, y)):
+                    joiner = translated(rotated(seated, np.arctan2(-dx, dy), [0, 0, 1]), [x, y, 0])
+                    self.assertLess(overlap(base, joiner), 0.001)
+                    self.assertGreater(overlap(base, translated(joiner, [0, 0, -0.1])), 1)
 
     def test_lid_preload_and_paired_end_latches(self):
         self.assertGreater(overlap(self.run_base, self.cap), 1)
@@ -178,8 +208,8 @@ class UprightTrunkingTests(unittest.TestCase):
         for kind in ("bend", "tee", "cross"):
             folder = parts / f"oobb_part_wire_trunking_upright_{kind}_3_width_27_mm_depth"
             bodies = trimesh.load_mesh(folder / "3dpr.stl").split(only_watertight=False)
-            self.assertEqual(len(bodies), 3)
-            base, lid, key = sorted(bodies, key=lambda mesh: mesh.extents[2], reverse=True)
+            self.assertEqual(len(bodies), 4)
+            screw, key, base, lid = sorted(bodies, key=lambda mesh: mesh.bounds[0, 0])
             for body in bodies:
                 self.assertTrue(body.is_volume)
                 self.assertAlmostEqual(body.bounds[0, 2], 0, places=4)

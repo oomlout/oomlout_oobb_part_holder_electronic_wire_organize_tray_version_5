@@ -38,7 +38,7 @@ id_no_type: oobb_part_wire_trunking_upright_3_width_3_height_27_mm_depth
 id_oobb: oobb_part_wire_trunking_upright_3_width_3_height_27_mm_depth
 kwargs:
   depth: 27
-  filter: ''
+  filter: wire_trunking_upright
   height: 3
   modes:
   - 3dpr
@@ -49,8 +49,10 @@ kwargs:
   scad_companions:
   - cap
   - link
+  - screw_joiner
   scad_shared_recipes:
     link: get_trunking_upright_link
+    screw_joiner: get_trunking_screw_joiner
   slice_profiles: true
   taxonomy_1: oobb
   taxonomy_2: part
@@ -89,8 +91,10 @@ oobb_details:
   scad_companions: &id003
   - cap
   - link
+  - screw_joiner
   scad_shared_recipes: &id004
     link: get_trunking_upright_link
+    screw_joiner: get_trunking_screw_joiner
   taxonomy_1: oobb
   taxonomy_2: part
   taxonomy_3: wire_trunking_upright
@@ -124,8 +128,10 @@ oomlout_ai_roboclick_1:
         scad_companions: &id001
         - cap
         - link
+        - screw_joiner
         scad_shared_recipes: &id002
           link: get_trunking_upright_link
+          screw_joiner: get_trunking_screw_joiner
         taxonomy_1: oobb
         taxonomy_2: part
         taxonomy_3: wire_trunking_upright

@@ -15,13 +15,22 @@ def upright_part(thing, piece, **kwargs):
     depth = kwargs.get("depth", 27)
     key_offset = kwargs.get("key_offset_mm", width / 4)
     lifter = kwargs.get("lifter_height_mm", 3.6)
+    floor = kwargs.get("floor_mm", 1.6)
+    fixing_top = kwargs.get("fixing_half_length_mm", 5.3)
     stations = [y + length / 2 for y in fixing_centres(length)]
     joint = joint_dimensions(**kwargs)
+    if piece == "run":
+        # Leave space at both seams while retaining the support-free slope of the mounting boss.
+        room = min(min(stations), length - max(stations)) - joint.link_length / 2 - joint.link_clearance
+        fixing_top = min(fixing_top, max(4.0, room - (lifter - floor) - 0.1))
+        lifter = min(lifter, floor + room - fixing_top - 0.1)
+        if lifter < 1.9 or lifter <= floor:
+            raise ValueError("The run needs more room between its screw joiner and mounting countersink")
     options = dict(
         piece=piece, width=width, length=length, depth=depth,
-        fixings=stations, lifter=lifter,
+        fixings=stations, lifter=lifter, fixing_top=fixing_top,
         gap=kwargs.get("gap_mm", PITCH), sill=kwargs.get("slot_sill_mm", PITCH / 2),
-        wall=kwargs.get("wall_mm", 1.6), floor_t=kwargs.get("floor_mm", 1.6),
+        wall=kwargs.get("wall_mm", 1.6), floor_t=floor,
         roof=kwargs.get("cap_mm", 1.6), skirt=kwargs.get("skirt_wall_mm", 1.6),
         lid_depth=kwargs.get("straight_cap_depth_mm", 7.5),
         barb=kwargs.get("rim_barb_mm", 2.25), hook_gap=kwargs.get("hook_clearance_mm", 0.2),

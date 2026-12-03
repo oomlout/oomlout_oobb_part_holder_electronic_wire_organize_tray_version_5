@@ -1,17 +1,19 @@
-// Each body is in print orientation. Select joiner to print extra copies.
-piece = "all"; // [all, both, base, cap, joiner]
+// Each body is in print orientation. The joiner selector prints the loose puzzle key.
+piece = "all"; // [all, both, base, cap, joiner, screw_joiner]
 if (piece == "base" || piece == "both" || piece == "all") trunking_base();
 if (piece == "cap") trunking_cap();
 if (piece == "both" || piece == "all") translate([61.8, 0, 0]) trunking_cap();
 if (piece == "joiner") trunking_joiner();
 if (piece == "all") translate([-38.6, 0, 0]) trunking_joiner();
+if (piece == "screw_joiner") trunking_screw_joiner();
+if (piece == "all") translate([-54.150000000000006, 0, 0]) trunking_screw_joiner();
 
 
 // Assembly axes: X across the run, Y along it, Z up from the mounting surface.
 module trunking_upright(piece, width, length, depth, fixings, lifter, gap, sill, wall, floor_t, roof, skirt,
                         lid_depth, barb, hook_gap, flare, preload, end_gap, end_length, radius, lap, lap_gap,
                         key_neck, key_head, key_t, key_gap, key_bump, key_x, end_notch, end_clearance,
-                        stations=[], ports=[]) {
+                        stations=[], ports=[], fixing_top=5.3) {
     eps = 0.02;
     side = width/2;
     run_style = piece=="run" || piece=="run_lid";
@@ -111,8 +113,8 @@ module trunking_upright(piece, width, length, depth, fixings, lifter, gap, sill,
                 cube([key_bump+0.14,head_end-head_start,1.55]);
     }
     module fixing_boss() {
-        root = 5.4+lifter-floor_t;
-        across_run([[-root,floor_t-eps],[-5.3,lifter],[5.3,lifter],[root,floor_t-eps]],10.4);
+        root = fixing_top+0.1+lifter-floor_t;
+        across_run([[-root,floor_t-eps],[-fixing_top,lifter],[fixing_top,lifter],[root,floor_t-eps]],10.4);
     }
     module run() {
         // Extrude each U as one outline so the flat wall and barb share vertices.
@@ -133,14 +135,6 @@ module trunking_upright(piece, width, length, depth, fixings, lifter, gap, sill,
                 for (y=fixings) translate([0,y,0]) fixing_boss();
             }
             translate([key_x,0,0]) socket();
-            // Incline internal slots along the print axis: each next finger grows from the sill.
-            if (length >= 7*15)
-                for (start=[4*15 : 5*15 : length-3*gap]) {
-                    setback = depth-sill;
-                    across_run([[start-setback,sill],[start+gap-setback,sill],
-                                [start+gap+eps,depth+eps],[start+eps,depth+eps]],
-                               width+2*(flare+barb+wall));
-                }
         }
     }
     module run_lid() {
@@ -276,7 +270,7 @@ difference() {
 			rotate(a = [90, 0, 0]) {
 				difference() {
 					union() {
-						trunking_upright(barb = 2.25, depth = 27, end_clearance = 0.5, end_gap = 0.2, end_length = 15.0, end_notch = 3.0, fixings = [15.0], flare = 3.0, floor_t = 1.6, gap = 15.0, hook_gap = 0.2, key_bump = 0.35, key_gap = 0.2, key_head = 9.0, key_neck = 4.0, key_t = 2.2, key_x = 11.25, lap = 3.0, lap_gap = 0.3, length = 30.0, lid_depth = 7.5, lifter = 3.6, piece = "run", preload = 1.5, radius = 7, roof = 1.6, sill = 7.5, skirt = 1.6, wall = 1.6, width = 45.0);
+						trunking_upright(barb = 2.25, depth = 27, end_clearance = 0.5, end_gap = 0.2, end_length = 15.0, end_notch = 3.0, fixing_top = 4.0, fixings = [15.0], flare = 3.0, floor_t = 1.6, gap = 15.0, hook_gap = 0.2, key_bump = 0.35, key_gap = 0.2, key_head = 9.0, key_neck = 4.0, key_t = 2.2, key_x = 11.25, lap = 3.0, lap_gap = 0.3, length = 30.0, lid_depth = 7.5, lifter = 2.349999999999999, piece = "run", preload = 1.5, radius = 7, roof = 1.6, sill = 7.5, skirt = 1.6, wall = 1.6, width = 45.0);
 						translate(v = [-3.6500000000000004, 0.0, 0]) {
 							cube(size = [7.300000000000001, 8.85, 3.6]);
 						}
@@ -309,21 +303,21 @@ difference() {
 								}
 							}
 						}
-						translate(v = [0, 15.0, 3.6]) {
+						translate(v = [0, 15.0, 2.349999999999999]) {
 							rotate(a = [0, 0, 0]) {
 								difference() {
 									union() {
-										translate(v = [0, 0, -3.6]) {
-											cylinder(h = 3.6, r = 1.5);
+										translate(v = [0, 0, -2.349999999999999]) {
+											cylinder(h = 2.349999999999999, r = 1.5);
 										}
 										translate(v = [0, 0, -1.9]) {
 											cylinder(h = 1.9, r1 = 1.8, r2 = 3.6);
 										}
-										translate(v = [0, 0, -3.6]) {
-											cylinder(h = 3.6, r = 1.8);
+										translate(v = [0, 0, -2.349999999999999]) {
+											cylinder(h = 2.349999999999999, r = 1.8);
 										}
-										translate(v = [0, 0, -3.6]) {
-											cylinder(h = 3.6, r = 1.5);
+										translate(v = [0, 0, -2.349999999999999]) {
+											cylinder(h = 2.349999999999999, r = 1.5);
 										}
 									}
 									union();
@@ -351,7 +345,7 @@ $fn = 50;
 
 difference() {
 	union() {
-		trunking_upright(barb = 2.25, depth = 27, end_clearance = 0.5, end_gap = 0.2, end_length = 15.0, end_notch = 3.0, fixings = [15.0], flare = 3.0, floor_t = 1.6, gap = 15.0, hook_gap = 0.2, key_bump = 0.35, key_gap = 0.2, key_head = 9.0, key_neck = 4.0, key_t = 2.2, key_x = 11.25, lap = 3.0, lap_gap = 0.3, length = 30.0, lid_depth = 7.5, lifter = 3.6, piece = "run_lid", preload = 1.5, radius = 7, roof = 1.6, sill = 7.5, skirt = 1.6, wall = 1.6, width = 45.0);
+		trunking_upright(barb = 2.25, depth = 27, end_clearance = 0.5, end_gap = 0.2, end_length = 15.0, end_notch = 3.0, fixing_top = 5.3, fixings = [15.0], flare = 3.0, floor_t = 1.6, gap = 15.0, hook_gap = 0.2, key_bump = 0.35, key_gap = 0.2, key_head = 9.0, key_neck = 4.0, key_t = 2.2, key_x = 11.25, lap = 3.0, lap_gap = 0.3, length = 30.0, lid_depth = 7.5, lifter = 3.6, piece = "run_lid", preload = 1.5, radius = 7, roof = 1.6, sill = 7.5, skirt = 1.6, wall = 1.6, width = 45.0);
 	}
 	union();
 }
@@ -363,8 +357,67 @@ $fn = 50;
 
 difference() {
 	union() {
-		trunking_upright(barb = 2.25, depth = 27, end_clearance = 0.5, end_gap = 0.2, end_length = 15.0, end_notch = 3.0, fixings = [15.0], flare = 3.0, floor_t = 1.6, gap = 15.0, hook_gap = 0.2, key_bump = 0.35, key_gap = 0.2, key_head = 9.0, key_neck = 4.0, key_t = 2.2, key_x = 11.25, lap = 3.0, lap_gap = 0.3, length = 30.0, lid_depth = 7.5, lifter = 3.6, piece = "key", preload = 1.5, radius = 7, roof = 1.6, sill = 7.5, skirt = 1.6, wall = 1.6, width = 45.0);
+		trunking_upright(barb = 2.25, depth = 27, end_clearance = 0.5, end_gap = 0.2, end_length = 15.0, end_notch = 3.0, fixing_top = 5.3, fixings = [15.0], flare = 3.0, floor_t = 1.6, gap = 15.0, hook_gap = 0.2, key_bump = 0.35, key_gap = 0.2, key_head = 9.0, key_neck = 4.0, key_t = 2.2, key_x = 11.25, lap = 3.0, lap_gap = 0.3, length = 30.0, lid_depth = 7.5, lifter = 3.6, piece = "key", preload = 1.5, radius = 7, roof = 1.6, sill = 7.5, skirt = 1.6, wall = 1.6, width = 45.0);
 	}
 	union();
+}
+}
+
+module trunking_screw_joiner() {
+$fn = 50;
+
+difference() {
+	union() {
+		translate(v = [-4.7, -9.9, 0]) {
+			cube(size = [9.4, 19.8, 3.75]);
+		}
+	}
+	union() {
+		translate(v = [0, -5.0, 0]) {
+			rotate(a = [180, 0, 0]) {
+				difference() {
+					union() {
+						translate(v = [0, 0, -2.0]) {
+							cylinder(h = 2.0, r = 1.5);
+						}
+						translate(v = [0, 0, -1.9]) {
+							cylinder(h = 1.9, r1 = 1.8, r2 = 3.6);
+						}
+						translate(v = [0, 0, -2.0]) {
+							cylinder(h = 2.0, r = 1.8);
+						}
+						translate(v = [0, 0, -2.0]) {
+							cylinder(h = 2.0, r = 1.5);
+						}
+					}
+					union();
+				}
+			}
+		}
+		translate(v = [0, 5.0, 0]) {
+			rotate(a = [180, 0, 0]) {
+				difference() {
+					union() {
+						translate(v = [0, 0, -2.0]) {
+							cylinder(h = 2.0, r = 1.5);
+						}
+						translate(v = [0, 0, -1.9]) {
+							cylinder(h = 1.9, r1 = 1.8, r2 = 3.6);
+						}
+						translate(v = [0, 0, -2.0]) {
+							cylinder(h = 2.0, r = 1.8);
+						}
+						translate(v = [0, 0, -2.0]) {
+							cylinder(h = 2.0, r = 1.5);
+						}
+					}
+					union();
+				}
+			}
+		}
+		translate(v = [-3.9000000000000004, -9.1, 2.0]) {
+			cube(size = [7.800000000000001, 18.2, 1.85]);
+		}
+	}
 }
 }

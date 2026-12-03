@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parent
 NAV = ROOT / "navigation_oobb/oobb/part/wire_trunking_upright"
 
 DESCRIPTIONS = {
-    "run": "A straight channel with outward-flared fingers, a full-length clip-over lid and an offset puzzle tongue.",
+    "run": "A straight channel with outward-flared walls, a full-length clip-over lid and one cable-entry position in the last 15 mm at the puzzle tongue.",
     "end": "A one-unit end plate with a rounded back, an open-front lid stop and a floor-through puzzle socket.",
     "bend": "Turn a cable route through 90° with one recessed inlet and one projecting outlet.",
     "tee": "Branch one incoming cable route into two outgoing runs with a three-port tee.",
@@ -100,13 +100,13 @@ Full OOMP ID `{part_id}`. [Canonical folder]({dest}/) · [Browse trunking]({rela
 
 ## Parts
 
-One [base]({dest}/3dpr_base.stl), one [lid]({dest}/3dpr_cap.stl) and one [puzzle key]({dest}/3dpr_link.stl). [Combined print STL](3dpr.stl) · [Editable OpenSCAD model]({dest}/3dpr.scad)
+One [base]({dest}/3dpr_base.stl), one [lid]({dest}/3dpr_cap.stl), one [puzzle key]({dest}/3dpr_link.stl) and one [M3 screw joiner]({dest}/3dpr_screw_joiner.stl). [Combined print STL](3dpr.stl) · [Editable OpenSCAD model]({dest}/3dpr.scad)
 
 {render_part_print_summary(folder, page, ROOT)}
 
 ## Assembly
 
-{assembly} The centreline M3 nut pockets are 5 mm back from each seam. Insert nuts from below before mounting if needed.
+{assembly} To secure a seam with screws, insert an M3 nut from below into each facing centreline pad before mounting. Seat the screw joiner over the pads, skirt down, and tighten two M3 countersunk screws from above.
 """
             write(page / "README.md", content)
     if full_catalogue:

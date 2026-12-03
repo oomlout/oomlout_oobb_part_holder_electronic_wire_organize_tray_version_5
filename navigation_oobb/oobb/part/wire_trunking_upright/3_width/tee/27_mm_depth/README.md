@@ -27,8 +27,10 @@ oobb_details:
   scad_companions: &id001
   - cap
   - link
+  - screw_joiner
   scad_shared_recipes: &id002
     link: get_trunking_upright_link
+    screw_joiner: get_trunking_screw_joiner
   taxonomy_1: oobb
   taxonomy_2: part
   taxonomy_3: wire_trunking_upright
@@ -64,7 +66,7 @@ width: 3
 
 ## Parts
 
-One [base](../../../../../../../parts/oobb_part_wire_trunking_upright_tee_3_width_27_mm_depth/3dpr_base.stl), one [lid](../../../../../../../parts/oobb_part_wire_trunking_upright_tee_3_width_27_mm_depth/3dpr_cap.stl) and one [puzzle key](../../../../../../../parts/oobb_part_wire_trunking_upright_tee_3_width_27_mm_depth/3dpr_link.stl). [Combined print STL](3dpr.stl) · [Editable OpenSCAD model](../../../../../../../parts/oobb_part_wire_trunking_upright_tee_3_width_27_mm_depth/3dpr.scad)
+One [base](../../../../../../../parts/oobb_part_wire_trunking_upright_tee_3_width_27_mm_depth/3dpr_base.stl), one [lid](../../../../../../../parts/oobb_part_wire_trunking_upright_tee_3_width_27_mm_depth/3dpr_cap.stl), one [puzzle key](../../../../../../../parts/oobb_part_wire_trunking_upright_tee_3_width_27_mm_depth/3dpr_link.stl) and one [M3 screw joiner](../../../../../../../parts/oobb_part_wire_trunking_upright_tee_3_width_27_mm_depth/3dpr_screw_joiner.stl). [Combined print STL](3dpr.stl) · [Editable OpenSCAD model](../../../../../../../parts/oobb_part_wire_trunking_upright_tee_3_width_27_mm_depth/3dpr.scad)
 
 ### Print plates
 
@@ -74,10 +76,10 @@ Bambu Lab P1S · 0.4 mm nozzle · PLA
 
 | Plate | Design | Pieces | Print notes |
 | --- | --- | --- | --- |
-| 1 | Tee (45 mm wide, 27 mm high) | 3 | Print the base floor down. Print the lid roof down and the loose key flat. |
+| 1 | Tee (45 mm wide, 27 mm high) | 4 | Print the base floor down. Print the lid roof down, the key flat and the screw joiner countersinks down. |
 
 [Plate details (YAML)](../../../../../../../parts/oobb_part_wire_trunking_upright_tee_3_width_27_mm_depth/plates.yaml)
 
 ## Assembly
 
-Seat the incoming tongue in the recessed inlet. Lower the socket ends of outgoing runs over the projecting tongues. Secure the mounting pad, route the cables and press the lid down over the adjoining straight lids. The centreline M3 nut pockets are 5 mm back from each seam. Insert nuts from below before mounting if needed.
+Seat the incoming tongue in the recessed inlet. Lower the socket ends of outgoing runs over the projecting tongues. Secure the mounting pad, route the cables and press the lid down over the adjoining straight lids. To secure a seam with screws, insert an M3 nut from below into each facing centreline pad before mounting. Seat the screw joiner over the pads, skirt down, and tighten two M3 countersunk screws from above.

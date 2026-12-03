@@ -49,8 +49,8 @@ def upright_part(**kwargs):
     part["taxonomy_6"] = f"{slugify(depth)}_mm_depth"
     part["oobb_type"] = {"run": "trunking_upright", "end": "trunking_upright_end"}.get(kind, "trunking_upright_junction")
     part["trunking_kind"] = f"upright_{kind}"
-    part["scad_companions"] = ["cap", "link"]
-    part["scad_shared_recipes"] = {"link": "get_trunking_upright_link"}
+    part["scad_companions"] = ["cap", "link", "screw_joiner"]
+    part["scad_shared_recipes"] = {"link": "get_trunking_upright_link", "screw_joiner": "get_trunking_screw_joiner"}
     return part
 
 
