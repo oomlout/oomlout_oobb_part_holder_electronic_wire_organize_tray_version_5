@@ -4,6 +4,8 @@ from math import radians, cos, sin, pi
 import sys
 import bpy
 from mathutils import Matrix, Vector
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from palette import blender_materials, component_colour
 
 args = sys.argv[sys.argv.index("--")+1:]
 root, destination = map(Path, args[:2])
@@ -49,8 +51,7 @@ def material(name, rgb, roughness, metallic=0):
     return mat
 
 
-duct = material("Duct · satin petrol PLA", (.035,.23,.235), .36)
-lid = material("Lid · mist grey PLA", (.56,.70,.69), .37)
+printed_materials = blender_materials()
 housing = material("Servo · graphite polymer", (.033,.043,.055), .31)
 metal = material("Fasteners · brushed steel", (.44,.47,.50), .28, .87)
 horn = material("Servo horn · ivory nylon", (.85,.81,.65), .32)
@@ -108,7 +109,9 @@ def part(suffix, component, xy, angle, transform=None):
         obj.data.transform(transform)
     obj.location = (*xy,0)
     obj.rotation_euler.z = radians(angle)
-    return finish(obj, suffix.split("_")[0]+" · "+component, ducts, lid if component=="cap" else duct)
+    prefix = suffix.split("_")[0]
+    kind = "run" if prefix.isdigit() else prefix
+    return finish(obj, prefix+" · "+component, ducts, printed_materials[component_colour(kind, component)])
 
 
 cap_lift = Vector((-10, 12, 48))
@@ -165,7 +168,6 @@ else:
     run(7,(reach,0),-90,(24,0,0))
     seams = [(0,-reach,0,0,-12),(-reach,0,90,-12,0),(reach,0,90,12,0)]
     spare = part("tee_"+family,"link",(-49,-reach-41),-15)
-    spare.data.materials[0] = material("Loose puzzle key · amber PLA",(.62,.28,.065),.43)
     stage_object(spare, visible=(EXPLODED,))
 
 seated_bridge = Matrix.Translation((0,0,5.6)) @ Matrix.Rotation(pi,4,"X")

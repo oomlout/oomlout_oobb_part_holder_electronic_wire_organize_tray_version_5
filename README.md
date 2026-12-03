@@ -22,7 +22,7 @@ Four 8.2 mm power cables enter the foot of a tee. A red and black pair leaves ea
 | --- | --- | --- |
 | [![Wide tee and straight bases with lids, joiners and puzzle key separated](presentation/wired-trunking-exploded.png)](presentation/wired-trunking-exploded.png) | [![Two pairs of heavy red and black cables routed through the open tee](presentation/wired-trunking.png)](presentation/wired-trunking.png) | [![Wide power cable route with every lid seated](presentation/wired-trunking-capped.png)](presentation/wired-trunking-capped.png) |
 
-The illustrations use the printable trunking meshes. In either Blender file, frames 1, 2 and 3 show the exploded, wired and capped views respectively.
+The illustrations use the printable trunking meshes. Teal identifies straight bases and all lids. Black identifies bend, tee, cross and end-plate bodies. Yellow identifies loose screw joiners and puzzle keys. In either Blender file, frames 1, 2 and 3 show the exploded, wired and capped views respectively.
 
 This is an entirely AI-generated coding project. The printable files and editable recipes are provided as a starting point for modifications with your own AI tools.
 

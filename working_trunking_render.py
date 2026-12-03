@@ -13,6 +13,8 @@ import trimesh
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent / "components/trunking_presentation"))
 from studio import sheet
+from palette import SWATCHES, component_colour
+from print_layout import export_display_pieces
 
 ROOT = Path(__file__).resolve().parent
 
@@ -27,6 +29,27 @@ def blender_executable(**kwargs):
     return str(blender)
 
 
+def render_print_preview(folder, **kwargs):
+    openscad = kwargs["openscad"]
+    mode = kwargs.get("mode", "3dpr")
+    kind = kwargs.get("trunking_kind", "upright_run").removeprefix("upright_")
+    puzzle = kwargs.get("puzzle_joint", kwargs.get("width", 3) != 1)
+    folder = Path(folder)
+    with TemporaryDirectory() as scratch:
+        scratch = Path(scratch)
+        pieces = export_display_pieces(folder / f"{mode}.stl", scratch, puzzle_joint=puzzle)
+        scene = scratch / "preview.scad"
+        lines = []
+        for component, path in pieces.items():
+            colour = SWATCHES[component_colour(kind, component)]
+            lines.append(f'color("{colour}") import("{Path(path).name}");')
+        scene.write_text("\n".join(lines), encoding="utf-8")
+        subprocess.run([openscad, "-o", str(scratch / "preview.png"), "--imgsize", "900,540",
+                        "--viewall", "--autocenter", "--projection", "o", "--colorscheme", "Tomorrow",
+                        str(scene)], check=True)
+        (folder / "preview.png").write_bytes((scratch / "preview.png").read_bytes())
+
+
 def render_parts(designs, **kwargs):
     worker = ROOT / "components/trunking_presentation/render_catalogue.py"
     with TemporaryDirectory() as scratch:
@@ -37,14 +60,20 @@ def render_parts(designs, **kwargs):
             folder = ROOT / "parts" / part_id
             source = folder / "3dpr.stl"
             target = folder / "studio.png"
-            digest = hashlib.sha256(source.read_bytes()+worker.read_bytes()+worker.with_name("studio.py").read_bytes()+title.encode()).hexdigest()
+            signature = hashlib.sha256(source.read_bytes() + worker.read_bytes() + title.encode())
+            for name in ("studio.py", "palette.py", "print_layout.py"):
+                signature.update(worker.with_name(name).read_bytes())
+            kind = record["trunking_kind"].removeprefix("upright_")
+            signature.update(kind.encode())
+            digest = signature.hexdigest()
             if target.exists():
                 with Image.open(target) as existing:
                     if existing.info.get("source_hash") == digest:
                         continue
             directory = scratch / part_id
             directory.mkdir()
-            jobs.append(dict(key=part_id, source=str(source), directory=str(directory)))
+            pieces = export_display_pieces(source, directory, puzzle_joint=record["puzzle_joint"])
+            jobs.append(dict(key=part_id, kind=kind, pieces=pieces, directory=str(directory)))
             pending.append((directory, target, title, source, digest))
         if jobs:
             manifest = scratch / "jobs.json"
@@ -80,6 +109,7 @@ def render_family_route(width, depth, route_ids, **kwargs):
     pictures = [target / f"{stem}{suffix}.png" for suffix in ("-exploded", "", "-capped")]
     scene = target / f"{stem}.blend"
     signature = hashlib.sha256(worker.read_bytes())
+    signature.update(worker.with_name("palette.py").read_bytes())
     for identity in route_ids:
         pieces = ["base", "cap", "screw_joiner"]
         if width != 1 and "_tee_" in identity:

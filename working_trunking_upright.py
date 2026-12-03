@@ -1,7 +1,6 @@
 """Upright single-repeat channel, flat lids and a common press-in floor key."""
 
 from pathlib import Path
-import subprocess
 
 from working_trunking import PITCH, countersink, fixing_centres, joint_dimensions, joint_pad, mounting_lifter, place_for_print
 from working_trunking_fittings import fitting_plan, rounded_stations
@@ -125,9 +124,5 @@ def upright_offsets(**kwargs):
 
 
 def upright_preview(folder, **kwargs):
-    openscad = kwargs["openscad"]
-    mode = kwargs.get("mode", "3dpr")
-    folder = Path(folder)
-    subprocess.run([openscad, "-o", str(folder / "preview.png"), "--imgsize", "900,540",
-                    "--viewall", "--autocenter", "--projection", "o", "--colorscheme", "Tomorrow",
-                    str(folder / f"{mode}.scad")], check=True)
+    from working_trunking_render import render_print_preview
+    render_print_preview(folder, **kwargs)

@@ -1,24 +1,12 @@
 """Blender worker: render unchanged STL geometry in millimetres, two views per mesh."""
 import json
-import math
 import sys
 from pathlib import Path
 
 import bpy
 from mathutils import Vector
-
-
-def linear(v):
-    return v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4
-
-
-def material(name, colour, roughness=.4):
-    m = bpy.data.materials.new(name)
-    m.use_nodes = True
-    shader = m.node_tree.nodes.get('Principled BSDF')
-    shader.inputs['Base Color'].default_value = (*[linear(v / 255) for v in colour], 1)
-    shader.inputs['Roughness'].default_value = roughness
-    return m
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from palette import blender_materials, component_colour
 
 
 def aim(obj, point):
@@ -52,7 +40,16 @@ def render(job):
     scene.world.use_nodes = True
     scene.world.node_tree.nodes['Background'].inputs[0].default_value = (.8, .8, .8, 1)
     scene.world.node_tree.nodes['Background'].inputs[1].default_value = .35
-    bpy.ops.wm.stl_import(filepath=job['source'])
+    materials = blender_materials()
+    objects = []
+    for component, source in job['pieces'].items():
+        bpy.ops.wm.stl_import(filepath=source)
+        obj = bpy.context.object
+        obj.data.materials.append(materials[component_colour(job['kind'], component)])
+        objects.append(obj)
+    for obj in objects:
+        obj.select_set(True)
+    bpy.ops.object.join()
     part = bpy.context.object
     # STL is in millimetres. Preserve geometry; translate to the floor and centre.
     part.scale = (.001,) * 3
@@ -62,7 +59,6 @@ def render(job):
     hi = Vector([max(v[i] for v in corners) for i in range(3)])
     part.location -= Vector(((lo.x + hi.x) / 2, (lo.y + hi.y) / 2, lo.z))
     size = hi - lo
-    part.data.materials.append(material('Satin teal PLA', (0, 177, 183)))
     # No remeshing, bevel modifier or smoothing of real holes and sharp edges.
     # An open background keeps through-holes legible; floor shadows can resemble hardware.
     span = max(size)
