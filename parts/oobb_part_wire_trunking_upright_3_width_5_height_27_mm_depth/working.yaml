@@ -38,7 +38,7 @@ id_no_type: oobb_part_wire_trunking_upright_3_width_5_height_27_mm_depth
 id_oobb: oobb_part_wire_trunking_upright_3_width_5_height_27_mm_depth
 kwargs:
   depth: 27
-  filter: wire_trunking_upright
+  filter: ''
   height: 5
   modes:
   - 3dpr
@@ -46,6 +46,7 @@ kwargs:
   oomp_mode: project
   oomp_run: true
   overwrite: true
+  puzzle_joint: true
   scad_companions:
   - cap
   - link
@@ -86,6 +87,7 @@ oobb_details:
   depth: 27
   height: 5
   oobb_type: trunking_upright
+  puzzle_joint: true
   run_scad: true
   run_solidcraft: false
   scad_companions: &id003
@@ -123,6 +125,7 @@ oomlout_ai_roboclick_1:
         depth: 27
         height: 5
         oobb_type: trunking_upright
+        puzzle_joint: true
         run_scad: true
         run_solidcraft: false
         scad_companions: &id001
@@ -141,6 +144,7 @@ oomlout_ai_roboclick_1:
         trunking_kind: upright_run
         width: 3
       oobb_type: trunking_upright
+      puzzle_joint: true
       scad_companions: *id001
       scad_shared_recipes: *id002
       taxonomy_1: oobb
@@ -170,6 +174,7 @@ oomlout_ai_roboclick_1:
   retries_until_complete: 0
 oomp_key: oomp_oobb_part_wire_trunking_upright_3_width_5_height_27_mm_depth
 project_name: C:\gh\oomlout_oobb_part_holder_electronic_wire_organize_tray_version_5
+puzzle_joint: true
 scad_companions: *id003
 scad_shared_recipes: *id004
 slice_profiles: true

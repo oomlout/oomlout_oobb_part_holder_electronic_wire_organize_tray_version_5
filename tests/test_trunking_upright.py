@@ -122,6 +122,38 @@ class UprightTrunkingTests(unittest.TestCase):
             self.assertLess(overlap(receiver, self.key), 0.001)
             self.assertGreater(overlap(translated(receiver, [0, direction, 0]), self.key), 1)
 
+    def test_narrow_print_sets_and_seated_lids(self):
+        from working_3mf import designs
+
+        for record, part_id, _ in designs(filter="_1_width_"):
+            with self.subTest(part=part_id):
+                folder = Path(__file__).resolve().parents[1] / "parts" / part_id
+                meshes = trimesh.load_mesh(folder / "3dpr.stl").split(only_watertight=False)
+                self.assertEqual(len(meshes), 3)
+                self.assertTrue(all(mesh.is_volume for mesh in meshes))
+                self.assertFalse((folder / "3dpr_link.stl").exists())
+                base = trimesh.load_mesh(folder / "3dpr_base.stl")
+                lid = rotated(trimesh.load_mesh(folder / "3dpr_cap.stl"), pi, [0, 1, 0])
+                if record["trunking_kind"] == "upright_run":
+                    length = 15 * record["height"]
+                    np.testing.assert_allclose(base.bounds[:, 2], [0, length], atol=0.001)
+                    base = rotated(translated(base, [0, -10.5, 0]), -pi/2, [1, 0, 0])
+                    for z in (9, 16, 20):
+                        section = base.section(plane_origin=[0,0,z], plane_normal=[0,0,1])
+                        self.assertEqual(len(section.discrete), 2)
+                        for wall in section.discrete:
+                            np.testing.assert_allclose([wall[:,1].min(), wall[:,1].max()], [0,length-15], atol=0.001)
+                    # Compress the flared fingers to the seated lid profile.
+                    verts = base.vertices.copy()
+                    verts[:, 0] -= np.sign(verts[:, 0])*1.5*np.maximum(0, verts[:, 2]-7.5)/13.5
+                    base.vertices = verts
+                    lid = translated(lid, [0, length/2, 22.6])
+                else:
+                    lid = translated(lid, [0, 0, 24.5])
+                self.assertAlmostEqual(base.bounds[1, 2], 21, places=3)
+                self.assertLess(overlap(base, lid), 0.001)
+                self.assertGreater(overlap(base, translated(lid, [0, 0, 0.9])), 0.1)
+
     def test_screw_joiner_seats_over_every_port(self):
         from working_3mf import designs
         from working_trunking_fittings import fitting_plan
@@ -138,12 +170,12 @@ class UprightTrunkingTests(unittest.TestCase):
             seated = translated(rotated(screw, pi, [1, 0, 0]), [0, 0, 5.6])
             kind = record["trunking_kind"].removeprefix("upright_")
             if kind == "run":
-                base = rotated(translated(base, [0, -13.5, 0]), -pi/2, [1, 0, 0])
+                base = rotated(translated(base, [0, -record["depth"]/2, 0]), -pi/2, [1, 0, 0])
                 ports = [(0, 0, 0, -1), (0, 15*record["height"], 0, 1)]
             elif kind == "end":
                 ports = [(0, 0, 0, -1)]
             else:
-                _, ports = fitting_plan(kind)
+                _, ports = fitting_plan(kind, width=record["width"])
             for x, y, dx, dy in ports:
                 with self.subTest(part=part_id, port=(x, y)):
                     joiner = translated(rotated(seated, np.arctan2(-dx, dy), [0, 0, 1]), [x, y, 0])

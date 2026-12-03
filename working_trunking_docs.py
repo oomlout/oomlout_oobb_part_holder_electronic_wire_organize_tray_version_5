@@ -29,7 +29,8 @@ def navigation_label(path):
     amount, _, dimension = path.name.partition("_")
     if dimension in ("width", "length"):
         axis = "wide" if dimension == "width" else "long"
-        return f"{amount} units {axis} ({int(amount) * 15} mm)"
+        unit = "unit" if amount == "1" else "units"
+        return f"{amount} {unit} {axis} ({int(amount) * 15} mm)"
     return NAV_LABELS.get(path.name, path.name.replace("_", " "))
 
 
@@ -61,6 +62,7 @@ def publish_docs(entries, full_catalogue=True):
             children.setdefault(cursor.parent, set()).add(cursor)
             cursor = cursor.parent
         recipe = (ROOT / "parts_source" / part_id / "working.yaml").read_text(encoding="utf-8").strip()
+        summary = DESCRIPTIONS[kind]
         if kind == "run":
             instruction = "Stand the base on its recessed socket end. The tongue prints last. Print the 7.5 mm-deep lid roof down."
             assembly = "Lower the tongue into the next floor socket. Use the loose key when joining two matching recessed ends. Fasten the base, route the wires and press the lid along both edges."
@@ -70,15 +72,23 @@ def publish_docs(entries, full_catalogue=True):
         else:
             instruction = "Print the fitting floor down and its lid roof down. The channel has 7 mm corner radii and a 3 mm lid overlap at each mouth."
             assembly = "Seat the incoming tongue in the recessed inlet. Lower the socket ends of outgoing runs over the projecting tongues. Secure the mounting pad, route the cables and press the lid down over the adjoining straight lids."
+        if not record["puzzle_joint"]:
+            summary = {"run": "A straight channel with one cable-entry position in the last 15 mm and a full-length snap lid.",
+                       "end": "A one-unit end plate with a rounded back and a snap lid that overlaps the adjacent run.",
+                       "bend": "A 90° bend with a screw-joined port at each end."}.get(kind, summary)
+            if kind == "run":
+                instruction = "Stand the base on its full-wall end. Print the 7.5 mm-deep lid roof down."
+            assembly = "Butt the flat ends together. Route the wires and snap the lids on after securing each seam."
         for page in (folder, leaf):
             dest = relative(folder, page)
+            key_link = f", one [puzzle key]({dest}/3dpr_link.stl)" if record["puzzle_joint"] else ""
             content = f"""# {title}
 
 AI-generated images and instructions. Errors possible.
 
 ## Summary
 
-{DESCRIPTIONS[kind]}
+{summary}
 
 ![Production geometry, angled and top views]({dest}/studio.png)
 
@@ -100,7 +110,7 @@ Full OOMP ID `{part_id}`. [Canonical folder]({dest}/) · [Browse trunking]({rela
 
 ## Parts
 
-One [base]({dest}/3dpr_base.stl), one [lid]({dest}/3dpr_cap.stl), one [puzzle key]({dest}/3dpr_link.stl) and one [M3 screw joiner]({dest}/3dpr_screw_joiner.stl). [Combined print STL](3dpr.stl) · [Editable OpenSCAD model]({dest}/3dpr.scad)
+One [base]({dest}/3dpr_base.stl), one [lid]({dest}/3dpr_cap.stl){key_link} and one [M3 screw joiner]({dest}/3dpr_screw_joiner.stl). [Combined print STL](3dpr.stl) · [Editable OpenSCAD model]({dest}/3dpr.scad)
 
 {render_part_print_summary(folder, page, ROOT)}
 

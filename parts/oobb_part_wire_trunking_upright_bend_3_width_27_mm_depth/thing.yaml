@@ -37,13 +37,14 @@ id_no_type: oobb_part_wire_trunking_upright_bend_3_width_27_mm_depth
 id_oobb: oobb_part_wire_trunking_upright_bend_3_width_27_mm_depth
 kwargs:
   depth: 27
-  filter: wire_trunking_upright
+  filter: ''
   modes:
   - 3dpr
   navigation: true
   oomp_mode: project
   oomp_run: true
   overwrite: true
+  puzzle_joint: true
   scad_companions:
   - cap
   - link
@@ -83,6 +84,7 @@ name_upper: OOBB PART WIRE TRUNKING UPRIGHT BEND 3 WIDTH 27 MM DEPTH
 oobb_details:
   depth: 27
   oobb_type: trunking_upright_junction
+  puzzle_joint: true
   run_scad: true
   run_solidcraft: false
   scad_companions: &id003
@@ -118,6 +120,7 @@ oomlout_ai_roboclick_1:
       oobb_details:
         depth: 27
         oobb_type: trunking_upright_junction
+        puzzle_joint: true
         run_scad: true
         run_solidcraft: false
         scad_companions: &id001
@@ -136,6 +139,7 @@ oomlout_ai_roboclick_1:
         trunking_kind: upright_bend
         width: 3
       oobb_type: trunking_upright_junction
+      puzzle_joint: true
       scad_companions: *id001
       scad_shared_recipes: *id002
       taxonomy_1: oobb
@@ -165,6 +169,7 @@ oomlout_ai_roboclick_1:
   retries_until_complete: 0
 oomp_key: oomp_oobb_part_wire_trunking_upright_bend_3_width_27_mm_depth
 project_name: C:\gh\oomlout_oobb_part_holder_electronic_wire_organize_tray_version_5
+puzzle_joint: true
 scad_companions: *id003
 scad_shared_recipes: *id004
 slice_profiles: true
@@ -341,8 +346,10 @@ thing:
           - 1
           - 0
         preload: 1.5
+        puzzle_joint: true
         radius: 7
         roof: 1.6
+        run_hook_start: 1.9
         sill: 7.5
         skirt: 1.6
         stations:
@@ -587,39 +594,41 @@ thing:
         \ lid_depth, barb, hook_gap, flare, preload, end_gap, end_length, radius,\
         \ lap, lap_gap,\n                        key_neck, key_head, key_t, key_gap,\
         \ key_bump, key_x, end_notch, end_clearance,\n                        stations=[],\
-        \ ports=[], fixing_top=5.3) {\n    eps = 0.02;\n    side = width/2;\n    run_style\
-        \ = piece==\"run\" || piece==\"run_lid\";\n    finger_height = depth-sill;\n\
-        \    free_slope = flare/finger_height;\n    seated_slope = (flare-preload)/finger_height;\n\
-        \    fit_slope = run_style ? seated_slope : 0;\n    nose_gap = run_style ?\
-        \ 0 : end_clearance;\n    inner_lid = side + (finger_height-1.85)*fit_slope\
-        \ + barb + (run_style ? hook_gap : end_clearance);\n    outer_lid = inner_lid\
-        \ + skirt;\n    // Intersect the 45 degree lid ramp with the wall at its fitted\
-        \ inclination.\n    ramp_start = run_style ? 1.9 : 1.5;\n    tip_drop = (ramp_start\
-        \ + inner_lid - side - nose_gap - finger_height*fit_slope)/(1-fit_slope);\n\
-        \    tip = side + (finger_height-tip_drop)*fit_slope + nose_gap;\n    pad_top\
-        \ = key_t + 0.15;\n    neck = key_neck/2;\n    head = key_head/2;\n    head_start\
-        \ = 1.2 + head - neck;\n    head_end = head_start + 1.4;\n    nose = head_end\
+        \ ports=[], fixing_top=5.3, puzzle_joint=true, run_hook_start=1.9) {\n   \
+        \ eps = 0.02;\n    side = width/2;\n    run_style = piece==\"run\" || piece==\"\
+        run_lid\";\n    finger_height = depth-sill;\n    free_slope = flare/finger_height;\n\
+        \    seated_slope = (flare-preload)/finger_height;\n    fit_slope = run_style\
+        \ ? seated_slope : 0;\n    nose_gap = run_style ? 0 : end_clearance;\n   \
+        \ inner_lid = side + (finger_height-1.85)*fit_slope + barb + (run_style ?\
+        \ hook_gap : end_clearance);\n    outer_lid = inner_lid + skirt;\n    // Intersect\
+        \ the 45 degree lid ramp with the wall at its fitted inclination.\n    ramp_start\
+        \ = run_style ? run_hook_start : 1.5;\n    tip_drop = (ramp_start + inner_lid\
+        \ - side - nose_gap - finger_height*fit_slope)/(1-fit_slope);\n    tip = side\
+        \ + (finger_height-tip_drop)*fit_slope + nose_gap;\n    pad_top = key_t +\
+        \ 0.15;\n    neck = key_neck/2;\n    head = key_head/2;\n    head_start =\
+        \ 1.2 + head - neck;\n    head_end = head_start + 1.4;\n    nose = head_end\
         \ + head;\n    pad_length = nose + key_gap + 1.1 + pad_top - floor_t;\n  \
         \  cover_top = depth + 2*roof + lap_gap;\n    cover_outer = side + (finger_height-1.85)*seated_slope\
         \ + barb + hook_gap + 2*skirt + lap_gap;\n    assert(length > gap && depth\
-        \ > sill && sill > floor_t && width > key_head + 2*wall + 4);\n    assert(flare\
-        \ >= preload && preload > 0 && free_slope < 1);\n    assert(barb > hook_gap\
-        \ && tip_drop + 0.2 + 0.39*(inner_lid-tip) <= lid_depth-roof);\n    assert(key_bump\
-        \ > key_gap && key_t >= 2 && key_neck > 2 && key_head > key_neck);\n    assert(floor_t\
-        \ < pad_top && lifter > floor_t);\n    assert(end_clearance > 0 && end_clearance\
-        \ < barb && end_notch > 2*end_clearance);\n    assert(2*pad_length < length\
-        \ && pad_length < end_length-wall && radius < end_length);\n\n    // An X/Z\
-        \ profile extruded from y0 to y1.\n    module along_run(points, y0, y1) {\n\
-        \        translate([0,y1,0]) rotate([90,0,0]) linear_extrude(y1-y0) polygon(points);\n\
-        \    }\n    // A Y/Z section extruded across X. Its sloping ends support the\
-        \ upright print.\n    module across_run(points, span) {\n        translate([-span/2,0,0])\
-        \ rotate([90,0,90]) linear_extrude(span) polygon(points);\n    }\n    // Parallel\
-        \ contours share corner centres, so the snap faces stay matched around the\
-        \ back.\n    function end_contour(back, offset, front, mouth_extra=0, plain_front=undef)\
-        \ =\n        let(rad=radius+offset, outer=side+offset,\n            mouth=(is_undef(plain_front)\
-        \ ? outer : side+plain_front)+mouth_extra,\n            right=concat([[mouth,front]],\
-        \ mouth_extra>0 && front<0 ? [[mouth,0]] : [],\n                         is_undef(plain_front)\
-        \ ? [] :\n                             [[mouth-mouth_extra*end_notch/(back-radius),end_notch]],\n\
+        \ > sill && sill > floor_t);\n    assert(!puzzle_joint || width > key_head\
+        \ + 2*wall + 4);\n    assert(flare >= preload && preload > 0 && free_slope\
+        \ < 1);\n    assert(barb > hook_gap && tip_drop + 0.2 + 0.39*(inner_lid-tip)\
+        \ <= lid_depth-roof);\n    assert(key_bump > key_gap && key_t >= 2 && key_neck\
+        \ > 2 && key_head > key_neck);\n    assert(floor_t < pad_top && lifter > floor_t);\n\
+        \    assert(end_clearance > 0 && end_clearance < barb && end_notch > 2*end_clearance);\n\
+        \    assert(2*pad_length < length && pad_length < end_length-wall && radius\
+        \ < end_length);\n\n    // An X/Z profile extruded from y0 to y1.\n    module\
+        \ along_run(points, y0, y1) {\n        translate([0,y1,0]) rotate([90,0,0])\
+        \ linear_extrude(y1-y0) polygon(points);\n    }\n    // A Y/Z section extruded\
+        \ across X. Its sloping ends support the upright print.\n    module across_run(points,\
+        \ span) {\n        translate([-span/2,0,0]) rotate([90,0,90]) linear_extrude(span)\
+        \ polygon(points);\n    }\n    // Parallel contours share corner centres,\
+        \ so the snap faces stay matched around the back.\n    function end_contour(back,\
+        \ offset, front, mouth_extra=0, plain_front=undef) =\n        let(rad=radius+offset,\
+        \ outer=side+offset,\n            mouth=(is_undef(plain_front) ? outer : side+plain_front)+mouth_extra,\n\
+        \            right=concat([[mouth,front]], mouth_extra>0 && front<0 ? [[mouth,0]]\
+        \ : [],\n                         is_undef(plain_front) ? [] :\n         \
+        \                    [[mouth-mouth_extra*end_notch/(back-radius),end_notch]],\n\
         \                         [for (i=[0:16]) [side-radius+rad*cos(i*90/16), back-radius+rad*sin(i*90/16)]]))\n\
         \        concat(right,[for (i=[len(right)-1:-1:0]) [-right[i][0],right[i][1]]]);\n\
         \n    // Each row gives a height, the rear wall datum and the normal offset\
@@ -662,13 +671,14 @@ thing:
         \        function channel(p) = concat(p,[for(i=[len(p)-1:-1:0]) [-p[i][0],p[i][1]]]);\n\
         \        difference() {\n            union() {\n                along_run(channel(finger),0,length-gap);\n\
         \                along_run(channel(rail),length-gap,length);\n           \
-        \     translate([key_x,0,0]) pad();\n                translate([key_x,length,0])\
-        \ mirror([0,1,0]) pad();\n                translate([key_x,length,0]) key();\n\
+        \     if (puzzle_joint) {\n                    translate([key_x,0,0]) pad();\n\
+        \                    translate([key_x,length,0]) mirror([0,1,0]) pad();\n\
+        \                    translate([key_x,length,0]) key();\n                }\n\
         \                for (y=fixings) translate([0,y,0]) fixing_boss();\n     \
-        \       }\n            translate([key_x,0,0]) socket();\n        }\n    }\n\
-        \    module run_lid() {\n        a = -length/2+end_gap;\n        b = length/2-end_gap;\n\
-        \        translate([-outer_lid,a,0]) cube([2*outer_lid,b-a,roof]);\n     \
-        \   for (s=[-1,1]) scale([s,1,1]) {\n            translate([inner_lid,a,0])\
+        \       }\n            if (puzzle_joint) translate([key_x,0,0]) socket();\n\
+        \        }\n    }\n    module run_lid() {\n        a = -length/2+end_gap;\n\
+        \        b = length/2-end_gap;\n        translate([-outer_lid,a,0]) cube([2*outer_lid,b-a,roof]);\n\
+        \        for (s=[-1,1]) scale([s,1,1]) {\n            translate([inner_lid,a,0])\
         \ cube([skirt,b-a,lid_depth]);\n            hook(a,b);\n        }\n    }\n\
         \    // Set the upper rear wall inwards so the wrapped lid still ends at the\
         \ one-unit datum.\n    end_outer = outer_lid-side;\n    rear = end_length-end_outer;\n\
@@ -682,12 +692,12 @@ thing:
         \                              [depth-1.85,base_rear,barb],[depth-1.5,base_rear,barb],[depth,base_rear,0.25]]);\n\
         \                    end_loft([[floor_t,end_length,-wall],[taper_start,end_length,-wall],\n\
         \                              [rim_start,base_rear,-wall],[depth+eps,base_rear,-wall]],-eps);\n\
-        \                }\n                translate([key_x,0,0]) pad();\n      \
-        \      }\n            translate([key_x,0,0]) socket();\n            // Open\
-        \ each stop towards the run. Only the shoulder at y=end_notch locates the\
-        \ tab.\n            translate([-side-barb-eps,-eps,depth-end_notch])\n   \
-        \             cube([width+2*barb+2*eps,end_notch+eps,end_notch+eps]);\n  \
-        \          for (s=[-1,1]) scale([s,1,1]) translate([side,-eps,rim_start-eps])\n\
+        \                }\n                if (puzzle_joint) translate([key_x,0,0])\
+        \ pad();\n            }\n            if (puzzle_joint) translate([key_x,0,0])\
+        \ socket();\n            // Open each stop towards the run. Only the shoulder\
+        \ at y=end_notch locates the tab.\n            translate([-side-barb-eps,-eps,depth-end_notch])\n\
+        \                cube([width+2*barb+2*eps,end_notch+eps,end_notch+eps]);\n\
+        \            for (s=[-1,1]) scale([s,1,1]) translate([side,-eps,rim_start-eps])\n\
         \                cube([barb+eps,end_notch+eps,depth-rim_start+2*eps]);\n \
         \       }\n    }\n    module end_lid() {\n        seat = cover_top-depth;\n\
         \        front = -lap-end_gap;\n        tab_length = end_notch - 2*end_clearance;\n\
@@ -711,10 +721,11 @@ thing:
         \ trunking_loft(stations,[[0,0],[0,rim_start],[barb,depth-1.85],\n       \
         \                                     [barb,depth-1.5],[0.25,depth]]);\n \
         \                   trunking_loft(stations,[[-wall,floor_t],[-wall,depth+eps]],eps);\n\
-        \                }\n                for(i=[0:len(ports)-1]) port_frame(ports[i],i==0)\
-        \ translate([key_x,0,0])\n                    if(i==0) pad(); else { mirror([0,1,0])\
-        \ pad(); key(); }\n            }\n            port_frame(ports[0],true) translate([key_x,0,0])\
-        \ socket();\n        }\n    }\n    module junction_lid() {\n        seat=cover_top-depth;\n\
+        \                }\n                if (puzzle_joint) for(i=[0:len(ports)-1])\
+        \ port_frame(ports[i],i==0) translate([key_x,0,0])\n                    if(i==0)\
+        \ pad(); else { mirror([0,1,0]) pad(); key(); }\n            }\n         \
+        \   if (puzzle_joint) port_frame(ports[0],true) translate([key_x,0,0]) socket();\n\
+        \        }\n    }\n    module junction_lid() {\n        seat=cover_top-depth;\n\
         \        reach=lap+end_gap;\n        extra=cover_outer-outer_lid;\n      \
         \  widened=[for(s=stations) let(d=(s[4]!=0 || s[5]!=0) ? extra : 0)\n    \
         \             [s[0]+s[2]*d,s[1]+s[3]*d,s[2],s[3],s[4],s[5]]];\n        inner=inner_lid-side;\n\
@@ -1092,8 +1103,10 @@ thing:
       - *id005
       - *id006
       preload: 1.5
+      puzzle_joint: true
       radius: 7
       roof: 1.6
+      run_hook_start: 1.9
       sill: 7.5
       skirt: 1.6
       stations:
@@ -1338,30 +1351,30 @@ thing:
       \ barb, hook_gap, flare, preload, end_gap, end_length, radius, lap, lap_gap,\n\
       \                        key_neck, key_head, key_t, key_gap, key_bump, key_x,\
       \ end_notch, end_clearance,\n                        stations=[], ports=[],\
-      \ fixing_top=5.3) {\n    eps = 0.02;\n    side = width/2;\n    run_style = piece==\"\
-      run\" || piece==\"run_lid\";\n    finger_height = depth-sill;\n    free_slope\
-      \ = flare/finger_height;\n    seated_slope = (flare-preload)/finger_height;\n\
-      \    fit_slope = run_style ? seated_slope : 0;\n    nose_gap = run_style ? 0\
-      \ : end_clearance;\n    inner_lid = side + (finger_height-1.85)*fit_slope +\
-      \ barb + (run_style ? hook_gap : end_clearance);\n    outer_lid = inner_lid\
-      \ + skirt;\n    // Intersect the 45 degree lid ramp with the wall at its fitted\
-      \ inclination.\n    ramp_start = run_style ? 1.9 : 1.5;\n    tip_drop = (ramp_start\
-      \ + inner_lid - side - nose_gap - finger_height*fit_slope)/(1-fit_slope);\n\
+      \ fixing_top=5.3, puzzle_joint=true, run_hook_start=1.9) {\n    eps = 0.02;\n\
+      \    side = width/2;\n    run_style = piece==\"run\" || piece==\"run_lid\";\n\
+      \    finger_height = depth-sill;\n    free_slope = flare/finger_height;\n  \
+      \  seated_slope = (flare-preload)/finger_height;\n    fit_slope = run_style\
+      \ ? seated_slope : 0;\n    nose_gap = run_style ? 0 : end_clearance;\n    inner_lid\
+      \ = side + (finger_height-1.85)*fit_slope + barb + (run_style ? hook_gap : end_clearance);\n\
+      \    outer_lid = inner_lid + skirt;\n    // Intersect the 45 degree lid ramp\
+      \ with the wall at its fitted inclination.\n    ramp_start = run_style ? run_hook_start\
+      \ : 1.5;\n    tip_drop = (ramp_start + inner_lid - side - nose_gap - finger_height*fit_slope)/(1-fit_slope);\n\
       \    tip = side + (finger_height-tip_drop)*fit_slope + nose_gap;\n    pad_top\
       \ = key_t + 0.15;\n    neck = key_neck/2;\n    head = key_head/2;\n    head_start\
       \ = 1.2 + head - neck;\n    head_end = head_start + 1.4;\n    nose = head_end\
       \ + head;\n    pad_length = nose + key_gap + 1.1 + pad_top - floor_t;\n    cover_top\
       \ = depth + 2*roof + lap_gap;\n    cover_outer = side + (finger_height-1.85)*seated_slope\
       \ + barb + hook_gap + 2*skirt + lap_gap;\n    assert(length > gap && depth >\
-      \ sill && sill > floor_t && width > key_head + 2*wall + 4);\n    assert(flare\
-      \ >= preload && preload > 0 && free_slope < 1);\n    assert(barb > hook_gap\
-      \ && tip_drop + 0.2 + 0.39*(inner_lid-tip) <= lid_depth-roof);\n    assert(key_bump\
-      \ > key_gap && key_t >= 2 && key_neck > 2 && key_head > key_neck);\n    assert(floor_t\
-      \ < pad_top && lifter > floor_t);\n    assert(end_clearance > 0 && end_clearance\
-      \ < barb && end_notch > 2*end_clearance);\n    assert(2*pad_length < length\
-      \ && pad_length < end_length-wall && radius < end_length);\n\n    // An X/Z\
-      \ profile extruded from y0 to y1.\n    module along_run(points, y0, y1) {\n\
-      \        translate([0,y1,0]) rotate([90,0,0]) linear_extrude(y1-y0) polygon(points);\n\
+      \ sill && sill > floor_t);\n    assert(!puzzle_joint || width > key_head + 2*wall\
+      \ + 4);\n    assert(flare >= preload && preload > 0 && free_slope < 1);\n  \
+      \  assert(barb > hook_gap && tip_drop + 0.2 + 0.39*(inner_lid-tip) <= lid_depth-roof);\n\
+      \    assert(key_bump > key_gap && key_t >= 2 && key_neck > 2 && key_head > key_neck);\n\
+      \    assert(floor_t < pad_top && lifter > floor_t);\n    assert(end_clearance\
+      \ > 0 && end_clearance < barb && end_notch > 2*end_clearance);\n    assert(2*pad_length\
+      \ < length && pad_length < end_length-wall && radius < end_length);\n\n    //\
+      \ An X/Z profile extruded from y0 to y1.\n    module along_run(points, y0, y1)\
+      \ {\n        translate([0,y1,0]) rotate([90,0,0]) linear_extrude(y1-y0) polygon(points);\n\
       \    }\n    // A Y/Z section extruded across X. Its sloping ends support the\
       \ upright print.\n    module across_run(points, span) {\n        translate([-span/2,0,0])\
       \ rotate([90,0,90]) linear_extrude(span) polygon(points);\n    }\n    // Parallel\
@@ -1413,35 +1426,37 @@ thing:
       \        function channel(p) = concat(p,[for(i=[len(p)-1:-1:0]) [-p[i][0],p[i][1]]]);\n\
       \        difference() {\n            union() {\n                along_run(channel(finger),0,length-gap);\n\
       \                along_run(channel(rail),length-gap,length);\n             \
-      \   translate([key_x,0,0]) pad();\n                translate([key_x,length,0])\
-      \ mirror([0,1,0]) pad();\n                translate([key_x,length,0]) key();\n\
-      \                for (y=fixings) translate([0,y,0]) fixing_boss();\n       \
-      \     }\n            translate([key_x,0,0]) socket();\n        }\n    }\n  \
-      \  module run_lid() {\n        a = -length/2+end_gap;\n        b = length/2-end_gap;\n\
-      \        translate([-outer_lid,a,0]) cube([2*outer_lid,b-a,roof]);\n       \
-      \ for (s=[-1,1]) scale([s,1,1]) {\n            translate([inner_lid,a,0]) cube([skirt,b-a,lid_depth]);\n\
-      \            hook(a,b);\n        }\n    }\n    // Set the upper rear wall inwards\
-      \ so the wrapped lid still ends at the one-unit datum.\n    end_outer = outer_lid-side;\n\
-      \    rear = end_length-end_outer;\n    // The lid can move towards the run until\
-      \ its locating tabs clear the open notches.\n    base_rear = rear-(end_notch-end_clearance);\n\
-      \    rim_start = depth-1.85-barb;\n    taper_start = rim_start-(end_length-base_rear);\n\
-      \    assert(run_style || (base_rear>radius && taper_start>floor_t && radius>wall\
+      \   if (puzzle_joint) {\n                    translate([key_x,0,0]) pad();\n\
+      \                    translate([key_x,length,0]) mirror([0,1,0]) pad();\n  \
+      \                  translate([key_x,length,0]) key();\n                }\n \
+      \               for (y=fixings) translate([0,y,0]) fixing_boss();\n        \
+      \    }\n            if (puzzle_joint) translate([key_x,0,0]) socket();\n   \
+      \     }\n    }\n    module run_lid() {\n        a = -length/2+end_gap;\n   \
+      \     b = length/2-end_gap;\n        translate([-outer_lid,a,0]) cube([2*outer_lid,b-a,roof]);\n\
+      \        for (s=[-1,1]) scale([s,1,1]) {\n            translate([inner_lid,a,0])\
+      \ cube([skirt,b-a,lid_depth]);\n            hook(a,b);\n        }\n    }\n \
+      \   // Set the upper rear wall inwards so the wrapped lid still ends at the\
+      \ one-unit datum.\n    end_outer = outer_lid-side;\n    rear = end_length-end_outer;\n\
+      \    // The lid can move towards the run until its locating tabs clear the open\
+      \ notches.\n    base_rear = rear-(end_notch-end_clearance);\n    rim_start =\
+      \ depth-1.85-barb;\n    taper_start = rim_start-(end_length-base_rear);\n  \
+      \  assert(run_style || (base_rear>radius && taper_start>floor_t && radius>wall\
       \ && end_notch<rear-radius));\n    module end_base() {\n        difference()\
       \ {\n            union() {\n                difference() {\n               \
       \     end_loft([[0,end_length,0],[taper_start,end_length,0],[rim_start,base_rear,0],\n\
       \                              [depth-1.85,base_rear,barb],[depth-1.5,base_rear,barb],[depth,base_rear,0.25]]);\n\
       \                    end_loft([[floor_t,end_length,-wall],[taper_start,end_length,-wall],\n\
       \                              [rim_start,base_rear,-wall],[depth+eps,base_rear,-wall]],-eps);\n\
-      \                }\n                translate([key_x,0,0]) pad();\n        \
-      \    }\n            translate([key_x,0,0]) socket();\n            // Open each\
-      \ stop towards the run. Only the shoulder at y=end_notch locates the tab.\n\
-      \            translate([-side-barb-eps,-eps,depth-end_notch])\n            \
-      \    cube([width+2*barb+2*eps,end_notch+eps,end_notch+eps]);\n            for\
-      \ (s=[-1,1]) scale([s,1,1]) translate([side,-eps,rim_start-eps])\n         \
-      \       cube([barb+eps,end_notch+eps,depth-rim_start+2*eps]);\n        }\n \
-      \   }\n    module end_lid() {\n        seat = cover_top-depth;\n        front\
-      \ = -lap-end_gap;\n        tab_length = end_notch - 2*end_clearance;\n     \
-      \   mouth_extra = cover_outer-outer_lid;\n        inner = inner_lid-side;\n\
+      \                }\n                if (puzzle_joint) translate([key_x,0,0])\
+      \ pad();\n            }\n            if (puzzle_joint) translate([key_x,0,0])\
+      \ socket();\n            // Open each stop towards the run. Only the shoulder\
+      \ at y=end_notch locates the tab.\n            translate([-side-barb-eps,-eps,depth-end_notch])\n\
+      \                cube([width+2*barb+2*eps,end_notch+eps,end_notch+eps]);\n \
+      \           for (s=[-1,1]) scale([s,1,1]) translate([side,-eps,rim_start-eps])\n\
+      \                cube([barb+eps,end_notch+eps,depth-rim_start+2*eps]);\n   \
+      \     }\n    }\n    module end_lid() {\n        seat = cover_top-depth;\n  \
+      \      front = -lap-end_gap;\n        tab_length = end_notch - 2*end_clearance;\n\
+      \        mouth_extra = cover_outer-outer_lid;\n        inner = inner_lid-side;\n\
       \        tooth = tip-side;\n        skirt_end = seat+lid_depth-roof;\n     \
       \   // One skirt follows the sides, both corner arcs and the closed back.\n\
       \        difference() {\n            linear_extrude(skirt_end) polygon(end_contour(rear,end_outer,front,mouth_extra));\n\
@@ -1459,10 +1474,11 @@ thing:
       \           difference() {\n                    trunking_loft(stations,[[0,0],[0,rim_start],[barb,depth-1.85],\n\
       \                                            [barb,depth-1.5],[0.25,depth]]);\n\
       \                    trunking_loft(stations,[[-wall,floor_t],[-wall,depth+eps]],eps);\n\
-      \                }\n                for(i=[0:len(ports)-1]) port_frame(ports[i],i==0)\
-      \ translate([key_x,0,0])\n                    if(i==0) pad(); else { mirror([0,1,0])\
-      \ pad(); key(); }\n            }\n            port_frame(ports[0],true) translate([key_x,0,0])\
-      \ socket();\n        }\n    }\n    module junction_lid() {\n        seat=cover_top-depth;\n\
+      \                }\n                if (puzzle_joint) for(i=[0:len(ports)-1])\
+      \ port_frame(ports[i],i==0) translate([key_x,0,0])\n                    if(i==0)\
+      \ pad(); else { mirror([0,1,0]) pad(); key(); }\n            }\n           \
+      \ if (puzzle_joint) port_frame(ports[0],true) translate([key_x,0,0]) socket();\n\
+      \        }\n    }\n    module junction_lid() {\n        seat=cover_top-depth;\n\
       \        reach=lap+end_gap;\n        extra=cover_outer-outer_lid;\n        widened=[for(s=stations)\
       \ let(d=(s[4]!=0 || s[5]!=0) ? extra : 0)\n                 [s[0]+s[2]*d,s[1]+s[3]*d,s[2],s[3],s[4],s[5]]];\n\
       \        inner=inner_lid-side;\n        tooth=tip-side;\n        top=seat+lid_depth-roof;\n\
@@ -1581,7 +1597,7 @@ thing:
 
     key_neck_key_head_key_t_key_gap_key_bump_key_x_end_notch_end_clearance_
 
-    stations=_ports=_fixing_top=5.3){
+    stations=_ports=_fixing_top=5.3_puzzle_joint=true_run_hook_start=1.9){
 
     eps=0.02;
 
@@ -1605,7 +1621,7 @@ thing:
 
     //intersectthe45degreelidrampwiththewallatitsfittedinclination.
 
-    ramp_start=run_style?1.9:1.5;
+    ramp_start=run_style?run_hook_start:1.5;
 
     tip_drop=(ramp_start+inner_lid-side-nose_gap-finger_height*fit_slope)/(1-fit_slope);
 
@@ -1629,7 +1645,9 @@ thing:
 
     cover_outer=side+(finger_height-1.85)*seated_slope+barb+hook_gap+2*skirt+lap_gap;
 
-    assert(length>gap&&depth>sill&&sill>floor_t&&width>key_head+2*wall+4);
+    assert(length>gap&&depth>sill&&sill>floor_t);
+
+    assert(!puzzle_joint||width>key_head+2*wall+4);
 
     assert(flare>=preload&&preload>0&&free_slope<1);
 
@@ -1810,17 +1828,21 @@ thing:
 
     along_run(channel(rail)_length-gap_length);
 
+    if(puzzle_joint){
+
     translate(key_x_0_0)pad();
 
     translate(key_x_length_0)mirror(0_1_0)pad();
 
     translate(key_x_length_0)key();
 
+    }
+
     for(y=fixings)translate(0_y_0)fixing_boss();
 
     }
 
-    translate(key_x_0_0)socket();
+    if(puzzle_joint)translate(key_x_0_0)socket();
 
     }
 
@@ -1878,11 +1900,11 @@ thing:
 
     }
 
-    translate(key_x_0_0)pad();
+    if(puzzle_joint)translate(key_x_0_0)pad();
 
     }
 
-    translate(key_x_0_0)socket();
+    if(puzzle_joint)translate(key_x_0_0)socket();
 
     //openeachstoptowardstherun.onlytheshoulderaty=end_notchlocatesthetab.
 
@@ -1966,13 +1988,13 @@ thing:
 
     }
 
-    for(i=0:len(ports)-1)port_frame(portsi_i==0)translate(key_x_0_0)
+    if(puzzle_joint)for(i=0:len(ports)-1)port_frame(portsi_i==0)translate(key_x_0_0)
 
     if(i==0)pad();else{mirror(0_1_0)pad();key();}
 
     }
 
-    port_frame(ports0_true)translate(key_x_0_0)socket();
+    if(puzzle_joint)port_frame(ports0_true)translate(key_x_0_0)socket();
 
     }
 
@@ -2067,7 +2089,7 @@ thing:
 
     }
 
-    _source_{''piece'':''junction''_''width'':45.0_''length'':75.0_''depth'':27_''fixings'':22.5_52.5_''lifter'':3.6_''fixing_top'':5.3_''gap'':15.0_''sill'':7.5_''wall'':1.6_''floor_t'':1.6_''roof'':1.6_''skirt'':1.6_''lid_depth'':7.5_''barb'':2.25_''hook_gap'':0.2_''flare'':3.0_''preload'':1.5_''end_gap'':0.2_''end_length'':15.0_''radius'':7_''lap'':3.0_''lap_gap'':0.3_''key_neck'':4.0_''key_head'':9.0_''key_t'':2.2_''key_gap'':0.2_''key_bump'':0.35_''key_x'':11.25_''end_notch'':3.0_''end_clearance'':0.5_''stations'':-22.5_-45.0_-1.0_-0.0_0_-1_22.5_-45.0_1.0_-0.0_0_-1_22.5_-29.5_1.0_-0.0_0_0_22.533706913294623_-28.813880017693076_0.9951847266721969_-0.0980171403295606_0_0_22.63450303717739_-28.1343677458871_0.9807852804032304_-0.19509032201612825_0_0_22.801417649874537_-27.468007259218766_0.9569403357322088_-0.29028467725446233_0_0_23.032843272420994_-26.82121597344437_0.9238795325112867_-0.3826834323650898_0_0_23.326551149561514_-26.200222842218018_0.881921264348355_-0.47139673682599764_0_0_23.679712713882182_-25.611008368862784_0.8314696123025452_-0.5555702330196022_0_0_24.088926826460842_-25.05924701085448_0.773010453362737_-0.6343932841636455_0_0_24.550252531694166_-24.550252531694166_0.7071067811865476_-0.7071067811865476_0_0_25.05924701085448_-24.088926826460842_0.6343932841636455_-0.7730104533627369_0_0_25.611008368862784_-23.679712713882182_0.5555702330196023_-0.8314696123025452_0_0_26.200222842218015_-23.326551149561517_0.4713967368259978_-0.8819212643483549_0_0_26.82121597344437_-23.032843272420994_0.38268343236508984_-0.9238795325112867_0_0_27.468007259218766_-22.801417649874537_0.29028467725446233_-0.9569403357322089_0_0_28.1343677458871_-22.63450303717739_0.19509032201612833_-0.9807852804032304_0_0_28.813880017693073_-22.533706913294623_0.09801714032956077_-0.9951847266721968_0_0_29.5_-22.5_6.123233995736766e-17_-1.0_0_0_45.0_-22.5_0.0_-1.0_1_0_45.0_22.5_0.0_1.0_1_0_-15.5_22.5_0.0_1.0_0_0_-16.186119982306924_22.466293086705377_-0.0980171403295606_0.9951847266721969_0_0_-16.8656322541129_22.36549696282261_-0.19509032201612825_0.9807852804032304_0_0_-17.531992740781234_22.198582350125463_-0.29028467725446233_0.9569403357322088_0_0_-18.17878402655563_21.967156727579006_-0.3826834323650898_0.9238795325112867_0_0_-18.799777157781982_21.673448850438486_-0.47139673682599764_0.881921264348355_0_0_-19.388991631137216_21.320287286117818_-0.5555702330196022_0.8314696123025452_0_0_-19.94075298914552_20.911073173539158_-0.6343932841636455_0.773010453362737_0_0_-20.449747468305834_20.449747468305834_-0.7071067811865476_0.7071067811865476_0_0_-20.911073173539158_19.94075298914552_-0.7730104533627369_0.6343932841636455_0_0_-21.320287286117818_19.388991631137216_-0.8314696123025452_0.5555702330196023_0_0_-21.673448850438483_18.799777157781985_-0.8819212643483549_0.4713967368259978_0_0_-21.967156727579006_18.17878402655563_-0.9238795325112867_0.38268343236508984_0_0_-22.198582350125463_17.531992740781234_-0.9569403357322089_0.29028467725446233_0_0_-22.36549696282261_16.8656322541129_-0.9807852804032304_0.19509032201612833_0_0_-22.466293086705377_16.186119982306927_-0.9951847266721968_0.09801714032956077_0_0_-22.5_15.5_-1.0_6.123233995736766e-17_0_0_''ports'':(0.0_-45.0_0_-1)_(45.0_0.0_1_0)}_module_kwargs'
+    _source_{''piece'':''junction''_''width'':45.0_''length'':75.0_''depth'':27_''fixings'':22.5_52.5_''lifter'':3.6_''fixing_top'':5.3_''puzzle_joint'':true_''run_hook_start'':1.9_''gap'':15.0_''sill'':7.5_''wall'':1.6_''floor_t'':1.6_''roof'':1.6_''skirt'':1.6_''lid_depth'':7.5_''barb'':2.25_''hook_gap'':0.2_''flare'':3.0_''preload'':1.5_''end_gap'':0.2_''end_length'':15.0_''radius'':7_''lap'':3.0_''lap_gap'':0.3_''key_neck'':4.0_''key_head'':9.0_''key_t'':2.2_''key_gap'':0.2_''key_bump'':0.35_''key_x'':11.25_''end_notch'':3.0_''end_clearance'':0.5_''stations'':-22.5_-45.0_-1.0_-0.0_0_-1_22.5_-45.0_1.0_-0.0_0_-1_22.5_-29.5_1.0_-0.0_0_0_22.533706913294623_-28.813880017693076_0.9951847266721969_-0.0980171403295606_0_0_22.63450303717739_-28.1343677458871_0.9807852804032304_-0.19509032201612825_0_0_22.801417649874537_-27.468007259218766_0.9569403357322088_-0.29028467725446233_0_0_23.032843272420994_-26.82121597344437_0.9238795325112867_-0.3826834323650898_0_0_23.326551149561514_-26.200222842218018_0.881921264348355_-0.47139673682599764_0_0_23.679712713882182_-25.611008368862784_0.8314696123025452_-0.5555702330196022_0_0_24.088926826460842_-25.05924701085448_0.773010453362737_-0.6343932841636455_0_0_24.550252531694166_-24.550252531694166_0.7071067811865476_-0.7071067811865476_0_0_25.05924701085448_-24.088926826460842_0.6343932841636455_-0.7730104533627369_0_0_25.611008368862784_-23.679712713882182_0.5555702330196023_-0.8314696123025452_0_0_26.200222842218015_-23.326551149561517_0.4713967368259978_-0.8819212643483549_0_0_26.82121597344437_-23.032843272420994_0.38268343236508984_-0.9238795325112867_0_0_27.468007259218766_-22.801417649874537_0.29028467725446233_-0.9569403357322089_0_0_28.1343677458871_-22.63450303717739_0.19509032201612833_-0.9807852804032304_0_0_28.813880017693073_-22.533706913294623_0.09801714032956077_-0.9951847266721968_0_0_29.5_-22.5_6.123233995736766e-17_-1.0_0_0_45.0_-22.5_0.0_-1.0_1_0_45.0_22.5_0.0_1.0_1_0_-15.5_22.5_0.0_1.0_0_0_-16.186119982306924_22.466293086705377_-0.0980171403295606_0.9951847266721969_0_0_-16.8656322541129_22.36549696282261_-0.19509032201612825_0.9807852804032304_0_0_-17.531992740781234_22.198582350125463_-0.29028467725446233_0.9569403357322088_0_0_-18.17878402655563_21.967156727579006_-0.3826834323650898_0.9238795325112867_0_0_-18.799777157781982_21.673448850438486_-0.47139673682599764_0.881921264348355_0_0_-19.388991631137216_21.320287286117818_-0.5555702330196022_0.8314696123025452_0_0_-19.94075298914552_20.911073173539158_-0.6343932841636455_0.773010453362737_0_0_-20.449747468305834_20.449747468305834_-0.7071067811865476_0.7071067811865476_0_0_-20.911073173539158_19.94075298914552_-0.7730104533627369_0.6343932841636455_0_0_-21.320287286117818_19.388991631137216_-0.8314696123025452_0.5555702330196023_0_0_-21.673448850438483_18.799777157781985_-0.8819212643483549_0.4713967368259978_0_0_-21.967156727579006_18.17878402655563_-0.9238795325112867_0.38268343236508984_0_0_-22.198582350125463_17.531992740781234_-0.9569403357322089_0.29028467725446233_0_0_-22.36549696282261_16.8656322541129_-0.9807852804032304_0.19509032201612833_0_0_-22.466293086705377_16.186119982306927_-0.9951847266721968_0.09801714032956077_0_0_-22.5_15.5_-1.0_6.123233995736766e-17_0_0_''ports'':(0.0_-45.0_0_-1)_(45.0_0.0_1_0)}_module_kwargs'
   - oobb_cube_center_shape_positive_type_0.0_-40.575_0_pos_7.300000000000001_8.85_3.6_size
   - oobb_nut_shape_negative_type_m3_radius_name_3.0_depth_0.0_-40.0_0_pos_bottom_zz_0_0_90_rot
   - oobb_hole_shape_negative_type_m3_radius_name_3.6_depth_0.0_-40.0_0_pos
@@ -2077,8 +2099,7 @@ thing:
   - cylinder_shape_positive_type_5.2_r_3.6_h
   - oobb_screw_countersunk_shape_negative_type_m3_radius_name_3.6_depth_0_0_3.6_pos_top_zz_true_hole_false_nut_include_false_overhang
   depth: 27
-  description: C:\gh\oomlout oobb part holder electronic wire organize tray version
-    5 trunking upright junction 3x0x0
+  description: default trunking upright junction 3x0x0
   description_extra: 27_depth
   description_main: 3_width
   directory: parts/oobb_part_wire_trunking_upright_bend_3_width_27_mm_depth
@@ -2086,16 +2107,16 @@ thing:
   id_no_class: oobb_part_wire_trunking_upright_bend_3_width_27_mm_depth
   id_no_size: oobb_part_wire_trunking_upright_bend_3_width_27_mm_depth
   id_no_type: oobb_part_wire_trunking_upright_bend_3_width_27_mm_depth
-  id_oobb: oobb_part_wire_trunking_upright_bend_3_width_27_mm_depth
   kwargs:
     depth: 27
-    filter: wire_trunking_upright
+    filter: ''
     modes:
     - 3dpr
     navigation: true
     oomp_mode: project
     oomp_run: true
     overwrite: true
+    puzzle_joint: true
     save_type: all
     scad_companions:
     - cap
@@ -2132,14 +2153,14 @@ thing:
   name_no_size: Oobb Part Wire Trunking Upright Bend 3 Width 27 Mm Depth
   name_no_type: Oobb Part Wire Trunking Upright Bend 3 Width 27 Mm Depth
   name_proper: Oobb Part Wire Trunking Upright Bend 3 Width 27 Mm Depth
-  name_short: C:\Gh\Oomlout Holder Electronic Wire
+  name_short: Default Trunking Upright Junction 3x27
   name_space: oobb part wire trunking upright bend 3 width 27 mm depth
-  name_text: Oobb Part C:\Gh\Oomlout Oobb Part Holder Electronic Wire Organize Tray
-    Version 5 Trunking Upright Junction 3 Width 27 Depth
+  name_text: Oobb Part Default Trunking Upright Junction 3 Width 27 Depth
   name_upper: OOBB PART WIRE TRUNKING UPRIGHT BEND 3 WIDTH 27 MM DEPTH
   oobb_details:
     depth: 27
     oobb_type: trunking_upright_junction
+    puzzle_joint: true
     run_scad: true
     run_solidcraft: false
     scad_companions: &id009
@@ -2175,6 +2196,7 @@ thing:
         oobb_details:
           depth: 27
           oobb_type: trunking_upright_junction
+          puzzle_joint: true
           run_scad: true
           run_solidcraft: false
           scad_companions: &id007
@@ -2193,6 +2215,7 @@ thing:
           trunking_kind: upright_bend
           width: 3
         oobb_type: trunking_upright_junction
+        puzzle_joint: true
         scad_companions: *id007
         scad_shared_recipes: *id008
         taxonomy_1: oobb
@@ -2222,11 +2245,11 @@ thing:
     retries_until_complete: 0
   oomp_key: oomp_oobb_part_wire_trunking_upright_bend_3_width_27_mm_depth
   part_number: ''
-  project_name: C:\gh\oomlout_oobb_part_holder_electronic_wire_organize_tray_version_5
+  puzzle_joint: true
   scad_companions: *id009
   scad_shared_recipes: *id010
   short_name: ''
-  size: C:\gh\oomlout_oobb_part_holder_electronic_wire_organize_tray_version_5_trunking_upright_junction
+  size: default_trunking_upright_junction
   slice_profiles: true
   taxonomy_1: oobb
   taxonomy_10: ''

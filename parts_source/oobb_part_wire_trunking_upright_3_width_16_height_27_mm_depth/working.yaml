@@ -4,6 +4,7 @@ oobb_details:
   depth: 27
   height: 16
   oobb_type: trunking_upright
+  puzzle_joint: true
   run_scad: true
   run_solidcraft: false
   scad_companions: &id001
@@ -22,6 +23,7 @@ oobb_details:
   trunking_kind: upright_run
   width: 3
 oobb_type: trunking_upright
+puzzle_joint: true
 scad_companions: *id001
 scad_shared_recipes: *id002
 taxonomy_1: oobb

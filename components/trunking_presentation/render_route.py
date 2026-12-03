@@ -5,7 +5,13 @@ import sys
 import bpy
 from mathutils import Matrix, Vector
 
-root, destination = map(Path, sys.argv[sys.argv.index("--")+1:])
+args = sys.argv[sys.argv.index("--")+1:]
+root, destination = map(Path, args[:2])
+width, depth = map(int, args[2:4]) if len(args) > 2 else (3, 27)
+stem = args[4] if len(args) > 4 else "wired-trunking"
+reach = (width + 3) * 7.5
+tee_x = 2 * reach + 75
+family = f"{width}_width_{depth}_mm_depth"
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
 scene.unit_settings.system = "METRIC"
@@ -78,25 +84,29 @@ def part(suffix, component, xy, angle, transform=None):
 
 
 def run(units, xy, angle, covered=False):
-    suffix = f"3_width_{units}_height_27_mm_depth"
-    unstand = Matrix.Rotation(-pi/2,4,"X") @ Matrix.Translation((0,-13.5,0))
+    suffix = f"{width}_width_{units}_height_{depth}_mm_depth"
+    unstand = Matrix.Rotation(-pi/2,4,"X") @ Matrix.Translation((0,-depth/2,0))
     base = part(suffix,"base",xy,angle,unstand)
     if covered:
         # Show the fingers deflected to the seated profile used in the CAD fit checks.
         for vertex in base.data.vertices:
             v = vertex.co
             if v.z>7.5:
-                v.x -= (1 if v.x>0 else -1)*1.5*(v.z-7.5)/19.5
-        seated = Matrix.Translation((0,units*7.5,28.6)) @ Matrix.Rotation(pi,4,"Y")
+                v.x -= (1 if v.x>0 else -1)*1.5*(v.z-7.5)/(depth-7.5)
+        seated = Matrix.Translation((0,units*7.5,depth+1.6)) @ Matrix.Rotation(pi,4,"Y")
         part(suffix,"cap",xy,angle,seated)
 
 
-run(7,(0,-150),0)
-part("bend_3_width_27_mm_depth","base",(0,0),0)
-run(5,(45,0),-90)
-part("tee_3_width_27_mm_depth","base",(165,0),-90)
-run(3,(165,45),0)
-run(4,(165,-45),180,True)
+run(7,(0,-reach-105),0)
+part("bend_"+family,"base",(0,0),0)
+run(5,(reach,0),-90)
+part("tee_"+family,"base",(tee_x,0),-90)
+run(3,(tee_x,reach),0)
+run(4,(tee_x,-reach),180,True)
+if width == 1:
+    seated = Matrix.Translation((0,0,5.6)) @ Matrix.Rotation(pi,4,"X")
+    for x,y,angle in ((0,-reach,0),(reach,0,90),(tee_x-reach,0,90),(tee_x,reach,0),(tee_x,-reach,0)):
+        part("bend_"+family,"screw_joiner",(x,y),angle,seated)
 
 
 def box(name, pos, size, mat, bevel=0):
@@ -133,6 +143,8 @@ for x in (173,177,180):
     cylinder("Linkage socket",(x,125,43.17),.65,.12,housing)
 cylinder("Horn screw",(158,125,43.4),1.7,.8,metal)
 box("Cable gland",(165,114.5,8),(8,3,4),rubber,1)
+for obj in actuator.objects:
+    obj.location += Vector((tee_x-165,reach-45,0))
 
 
 def cable(name,points,mat):
@@ -153,25 +165,26 @@ def cable(name,points,mat):
 
 
 for i,mat in enumerate(jackets):
-    offset=(i-2)*2.65
-    z=6.6+.15*i
-    points=[(offset-12,-174,z-2),(offset-1,-151,z),(offset,-75,z),(offset,-22,z)]
+    offset=(i-2)*(2.2 if width==1 else 2.65)
+    z=6.8+.15*i
+    turn_radius = min(22, width*7.5)
+    points=[(offset-12,-reach-129,z-2),(offset,-reach-106,z),(offset,-reach-30,z),(offset,-turn_radius,z)]
     for deg in (155,130,105,90):
         a=radians(deg)
-        points.append((22+(22-offset)*cos(a),-22+(22-offset)*sin(a),z))
-    points.extend([(55,-offset,z),(105,-offset,z),(143,-offset,z)])
+        points.append((turn_radius+(turn_radius-offset)*cos(a),-turn_radius+(turn_radius-offset)*sin(a),z))
+    points.extend([(reach+10,-offset,z),(tee_x-reach-15,-offset,z),(tee_x-turn_radius,-offset,z)])
     if i<3:
-        dest=165+(i-1)*2.35
-        points.extend([(dest-7,3-offset,z),(dest,17,z),(dest,60,z),(dest,93,z),(dest,114,8)])
+        dest=tee_x+(i-1)*2.35
+        points.extend([(dest-turn_radius/3,3-offset,z),(dest,turn_radius,z),(dest,reach+15,z),(dest,reach+48,z),(dest,reach+69,8)])
     else:
-        dest=165+(i-3.5)*3
-        points.extend([(dest-5,-10-offset,z),(dest,-23,z),(dest,-69,z),(dest,-104,z),(dest+5,-122,z-2)])
+        dest=tee_x+(i-3.5)*3
+        points.extend([(dest-turn_radius/4,-turn_radius/2-offset,z),(dest,-turn_radius,z),(dest,-reach-24,z),(dest,-reach-59,z),(dest+5,-reach-77,z-2)])
     cable(mat.name,points,mat)
 
 floor=material("Worktop · warm matte stone",(.64,.60,.53),.78)
 bpy.ops.mesh.primitive_plane_add(size=2500, location=(70,-15,-.12))
 finish(bpy.context.object,"Workbench",studio,floor)
-target=Vector((82,-18,10))
+target=Vector((tee_x/2,-18,10))
 def aim(obj):
     obj.rotation_euler=(target-obj.location).to_track_quat("-Z","Y").to_euler()
 for name,coord,power,size,color in (
@@ -189,7 +202,7 @@ for name,coord,power,size,color in (
     aim(obj)
 camera=bpy.data.cameras.new("Catalogue orthographic")
 camera.type="ORTHO"
-camera.ortho_scale=425
+camera.ortho_scale=335+2*reach
 camera.clip_end=3000
 obj=bpy.data.objects.new("Route camera",camera)
 studio.objects.link(obj)
@@ -199,7 +212,7 @@ scene.camera=obj
 scene.view_settings.view_transform="AgX"
 scene.view_settings.exposure = -0.35
 destination.mkdir(parents=True,exist_ok=True)
-scene.render.filepath="//wired-trunking.png"
+scene.render.filepath=f"//{stem}.png"
 bpy.context.preferences.filepaths.save_version=0
-bpy.ops.wm.save_as_mainfile(filepath=str(destination/"wired-trunking.blend"),compress=True)
+bpy.ops.wm.save_as_mainfile(filepath=str(destination/f"{stem}.blend"),compress=True)
 bpy.ops.render.render(write_still=True)

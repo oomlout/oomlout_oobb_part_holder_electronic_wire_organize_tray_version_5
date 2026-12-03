@@ -22,6 +22,7 @@ depth: 27
 oobb_details:
   depth: 27
   oobb_type: trunking_upright_junction
+  puzzle_joint: true
   run_scad: true
   run_solidcraft: false
   scad_companions: &id001
@@ -40,6 +41,7 @@ oobb_details:
   trunking_kind: upright_cross
   width: 3
 oobb_type: trunking_upright_junction
+puzzle_joint: true
 scad_companions: *id001
 scad_shared_recipes: *id002
 taxonomy_1: oobb
@@ -76,7 +78,7 @@ Bambu Lab P1S · 0.4 mm nozzle · PLA
 
 | Plate | Design | Pieces | Print notes |
 | --- | --- | --- | --- |
-| 1 | Four-way cross (45 mm wide, 27 mm high) | 4 | Print the base floor down. Print the lid roof down, the key flat and the screw joiner countersinks down. |
+| 1 | Four-way cross (45 mm wide, 27 mm high) | 4 | Print the base floor down. Print the key flat. Print the lid roof down and the screw joiner countersinks down. |
 
 [Plate details (YAML)](../../../../../../../parts/oobb_part_wire_trunking_upright_cross_3_width_27_mm_depth/plates.yaml)
 

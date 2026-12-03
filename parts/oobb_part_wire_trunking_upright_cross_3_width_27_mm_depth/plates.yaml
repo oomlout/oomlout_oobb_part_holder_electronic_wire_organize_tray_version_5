@@ -24,8 +24,8 @@ files:
     - name: M3 screw joiner
       filament: 2
     printed_pieces: 4
-    notes: Print the base floor down. Print the lid roof down, the key flat and the
-      screw joiner countersinks down.
+    notes: Print the base floor down. Print the key flat. Print the lid roof down
+      and the screw joiner countersinks down.
 print_setup:
   printer: Bambu Lab P1S
   nozzle_diameter_mm: 0.4
@@ -57,5 +57,5 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 2000791
+    gcode_bytes: 2001186
     warnings: ''

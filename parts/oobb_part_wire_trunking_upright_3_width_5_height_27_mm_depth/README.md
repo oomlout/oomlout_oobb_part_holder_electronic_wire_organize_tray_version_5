@@ -24,6 +24,7 @@ oobb_details:
   depth: 27
   height: 5
   oobb_type: trunking_upright
+  puzzle_joint: true
   run_scad: true
   run_solidcraft: false
   scad_companions: &id001
@@ -42,6 +43,7 @@ oobb_details:
   trunking_kind: upright_run
   width: 3
 oobb_type: trunking_upright
+puzzle_joint: true
 scad_companions: *id001
 scad_shared_recipes: *id002
 taxonomy_1: oobb
@@ -78,7 +80,7 @@ Bambu Lab P1S · 0.4 mm nozzle · PLA
 
 | Plate | Design | Pieces | Print notes |
 | --- | --- | --- | --- |
-| 1 | Straight run (45 mm wide, 27 mm high, 75 mm long) | 4 | Stand the base on its recessed end. Print the lid roof down, the key flat and the screw joiner countersinks down. |
+| 1 | Straight run (45 mm wide, 27 mm high, 75 mm long) | 4 | Stand the base on its full-wall end. Print the key flat. Print the lid roof down and the screw joiner countersinks down. |
 
 [Plate details (YAML)](plates.yaml)
 

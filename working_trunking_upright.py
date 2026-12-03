@@ -13,6 +13,7 @@ def upright_part(thing, piece, **kwargs):
     width = kwargs.get("width", 3) * PITCH
     length = kwargs.get("height", 5) * PITCH
     depth = kwargs.get("depth", 27)
+    puzzle_joint = kwargs.get("puzzle_joint", width != PITCH)
     key_offset = kwargs.get("key_offset_mm", width / 4)
     lifter = kwargs.get("lifter_height_mm", 3.6)
     floor = kwargs.get("floor_mm", 1.6)
@@ -28,7 +29,8 @@ def upright_part(thing, piece, **kwargs):
             raise ValueError("The run needs more room between its screw joiner and mounting countersink")
     options = dict(
         piece=piece, width=width, length=length, depth=depth,
-        fixings=stations, lifter=lifter, fixing_top=fixing_top,
+        fixings=stations, lifter=lifter, fixing_top=fixing_top, puzzle_joint=puzzle_joint,
+        run_hook_start=kwargs.get("run_hook_start_mm", 1.8 if depth == 21 else 1.9),
         gap=kwargs.get("gap_mm", PITCH), sill=kwargs.get("slot_sill_mm", PITCH / 2),
         wall=kwargs.get("wall_mm", 1.6), floor_t=floor,
         roof=kwargs.get("cap_mm", 1.6), skirt=kwargs.get("skirt_wall_mm", 1.6),
@@ -45,7 +47,9 @@ def upright_part(thing, piece, **kwargs):
         end_clearance=kwargs.get("end_latch_clearance_mm", 0.5),
     )
     pad_half = options["key_head"]/2 + options["key_gap"] + 1.4
-    if abs(key_offset) - pad_half <= joint.link_width/2 or abs(key_offset) + pad_half >= width/2 - options["wall"]:
+    if width - 2 * options["wall"] <= joint.link_width:
+        raise ValueError("The screw joiner must fit between the channel walls")
+    if puzzle_joint and (abs(key_offset) - pad_half <= joint.link_width/2 or abs(key_offset) + pad_half >= width/2 - options["wall"]):
         raise ValueError("The offset puzzle pad needs room between the centre screw joiner and the side wall")
     sources = Path(__file__).parent / "source_file"
     source = (sources / "trunking_upright.scad").read_text(encoding="utf-8")

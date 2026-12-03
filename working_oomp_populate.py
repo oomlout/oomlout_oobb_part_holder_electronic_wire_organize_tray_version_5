@@ -49,8 +49,12 @@ def upright_part(**kwargs):
     part["taxonomy_6"] = f"{slugify(depth)}_mm_depth"
     part["oobb_type"] = {"run": "trunking_upright", "end": "trunking_upright_end"}.get(kind, "trunking_upright_junction")
     part["trunking_kind"] = f"upright_{kind}"
-    part["scad_companions"] = ["cap", "link", "screw_joiner"]
-    part["scad_shared_recipes"] = {"link": "get_trunking_upright_link", "screw_joiner": "get_trunking_screw_joiner"}
+    part.setdefault("puzzle_joint", width != 1)
+    part["scad_companions"] = ["cap", "screw_joiner"]
+    part["scad_shared_recipes"] = {"screw_joiner": "get_trunking_screw_joiner"}
+    if part["puzzle_joint"]:
+        part["scad_companions"].insert(1, "link")
+        part["scad_shared_recipes"]["link"] = "get_trunking_upright_link"
     return part
 
 
@@ -65,6 +69,15 @@ def get_active_parts(**kwargs):
     ddict_upright_sizes.append({"width": 3, "height": 11, "depth": 27})
     ddict_upright_sizes.append({"width": 3, "height": 15, "depth": 27})
     ddict_upright_sizes.append({"width": 3, "height": 16, "depth": 27})
+    ddict_upright_sizes.append({"width": 1, "height": 2, "depth": 21})
+    ddict_upright_sizes.append({"width": 1, "height": 3, "depth": 21})
+    ddict_upright_sizes.append({"width": 1, "height": 4, "depth": 21})
+    ddict_upright_sizes.append({"width": 1, "height": 5, "depth": 21})
+    ddict_upright_sizes.append({"width": 1, "height": 7, "depth": 21})
+    ddict_upright_sizes.append({"width": 1, "height": 9, "depth": 21})
+    ddict_upright_sizes.append({"width": 1, "height": 11, "depth": 21})
+    ddict_upright_sizes.append({"width": 1, "height": 15, "depth": 21})
+    ddict_upright_sizes.append({"width": 1, "height": 16, "depth": 21})
     sizes = list(kwargs.get("upright_sizes", ddict_upright_sizes))
     parts = []
     for index, option in enumerate(load_manual_options(Path("working_manual.yaml")), start=1):

@@ -59,14 +59,27 @@ def render_parts(designs, **kwargs):
                 image.save(target, pnginfo=metadata, optimize=True)
 
 def render_installation(entries, **kwargs):
+    families = {}
+    for record, identity, _ in entries:
+        families.setdefault((record["width"], record["depth"]), []).append(identity)
+    for (width, depth), identities in families.items():
+        suffixes = [f"{width}_width_{n}_height_{depth}_mm_depth" for n in (3, 4, 5, 7)]
+        suffixes.extend(f"{kind}_{width}_width_{depth}_mm_depth" for kind in ("bend", "tee"))
+        route_ids = ["oobb_part_wire_trunking_upright_" + suffix for suffix in suffixes]
+        if set(route_ids).issubset(identities):
+            render_family_route(width, depth, route_ids, **kwargs)
+
+
+def render_family_route(width, depth, route_ids, **kwargs):
     worker = ROOT / "components/trunking_presentation/render_route.py"
     target = ROOT / "presentation"
     target.mkdir(exist_ok=True)
-    picture = target / "wired-trunking.png"
-    scene = target / "wired-trunking.blend"
+    stem = "wired-trunking" if (width, depth) == (3, 27) else f"wired-trunking-{width}w-{depth}mm"
+    picture = target / f"{stem}.png"
+    scene = target / f"{stem}.blend"
     signature = hashlib.sha256(worker.read_bytes())
-    for _, identity, _ in entries:
-        for piece in ("base", "cap"):
+    for identity in route_ids:
+        for piece in ("base", "cap", "screw_joiner"):
             signature.update((ROOT/"parts"/identity/f"3dpr_{piece}.stl").read_bytes())
     digest = signature.hexdigest()
     if picture.exists() and scene.exists():
@@ -76,7 +89,7 @@ def render_installation(entries, **kwargs):
     with TemporaryDirectory(dir=target) as staging:
         staged = Path(staging)
         subprocess.run([blender_executable(**kwargs), "-b", "--python-exit-code", "1",
-                        "-P", str(worker), "--", str(ROOT), str(staged)], check=True)
+                        "-P", str(worker), "--", str(ROOT), str(staged), str(width), str(depth), stem], check=True)
         metadata = PngImagePlugin.PngInfo()
         metadata.add_text("source_hash", digest)
         with Image.open(staged/picture.name) as image:
