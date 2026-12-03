@@ -1,0 +1,590 @@
+bip_39_2_word_array:
+- next
+- demand
+bip_39_2_word_no_space: nextdemand
+bip_39_2_word_space: next demand
+bip_39_2_word_underscore: next_demand
+bip_39_3_word_array:
+- next
+- demand
+- label
+bip_39_3_word_no_space: nextdemandlabel
+bip_39_3_word_space: next demand label
+bip_39_3_word_underscore: next_demand_label
+bip_39_full_array:
+- next
+- demand
+- label
+- village
+- art
+- silly
+- swarm
+- glove
+- mirror
+- kick
+- rack
+- bird
+bip_39_full_no_space: nextdemandlabelvillageartsillyswarmglovemirrorkickrackbird
+bip_39_full_space: next demand label village art silly swarm glove mirror kick rack
+  bird
+bip_39_full_underscore: next_demand_label_village_art_silly_swarm_glove_mirror_kick_rack_bird
+depth: 3
+directory: parts/first_item_second_item_None_code
+height: 1
+id: first_item_second_item_None_code
+id_no_class: first_item_second_item_None_code
+id_no_size: first_item_second_item_None_code
+id_no_type: first_item_second_item_None_code
+id_oobb: first_item_second_item_None_code
+kwargs:
+  depth: 3
+  filter: ''
+  height: 1
+  modes:
+  - 3dpr
+  name: test
+  navigation: true
+  oobb_details:
+    depth: 3
+    height: 1
+    oobb_name: plate
+    oobb_type: plate
+    run_scad: true
+    run_solidcraft: working_scad
+    width: 1
+  oobb_name: plate
+  oomp_mode: project
+  oomp_run: true
+  overwrite: true
+  taxonomy_1: first_item
+  taxonomy_2: second_item
+  taxonomy_3: None_code
+  typ: all
+  width: 1
+link_github: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/first_item_second_item_None_code
+link_main: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/first_item_second_item_None_code
+link_redirect: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/first_item_second_item_None_code
+md5: 954745f0fa00cd9176db1d8d8f46c20b
+md5_10: 954745f0fa
+md5_10_upper: 954745F0FA
+md5_5: '95474'
+md5_5_upper: '95474'
+md5_6: '954745'
+md5_6_alpha: 5top1
+md5_6_alpha_upper: 5TOP1
+md5_6_upper: '954745'
+name: First Item Second Item None Code
+name_no_class: First Item Second Item None Code
+name_no_size: First Item Second Item None Code
+name_no_type: First Item Second Item None Code
+name_proper: First Item Second Item None Code
+name_space: first item second item None code
+name_upper: FIRST ITEM SECOND ITEM NONE CODE
+oobb_details:
+  depth: 3
+  height: 1
+  name: test
+  oobb_details:
+    depth: 3
+    height: 1
+    oobb_name: plate
+    oobb_type: plate
+    run_scad: true
+    run_solidcraft: working_scad
+    width: 1
+  oobb_name: plate
+  oobb_type: plate
+  run_scad: true
+  run_solidcraft: working_scad
+  taxonomy_1: first_item
+  taxonomy_2: second_item
+  taxonomy_3: None_code
+  width: 1
+oobb_name: plate
+oobb_type: plate
+oomlout_ai_roboclick_1:
+  action_name: step_0_jinja_template_label_oomp.svg
+  actions:
+  - command: text_jinja_template
+    convert_to_pdf: false
+    convert_to_png: false
+    dict_data:
+      depth: 3
+      directory: parts\first_item_second_item_none_code
+      height: 1
+      name: first_item_second_item_None_code
+      name_proper: First Item Second Item None Code
+      name_space: first item second item None code
+      name_upper: FIRST ITEM SECOND ITEM NONE CODE
+      oobb_details:
+        depth: 3
+        height: 1
+        name: test
+        oobb_details:
+          depth: 3
+          height: 1
+          oobb_name: plate
+          oobb_type: plate
+          run_scad: true
+          run_solidcraft: working_scad
+          width: 1
+        oobb_name: plate
+        oobb_type: plate
+        run_scad: true
+        run_solidcraft: working_scad
+        taxonomy_1: first_item
+        taxonomy_2: second_item
+        taxonomy_3: None_code
+        width: 1
+      oobb_type: plate
+      taxonomy_1: first_item
+      taxonomy_10: ''
+      taxonomy_11: ''
+      taxonomy_12: ''
+      taxonomy_13: ''
+      taxonomy_14: ''
+      taxonomy_15: ''
+      taxonomy_2: second_item
+      taxonomy_3: None_code
+      taxonomy_4: ''
+      taxonomy_5: ''
+      taxonomy_6: ''
+      taxonomy_7: ''
+      taxonomy_8: ''
+      taxonomy_9: ''
+      url_chat: ''
+      width: 1
+    dict_data_files: {}
+    dict_data_files_exists: {}
+    file_output: label_oomp.svg
+    file_template: C:\gh\oomlout_oobb_part_holder_electronic_wire_organize_tray_version_5\source_file\template_jinja\template_jinja_label_oomlout_76_2_mm_50_8_mm\working.svg.j2
+    search_and_replace: []
+  file_test: label_oomp.pdf
+  retries_until_complete: 0
+oomp_key: oomp_first_item_second_item_None_code
+project_name: C:\gh\oomlout_oobb_part_holder_electronic_wire_organize_tray_version_5
+taxonomy_1: first_item
+taxonomy_10: ''
+taxonomy_11: ''
+taxonomy_12: ''
+taxonomy_13: ''
+taxonomy_14: ''
+taxonomy_15: ''
+taxonomy_1_capital: First Item
+taxonomy_1_first_letter: f
+taxonomy_1_first_letter_upper: F
+taxonomy_1_length_1: f
+taxonomy_1_length_2: fi
+taxonomy_1_length_3: fir
+taxonomy_1_length_4: firs
+taxonomy_1_length_5: first
+taxonomy_1_upper: FIRST_ITEM
+taxonomy_1_upper_length_1: F
+taxonomy_1_upper_length_2: FI
+taxonomy_1_upper_length_3: FIR
+taxonomy_1_upper_length_4: FIRS
+taxonomy_1_upper_length_5: FIRST
+taxonomy_2: second_item
+taxonomy_2_capital: Second Item
+taxonomy_2_first_letter: s
+taxonomy_2_first_letter_upper: S
+taxonomy_2_length_1: s
+taxonomy_2_length_2: se
+taxonomy_2_length_3: sec
+taxonomy_2_length_4: seco
+taxonomy_2_length_5: secon
+taxonomy_2_upper: SECOND_ITEM
+taxonomy_2_upper_length_1: S
+taxonomy_2_upper_length_2: SE
+taxonomy_2_upper_length_3: SEC
+taxonomy_2_upper_length_4: SECO
+taxonomy_2_upper_length_5: SECON
+taxonomy_3: None_code
+taxonomy_3_capital: None Code
+taxonomy_3_first_letter: N
+taxonomy_3_first_letter_upper: N
+taxonomy_3_length_1: N
+taxonomy_3_length_2: 'No'
+taxonomy_3_length_3: Non
+taxonomy_3_length_4: None
+taxonomy_3_length_5: None_
+taxonomy_3_upper: NONE_CODE
+taxonomy_3_upper_length_1: N
+taxonomy_3_upper_length_2: 'NO'
+taxonomy_3_upper_length_3: NON
+taxonomy_3_upper_length_4: NONE
+taxonomy_3_upper_length_5: NONE_
+taxonomy_4: ''
+taxonomy_5: ''
+taxonomy_6: ''
+taxonomy_7: ''
+taxonomy_8: ''
+taxonomy_9: ''
+thing:
+  bip_39_2_word_array:
+  - next
+  - demand
+  bip_39_2_word_no_space: nextdemand
+  bip_39_2_word_space: next demand
+  bip_39_2_word_underscore: next_demand
+  bip_39_3_word_array:
+  - next
+  - demand
+  - label
+  bip_39_3_word_no_space: nextdemandlabel
+  bip_39_3_word_space: next demand label
+  bip_39_3_word_underscore: next_demand_label
+  bip_39_full_array:
+  - next
+  - demand
+  - label
+  - village
+  - art
+  - silly
+  - swarm
+  - glove
+  - mirror
+  - kick
+  - rack
+  - bird
+  bip_39_full_no_space: nextdemandlabelvillageartsillyswarmglovemirrorkickrackbird
+  bip_39_full_space: next demand label village art silly swarm glove mirror kick rack
+    bird
+  bip_39_full_underscore: next_demand_label_village_art_silly_swarm_glove_mirror_kick_rack_bird
+  classification: oobb
+  color: ''
+  components:
+  - - depth: 3
+      h: 3
+      height: 1
+      pos:
+      - 0
+      - 0
+      - 0
+      r: 7.0
+      shape: cylinder
+      type: positive
+      width: 1
+  - - - - inclusion: laser
+          pos:
+          - 0.0
+          - 0.0
+          - 0
+          r: 3.0
+          shape: hole
+          type: negative
+    - - - inclusion: 3dpr
+          pos:
+          - 0.0
+          - 0.0
+          - 0
+          r: 3.25
+          shape: hole
+          type: negative
+    - - - inclusion: 'true'
+          pos:
+          - 0.0
+          - 0.0
+          - 0
+          r: 3.0
+          shape: hole
+          type: negative
+    - - - inclusion: laser
+          pos:
+          - 0.0
+          - 0.0
+          - 0
+          r: 1.5
+          shape: hole
+          type: negative
+    - - - inclusion: 3dpr
+          pos:
+          - 0.0
+          - 0.0
+          - 0
+          r: 1.8
+          shape: hole
+          type: negative
+    - - - inclusion: 'true'
+          pos:
+          - 0.0
+          - 0.0
+          - 0
+          r: 1.5
+          shape: hole
+          type: negative
+  components_objects:
+  - depth: 3
+    filter: ''
+    height: 1
+    modes:
+    - 3dpr
+    name: test
+    navigation: true
+    oobb_details:
+      depth: 3
+      height: 1
+      oobb_name: plate
+      oobb_type: plate
+      run_scad: true
+      run_solidcraft: working_scad
+      width: 1
+    oobb_name: plate
+    oomp_mode: project
+    oomp_run: true
+    overwrite: true
+    pos:
+    - 0
+    - 0
+    - 0
+    save_type: all
+    shape: oobb_plate
+    taxonomy_1: first_item
+    taxonomy_2: second_item
+    taxonomy_3: None_code
+    typ: all
+    type: positive
+    width: 1
+  - both_holes: true
+    depth: 3
+    filter: ''
+    height: 1
+    holes: all
+    modes:
+    - 3dpr
+    name: test
+    navigation: true
+    oobb_details:
+      depth: 3
+      height: 1
+      oobb_name: plate
+      oobb_type: plate
+      run_scad: true
+      run_solidcraft: working_scad
+      width: 1
+    oobb_name: plate
+    oomp_mode: project
+    oomp_run: true
+    overwrite: true
+    pos:
+    - 0
+    - 0
+    - 0
+    save_type: all
+    shape: oobb_holes
+    taxonomy_1: first_item
+    taxonomy_2: second_item
+    taxonomy_3: None_code
+    typ: all
+    type: p
+    width: 1
+  components_string:
+  - oobb_plate_shape_positive_type_3_depth_all_typ_all_save_type_true_navigation_true_overwrite_'3dpr'_modes_project_oomp_mode_true_oomp_run_1_height_test_name_{'depth':3_'height':1_'oobb_name':'plate'_'oobb_type':'plate'_'run_scad':true_'run_solidcraft':'working_scad'_'width':1}_oobb_details_plate_oobb_name_first_item_taxonomy_1_second_item_taxonomy_2_none_code_taxonomy_3_1_width
+  - oobb_holes_shape_p_type_3_depth_all_typ_all_save_type_true_navigation_true_overwrite_'3dpr'_modes_project_oomp_mode_true_oomp_run_1_height_test_name_{'depth':3_'height':1_'oobb_name':'plate'_'oobb_type':'plate'_'run_scad':true_'run_solidcraft':'working_scad'_'width':1}_oobb_details_plate_oobb_name_first_item_taxonomy_1_second_item_taxonomy_2_none_code_taxonomy_3_1_width_true_both_holes_all_holes
+  depth: 3
+  description: default plate 1x1x0
+  description_extra: 3_depth
+  description_main: 1_width_1_height
+  directory: parts/first_item_second_item_None_code
+  height: 1
+  height_mm: 14
+  id: first_item_second_item_None_code
+  id_no_class: first_item_second_item_None_code
+  id_no_size: first_item_second_item_None_code
+  id_no_type: first_item_second_item_None_code
+  kwargs:
+    depth: 3
+    filter: ''
+    height: 1
+    modes:
+    - 3dpr
+    name: test
+    navigation: true
+    oobb_details:
+      depth: 3
+      height: 1
+      oobb_name: plate
+      oobb_type: plate
+      run_scad: true
+      run_solidcraft: working_scad
+      width: 1
+    oobb_name: plate
+    oomp_mode: project
+    oomp_run: true
+    overwrite: true
+    save_type: all
+    taxonomy_1: first_item
+    taxonomy_2: second_item
+    taxonomy_3: None_code
+    typ: all
+    width: 1
+  link_github: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/first_item_second_item_None_code
+  link_main: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/first_item_second_item_None_code
+  link_redirect: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/first_item_second_item_None_code
+  manufacturer: ''
+  md5: 954745f0fa00cd9176db1d8d8f46c20b
+  md5_10: 954745f0fa
+  md5_10_upper: 954745F0FA
+  md5_5: '95474'
+  md5_5_upper: '95474'
+  md5_6: '954745'
+  md5_6_alpha: 5top1
+  md5_6_alpha_upper: 5TOP1
+  md5_6_upper: '954745'
+  name: First Item Second Item None Code
+  name_no_class: First Item Second Item None Code
+  name_no_size: First Item Second Item None Code
+  name_no_type: First Item Second Item None Code
+  name_proper: First Item Second Item None Code
+  name_short: Default Plate 1x1x3 Depth
+  name_space: first item second item None code
+  name_text: Oobb Part Default Plate 1 Width 1 Height 3 Depth
+  name_upper: FIRST ITEM SECOND ITEM NONE CODE
+  oobb_details:
+    depth: 3
+    height: 1
+    name: test
+    oobb_details:
+      depth: 3
+      height: 1
+      oobb_name: plate
+      oobb_type: plate
+      run_scad: true
+      run_solidcraft: working_scad
+      width: 1
+    oobb_name: plate
+    oobb_type: plate
+    run_scad: true
+    run_solidcraft: working_scad
+    taxonomy_1: first_item
+    taxonomy_2: second_item
+    taxonomy_3: None_code
+    width: 1
+  oobb_name: plate
+  oobb_type: plate
+  oomlout_ai_roboclick_1:
+    action_name: step_0_jinja_template_label_oomp.svg
+    actions:
+    - command: text_jinja_template
+      convert_to_pdf: false
+      convert_to_png: false
+      dict_data:
+        depth: 3
+        directory: parts\first_item_second_item_none_code
+        height: 1
+        name: first_item_second_item_None_code
+        name_proper: First Item Second Item None Code
+        name_space: first item second item None code
+        name_upper: FIRST ITEM SECOND ITEM NONE CODE
+        oobb_details:
+          depth: 3
+          height: 1
+          name: test
+          oobb_details:
+            depth: 3
+            height: 1
+            oobb_name: plate
+            oobb_type: plate
+            run_scad: true
+            run_solidcraft: working_scad
+            width: 1
+          oobb_name: plate
+          oobb_type: plate
+          run_scad: true
+          run_solidcraft: working_scad
+          taxonomy_1: first_item
+          taxonomy_2: second_item
+          taxonomy_3: None_code
+          width: 1
+        oobb_type: plate
+        taxonomy_1: first_item
+        taxonomy_10: ''
+        taxonomy_11: ''
+        taxonomy_12: ''
+        taxonomy_13: ''
+        taxonomy_14: ''
+        taxonomy_15: ''
+        taxonomy_2: second_item
+        taxonomy_3: None_code
+        taxonomy_4: ''
+        taxonomy_5: ''
+        taxonomy_6: ''
+        taxonomy_7: ''
+        taxonomy_8: ''
+        taxonomy_9: ''
+        url_chat: ''
+        width: 1
+      dict_data_files: {}
+      dict_data_files_exists: {}
+      file_output: label_oomp.svg
+      file_template: C:\gh\oomlout_oobb_part_holder_electronic_wire_organize_tray_version_5\source_file\template_jinja\template_jinja_label_oomlout_76_2_mm_50_8_mm\working.svg.j2
+      search_and_replace: []
+    file_test: label_oomp.pdf
+    retries_until_complete: 0
+  oomp_key: oomp_first_item_second_item_None_code
+  part_number: ''
+  short_name: ''
+  size: default_plate
+  taxonomy_1: first_item
+  taxonomy_10: ''
+  taxonomy_11: ''
+  taxonomy_12: ''
+  taxonomy_13: ''
+  taxonomy_14: ''
+  taxonomy_15: ''
+  taxonomy_1_capital: First Item
+  taxonomy_1_first_letter: f
+  taxonomy_1_first_letter_upper: F
+  taxonomy_1_length_1: f
+  taxonomy_1_length_2: fi
+  taxonomy_1_length_3: fir
+  taxonomy_1_length_4: firs
+  taxonomy_1_length_5: first
+  taxonomy_1_upper: FIRST_ITEM
+  taxonomy_1_upper_length_1: F
+  taxonomy_1_upper_length_2: FI
+  taxonomy_1_upper_length_3: FIR
+  taxonomy_1_upper_length_4: FIRS
+  taxonomy_1_upper_length_5: FIRST
+  taxonomy_2: second_item
+  taxonomy_2_capital: Second Item
+  taxonomy_2_first_letter: s
+  taxonomy_2_first_letter_upper: S
+  taxonomy_2_length_1: s
+  taxonomy_2_length_2: se
+  taxonomy_2_length_3: sec
+  taxonomy_2_length_4: seco
+  taxonomy_2_length_5: secon
+  taxonomy_2_upper: SECOND_ITEM
+  taxonomy_2_upper_length_1: S
+  taxonomy_2_upper_length_2: SE
+  taxonomy_2_upper_length_3: SEC
+  taxonomy_2_upper_length_4: SECO
+  taxonomy_2_upper_length_5: SECON
+  taxonomy_3: None_code
+  taxonomy_3_capital: None Code
+  taxonomy_3_first_letter: N
+  taxonomy_3_first_letter_upper: N
+  taxonomy_3_length_1: N
+  taxonomy_3_length_2: 'No'
+  taxonomy_3_length_3: Non
+  taxonomy_3_length_4: None
+  taxonomy_3_length_5: None_
+  taxonomy_3_upper: NONE_CODE
+  taxonomy_3_upper_length_1: N
+  taxonomy_3_upper_length_2: 'NO'
+  taxonomy_3_upper_length_3: NON
+  taxonomy_3_upper_length_4: NONE
+  taxonomy_3_upper_length_5: NONE_
+  taxonomy_4: ''
+  taxonomy_5: ''
+  taxonomy_6: ''
+  taxonomy_7: ''
+  taxonomy_8: ''
+  taxonomy_9: ''
+  type: part
+  url_chat: ''
+  width: 1
+  width_mm: 14
+url_chat: ''
+width: 1

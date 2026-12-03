@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "part_id": "first_item_second_item_None_code",
+  "mode": "3dpr",
+  "definitions": [
+    {
+      "name": "oobb_hole_m3",
+      "method": "native_hole_with_position_sketch",
+      "instance_count": 1,
+      "native_cut_count": 0,
+      "covered_by": "oobb_hole_m6",
+      "diameter_expression": "2 * oobb_hole_m3_radius",
+      "parameters": {
+        "radius": "oobb_hole_m3_radius",
+        "height": "plate_thickness"
+      },
+      "positions": [
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "oobb_hole_m6",
+      "method": "native_hole_with_position_sketch",
+      "instance_count": 1,
+      "native_cut_count": 1,
+      "covered_by": null,
+      "diameter_expression": "2 * max(oobb_hole_m3_radius, oobb_hole_m6_radius)",
+      "parameters": {
+        "radius": "oobb_hole_m6_radius",
+        "height": "plate_thickness"
+      },
+      "positions": [
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  ],
+  "highlight_bodies": [],
+  "source_groups": {},
+  "sketch_count": 3,
+  "native_hole_features": 1,
+  "depth_policies": [
+    {
+      "policy": "explicit_array_depth",
+      "depth_mm": 3,
+      "z_start_mm": 0,
+      "leaf_count": 6
+    }
+  ]
+}

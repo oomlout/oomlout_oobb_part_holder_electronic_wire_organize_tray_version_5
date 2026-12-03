@@ -1,0 +1,1337 @@
+{
+  "id": "first_item_second_item_None_code",
+  "components": [
+    {
+      "type": "positive",
+      "shape": "cylinder",
+      "depth": 3,
+      "height": 1,
+      "width": 1,
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "r": 7.0,
+      "h": 3,
+      "intent": {
+        "depth": 3,
+        "filter": "",
+        "height": 1,
+        "modes": [
+          "3dpr"
+        ],
+        "name": "test",
+        "navigation": true,
+        "oobb_details": {
+          "depth": 3,
+          "height": 1,
+          "oobb_name": "plate",
+          "oobb_type": "plate",
+          "run_scad": true,
+          "run_solidcraft": "working_scad",
+          "width": 1
+        },
+        "oobb_name": "plate",
+        "oomp_mode": "project",
+        "oomp_run": true,
+        "overwrite": true,
+        "taxonomy_1": "first_item",
+        "taxonomy_2": "second_item",
+        "taxonomy_3": "None_code",
+        "typ": "all",
+        "width": 1,
+        "mode": "3dpr",
+        "type": "positive",
+        "shape": "oobb_plate",
+        "pos": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "type": "negative",
+      "shape": "hole",
+      "inclusion": "laser",
+      "r": 3.0,
+      "pos": [
+        0.0,
+        0.0,
+        0
+      ],
+      "h": 3,
+      "intent": {
+        "depth": 3,
+        "filter": "",
+        "height": 1,
+        "modes": [
+          "3dpr"
+        ],
+        "name": "test",
+        "navigation": true,
+        "oobb_details": {
+          "depth": 3,
+          "height": 1,
+          "oobb_name": "plate",
+          "oobb_type": "plate",
+          "run_scad": true,
+          "run_solidcraft": "working_scad",
+          "width": 1
+        },
+        "oobb_name": "plate",
+        "oomp_mode": "project",
+        "oomp_run": true,
+        "overwrite": true,
+        "taxonomy_1": "first_item",
+        "taxonomy_2": "second_item",
+        "taxonomy_3": "None_code",
+        "typ": "all",
+        "width": 1,
+        "mode": "3dpr",
+        "type": "p",
+        "shape": "oobb_holes",
+        "both_holes": true,
+        "holes": "all",
+        "pos": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "type": "negative",
+      "shape": "hole",
+      "inclusion": "3dpr",
+      "r": 3.25,
+      "pos": [
+        0.0,
+        0.0,
+        0
+      ],
+      "h": 3,
+      "intent": {
+        "depth": 3,
+        "filter": "",
+        "height": 1,
+        "modes": [
+          "3dpr"
+        ],
+        "name": "test",
+        "navigation": true,
+        "oobb_details": {
+          "depth": 3,
+          "height": 1,
+          "oobb_name": "plate",
+          "oobb_type": "plate",
+          "run_scad": true,
+          "run_solidcraft": "working_scad",
+          "width": 1
+        },
+        "oobb_name": "plate",
+        "oomp_mode": "project",
+        "oomp_run": true,
+        "overwrite": true,
+        "taxonomy_1": "first_item",
+        "taxonomy_2": "second_item",
+        "taxonomy_3": "None_code",
+        "typ": "all",
+        "width": 1,
+        "mode": "3dpr",
+        "type": "p",
+        "shape": "oobb_holes",
+        "both_holes": true,
+        "holes": "all",
+        "pos": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "type": "negative",
+      "shape": "hole",
+      "inclusion": "true",
+      "r": 3.0,
+      "pos": [
+        0.0,
+        0.0,
+        0
+      ],
+      "h": 3,
+      "intent": {
+        "depth": 3,
+        "filter": "",
+        "height": 1,
+        "modes": [
+          "3dpr"
+        ],
+        "name": "test",
+        "navigation": true,
+        "oobb_details": {
+          "depth": 3,
+          "height": 1,
+          "oobb_name": "plate",
+          "oobb_type": "plate",
+          "run_scad": true,
+          "run_solidcraft": "working_scad",
+          "width": 1
+        },
+        "oobb_name": "plate",
+        "oomp_mode": "project",
+        "oomp_run": true,
+        "overwrite": true,
+        "taxonomy_1": "first_item",
+        "taxonomy_2": "second_item",
+        "taxonomy_3": "None_code",
+        "typ": "all",
+        "width": 1,
+        "mode": "3dpr",
+        "type": "p",
+        "shape": "oobb_holes",
+        "both_holes": true,
+        "holes": "all",
+        "pos": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "type": "negative",
+      "shape": "hole",
+      "inclusion": "laser",
+      "r": 1.5,
+      "pos": [
+        0.0,
+        0.0,
+        0
+      ],
+      "h": 3,
+      "intent": {
+        "depth": 3,
+        "filter": "",
+        "height": 1,
+        "modes": [
+          "3dpr"
+        ],
+        "name": "test",
+        "navigation": true,
+        "oobb_details": {
+          "depth": 3,
+          "height": 1,
+          "oobb_name": "plate",
+          "oobb_type": "plate",
+          "run_scad": true,
+          "run_solidcraft": "working_scad",
+          "width": 1
+        },
+        "oobb_name": "plate",
+        "oomp_mode": "project",
+        "oomp_run": true,
+        "overwrite": true,
+        "taxonomy_1": "first_item",
+        "taxonomy_2": "second_item",
+        "taxonomy_3": "None_code",
+        "typ": "all",
+        "width": 1,
+        "mode": "3dpr",
+        "type": "p",
+        "shape": "oobb_holes",
+        "both_holes": true,
+        "holes": "all",
+        "pos": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "type": "negative",
+      "shape": "hole",
+      "inclusion": "3dpr",
+      "r": 1.8,
+      "pos": [
+        0.0,
+        0.0,
+        0
+      ],
+      "h": 3,
+      "intent": {
+        "depth": 3,
+        "filter": "",
+        "height": 1,
+        "modes": [
+          "3dpr"
+        ],
+        "name": "test",
+        "navigation": true,
+        "oobb_details": {
+          "depth": 3,
+          "height": 1,
+          "oobb_name": "plate",
+          "oobb_type": "plate",
+          "run_scad": true,
+          "run_solidcraft": "working_scad",
+          "width": 1
+        },
+        "oobb_name": "plate",
+        "oomp_mode": "project",
+        "oomp_run": true,
+        "overwrite": true,
+        "taxonomy_1": "first_item",
+        "taxonomy_2": "second_item",
+        "taxonomy_3": "None_code",
+        "typ": "all",
+        "width": 1,
+        "mode": "3dpr",
+        "type": "p",
+        "shape": "oobb_holes",
+        "both_holes": true,
+        "holes": "all",
+        "pos": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "type": "negative",
+      "shape": "hole",
+      "inclusion": "true",
+      "r": 1.5,
+      "pos": [
+        0.0,
+        0.0,
+        0
+      ],
+      "h": 3,
+      "intent": {
+        "depth": 3,
+        "filter": "",
+        "height": 1,
+        "modes": [
+          "3dpr"
+        ],
+        "name": "test",
+        "navigation": true,
+        "oobb_details": {
+          "depth": 3,
+          "height": 1,
+          "oobb_name": "plate",
+          "oobb_type": "plate",
+          "run_scad": true,
+          "run_solidcraft": "working_scad",
+          "width": 1
+        },
+        "oobb_name": "plate",
+        "oomp_mode": "project",
+        "oomp_run": true,
+        "overwrite": true,
+        "taxonomy_1": "first_item",
+        "taxonomy_2": "second_item",
+        "taxonomy_3": "None_code",
+        "typ": "all",
+        "width": 1,
+        "mode": "3dpr",
+        "type": "p",
+        "shape": "oobb_holes",
+        "both_holes": true,
+        "holes": "all",
+        "pos": [
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "components_objects": [
+    {
+      "depth": 3,
+      "filter": "",
+      "height": 1,
+      "modes": [
+        "3dpr"
+      ],
+      "name": "test",
+      "navigation": true,
+      "oobb_details": {
+        "depth": 3,
+        "height": 1,
+        "oobb_name": "plate",
+        "oobb_type": "plate",
+        "run_scad": true,
+        "run_solidcraft": "working_scad",
+        "width": 1
+      },
+      "oobb_name": "plate",
+      "oomp_mode": "project",
+      "oomp_run": true,
+      "overwrite": true,
+      "taxonomy_1": "first_item",
+      "taxonomy_2": "second_item",
+      "taxonomy_3": "None_code",
+      "typ": "all",
+      "width": 1,
+      "mode": "3dpr",
+      "type": "positive",
+      "shape": "oobb_plate",
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "depth": 3,
+      "filter": "",
+      "height": 1,
+      "modes": [
+        "3dpr"
+      ],
+      "name": "test",
+      "navigation": true,
+      "oobb_details": {
+        "depth": 3,
+        "height": 1,
+        "oobb_name": "plate",
+        "oobb_type": "plate",
+        "run_scad": true,
+        "run_solidcraft": "working_scad",
+        "width": 1
+      },
+      "oobb_name": "plate",
+      "oomp_mode": "project",
+      "oomp_run": true,
+      "overwrite": true,
+      "taxonomy_1": "first_item",
+      "taxonomy_2": "second_item",
+      "taxonomy_3": "None_code",
+      "typ": "all",
+      "width": 1,
+      "mode": "3dpr",
+      "type": "p",
+      "shape": "oobb_holes",
+      "both_holes": true,
+      "holes": "all",
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "components_string": [
+    "{'depth': 3, 'filter': '', 'height': 1, 'modes': ['3dpr'], 'name': 'test', 'navigation': True, 'oobb_details': {'depth': 3, 'height': 1, 'oobb_name': 'plate', 'oobb_type': 'plate', 'run_scad': True, 'run_solidcraft': 'working_scad', 'width': 1}, 'oobb_name': 'plate', 'oomp_mode': 'project', 'oomp_run': True, 'overwrite': True, 'taxonomy_1': 'first_item', 'taxonomy_2': 'second_item', 'taxonomy_3': 'None_code', 'typ': 'all', 'width': 1, 'mode': '3dpr', 'type': 'positive', 'shape': 'oobb_plate', 'pos': [0, 0, 0]}",
+    "{'depth': 3, 'filter': '', 'height': 1, 'modes': ['3dpr'], 'name': 'test', 'navigation': True, 'oobb_details': {'depth': 3, 'height': 1, 'oobb_name': 'plate', 'oobb_type': 'plate', 'run_scad': True, 'run_solidcraft': 'working_scad', 'width': 1}, 'oobb_name': 'plate', 'oomp_mode': 'project', 'oomp_run': True, 'overwrite': True, 'taxonomy_1': 'first_item', 'taxonomy_2': 'second_item', 'taxonomy_3': 'None_code', 'typ': 'all', 'width': 1, 'mode': '3dpr', 'type': 'p', 'shape': 'oobb_holes', 'both_holes': True, 'holes': 'all', 'pos': [0, 0, 0]}"
+  ],
+  "bip_39_2_word_array": [
+    "next",
+    "demand"
+  ],
+  "bip_39_2_word_no_space": "nextdemand",
+  "bip_39_2_word_space": "next demand",
+  "bip_39_2_word_underscore": "next_demand",
+  "bip_39_3_word_array": [
+    "next",
+    "demand",
+    "label"
+  ],
+  "bip_39_3_word_no_space": "nextdemandlabel",
+  "bip_39_3_word_space": "next demand label",
+  "bip_39_3_word_underscore": "next_demand_label",
+  "bip_39_full_array": [
+    "next",
+    "demand",
+    "label",
+    "village",
+    "art",
+    "silly",
+    "swarm",
+    "glove",
+    "mirror",
+    "kick",
+    "rack",
+    "bird"
+  ],
+  "bip_39_full_no_space": "nextdemandlabelvillageartsillyswarmglovemirrorkickrackbird",
+  "bip_39_full_space": "next demand label village art silly swarm glove mirror kick rack bird",
+  "bip_39_full_underscore": "next_demand_label_village_art_silly_swarm_glove_mirror_kick_rack_bird",
+  "depth": 3,
+  "directory": "parts/first_item_second_item_None_code",
+  "height": 1,
+  "id_no_class": "first_item_second_item_None_code",
+  "id_no_size": "first_item_second_item_None_code",
+  "id_no_type": "first_item_second_item_None_code",
+  "id_oobb": "first_item_second_item_None_code",
+  "kwargs": {
+    "depth": 3,
+    "filter": "",
+    "height": 1,
+    "modes": [
+      "3dpr"
+    ],
+    "name": "test",
+    "navigation": true,
+    "oobb_details": {
+      "depth": 3,
+      "height": 1,
+      "oobb_name": "plate",
+      "oobb_type": "plate",
+      "run_scad": true,
+      "run_solidcraft": "working_scad",
+      "width": 1
+    },
+    "oobb_name": "plate",
+    "oomp_mode": "project",
+    "oomp_run": true,
+    "overwrite": true,
+    "taxonomy_1": "first_item",
+    "taxonomy_2": "second_item",
+    "taxonomy_3": "None_code",
+    "typ": "all",
+    "width": 1
+  },
+  "link_github": "https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/first_item_second_item_None_code",
+  "link_main": "https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/first_item_second_item_None_code",
+  "link_redirect": "https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/first_item_second_item_None_code",
+  "md5": "954745f0fa00cd9176db1d8d8f46c20b",
+  "md5_10": "954745f0fa",
+  "md5_10_upper": "954745F0FA",
+  "md5_5": "95474",
+  "md5_5_upper": "95474",
+  "md5_6": "954745",
+  "md5_6_alpha": "5top1",
+  "md5_6_alpha_upper": "5TOP1",
+  "md5_6_upper": "954745",
+  "name": "First Item Second Item None Code",
+  "name_no_class": "First Item Second Item None Code",
+  "name_no_size": "First Item Second Item None Code",
+  "name_no_type": "First Item Second Item None Code",
+  "name_proper": "First Item Second Item None Code",
+  "name_space": "first item second item None code",
+  "name_upper": "FIRST ITEM SECOND ITEM NONE CODE",
+  "oobb_details": {
+    "depth": 3,
+    "height": 1,
+    "name": "test",
+    "oobb_details": {
+      "depth": 3,
+      "height": 1,
+      "oobb_name": "plate",
+      "oobb_type": "plate",
+      "run_scad": true,
+      "run_solidcraft": "working_scad",
+      "width": 1
+    },
+    "oobb_name": "plate",
+    "oobb_type": "plate",
+    "run_scad": true,
+    "run_solidcraft": "working_scad",
+    "taxonomy_1": "first_item",
+    "taxonomy_2": "second_item",
+    "taxonomy_3": "None_code",
+    "width": 1
+  },
+  "oobb_name": "plate",
+  "oobb_type": "plate",
+  "oomlout_ai_roboclick_1": {
+    "action_name": "step_0_jinja_template_label_oomp.svg",
+    "actions": [
+      {
+        "command": "text_jinja_template",
+        "convert_to_pdf": false,
+        "convert_to_png": false,
+        "dict_data": {
+          "depth": 3,
+          "directory": "parts\\first_item_second_item_none_code",
+          "height": 1,
+          "name": "first_item_second_item_None_code",
+          "name_proper": "First Item Second Item None Code",
+          "name_space": "first item second item None code",
+          "name_upper": "FIRST ITEM SECOND ITEM NONE CODE",
+          "oobb_details": {
+            "depth": 3,
+            "height": 1,
+            "name": "test",
+            "oobb_details": {
+              "depth": 3,
+              "height": 1,
+              "oobb_name": "plate",
+              "oobb_type": "plate",
+              "run_scad": true,
+              "run_solidcraft": "working_scad",
+              "width": 1
+            },
+            "oobb_name": "plate",
+            "oobb_type": "plate",
+            "run_scad": true,
+            "run_solidcraft": "working_scad",
+            "taxonomy_1": "first_item",
+            "taxonomy_2": "second_item",
+            "taxonomy_3": "None_code",
+            "width": 1
+          },
+          "oobb_type": "plate",
+          "taxonomy_1": "first_item",
+          "taxonomy_10": "",
+          "taxonomy_11": "",
+          "taxonomy_12": "",
+          "taxonomy_13": "",
+          "taxonomy_14": "",
+          "taxonomy_15": "",
+          "taxonomy_2": "second_item",
+          "taxonomy_3": "None_code",
+          "taxonomy_4": "",
+          "taxonomy_5": "",
+          "taxonomy_6": "",
+          "taxonomy_7": "",
+          "taxonomy_8": "",
+          "taxonomy_9": "",
+          "url_chat": "",
+          "width": 1
+        },
+        "dict_data_files": {},
+        "dict_data_files_exists": {},
+        "file_output": "label_oomp.svg",
+        "file_template": "C:\\gh\\oomlout_oobb_part_holder_electronic_wire_organize_tray_version_5\\source_file\\template_jinja\\template_jinja_label_oomlout_76_2_mm_50_8_mm\\working.svg.j2",
+        "search_and_replace": []
+      }
+    ],
+    "file_test": "label_oomp.pdf",
+    "retries_until_complete": 0
+  },
+  "oomp_key": "oomp_first_item_second_item_None_code",
+  "project_name": "C:\\gh\\oomlout_oobb_part_holder_electronic_wire_organize_tray_version_5",
+  "taxonomy_1": "first_item",
+  "taxonomy_10": "",
+  "taxonomy_11": "",
+  "taxonomy_12": "",
+  "taxonomy_13": "",
+  "taxonomy_14": "",
+  "taxonomy_15": "",
+  "taxonomy_1_capital": "First Item",
+  "taxonomy_1_first_letter": "f",
+  "taxonomy_1_first_letter_upper": "F",
+  "taxonomy_1_length_1": "f",
+  "taxonomy_1_length_2": "fi",
+  "taxonomy_1_length_3": "fir",
+  "taxonomy_1_length_4": "firs",
+  "taxonomy_1_length_5": "first",
+  "taxonomy_1_upper": "FIRST_ITEM",
+  "taxonomy_1_upper_length_1": "F",
+  "taxonomy_1_upper_length_2": "FI",
+  "taxonomy_1_upper_length_3": "FIR",
+  "taxonomy_1_upper_length_4": "FIRS",
+  "taxonomy_1_upper_length_5": "FIRST",
+  "taxonomy_2": "second_item",
+  "taxonomy_2_capital": "Second Item",
+  "taxonomy_2_first_letter": "s",
+  "taxonomy_2_first_letter_upper": "S",
+  "taxonomy_2_length_1": "s",
+  "taxonomy_2_length_2": "se",
+  "taxonomy_2_length_3": "sec",
+  "taxonomy_2_length_4": "seco",
+  "taxonomy_2_length_5": "secon",
+  "taxonomy_2_upper": "SECOND_ITEM",
+  "taxonomy_2_upper_length_1": "S",
+  "taxonomy_2_upper_length_2": "SE",
+  "taxonomy_2_upper_length_3": "SEC",
+  "taxonomy_2_upper_length_4": "SECO",
+  "taxonomy_2_upper_length_5": "SECON",
+  "taxonomy_3": "None_code",
+  "taxonomy_3_capital": "None Code",
+  "taxonomy_3_first_letter": "N",
+  "taxonomy_3_first_letter_upper": "N",
+  "taxonomy_3_length_1": "N",
+  "taxonomy_3_length_2": "No",
+  "taxonomy_3_length_3": "Non",
+  "taxonomy_3_length_4": "None",
+  "taxonomy_3_length_5": "None_",
+  "taxonomy_3_upper": "NONE_CODE",
+  "taxonomy_3_upper_length_1": "N",
+  "taxonomy_3_upper_length_2": "NO",
+  "taxonomy_3_upper_length_3": "NON",
+  "taxonomy_3_upper_length_4": "NONE",
+  "taxonomy_3_upper_length_5": "NONE_",
+  "taxonomy_4": "",
+  "taxonomy_5": "",
+  "taxonomy_6": "",
+  "taxonomy_7": "",
+  "taxonomy_8": "",
+  "taxonomy_9": "",
+  "url_chat": "",
+  "width": 1,
+  "part_metadata": {
+    "bip_39_2_word_array": [
+      "next",
+      "demand"
+    ],
+    "bip_39_2_word_no_space": "nextdemand",
+    "bip_39_2_word_space": "next demand",
+    "bip_39_2_word_underscore": "next_demand",
+    "bip_39_3_word_array": [
+      "next",
+      "demand",
+      "label"
+    ],
+    "bip_39_3_word_no_space": "nextdemandlabel",
+    "bip_39_3_word_space": "next demand label",
+    "bip_39_3_word_underscore": "next_demand_label",
+    "bip_39_full_array": [
+      "next",
+      "demand",
+      "label",
+      "village",
+      "art",
+      "silly",
+      "swarm",
+      "glove",
+      "mirror",
+      "kick",
+      "rack",
+      "bird"
+    ],
+    "bip_39_full_no_space": "nextdemandlabelvillageartsillyswarmglovemirrorkickrackbird",
+    "bip_39_full_space": "next demand label village art silly swarm glove mirror kick rack bird",
+    "bip_39_full_underscore": "next_demand_label_village_art_silly_swarm_glove_mirror_kick_rack_bird",
+    "depth": 3,
+    "directory": "parts/first_item_second_item_None_code",
+    "height": 1,
+    "id": "first_item_second_item_None_code",
+    "id_no_class": "first_item_second_item_None_code",
+    "id_no_size": "first_item_second_item_None_code",
+    "id_no_type": "first_item_second_item_None_code",
+    "id_oobb": "first_item_second_item_None_code",
+    "kwargs": {
+      "depth": 3,
+      "filter": "",
+      "height": 1,
+      "modes": [
+        "3dpr"
+      ],
+      "name": "test",
+      "navigation": true,
+      "oobb_details": {
+        "depth": 3,
+        "height": 1,
+        "oobb_name": "plate",
+        "oobb_type": "plate",
+        "run_scad": true,
+        "run_solidcraft": "working_scad",
+        "width": 1
+      },
+      "oobb_name": "plate",
+      "oomp_mode": "project",
+      "oomp_run": true,
+      "overwrite": true,
+      "taxonomy_1": "first_item",
+      "taxonomy_2": "second_item",
+      "taxonomy_3": "None_code",
+      "typ": "all",
+      "width": 1
+    },
+    "link_github": "https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/first_item_second_item_None_code",
+    "link_main": "https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/first_item_second_item_None_code",
+    "link_redirect": "https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/first_item_second_item_None_code",
+    "md5": "954745f0fa00cd9176db1d8d8f46c20b",
+    "md5_10": "954745f0fa",
+    "md5_10_upper": "954745F0FA",
+    "md5_5": "95474",
+    "md5_5_upper": "95474",
+    "md5_6": "954745",
+    "md5_6_alpha": "5top1",
+    "md5_6_alpha_upper": "5TOP1",
+    "md5_6_upper": "954745",
+    "name": "First Item Second Item None Code",
+    "name_no_class": "First Item Second Item None Code",
+    "name_no_size": "First Item Second Item None Code",
+    "name_no_type": "First Item Second Item None Code",
+    "name_proper": "First Item Second Item None Code",
+    "name_space": "first item second item None code",
+    "name_upper": "FIRST ITEM SECOND ITEM NONE CODE",
+    "oobb_details": {
+      "depth": 3,
+      "height": 1,
+      "name": "test",
+      "oobb_details": {
+        "depth": 3,
+        "height": 1,
+        "oobb_name": "plate",
+        "oobb_type": "plate",
+        "run_scad": true,
+        "run_solidcraft": "working_scad",
+        "width": 1
+      },
+      "oobb_name": "plate",
+      "oobb_type": "plate",
+      "run_scad": true,
+      "run_solidcraft": "working_scad",
+      "taxonomy_1": "first_item",
+      "taxonomy_2": "second_item",
+      "taxonomy_3": "None_code",
+      "width": 1
+    },
+    "oobb_name": "plate",
+    "oobb_type": "plate",
+    "oomlout_ai_roboclick_1": {
+      "action_name": "step_0_jinja_template_label_oomp.svg",
+      "actions": [
+        {
+          "command": "text_jinja_template",
+          "convert_to_pdf": false,
+          "convert_to_png": false,
+          "dict_data": {
+            "depth": 3,
+            "directory": "parts\\first_item_second_item_none_code",
+            "height": 1,
+            "name": "first_item_second_item_None_code",
+            "name_proper": "First Item Second Item None Code",
+            "name_space": "first item second item None code",
+            "name_upper": "FIRST ITEM SECOND ITEM NONE CODE",
+            "oobb_details": {
+              "depth": 3,
+              "height": 1,
+              "name": "test",
+              "oobb_details": {
+                "depth": 3,
+                "height": 1,
+                "oobb_name": "plate",
+                "oobb_type": "plate",
+                "run_scad": true,
+                "run_solidcraft": "working_scad",
+                "width": 1
+              },
+              "oobb_name": "plate",
+              "oobb_type": "plate",
+              "run_scad": true,
+              "run_solidcraft": "working_scad",
+              "taxonomy_1": "first_item",
+              "taxonomy_2": "second_item",
+              "taxonomy_3": "None_code",
+              "width": 1
+            },
+            "oobb_type": "plate",
+            "taxonomy_1": "first_item",
+            "taxonomy_10": "",
+            "taxonomy_11": "",
+            "taxonomy_12": "",
+            "taxonomy_13": "",
+            "taxonomy_14": "",
+            "taxonomy_15": "",
+            "taxonomy_2": "second_item",
+            "taxonomy_3": "None_code",
+            "taxonomy_4": "",
+            "taxonomy_5": "",
+            "taxonomy_6": "",
+            "taxonomy_7": "",
+            "taxonomy_8": "",
+            "taxonomy_9": "",
+            "url_chat": "",
+            "width": 1
+          },
+          "dict_data_files": {},
+          "dict_data_files_exists": {},
+          "file_output": "label_oomp.svg",
+          "file_template": "C:\\gh\\oomlout_oobb_part_holder_electronic_wire_organize_tray_version_5\\source_file\\template_jinja\\template_jinja_label_oomlout_76_2_mm_50_8_mm\\working.svg.j2",
+          "search_and_replace": []
+        }
+      ],
+      "file_test": "label_oomp.pdf",
+      "retries_until_complete": 0
+    },
+    "oomp_key": "oomp_first_item_second_item_None_code",
+    "project_name": "C:\\gh\\oomlout_oobb_part_holder_electronic_wire_organize_tray_version_5",
+    "taxonomy_1": "first_item",
+    "taxonomy_10": "",
+    "taxonomy_11": "",
+    "taxonomy_12": "",
+    "taxonomy_13": "",
+    "taxonomy_14": "",
+    "taxonomy_15": "",
+    "taxonomy_1_capital": "First Item",
+    "taxonomy_1_first_letter": "f",
+    "taxonomy_1_first_letter_upper": "F",
+    "taxonomy_1_length_1": "f",
+    "taxonomy_1_length_2": "fi",
+    "taxonomy_1_length_3": "fir",
+    "taxonomy_1_length_4": "firs",
+    "taxonomy_1_length_5": "first",
+    "taxonomy_1_upper": "FIRST_ITEM",
+    "taxonomy_1_upper_length_1": "F",
+    "taxonomy_1_upper_length_2": "FI",
+    "taxonomy_1_upper_length_3": "FIR",
+    "taxonomy_1_upper_length_4": "FIRS",
+    "taxonomy_1_upper_length_5": "FIRST",
+    "taxonomy_2": "second_item",
+    "taxonomy_2_capital": "Second Item",
+    "taxonomy_2_first_letter": "s",
+    "taxonomy_2_first_letter_upper": "S",
+    "taxonomy_2_length_1": "s",
+    "taxonomy_2_length_2": "se",
+    "taxonomy_2_length_3": "sec",
+    "taxonomy_2_length_4": "seco",
+    "taxonomy_2_length_5": "secon",
+    "taxonomy_2_upper": "SECOND_ITEM",
+    "taxonomy_2_upper_length_1": "S",
+    "taxonomy_2_upper_length_2": "SE",
+    "taxonomy_2_upper_length_3": "SEC",
+    "taxonomy_2_upper_length_4": "SECO",
+    "taxonomy_2_upper_length_5": "SECON",
+    "taxonomy_3": "None_code",
+    "taxonomy_3_capital": "None Code",
+    "taxonomy_3_first_letter": "N",
+    "taxonomy_3_first_letter_upper": "N",
+    "taxonomy_3_length_1": "N",
+    "taxonomy_3_length_2": "No",
+    "taxonomy_3_length_3": "Non",
+    "taxonomy_3_length_4": "None",
+    "taxonomy_3_length_5": "None_",
+    "taxonomy_3_upper": "NONE_CODE",
+    "taxonomy_3_upper_length_1": "N",
+    "taxonomy_3_upper_length_2": "NO",
+    "taxonomy_3_upper_length_3": "NON",
+    "taxonomy_3_upper_length_4": "NONE",
+    "taxonomy_3_upper_length_5": "NONE_",
+    "taxonomy_4": "",
+    "taxonomy_5": "",
+    "taxonomy_6": "",
+    "taxonomy_7": "",
+    "taxonomy_8": "",
+    "taxonomy_9": "",
+    "url_chat": "",
+    "width": 1
+  },
+  "geometric_initializer_id": "C:\\gh\\oomlout_oobb_part_holder_electronic_wire_organize_tray_version_5_plate",
+  "effective_parameters": {
+    "depth": 3,
+    "filter": "",
+    "height": 1,
+    "modes": [
+      "3dpr"
+    ],
+    "name": "test",
+    "navigation": true,
+    "oobb_details": {
+      "depth": 3,
+      "height": 1,
+      "oobb_name": "plate",
+      "oobb_type": "plate",
+      "run_scad": true,
+      "run_solidcraft": "working_scad",
+      "width": 1
+    },
+    "oobb_name": "plate",
+    "oomp_mode": "project",
+    "oomp_run": true,
+    "overwrite": true,
+    "taxonomy_1": "first_item",
+    "taxonomy_2": "second_item",
+    "taxonomy_3": "None_code",
+    "typ": "all",
+    "width": 1,
+    "mode": "3dpr",
+    "type": "C:\\gh\\oomlout_oobb_part_holder_electronic_wire_organize_tray_version_5_plate"
+  },
+  "mode": "3dpr",
+  "trace": [
+    {
+      "depth_policy": null,
+      "logical_id": "request_000",
+      "request": {
+        "depth": 3,
+        "filter": "",
+        "height": 1,
+        "modes": [
+          "3dpr"
+        ],
+        "name": "test",
+        "navigation": true,
+        "oobb_details": {
+          "depth": 3,
+          "height": 1,
+          "oobb_name": "plate",
+          "oobb_type": "plate",
+          "run_scad": true,
+          "run_solidcraft": "working_scad",
+          "width": 1
+        },
+        "oobb_name": "plate",
+        "oomp_mode": "project",
+        "oomp_run": true,
+        "overwrite": true,
+        "taxonomy_1": "first_item",
+        "taxonomy_2": "second_item",
+        "taxonomy_3": "None_code",
+        "typ": "all",
+        "width": 1,
+        "mode": "3dpr",
+        "type": "positive",
+        "shape": "oobb_plate",
+        "pos": [
+          0,
+          0,
+          0
+        ]
+      },
+      "component_range": [
+        0,
+        1
+      ],
+      "semantic_range": [
+        0,
+        1
+      ],
+      "resolutions": []
+    },
+    {
+      "depth_policy": {
+        "policy": "explicit_array_depth",
+        "depth_mm": 3,
+        "z_start_mm": 0,
+        "leaf_count": 6
+      },
+      "logical_id": "request_001",
+      "request": {
+        "depth": 3,
+        "filter": "",
+        "height": 1,
+        "modes": [
+          "3dpr"
+        ],
+        "name": "test",
+        "navigation": true,
+        "oobb_details": {
+          "depth": 3,
+          "height": 1,
+          "oobb_name": "plate",
+          "oobb_type": "plate",
+          "run_scad": true,
+          "run_solidcraft": "working_scad",
+          "width": 1
+        },
+        "oobb_name": "plate",
+        "oomp_mode": "project",
+        "oomp_run": true,
+        "overwrite": true,
+        "taxonomy_1": "first_item",
+        "taxonomy_2": "second_item",
+        "taxonomy_3": "None_code",
+        "typ": "all",
+        "width": 1,
+        "mode": "3dpr",
+        "type": "p",
+        "shape": "oobb_holes",
+        "both_holes": true,
+        "holes": "all",
+        "pos": [
+          0,
+          0,
+          0
+        ]
+      },
+      "component_range": [
+        1,
+        7
+      ],
+      "semantic_range": [
+        1,
+        2
+      ],
+      "resolutions": [
+        {
+          "lookup": "hole_radius_m6",
+          "value": 3.0,
+          "resolved": {
+            "diameter_mm": 6.0,
+            "radius_mm": 3.0,
+            "provenance": {
+              "requested_size": "m6",
+              "size": "m6",
+              "family": "holes",
+              "mode": "laser",
+              "units": "mm",
+              "source": "oobb_variables.py:initialize_variables; nominal is legacy true reference, not an independent standards claim",
+              "catalog_version": "legacy_oobb_v5.sample.1",
+              "catalog_sha256": "60b36175bf8c5648d449ffa3d575b472a4444980a3f8a14275f65075b1859137",
+              "fit": null,
+              "overrides": {},
+              "included_allowances_applied_again": false
+            }
+          }
+        },
+        {
+          "lookup": "hole_radius_m6",
+          "value": 3.25,
+          "resolved": {
+            "diameter_mm": 6.5,
+            "radius_mm": 3.25,
+            "provenance": {
+              "requested_size": "m6",
+              "size": "m6",
+              "family": "holes",
+              "mode": "3dpr",
+              "units": "mm",
+              "source": "oobb_variables.py:initialize_variables; nominal is legacy true reference, not an independent standards claim",
+              "catalog_version": "legacy_oobb_v5.sample.1",
+              "catalog_sha256": "60b36175bf8c5648d449ffa3d575b472a4444980a3f8a14275f65075b1859137",
+              "fit": null,
+              "overrides": {},
+              "included_allowances_applied_again": false
+            }
+          }
+        },
+        {
+          "lookup": "hole_radius_m6",
+          "value": 3.0,
+          "resolved": {
+            "diameter_mm": 6.0,
+            "radius_mm": 3.0,
+            "provenance": {
+              "requested_size": "m6",
+              "size": "m6",
+              "family": "holes",
+              "mode": "true",
+              "units": "mm",
+              "source": "oobb_variables.py:initialize_variables; nominal is legacy true reference, not an independent standards claim",
+              "catalog_version": "legacy_oobb_v5.sample.1",
+              "catalog_sha256": "60b36175bf8c5648d449ffa3d575b472a4444980a3f8a14275f65075b1859137",
+              "fit": null,
+              "overrides": {},
+              "included_allowances_applied_again": false
+            }
+          }
+        },
+        {
+          "lookup": "hole_radius_m3",
+          "value": 1.5,
+          "resolved": {
+            "diameter_mm": 3.0,
+            "radius_mm": 1.5,
+            "provenance": {
+              "requested_size": "m3",
+              "size": "m3",
+              "family": "holes",
+              "mode": "laser",
+              "units": "mm",
+              "source": "oobb_variables.py:initialize_variables; nominal is legacy true reference, not an independent standards claim",
+              "catalog_version": "legacy_oobb_v5.sample.1",
+              "catalog_sha256": "60b36175bf8c5648d449ffa3d575b472a4444980a3f8a14275f65075b1859137",
+              "fit": null,
+              "overrides": {},
+              "included_allowances_applied_again": false
+            }
+          }
+        },
+        {
+          "lookup": "hole_radius_m3",
+          "value": 1.8,
+          "resolved": {
+            "diameter_mm": 3.6,
+            "radius_mm": 1.8,
+            "provenance": {
+              "requested_size": "m3",
+              "size": "m3",
+              "family": "holes",
+              "mode": "3dpr",
+              "units": "mm",
+              "source": "oobb_variables.py:initialize_variables; nominal is legacy true reference, not an independent standards claim",
+              "catalog_version": "legacy_oobb_v5.sample.1",
+              "catalog_sha256": "60b36175bf8c5648d449ffa3d575b472a4444980a3f8a14275f65075b1859137",
+              "fit": null,
+              "overrides": {},
+              "included_allowances_applied_again": false
+            }
+          }
+        },
+        {
+          "lookup": "hole_radius_m3",
+          "value": 1.5,
+          "resolved": {
+            "diameter_mm": 3.0,
+            "radius_mm": 1.5,
+            "provenance": {
+              "requested_size": "m3",
+              "size": "m3",
+              "family": "holes",
+              "mode": "true",
+              "units": "mm",
+              "source": "oobb_variables.py:initialize_variables; nominal is legacy true reference, not an independent standards claim",
+              "catalog_version": "legacy_oobb_v5.sample.1",
+              "catalog_sha256": "60b36175bf8c5648d449ffa3d575b472a4444980a3f8a14275f65075b1859137",
+              "fit": null,
+              "overrides": {},
+              "included_allowances_applied_again": false
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "lookup": "hole_radius_m6",
+      "value": 3.0,
+      "resolved": {
+        "diameter_mm": 6.0,
+        "radius_mm": 3.0,
+        "provenance": {
+          "requested_size": "m6",
+          "size": "m6",
+          "family": "holes",
+          "mode": "laser",
+          "units": "mm",
+          "source": "oobb_variables.py:initialize_variables; nominal is legacy true reference, not an independent standards claim",
+          "catalog_version": "legacy_oobb_v5.sample.1",
+          "catalog_sha256": "60b36175bf8c5648d449ffa3d575b472a4444980a3f8a14275f65075b1859137",
+          "fit": null,
+          "overrides": {},
+          "included_allowances_applied_again": false
+        }
+      }
+    },
+    {
+      "lookup": "hole_radius_m6",
+      "value": 3.25,
+      "resolved": {
+        "diameter_mm": 6.5,
+        "radius_mm": 3.25,
+        "provenance": {
+          "requested_size": "m6",
+          "size": "m6",
+          "family": "holes",
+          "mode": "3dpr",
+          "units": "mm",
+          "source": "oobb_variables.py:initialize_variables; nominal is legacy true reference, not an independent standards claim",
+          "catalog_version": "legacy_oobb_v5.sample.1",
+          "catalog_sha256": "60b36175bf8c5648d449ffa3d575b472a4444980a3f8a14275f65075b1859137",
+          "fit": null,
+          "overrides": {},
+          "included_allowances_applied_again": false
+        }
+      }
+    },
+    {
+      "lookup": "hole_radius_m6",
+      "value": 3.0,
+      "resolved": {
+        "diameter_mm": 6.0,
+        "radius_mm": 3.0,
+        "provenance": {
+          "requested_size": "m6",
+          "size": "m6",
+          "family": "holes",
+          "mode": "true",
+          "units": "mm",
+          "source": "oobb_variables.py:initialize_variables; nominal is legacy true reference, not an independent standards claim",
+          "catalog_version": "legacy_oobb_v5.sample.1",
+          "catalog_sha256": "60b36175bf8c5648d449ffa3d575b472a4444980a3f8a14275f65075b1859137",
+          "fit": null,
+          "overrides": {},
+          "included_allowances_applied_again": false
+        }
+      }
+    },
+    {
+      "lookup": "hole_radius_m3",
+      "value": 1.5,
+      "resolved": {
+        "diameter_mm": 3.0,
+        "radius_mm": 1.5,
+        "provenance": {
+          "requested_size": "m3",
+          "size": "m3",
+          "family": "holes",
+          "mode": "laser",
+          "units": "mm",
+          "source": "oobb_variables.py:initialize_variables; nominal is legacy true reference, not an independent standards claim",
+          "catalog_version": "legacy_oobb_v5.sample.1",
+          "catalog_sha256": "60b36175bf8c5648d449ffa3d575b472a4444980a3f8a14275f65075b1859137",
+          "fit": null,
+          "overrides": {},
+          "included_allowances_applied_again": false
+        }
+      }
+    },
+    {
+      "lookup": "hole_radius_m3",
+      "value": 1.8,
+      "resolved": {
+        "diameter_mm": 3.6,
+        "radius_mm": 1.8,
+        "provenance": {
+          "requested_size": "m3",
+          "size": "m3",
+          "family": "holes",
+          "mode": "3dpr",
+          "units": "mm",
+          "source": "oobb_variables.py:initialize_variables; nominal is legacy true reference, not an independent standards claim",
+          "catalog_version": "legacy_oobb_v5.sample.1",
+          "catalog_sha256": "60b36175bf8c5648d449ffa3d575b472a4444980a3f8a14275f65075b1859137",
+          "fit": null,
+          "overrides": {},
+          "included_allowances_applied_again": false
+        }
+      }
+    },
+    {
+      "lookup": "hole_radius_m3",
+      "value": 1.5,
+      "resolved": {
+        "diameter_mm": 3.0,
+        "radius_mm": 1.5,
+        "provenance": {
+          "requested_size": "m3",
+          "size": "m3",
+          "family": "holes",
+          "mode": "true",
+          "units": "mm",
+          "source": "oobb_variables.py:initialize_variables; nominal is legacy true reference, not an independent standards claim",
+          "catalog_version": "legacy_oobb_v5.sample.1",
+          "catalog_sha256": "60b36175bf8c5648d449ffa3d575b472a4444980a3f8a14275f65075b1859137",
+          "fit": null,
+          "overrides": {},
+          "included_allowances_applied_again": false
+        }
+      }
+    }
+  ],
+  "legacy_fallback": {
+    "osp": 15,
+    "osp_minus": 1
+  },
+  "variable_catalog": {
+    "sha256": "a03a2e5b64e836bf8681e8dd9afa5f98135db0163d9d854514d8d59efc65cd90",
+    "key_count": 7044,
+    "lookup_source": "yaml",
+    "lookups": {
+      "osp": 15,
+      "osp_minus": 1
+    }
+  },
+  "catalog": {
+    "sha256": "60b36175bf8c5648d449ffa3d575b472a4444980a3f8a14275f65075b1859137",
+    "version": "legacy_oobb_v5.sample.1",
+    "profile": {
+      "schema_version": 1,
+      "fits": {},
+      "overrides": {}
+    },
+    "variables_sha256": "a03a2e5b64e836bf8681e8dd9afa5f98135db0163d9d854514d8d59efc65cd90"
+  },
+  "builder": {
+    "path": "C:\\gh\\oomlout_oobb_part_holder_electronic_wire_organize_tray_version_5\\working_scad.py",
+    "sha256": "37d4e0a9a6c23f7b02119957b604d76fe2568697cb41c53993378a6c8fc9da9e",
+    "function": "get_plate",
+    "api": "solidcraft",
+    "recipe_source": "working_scad"
+  },
+  "warnings": []
+}

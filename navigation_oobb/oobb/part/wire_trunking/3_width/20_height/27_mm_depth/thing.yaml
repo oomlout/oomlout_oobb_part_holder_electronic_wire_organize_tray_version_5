@@ -1,0 +1,2295 @@
+bip_39_2_word_array:
+- wrestle
+- saddle
+bip_39_2_word_no_space: wrestlesaddle
+bip_39_2_word_space: wrestle saddle
+bip_39_2_word_underscore: wrestle_saddle
+bip_39_3_word_array:
+- wrestle
+- saddle
+- valley
+bip_39_3_word_no_space: wrestlesaddlevalley
+bip_39_3_word_space: wrestle saddle valley
+bip_39_3_word_underscore: wrestle_saddle_valley
+bip_39_full_array:
+- wrestle
+- saddle
+- valley
+- city
+- cabbage
+- deny
+- car
+- staff
+- eight
+- jungle
+- describe
+- identify
+bip_39_full_no_space: wrestlesaddlevalleycitycabbagedenycarstaffeightjungledescribeidentify
+bip_39_full_space: wrestle saddle valley city cabbage deny car staff eight jungle
+  describe identify
+bip_39_full_underscore: wrestle_saddle_valley_city_cabbage_deny_car_staff_eight_jungle_describe_identify
+depth: 27
+directory: parts/oobb_part_wire_trunking_3_width_20_height_27_mm_depth
+fitting_ids: &id001
+  bend: oobb_part_wire_trunking_bend_3_width_27_mm_depth
+  cross: oobb_part_wire_trunking_cross_3_width_27_mm_depth
+  end_plate: oobb_part_wire_trunking_end_plate_3_width_27_mm_depth
+  tee: oobb_part_wire_trunking_tee_3_width_27_mm_depth
+height: 20
+id: oobb_part_wire_trunking_3_width_20_height_27_mm_depth
+id_no_class: oobb_part_wire_trunking_3_width_20_height_27_mm_depth
+id_no_size: oobb_part_wire_trunking_3_width_20_height_27_mm_depth
+id_no_type: oobb_part_wire_trunking_3_width_20_height_27_mm_depth
+id_oobb: oobb_part_wire_trunking_3_width_20_height_27_mm_depth
+kwargs:
+  depth: 27
+  filter: ''
+  fitting_ids:
+    bend: oobb_part_wire_trunking_bend_3_width_27_mm_depth
+    cross: oobb_part_wire_trunking_cross_3_width_27_mm_depth
+    end_plate: oobb_part_wire_trunking_end_plate_3_width_27_mm_depth
+    tee: oobb_part_wire_trunking_tee_3_width_27_mm_depth
+  height: 20
+  modes:
+  - 3dpr
+  navigation: true
+  oomp_mode: project
+  oomp_run: true
+  overwrite: true
+  scad_companions:
+  - cap
+  - link
+  - cap_one_fitting
+  - cap_two_fittings
+  taxonomy_1: oobb
+  taxonomy_2: part
+  taxonomy_3: wire_trunking
+  taxonomy_4: 3_width
+  taxonomy_5: 20_height
+  taxonomy_6: 27_mm_depth
+  trunking_kind: straight
+  typ: all
+  width: 3
+link_github: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_wire_trunking_3_width_20_height_27_mm_depth
+link_main: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_wire_trunking_3_width_20_height_27_mm_depth
+link_redirect: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_wire_trunking_3_width_20_height_27_mm_depth
+md5: fe57bbc394b1fa754896a046ef20ee38
+md5_10: fe57bbc394
+md5_10_upper: FE57BBC394
+md5_5: fe57b
+md5_5_upper: FE57B
+md5_6: fe57bb
+md5_6_alpha: 9x9kr
+md5_6_alpha_upper: 9X9KR
+md5_6_upper: FE57BB
+name: Oobb Part Wire Trunking 3 Width 20 Height 27 Mm Depth
+name_no_class: Oobb Part Wire Trunking 3 Width 20 Height 27 Mm Depth
+name_no_size: Oobb Part Wire Trunking 3 Width 20 Height 27 Mm Depth
+name_no_type: Oobb Part Wire Trunking 3 Width 20 Height 27 Mm Depth
+name_proper: Oobb Part Wire Trunking 3 Width 20 Height 27 Mm Depth
+name_space: oobb part wire trunking 3 width 20 height 27 mm depth
+name_upper: OOBB PART WIRE TRUNKING 3 WIDTH 20 HEIGHT 27 MM DEPTH
+oobb_details:
+  depth: 27
+  fitting_ids: *id001
+  height: 20
+  oobb_type: trunking
+  run_scad: true
+  run_solidcraft: false
+  scad_companions: &id004
+  - cap
+  - link
+  - cap_one_fitting
+  - cap_two_fittings
+  taxonomy_1: oobb
+  taxonomy_2: part
+  taxonomy_3: wire_trunking
+  taxonomy_4: 3_width
+  taxonomy_5: 20_height
+  taxonomy_6: 27_mm_depth
+  trunking_kind: straight
+  width: 3
+oobb_name: trunking
+oobb_type: trunking
+oomlout_ai_roboclick_1:
+  action_name: step_0_jinja_template_label_oomp.svg
+  actions:
+  - command: text_jinja_template
+    convert_to_pdf: false
+    convert_to_png: false
+    dict_data:
+      depth: 27
+      directory: parts\oobb_part_wire_trunking_3_width_20_height_27_mm_depth
+      fitting_ids: &id002
+        bend: oobb_part_wire_trunking_bend_3_width_27_mm_depth
+        cross: oobb_part_wire_trunking_cross_3_width_27_mm_depth
+        end_plate: oobb_part_wire_trunking_end_plate_3_width_27_mm_depth
+        tee: oobb_part_wire_trunking_tee_3_width_27_mm_depth
+      height: 20
+      name: oobb_part_wire_trunking_3_width_20_height_27_mm_depth
+      name_proper: Oobb Part Wire Trunking 3 Width 20 Height 27 Mm Depth
+      name_space: oobb part wire trunking 3 width 20 height 27 mm depth
+      name_upper: OOBB PART WIRE TRUNKING 3 WIDTH 20 HEIGHT 27 MM DEPTH
+      oobb_details:
+        depth: 27
+        fitting_ids: *id002
+        height: 20
+        oobb_type: trunking
+        run_scad: true
+        run_solidcraft: false
+        scad_companions: &id003
+        - cap
+        - link
+        - cap_one_fitting
+        - cap_two_fittings
+        taxonomy_1: oobb
+        taxonomy_2: part
+        taxonomy_3: wire_trunking
+        taxonomy_4: 3_width
+        taxonomy_5: 20_height
+        taxonomy_6: 27_mm_depth
+        trunking_kind: straight
+        width: 3
+      oobb_type: trunking
+      scad_companions: *id003
+      taxonomy_1: oobb
+      taxonomy_10: ''
+      taxonomy_11: ''
+      taxonomy_12: ''
+      taxonomy_13: ''
+      taxonomy_14: ''
+      taxonomy_15: ''
+      taxonomy_2: part
+      taxonomy_3: wire_trunking
+      taxonomy_4: 3_width
+      taxonomy_5: 20_height
+      taxonomy_6: 27_mm_depth
+      taxonomy_7: ''
+      taxonomy_8: ''
+      taxonomy_9: ''
+      trunking_kind: straight
+      url_chat: ''
+      width: 3
+    dict_data_files: {}
+    dict_data_files_exists: {}
+    file_output: label_oomp.svg
+    file_template: C:\gh\oomlout_oobb_part_holder_electronic_wire_organize_tray_version_5\source_file\template_jinja\template_jinja_label_oomlout_76_2_mm_50_8_mm\working.svg.j2
+    search_and_replace: []
+  file_test: label_oomp.pdf
+  retries_until_complete: 0
+oomp_key: oomp_oobb_part_wire_trunking_3_width_20_height_27_mm_depth
+project_name: C:\gh\oomlout_oobb_part_holder_electronic_wire_organize_tray_version_5
+scad_companions: *id004
+taxonomy_1: oobb
+taxonomy_10: ''
+taxonomy_11: ''
+taxonomy_12: ''
+taxonomy_13: ''
+taxonomy_14: ''
+taxonomy_15: ''
+taxonomy_1_capital: Oobb
+taxonomy_1_first_letter: o
+taxonomy_1_first_letter_upper: O
+taxonomy_1_length_1: o
+taxonomy_1_length_2: oo
+taxonomy_1_length_3: oob
+taxonomy_1_length_4: oobb
+taxonomy_1_length_5: oobb
+taxonomy_1_upper: OOBB
+taxonomy_1_upper_length_1: O
+taxonomy_1_upper_length_2: OO
+taxonomy_1_upper_length_3: OOB
+taxonomy_1_upper_length_4: OOBB
+taxonomy_1_upper_length_5: OOBB
+taxonomy_2: part
+taxonomy_2_capital: Part
+taxonomy_2_first_letter: p
+taxonomy_2_first_letter_upper: P
+taxonomy_2_length_1: p
+taxonomy_2_length_2: pa
+taxonomy_2_length_3: par
+taxonomy_2_length_4: part
+taxonomy_2_length_5: part
+taxonomy_2_upper: PART
+taxonomy_2_upper_length_1: P
+taxonomy_2_upper_length_2: PA
+taxonomy_2_upper_length_3: PAR
+taxonomy_2_upper_length_4: PART
+taxonomy_2_upper_length_5: PART
+taxonomy_3: wire_trunking
+taxonomy_3_capital: Wire Trunking
+taxonomy_3_first_letter: w
+taxonomy_3_first_letter_upper: W
+taxonomy_3_length_1: w
+taxonomy_3_length_2: wi
+taxonomy_3_length_3: wir
+taxonomy_3_length_4: wire
+taxonomy_3_length_5: wire_
+taxonomy_3_upper: WIRE_TRUNKING
+taxonomy_3_upper_length_1: W
+taxonomy_3_upper_length_2: WI
+taxonomy_3_upper_length_3: WIR
+taxonomy_3_upper_length_4: WIRE
+taxonomy_3_upper_length_5: WIRE_
+taxonomy_4: 3_width
+taxonomy_4_capital: 3 Width
+taxonomy_4_first_letter: '3'
+taxonomy_4_first_letter_upper: '3'
+taxonomy_4_length_1: '3'
+taxonomy_4_length_2: '3_'
+taxonomy_4_length_3: 3_w
+taxonomy_4_length_4: 3_wi
+taxonomy_4_length_5: 3_wid
+taxonomy_4_upper: 3_WIDTH
+taxonomy_4_upper_length_1: '3'
+taxonomy_4_upper_length_2: '3_'
+taxonomy_4_upper_length_3: 3_W
+taxonomy_4_upper_length_4: 3_WI
+taxonomy_4_upper_length_5: 3_WID
+taxonomy_5: 20_height
+taxonomy_5_capital: 20 Height
+taxonomy_5_first_letter: '2'
+taxonomy_5_first_letter_upper: '2'
+taxonomy_5_length_1: '2'
+taxonomy_5_length_2: '20'
+taxonomy_5_length_3: '20_'
+taxonomy_5_length_4: 20_h
+taxonomy_5_length_5: 20_he
+taxonomy_5_upper: 20_HEIGHT
+taxonomy_5_upper_length_1: '2'
+taxonomy_5_upper_length_2: '20'
+taxonomy_5_upper_length_3: '20_'
+taxonomy_5_upper_length_4: 20_H
+taxonomy_5_upper_length_5: 20_HE
+taxonomy_6: 27_mm_depth
+taxonomy_6_capital: 27 mm Depth
+taxonomy_6_first_letter: '2'
+taxonomy_6_first_letter_upper: '2'
+taxonomy_6_length_1: '2'
+taxonomy_6_length_2: '27'
+taxonomy_6_length_3: '27_'
+taxonomy_6_length_4: 27_m
+taxonomy_6_length_5: 27_mm
+taxonomy_6_upper: 27_MM_DEPTH
+taxonomy_6_upper_length_1: '2'
+taxonomy_6_upper_length_2: '27'
+taxonomy_6_upper_length_3: '27_'
+taxonomy_6_upper_length_4: 27_M
+taxonomy_6_upper_length_5: 27_MM
+taxonomy_7: ''
+taxonomy_8: ''
+taxonomy_9: ''
+thing:
+  bip_39_2_word_array:
+  - wrestle
+  - saddle
+  bip_39_2_word_no_space: wrestlesaddle
+  bip_39_2_word_space: wrestle saddle
+  bip_39_2_word_underscore: wrestle_saddle
+  bip_39_3_word_array:
+  - wrestle
+  - saddle
+  - valley
+  bip_39_3_word_no_space: wrestlesaddlevalley
+  bip_39_3_word_space: wrestle saddle valley
+  bip_39_3_word_underscore: wrestle_saddle_valley
+  bip_39_full_array:
+  - wrestle
+  - saddle
+  - valley
+  - city
+  - cabbage
+  - deny
+  - car
+  - staff
+  - eight
+  - jungle
+  - describe
+  - identify
+  bip_39_full_no_space: wrestlesaddlevalleycitycabbagedenycarstaffeightjungledescribeidentify
+  bip_39_full_space: wrestle saddle valley city cabbage deny car staff eight jungle
+    describe identify
+  bip_39_full_underscore: wrestle_saddle_valley_city_cabbage_deny_car_staff_eight_jungle_describe_identify
+  classification: oobb
+  color: ''
+  components:
+  - objects:
+    - - height: 300.0
+        points:
+        - - 22.5
+          - 0
+        - - 22.5
+          - 8.8
+        - - 21.4
+          - 9.9
+        - - 21.4
+          - 15.299999999999999
+        - - 22.5
+          - 16.4
+        - - 21.4
+          - 18.758957612560515
+        - - 21.4
+          - 27
+        - - 19.799999999999997
+          - 27
+        - - 19.799999999999997
+          - 9.9
+        - - 20.5
+          - 8.8
+        - - 20.5
+          - 1.6
+        - - -20.5
+          - 1.6
+        - - -20.5
+          - 8.8
+        - - -19.799999999999997
+          - 9.9
+        - - -19.799999999999997
+          - 27
+        - - -21.4
+          - 27
+        - - -21.4
+          - 18.758957612560515
+        - - -22.5
+          - 16.4
+        - - -21.4
+          - 15.299999999999999
+        - - -21.4
+          - 9.9
+        - - -22.5
+          - 8.8
+        - - -22.5
+          - 0
+        pos:
+        - 0
+        - 150.0
+        - 0
+        rot:
+        - 90
+        - 0
+        - 0
+        shape: polygon
+        type: positive
+    - - - pos:
+          - -23.0
+          - -120.0
+          - 7.5
+          shape: cube
+          size:
+          - 3.7
+          - 15.0
+          - 27
+          type: negative
+    - - - pos:
+          - 19.299999999999997
+          - -120.0
+          - 7.5
+          shape: cube
+          size:
+          - 3.7
+          - 15.0
+          - 27
+          type: negative
+    - - - pos:
+          - -23.0
+          - -45.0
+          - 7.5
+          shape: cube
+          size:
+          - 3.7
+          - 15.0
+          - 27
+          type: negative
+    - - - pos:
+          - 19.299999999999997
+          - -45.0
+          - 7.5
+          shape: cube
+          size:
+          - 3.7
+          - 15.0
+          - 27
+          type: negative
+    - - - pos:
+          - -23.0
+          - 30.0
+          - 7.5
+          shape: cube
+          size:
+          - 3.7
+          - 15.0
+          - 27
+          type: negative
+    - - - pos:
+          - 19.299999999999997
+          - 30.0
+          - 7.5
+          shape: cube
+          size:
+          - 3.7
+          - 15.0
+          - 27
+          type: negative
+    - - - pos:
+          - -23.0
+          - 105.0
+          - 7.5
+          shape: cube
+          size:
+          - 3.7
+          - 15.0
+          - 27
+          type: negative
+    - - - pos:
+          - 19.299999999999997
+          - 105.0
+          - 7.5
+          shape: cube
+          size:
+          - 3.7
+          - 15.0
+          - 27
+          type: negative
+    - - h: 3.6
+        pos:
+        - 0
+        - -127.5
+        - 0
+        r: 5.2
+        shape: cylinder
+        type: positive
+    - - objects:
+        - - depth: 3.6
+            h: 1.7
+            inclusion: laser
+            pos:
+            - 0
+            - 0
+            - -1.7
+            r1: 1.5
+            r2: 2.4
+            shape: cylinder
+            type: positive
+        - - depth: 3.6
+            h: 3.6
+            inclusion: laser
+            pos:
+            - 0
+            - 0
+            - -3.6
+            r: 1.5
+            radius: 1.5
+            shape: cylinder
+            type: positive
+          - depth: 3.6
+            h: 3.6
+            inclusion: 3dpr
+            pos:
+            - 0
+            - 0
+            - -3.6
+            r: 1.5
+            shape: cylinder
+            type: positive
+          - depth: 3.6
+            h: 3.6
+            inclusion: 'true'
+            pos:
+            - 0
+            - 0
+            - -3.6
+            r: 1.5
+            radius: 1.5
+            shape: cylinder
+            type: positive
+        - - depth: 3.6
+            h: 1.9
+            inclusion: 3dpr
+            pos:
+            - 0
+            - 0
+            - -1.9
+            r1: 1.8
+            r2: 3.6
+            shape: cylinder
+            type: positive
+        - - depth: 3.6
+            h: 3.6
+            inclusion: laser
+            pos:
+            - 0
+            - 0
+            - -3.6
+            r: 1.8
+            radius: 1.8
+            shape: cylinder
+            type: positive
+          - depth: 3.6
+            h: 3.6
+            inclusion: 3dpr
+            pos:
+            - 0
+            - 0
+            - -3.6
+            r: 1.8
+            shape: cylinder
+            type: positive
+          - depth: 3.6
+            h: 3.6
+            inclusion: 'true'
+            pos:
+            - 0
+            - 0
+            - -3.6
+            r: 1.8
+            radius: 1.8
+            shape: cylinder
+            type: positive
+        - - depth: 3.6
+            h: 1.7
+            inclusion: 'true'
+            pos:
+            - 0
+            - 0
+            - -1.7
+            r1: 1.5
+            r2: 2.9
+            shape: cylinder
+            type: positive
+        - - depth: 3.6
+            h: 3.6
+            inclusion: laser
+            pos:
+            - 0
+            - 0
+            - -3.6
+            r: 1.5
+            radius: 1.5
+            shape: cylinder
+            type: positive
+          - depth: 3.6
+            h: 3.6
+            inclusion: 3dpr
+            pos:
+            - 0
+            - 0
+            - -3.6
+            r: 1.5
+            shape: cylinder
+            type: positive
+          - depth: 3.6
+            h: 3.6
+            inclusion: 'true'
+            pos:
+            - 0
+            - 0
+            - -3.6
+            r: 1.5
+            radius: 1.5
+            shape: cylinder
+            type: positive
+        pos:
+        - 0
+        - -127.5
+        - 3.6
+        rot:
+        - 0
+        - 0
+        - 0
+        type: rotation
+        typetype: negative
+    - - h: 3.6
+        pos:
+        - 0
+        - -82.5
+        - 0
+        r: 5.2
+        shape: cylinder
+        type: positive
+    - - objects:
+        - - depth: 3.6
+            h: 1.7
+            inclusion: laser
+            pos:
+            - 0
+            - 0
+            - -1.7
+            r1: 1.5
+            r2: 2.4
+            shape: cylinder
+            type: positive
+        - - depth: 3.6
+            h: 3.6
+            inclusion: laser
+            pos:
+            - 0
+            - 0
+            - -3.6
+            r: 1.5
+            radius: 1.5
+            shape: cylinder
+            type: positive
+          - depth: 3.6
+            h: 3.6
+            inclusion: 3dpr
+            pos:
+            - 0
+            - 0
+            - -3.6
+            r: 1.5
+            shape: cylinder
+            type: positive
+          - depth: 3.6
+            h: 3.6
+            inclusion: 'true'
+            pos:
+            - 0
+            - 0
+            - -3.6
+            r: 1.5
+            radius: 1.5
+            shape: cylinder
+            type: positive
+        - - depth: 3.6
+            h: 1.9
+            inclusion: 3dpr
+            pos:
+            - 0
+            - 0
+            - -1.9
+            r1: 1.8
+            r2: 3.6
+            shape: cylinder
+            type: positive
+        - - depth: 3.6
+            h: 3.6
+            inclusion: laser
+            pos:
+            - 0
+            - 0
+            - -3.6
+            r: 1.8
+            radius: 1.8
+            shape: cylinder
+            type: positive
+          - depth: 3.6
+            h: 3.6
+            inclusion: 3dpr
+            pos:
+            - 0
+            - 0
+            - -3.6
+            r: 1.8
+            shape: cylinder
+            type: positive
+          - depth: 3.6
+            h: 3.6
+            inclusion: 'true'
+            pos:
+            - 0
+            - 0
+            - -3.6
+            r: 1.8
+            radius: 1.8
+            shape: cylinder
+            type: positive
+        - - depth: 3.6
+            h: 1.7
+            inclusion: 'true'
+            pos:
+            - 0
+            - 0
+            - -1.7
+            r1: 1.5
+            r2: 2.9
+            shape: cylinder
+            type: positive
+        - - depth: 3.6
+            h: 3.6
+            inclusion: laser
+            pos:
+            - 0
+            - 0
+            - -3.6
+            r: 1.5
+            radius: 1.5
+            shape: cylinder
+            type: positive
+          - depth: 3.6
+            h: 3.6
+            inclusion: 3dpr
+            pos:
+            - 0
+            - 0
+            - -3.6
+            r: 1.5
+            shape: cylinder
+            type: positive
+          - depth: 3.6
+            h: 3.6
+            inclusion: 'true'
+            pos:
+            - 0
+            - 0
+            - -3.6
+            r: 1.5
+            radius: 1.5
+            shape: cylinder
+            type: positive
+        pos:
+        - 0
+        - -82.5
+        - 3.6
+        rot:
+        - 0
+        - 0
+        - 0
+        type: rotation
+        typetype: negative
+    - - h: 3.6
+        pos:
+        - 0
+        - -37.5
+        - 0
+        r: 5.2
+        shape: cylinder
+        type: positive
+    - - objects:
+        - - depth: 3.6
+            h: 1.7
+            inclusion: laser
+            pos:
+            - 0
+            - 0
+            - -1.7
+            r1: 1.5
+            r2: 2.4
+            shape: cylinder
+            type: positive
+        - - depth: 3.6
+            h: 3.6
+            inclusion: laser
+            pos:
+            - 0
+            - 0
+            - -3.6
+            r: 1.5
+            radius: 1.5
+            shape: cylinder
+            type: positive
+          - depth: 3.6
+            h: 3.6
+            inclusion: 3dpr
+            pos:
+            - 0
+            - 0
+            - -3.6
+            r: 1.5
+            shape: cylinder
+            type: positive
+          - depth: 3.6
+            h: 3.6
+            inclusion: 'true'
+            pos:
+            - 0
+            - 0
+            - -3.6
+            r: 1.5
+            radius: 1.5
+            shape: cylinder
+            type: positive
+        - - depth: 3.6
+            h: 1.9
+            inclusion: 3dpr
+            pos:
+            - 0
+            - 0
+            - -1.9
+            r1: 1.8
+            r2: 3.6
+            shape: cylinder
+            type: positive
+        - - depth: 3.6
+            h: 3.6
+            inclusion: laser
+            pos:
+            - 0
+            - 0
+            - -3.6
+            r: 1.8
+            radius: 1.8
+            shape: cylinder
+            type: positive
+          - depth: 3.6
+            h: 3.6
+            inclusion: 3dpr
+            pos:
+            - 0
+            - 0
+            - -3.6
+            r: 1.8
+            shape: cylinder
+            type: positive
+          - depth: 3.6
+            h: 3.6
+            inclusion: 'true'
+            pos:
+            - 0
+            - 0
+            - -3.6
+            r: 1.8
+            radius: 1.8
+            shape: cylinder
+            type: positive
+        - - depth: 3.6
+            h: 1.7
+            inclusion: 'true'
+            pos:
+            - 0
+            - 0
+            - -1.7
+            r1: 1.5
+            r2: 2.9
+            shape: cylinder
+            type: positive
+        - - depth: 3.6
+            h: 3.6
+            inclusion: laser
+            pos:
+            - 0
+            - 0
+            - -3.6
+            r: 1.5
+            radius: 1.5
+            shape: cylinder
+            type: positive
+          - depth: 3.6
+            h: 3.6
+            inclusion: 3dpr
+            pos:
+            - 0
+            - 0
+            - -3.6
+            r: 1.5
+            shape: cylinder
+            type: positive
+          - depth: 3.6
+            h: 3.6
+            inclusion: 'true'
+            pos:
+            - 0
+            - 0
+            - -3.6
+            r: 1.5
+            radius: 1.5
+            shape: cylinder
+            type: positive
+        pos:
+        - 0
+        - -37.5
+        - 3.6
+        rot:
+        - 0
+        - 0
+        - 0
+        type: rotation
+        typetype: negative
+    - - h: 3.6
+        pos:
+        - 0
+        - 7.5
+        - 0
+        r: 5.2
+        shape: cylinder
+        type: positive
+    - - objects:
+        - - depth: 3.6
+            h: 1.7
+            inclusion: laser
+            pos:
+            - 0
+            - 0
+            - -1.7
+            r1: 1.5
+            r2: 2.4
+            shape: cylinder
+            type: positive
+        - - depth: 3.6
+            h: 3.6
+            inclusion: laser
+            pos:
+            - 0
+            - 0
+            - -3.6
+            r: 1.5
+            radius: 1.5
+            shape: cylinder
+            type: positive
+          - depth: 3.6
+            h: 3.6
+            inclusion: 3dpr
+            pos:
+            - 0
+            - 0
+            - -3.6
+            r: 1.5
+            shape: cylinder
+            type: positive
+          - depth: 3.6
+            h: 3.6
+            inclusion: 'true'
+            pos:
+            - 0
+            - 0
+            - -3.6
+            r: 1.5
+            radius: 1.5
+            shape: cylinder
+            type: positive
+        - - depth: 3.6
+            h: 1.9
+            inclusion: 3dpr
+            pos:
+            - 0
+            - 0
+            - -1.9
+            r1: 1.8
+            r2: 3.6
+            shape: cylinder
+            type: positive
+        - - depth: 3.6
+            h: 3.6
+            inclusion: laser
+            pos:
+            - 0
+            - 0
+            - -3.6
+            r: 1.8
+            radius: 1.8
+            shape: cylinder
+            type: positive
+          - depth: 3.6
+            h: 3.6
+            inclusion: 3dpr
+            pos:
+            - 0
+            - 0
+            - -3.6
+            r: 1.8
+            shape: cylinder
+            type: positive
+          - depth: 3.6
+            h: 3.6
+            inclusion: 'true'
+            pos:
+            - 0
+            - 0
+            - -3.6
+            r: 1.8
+            radius: 1.8
+            shape: cylinder
+            type: positive
+        - - depth: 3.6
+            h: 1.7
+            inclusion: 'true'
+            pos:
+            - 0
+            - 0
+            - -1.7
+            r1: 1.5
+            r2: 2.9
+            shape: cylinder
+            type: positive
+        - - depth: 3.6
+            h: 3.6
+            inclusion: laser
+            pos:
+            - 0
+            - 0
+            - -3.6
+            r: 1.5
+            radius: 1.5
+            shape: cylinder
+            type: positive
+          - depth: 3.6
+            h: 3.6
+            inclusion: 3dpr
+            pos:
+            - 0
+            - 0
+            - -3.6
+            r: 1.5
+            shape: cylinder
+            type: positive
+          - depth: 3.6
+            h: 3.6
+            inclusion: 'true'
+            pos:
+            - 0
+            - 0
+            - -3.6
+            r: 1.5
+            radius: 1.5
+            shape: cylinder
+            type: positive
+        pos:
+        - 0
+        - 7.5
+        - 3.6
+        rot:
+        - 0
+        - 0
+        - 0
+        type: rotation
+        typetype: negative
+    - - h: 3.6
+        pos:
+        - 0
+        - 52.5
+        - 0
+        r: 5.2
+        shape: cylinder
+        type: positive
+    - - objects:
+        - - depth: 3.6
+            h: 1.7
+            inclusion: laser
+            pos:
+            - 0
+            - 0
+            - -1.7
+            r1: 1.5
+            r2: 2.4
+            shape: cylinder
+            type: positive
+        - - depth: 3.6
+            h: 3.6
+            inclusion: laser
+            pos:
+            - 0
+            - 0
+            - -3.6
+            r: 1.5
+            radius: 1.5
+            shape: cylinder
+            type: positive
+          - depth: 3.6
+            h: 3.6
+            inclusion: 3dpr
+            pos:
+            - 0
+            - 0
+            - -3.6
+            r: 1.5
+            shape: cylinder
+            type: positive
+          - depth: 3.6
+            h: 3.6
+            inclusion: 'true'
+            pos:
+            - 0
+            - 0
+            - -3.6
+            r: 1.5
+            radius: 1.5
+            shape: cylinder
+            type: positive
+        - - depth: 3.6
+            h: 1.9
+            inclusion: 3dpr
+            pos:
+            - 0
+            - 0
+            - -1.9
+            r1: 1.8
+            r2: 3.6
+            shape: cylinder
+            type: positive
+        - - depth: 3.6
+            h: 3.6
+            inclusion: laser
+            pos:
+            - 0
+            - 0
+            - -3.6
+            r: 1.8
+            radius: 1.8
+            shape: cylinder
+            type: positive
+          - depth: 3.6
+            h: 3.6
+            inclusion: 3dpr
+            pos:
+            - 0
+            - 0
+            - -3.6
+            r: 1.8
+            shape: cylinder
+            type: positive
+          - depth: 3.6
+            h: 3.6
+            inclusion: 'true'
+            pos:
+            - 0
+            - 0
+            - -3.6
+            r: 1.8
+            radius: 1.8
+            shape: cylinder
+            type: positive
+        - - depth: 3.6
+            h: 1.7
+            inclusion: 'true'
+            pos:
+            - 0
+            - 0
+            - -1.7
+            r1: 1.5
+            r2: 2.9
+            shape: cylinder
+            type: positive
+        - - depth: 3.6
+            h: 3.6
+            inclusion: laser
+            pos:
+            - 0
+            - 0
+            - -3.6
+            r: 1.5
+            radius: 1.5
+            shape: cylinder
+            type: positive
+          - depth: 3.6
+            h: 3.6
+            inclusion: 3dpr
+            pos:
+            - 0
+            - 0
+            - -3.6
+            r: 1.5
+            shape: cylinder
+            type: positive
+          - depth: 3.6
+            h: 3.6
+            inclusion: 'true'
+            pos:
+            - 0
+            - 0
+            - -3.6
+            r: 1.5
+            radius: 1.5
+            shape: cylinder
+            type: positive
+        pos:
+        - 0
+        - 52.5
+        - 3.6
+        rot:
+        - 0
+        - 0
+        - 0
+        type: rotation
+        typetype: negative
+    - - h: 3.6
+        pos:
+        - 0
+        - 97.5
+        - 0
+        r: 5.2
+        shape: cylinder
+        type: positive
+    - - objects:
+        - - depth: 3.6
+            h: 1.7
+            inclusion: laser
+            pos:
+            - 0
+            - 0
+            - -1.7
+            r1: 1.5
+            r2: 2.4
+            shape: cylinder
+            type: positive
+        - - depth: 3.6
+            h: 3.6
+            inclusion: laser
+            pos:
+            - 0
+            - 0
+            - -3.6
+            r: 1.5
+            radius: 1.5
+            shape: cylinder
+            type: positive
+          - depth: 3.6
+            h: 3.6
+            inclusion: 3dpr
+            pos:
+            - 0
+            - 0
+            - -3.6
+            r: 1.5
+            shape: cylinder
+            type: positive
+          - depth: 3.6
+            h: 3.6
+            inclusion: 'true'
+            pos:
+            - 0
+            - 0
+            - -3.6
+            r: 1.5
+            radius: 1.5
+            shape: cylinder
+            type: positive
+        - - depth: 3.6
+            h: 1.9
+            inclusion: 3dpr
+            pos:
+            - 0
+            - 0
+            - -1.9
+            r1: 1.8
+            r2: 3.6
+            shape: cylinder
+            type: positive
+        - - depth: 3.6
+            h: 3.6
+            inclusion: laser
+            pos:
+            - 0
+            - 0
+            - -3.6
+            r: 1.8
+            radius: 1.8
+            shape: cylinder
+            type: positive
+          - depth: 3.6
+            h: 3.6
+            inclusion: 3dpr
+            pos:
+            - 0
+            - 0
+            - -3.6
+            r: 1.8
+            shape: cylinder
+            type: positive
+          - depth: 3.6
+            h: 3.6
+            inclusion: 'true'
+            pos:
+            - 0
+            - 0
+            - -3.6
+            r: 1.8
+            radius: 1.8
+            shape: cylinder
+            type: positive
+        - - depth: 3.6
+            h: 1.7
+            inclusion: 'true'
+            pos:
+            - 0
+            - 0
+            - -1.7
+            r1: 1.5
+            r2: 2.9
+            shape: cylinder
+            type: positive
+        - - depth: 3.6
+            h: 3.6
+            inclusion: laser
+            pos:
+            - 0
+            - 0
+            - -3.6
+            r: 1.5
+            radius: 1.5
+            shape: cylinder
+            type: positive
+          - depth: 3.6
+            h: 3.6
+            inclusion: 3dpr
+            pos:
+            - 0
+            - 0
+            - -3.6
+            r: 1.5
+            shape: cylinder
+            type: positive
+          - depth: 3.6
+            h: 3.6
+            inclusion: 'true'
+            pos:
+            - 0
+            - 0
+            - -3.6
+            r: 1.5
+            radius: 1.5
+            shape: cylinder
+            type: positive
+        pos:
+        - 0
+        - 97.5
+        - 3.6
+        rot:
+        - 0
+        - 0
+        - 0
+        type: rotation
+        typetype: negative
+    - - h: 3.6
+        pos:
+        - 0
+        - 127.5
+        - 0
+        r: 5.2
+        shape: cylinder
+        type: positive
+    - - objects:
+        - - depth: 3.6
+            h: 1.7
+            inclusion: laser
+            pos:
+            - 0
+            - 0
+            - -1.7
+            r1: 1.5
+            r2: 2.4
+            shape: cylinder
+            type: positive
+        - - depth: 3.6
+            h: 3.6
+            inclusion: laser
+            pos:
+            - 0
+            - 0
+            - -3.6
+            r: 1.5
+            radius: 1.5
+            shape: cylinder
+            type: positive
+          - depth: 3.6
+            h: 3.6
+            inclusion: 3dpr
+            pos:
+            - 0
+            - 0
+            - -3.6
+            r: 1.5
+            shape: cylinder
+            type: positive
+          - depth: 3.6
+            h: 3.6
+            inclusion: 'true'
+            pos:
+            - 0
+            - 0
+            - -3.6
+            r: 1.5
+            radius: 1.5
+            shape: cylinder
+            type: positive
+        - - depth: 3.6
+            h: 1.9
+            inclusion: 3dpr
+            pos:
+            - 0
+            - 0
+            - -1.9
+            r1: 1.8
+            r2: 3.6
+            shape: cylinder
+            type: positive
+        - - depth: 3.6
+            h: 3.6
+            inclusion: laser
+            pos:
+            - 0
+            - 0
+            - -3.6
+            r: 1.8
+            radius: 1.8
+            shape: cylinder
+            type: positive
+          - depth: 3.6
+            h: 3.6
+            inclusion: 3dpr
+            pos:
+            - 0
+            - 0
+            - -3.6
+            r: 1.8
+            shape: cylinder
+            type: positive
+          - depth: 3.6
+            h: 3.6
+            inclusion: 'true'
+            pos:
+            - 0
+            - 0
+            - -3.6
+            r: 1.8
+            radius: 1.8
+            shape: cylinder
+            type: positive
+        - - depth: 3.6
+            h: 1.7
+            inclusion: 'true'
+            pos:
+            - 0
+            - 0
+            - -1.7
+            r1: 1.5
+            r2: 2.9
+            shape: cylinder
+            type: positive
+        - - depth: 3.6
+            h: 3.6
+            inclusion: laser
+            pos:
+            - 0
+            - 0
+            - -3.6
+            r: 1.5
+            radius: 1.5
+            shape: cylinder
+            type: positive
+          - depth: 3.6
+            h: 3.6
+            inclusion: 3dpr
+            pos:
+            - 0
+            - 0
+            - -3.6
+            r: 1.5
+            shape: cylinder
+            type: positive
+          - depth: 3.6
+            h: 3.6
+            inclusion: 'true'
+            pos:
+            - 0
+            - 0
+            - -3.6
+            r: 1.5
+            radius: 1.5
+            shape: cylinder
+            type: positive
+        pos:
+        - 0
+        - 127.5
+        - 3.6
+        rot:
+        - 0
+        - 0
+        - 0
+        type: rotation
+        typetype: negative
+    - - - pos:
+          - -5.0
+          - -150.0
+          - 0
+          shape: cube
+          size:
+          - 10.0
+          - 12.5
+          - 5.8
+          type: positive
+    - - objects:
+        - depth: 3.0
+          height: 3.0
+          inclusion: laser
+          pos:
+          - 0
+          - 0
+          - 0
+          r: 3.1734999999999998
+          shape: polyg
+          sides: 6
+          type: positive
+        - depth: 3.0
+          height: 3.0
+          inclusion: 3dpr
+          pos:
+          - 0
+          - 0
+          - 0
+          r: 3.4619999999999997
+          shape: polyg
+          sides: 6
+          type: positive
+        - depth: 3.0
+          height: 3.0
+          inclusion: 'true'
+          pos:
+          - 0
+          - 0
+          - 0
+          r: 3.1734999999999998
+          shape: polyg
+          sides: 6
+          type: positive
+        pos:
+        - 0.0
+        - -142.5
+        - 0
+        rot:
+        - 0
+        - 0
+        - 0
+        type: rotation
+        typetype: negative
+    - - depth: 5.8
+        h: 5.8
+        inclusion: laser
+        pos:
+        - 0.0
+        - -142.5
+        - 0
+        r: 1.5
+        shape: cylinder
+        type: negative
+      - depth: 5.8
+        h: 5.8
+        inclusion: 3dpr
+        pos:
+        - 0.0
+        - -142.5
+        - 0
+        r: 1.8
+        shape: cylinder
+        type: negative
+      - depth: 5.8
+        h: 5.8
+        inclusion: 'true'
+        pos:
+        - 0.0
+        - -142.5
+        - 0
+        r: 1.5
+        shape: cylinder
+        type: negative
+    - - - pos:
+          - -5.0
+          - 137.5
+          - 0
+          shape: cube
+          size:
+          - 10.0
+          - 12.5
+          - 5.8
+          type: positive
+    - - objects:
+        - depth: 3.0
+          height: 3.0
+          inclusion: laser
+          pos:
+          - 0
+          - 0
+          - 0
+          r: 3.1734999999999998
+          shape: polyg
+          sides: 6
+          type: positive
+        - depth: 3.0
+          height: 3.0
+          inclusion: 3dpr
+          pos:
+          - 0
+          - 0
+          - 0
+          r: 3.4619999999999997
+          shape: polyg
+          sides: 6
+          type: positive
+        - depth: 3.0
+          height: 3.0
+          inclusion: 'true'
+          pos:
+          - 0
+          - 0
+          - 0
+          r: 3.1734999999999998
+          shape: polyg
+          sides: 6
+          type: positive
+        pos:
+        - 0.0
+        - 142.5
+        - 0
+        rot:
+        - 0
+        - 0
+        - 0
+        type: rotation
+        typetype: negative
+    - - depth: 5.8
+        h: 5.8
+        inclusion: laser
+        pos:
+        - 0.0
+        - 142.5
+        - 0
+        r: 1.5
+        shape: cylinder
+        type: negative
+      - depth: 5.8
+        h: 5.8
+        inclusion: 3dpr
+        pos:
+        - 0.0
+        - 142.5
+        - 0
+        r: 1.8
+        shape: cylinder
+        type: negative
+      - depth: 5.8
+        h: 5.8
+        inclusion: 'true'
+        pos:
+        - 0.0
+        - 142.5
+        - 0
+        r: 1.5
+        shape: cylinder
+        type: negative
+    pos:
+    - 0
+    - 0
+    - 0
+    rot:
+    - 0
+    - 0
+    - 45
+    type: rotation
+    typetype: positive
+  components_objects:
+  - height: 300.0
+    points:
+    - - 22.5
+      - 0
+    - - 22.5
+      - 8.8
+    - - 21.4
+      - 9.9
+    - - 21.4
+      - 15.299999999999999
+    - - 22.5
+      - 16.4
+    - - 21.4
+      - 18.758957612560515
+    - - 21.4
+      - 27
+    - - 19.799999999999997
+      - 27
+    - - 19.799999999999997
+      - 9.9
+    - - 20.5
+      - 8.8
+    - - 20.5
+      - 1.6
+    - - -20.5
+      - 1.6
+    - - -20.5
+      - 8.8
+    - - -19.799999999999997
+      - 9.9
+    - - -19.799999999999997
+      - 27
+    - - -21.4
+      - 27
+    - - -21.4
+      - 18.758957612560515
+    - - -22.5
+      - 16.4
+    - - -21.4
+      - 15.299999999999999
+    - - -21.4
+      - 9.9
+    - - -22.5
+      - 8.8
+    - - -22.5
+      - 0
+    pos:
+    - 0
+    - 150.0
+    - 0
+    rot:
+    - 90
+    - 0
+    - 0
+    shape: polygon
+    type: positive
+  - pos:
+    - -21.15
+    - -112.5
+    - 7.5
+    shape: oobb_cube_center
+    size:
+    - 3.7
+    - 15.0
+    - 27
+    type: negative
+  - pos:
+    - 21.15
+    - -112.5
+    - 7.5
+    shape: oobb_cube_center
+    size:
+    - 3.7
+    - 15.0
+    - 27
+    type: negative
+  - pos:
+    - -21.15
+    - -37.5
+    - 7.5
+    shape: oobb_cube_center
+    size:
+    - 3.7
+    - 15.0
+    - 27
+    type: negative
+  - pos:
+    - 21.15
+    - -37.5
+    - 7.5
+    shape: oobb_cube_center
+    size:
+    - 3.7
+    - 15.0
+    - 27
+    type: negative
+  - pos:
+    - -21.15
+    - 37.5
+    - 7.5
+    shape: oobb_cube_center
+    size:
+    - 3.7
+    - 15.0
+    - 27
+    type: negative
+  - pos:
+    - 21.15
+    - 37.5
+    - 7.5
+    shape: oobb_cube_center
+    size:
+    - 3.7
+    - 15.0
+    - 27
+    type: negative
+  - pos:
+    - -21.15
+    - 112.5
+    - 7.5
+    shape: oobb_cube_center
+    size:
+    - 3.7
+    - 15.0
+    - 27
+    type: negative
+  - pos:
+    - 21.15
+    - 112.5
+    - 7.5
+    shape: oobb_cube_center
+    size:
+    - 3.7
+    - 15.0
+    - 27
+    type: negative
+  - h: 3.6
+    pos:
+    - 0
+    - -127.5
+    - 0
+    r: 5.2
+    shape: cylinder
+    type: positive
+  - depth: 3.6
+    hole: true
+    nut_include: false
+    overhang: false
+    pos:
+    - 0
+    - -127.5
+    - 3.6
+    radius_name: m3
+    shape: oobb_screw_countersunk
+    type: negative
+    zz: top
+  - h: 3.6
+    pos:
+    - 0
+    - -82.5
+    - 0
+    r: 5.2
+    shape: cylinder
+    type: positive
+  - depth: 3.6
+    hole: true
+    nut_include: false
+    overhang: false
+    pos:
+    - 0
+    - -82.5
+    - 3.6
+    radius_name: m3
+    shape: oobb_screw_countersunk
+    type: negative
+    zz: top
+  - h: 3.6
+    pos:
+    - 0
+    - -37.5
+    - 0
+    r: 5.2
+    shape: cylinder
+    type: positive
+  - depth: 3.6
+    hole: true
+    nut_include: false
+    overhang: false
+    pos:
+    - 0
+    - -37.5
+    - 3.6
+    radius_name: m3
+    shape: oobb_screw_countersunk
+    type: negative
+    zz: top
+  - h: 3.6
+    pos:
+    - 0
+    - 7.5
+    - 0
+    r: 5.2
+    shape: cylinder
+    type: positive
+  - depth: 3.6
+    hole: true
+    nut_include: false
+    overhang: false
+    pos:
+    - 0
+    - 7.5
+    - 3.6
+    radius_name: m3
+    shape: oobb_screw_countersunk
+    type: negative
+    zz: top
+  - h: 3.6
+    pos:
+    - 0
+    - 52.5
+    - 0
+    r: 5.2
+    shape: cylinder
+    type: positive
+  - depth: 3.6
+    hole: true
+    nut_include: false
+    overhang: false
+    pos:
+    - 0
+    - 52.5
+    - 3.6
+    radius_name: m3
+    shape: oobb_screw_countersunk
+    type: negative
+    zz: top
+  - h: 3.6
+    pos:
+    - 0
+    - 97.5
+    - 0
+    r: 5.2
+    shape: cylinder
+    type: positive
+  - depth: 3.6
+    hole: true
+    nut_include: false
+    overhang: false
+    pos:
+    - 0
+    - 97.5
+    - 3.6
+    radius_name: m3
+    shape: oobb_screw_countersunk
+    type: negative
+    zz: top
+  - h: 3.6
+    pos:
+    - 0
+    - 127.5
+    - 0
+    r: 5.2
+    shape: cylinder
+    type: positive
+  - depth: 3.6
+    hole: true
+    nut_include: false
+    overhang: false
+    pos:
+    - 0
+    - 127.5
+    - 3.6
+    radius_name: m3
+    shape: oobb_screw_countersunk
+    type: negative
+    zz: top
+  - pos:
+    - 0.0
+    - -143.75
+    - 0
+    shape: oobb_cube_center
+    size:
+    - 10.0
+    - 12.5
+    - 5.8
+    type: positive
+  - depth: 3.0
+    pos:
+    - 0.0
+    - -142.5
+    - 0
+    radius_name: m3
+    shape: oobb_nut
+    type: negative
+    zz: bottom
+  - depth: 5.8
+    pos:
+    - 0.0
+    - -142.5
+    - 0
+    radius_name: m3
+    shape: oobb_hole
+    type: negative
+  - pos:
+    - 0.0
+    - 143.75
+    - 0
+    shape: oobb_cube_center
+    size:
+    - 10.0
+    - 12.5
+    - 5.8
+    type: positive
+  - depth: 3.0
+    pos:
+    - 0.0
+    - 142.5
+    - 0
+    radius_name: m3
+    shape: oobb_nut
+    type: negative
+    zz: bottom
+  - depth: 5.8
+    pos:
+    - 0.0
+    - 142.5
+    - 0
+    radius_name: m3
+    shape: oobb_hole
+    type: negative
+  components_string:
+  - polygon_shape_positive_type_0_150.0_0_pos_22.5_0_22.5_8.8_21.4_9.9_21.4_15.299999999999999_22.5_16.4_21.4_18.758957612560515_21.4_27_19.799999999999997_27_19.799999999999997_9.9_20.5_8.8_20.5_1.6_-20.5_1.6_-20.5_8.8_-19.799999999999997_9.9_-19.799999999999997_27_-21.4_27_-21.4_18.758957612560515_-22.5_16.4_-21.4_15.299999999999999_-21.4_9.9_-22.5_8.8_-22.5_0_points_300.0_height_90_0_0_rot
+  - oobb_cube_center_shape_negative_type_-21.15_-112.5_7.5_pos_3.7_15.0_27_size
+  - oobb_cube_center_shape_negative_type_21.15_-112.5_7.5_pos_3.7_15.0_27_size
+  - oobb_cube_center_shape_negative_type_-21.15_-37.5_7.5_pos_3.7_15.0_27_size
+  - oobb_cube_center_shape_negative_type_21.15_-37.5_7.5_pos_3.7_15.0_27_size
+  - oobb_cube_center_shape_negative_type_-21.15_37.5_7.5_pos_3.7_15.0_27_size
+  - oobb_cube_center_shape_negative_type_21.15_37.5_7.5_pos_3.7_15.0_27_size
+  - oobb_cube_center_shape_negative_type_-21.15_112.5_7.5_pos_3.7_15.0_27_size
+  - oobb_cube_center_shape_negative_type_21.15_112.5_7.5_pos_3.7_15.0_27_size
+  - cylinder_shape_positive_type_0_-127.5_0_pos_5.2_r_3.6_h
+  - oobb_screw_countersunk_shape_negative_type_m3_radius_name_3.6_depth_0_-127.5_3.6_pos_top_zz_true_hole_false_nut_include_false_overhang
+  - cylinder_shape_positive_type_0_-82.5_0_pos_5.2_r_3.6_h
+  - oobb_screw_countersunk_shape_negative_type_m3_radius_name_3.6_depth_0_-82.5_3.6_pos_top_zz_true_hole_false_nut_include_false_overhang
+  - cylinder_shape_positive_type_0_-37.5_0_pos_5.2_r_3.6_h
+  - oobb_screw_countersunk_shape_negative_type_m3_radius_name_3.6_depth_0_-37.5_3.6_pos_top_zz_true_hole_false_nut_include_false_overhang
+  - cylinder_shape_positive_type_0_7.5_0_pos_5.2_r_3.6_h
+  - oobb_screw_countersunk_shape_negative_type_m3_radius_name_3.6_depth_0_7.5_3.6_pos_top_zz_true_hole_false_nut_include_false_overhang
+  - cylinder_shape_positive_type_0_52.5_0_pos_5.2_r_3.6_h
+  - oobb_screw_countersunk_shape_negative_type_m3_radius_name_3.6_depth_0_52.5_3.6_pos_top_zz_true_hole_false_nut_include_false_overhang
+  - cylinder_shape_positive_type_0_97.5_0_pos_5.2_r_3.6_h
+  - oobb_screw_countersunk_shape_negative_type_m3_radius_name_3.6_depth_0_97.5_3.6_pos_top_zz_true_hole_false_nut_include_false_overhang
+  - cylinder_shape_positive_type_0_127.5_0_pos_5.2_r_3.6_h
+  - oobb_screw_countersunk_shape_negative_type_m3_radius_name_3.6_depth_0_127.5_3.6_pos_top_zz_true_hole_false_nut_include_false_overhang
+  - oobb_cube_center_shape_positive_type_0.0_-143.75_0_pos_10.0_12.5_5.8_size
+  - oobb_nut_shape_negative_type_m3_radius_name_3.0_depth_0.0_-142.5_0_pos_bottom_zz
+  - oobb_hole_shape_negative_type_m3_radius_name_5.8_depth_0.0_-142.5_0_pos
+  - oobb_cube_center_shape_positive_type_0.0_143.75_0_pos_10.0_12.5_5.8_size
+  - oobb_nut_shape_negative_type_m3_radius_name_3.0_depth_0.0_142.5_0_pos_bottom_zz
+  - oobb_hole_shape_negative_type_m3_radius_name_5.8_depth_0.0_142.5_0_pos
+  depth: 27
+  description: default trunking 3x20x0
+  description_extra: 27_depth
+  description_main: 3_width_20_height
+  directory: parts/oobb_part_wire_trunking_3_width_20_height_27_mm_depth
+  fitting_ids: &id005
+    bend: oobb_part_wire_trunking_bend_3_width_27_mm_depth
+    cross: oobb_part_wire_trunking_cross_3_width_27_mm_depth
+    end_plate: oobb_part_wire_trunking_end_plate_3_width_27_mm_depth
+    tee: oobb_part_wire_trunking_tee_3_width_27_mm_depth
+  height: 20
+  height_mm: 299
+  id: oobb_part_wire_trunking_3_width_20_height_27_mm_depth
+  id_no_class: oobb_part_wire_trunking_3_width_20_height_27_mm_depth
+  id_no_size: oobb_part_wire_trunking_3_width_20_height_27_mm_depth
+  id_no_type: oobb_part_wire_trunking_3_width_20_height_27_mm_depth
+  kwargs:
+    depth: 27
+    filter: ''
+    fitting_ids:
+      bend: oobb_part_wire_trunking_bend_3_width_27_mm_depth
+      cross: oobb_part_wire_trunking_cross_3_width_27_mm_depth
+      end_plate: oobb_part_wire_trunking_end_plate_3_width_27_mm_depth
+      tee: oobb_part_wire_trunking_tee_3_width_27_mm_depth
+    height: 20
+    modes:
+    - 3dpr
+    navigation: true
+    oomp_mode: project
+    oomp_run: true
+    overwrite: true
+    save_type: all
+    scad_companions:
+    - cap
+    - link
+    - cap_one_fitting
+    - cap_two_fittings
+    taxonomy_1: oobb
+    taxonomy_2: part
+    taxonomy_3: wire_trunking
+    taxonomy_4: 3_width
+    taxonomy_5: 20_height
+    taxonomy_6: 27_mm_depth
+    trunking_kind: straight
+    typ: all
+    width: 3
+  link_github: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_wire_trunking_3_width_20_height_27_mm_depth
+  link_main: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_wire_trunking_3_width_20_height_27_mm_depth
+  link_redirect: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_wire_trunking_3_width_20_height_27_mm_depth
+  manufacturer: ''
+  md5: fe57bbc394b1fa754896a046ef20ee38
+  md5_10: fe57bbc394
+  md5_10_upper: FE57BBC394
+  md5_5: fe57b
+  md5_5_upper: FE57B
+  md5_6: fe57bb
+  md5_6_alpha: 9x9kr
+  md5_6_alpha_upper: 9X9KR
+  md5_6_upper: FE57BB
+  name: Oobb Part Wire Trunking 3 Width 20 Height 27 Mm Depth
+  name_no_class: Oobb Part Wire Trunking 3 Width 20 Height 27 Mm Depth
+  name_no_size: Oobb Part Wire Trunking 3 Width 20 Height 27 Mm Depth
+  name_no_type: Oobb Part Wire Trunking 3 Width 20 Height 27 Mm Depth
+  name_proper: Oobb Part Wire Trunking 3 Width 20 Height 27 Mm Depth
+  name_short: Default Trunking 3x20x27 Depth
+  name_space: oobb part wire trunking 3 width 20 height 27 mm depth
+  name_text: Oobb Part Default Trunking 3 Width 20 Height 27 Depth
+  name_upper: OOBB PART WIRE TRUNKING 3 WIDTH 20 HEIGHT 27 MM DEPTH
+  oobb_details:
+    depth: 27
+    fitting_ids: *id005
+    height: 20
+    oobb_type: trunking
+    run_scad: true
+    run_solidcraft: false
+    scad_companions: &id008
+    - cap
+    - link
+    - cap_one_fitting
+    - cap_two_fittings
+    taxonomy_1: oobb
+    taxonomy_2: part
+    taxonomy_3: wire_trunking
+    taxonomy_4: 3_width
+    taxonomy_5: 20_height
+    taxonomy_6: 27_mm_depth
+    trunking_kind: straight
+    width: 3
+  oobb_name: trunking
+  oobb_type: trunking
+  oomlout_ai_roboclick_1:
+    action_name: step_0_jinja_template_label_oomp.svg
+    actions:
+    - command: text_jinja_template
+      convert_to_pdf: false
+      convert_to_png: false
+      dict_data:
+        depth: 27
+        directory: parts\oobb_part_wire_trunking_3_width_20_height_27_mm_depth
+        fitting_ids: &id006
+          bend: oobb_part_wire_trunking_bend_3_width_27_mm_depth
+          cross: oobb_part_wire_trunking_cross_3_width_27_mm_depth
+          end_plate: oobb_part_wire_trunking_end_plate_3_width_27_mm_depth
+          tee: oobb_part_wire_trunking_tee_3_width_27_mm_depth
+        height: 20
+        name: oobb_part_wire_trunking_3_width_20_height_27_mm_depth
+        name_proper: Oobb Part Wire Trunking 3 Width 20 Height 27 Mm Depth
+        name_space: oobb part wire trunking 3 width 20 height 27 mm depth
+        name_upper: OOBB PART WIRE TRUNKING 3 WIDTH 20 HEIGHT 27 MM DEPTH
+        oobb_details:
+          depth: 27
+          fitting_ids: *id006
+          height: 20
+          oobb_type: trunking
+          run_scad: true
+          run_solidcraft: false
+          scad_companions: &id007
+          - cap
+          - link
+          - cap_one_fitting
+          - cap_two_fittings
+          taxonomy_1: oobb
+          taxonomy_2: part
+          taxonomy_3: wire_trunking
+          taxonomy_4: 3_width
+          taxonomy_5: 20_height
+          taxonomy_6: 27_mm_depth
+          trunking_kind: straight
+          width: 3
+        oobb_type: trunking
+        scad_companions: *id007
+        taxonomy_1: oobb
+        taxonomy_10: ''
+        taxonomy_11: ''
+        taxonomy_12: ''
+        taxonomy_13: ''
+        taxonomy_14: ''
+        taxonomy_15: ''
+        taxonomy_2: part
+        taxonomy_3: wire_trunking
+        taxonomy_4: 3_width
+        taxonomy_5: 20_height
+        taxonomy_6: 27_mm_depth
+        taxonomy_7: ''
+        taxonomy_8: ''
+        taxonomy_9: ''
+        trunking_kind: straight
+        url_chat: ''
+        width: 3
+      dict_data_files: {}
+      dict_data_files_exists: {}
+      file_output: label_oomp.svg
+      file_template: C:\gh\oomlout_oobb_part_holder_electronic_wire_organize_tray_version_5\source_file\template_jinja\template_jinja_label_oomlout_76_2_mm_50_8_mm\working.svg.j2
+      search_and_replace: []
+    file_test: label_oomp.pdf
+    retries_until_complete: 0
+  oomp_key: oomp_oobb_part_wire_trunking_3_width_20_height_27_mm_depth
+  part_number: ''
+  scad_companions: *id008
+  short_name: ''
+  size: default_trunking
+  taxonomy_1: oobb
+  taxonomy_10: ''
+  taxonomy_11: ''
+  taxonomy_12: ''
+  taxonomy_13: ''
+  taxonomy_14: ''
+  taxonomy_15: ''
+  taxonomy_1_capital: Oobb
+  taxonomy_1_first_letter: o
+  taxonomy_1_first_letter_upper: O
+  taxonomy_1_length_1: o
+  taxonomy_1_length_2: oo
+  taxonomy_1_length_3: oob
+  taxonomy_1_length_4: oobb
+  taxonomy_1_length_5: oobb
+  taxonomy_1_upper: OOBB
+  taxonomy_1_upper_length_1: O
+  taxonomy_1_upper_length_2: OO
+  taxonomy_1_upper_length_3: OOB
+  taxonomy_1_upper_length_4: OOBB
+  taxonomy_1_upper_length_5: OOBB
+  taxonomy_2: part
+  taxonomy_2_capital: Part
+  taxonomy_2_first_letter: p
+  taxonomy_2_first_letter_upper: P
+  taxonomy_2_length_1: p
+  taxonomy_2_length_2: pa
+  taxonomy_2_length_3: par
+  taxonomy_2_length_4: part
+  taxonomy_2_length_5: part
+  taxonomy_2_upper: PART
+  taxonomy_2_upper_length_1: P
+  taxonomy_2_upper_length_2: PA
+  taxonomy_2_upper_length_3: PAR
+  taxonomy_2_upper_length_4: PART
+  taxonomy_2_upper_length_5: PART
+  taxonomy_3: wire_trunking
+  taxonomy_3_capital: Wire Trunking
+  taxonomy_3_first_letter: w
+  taxonomy_3_first_letter_upper: W
+  taxonomy_3_length_1: w
+  taxonomy_3_length_2: wi
+  taxonomy_3_length_3: wir
+  taxonomy_3_length_4: wire
+  taxonomy_3_length_5: wire_
+  taxonomy_3_upper: WIRE_TRUNKING
+  taxonomy_3_upper_length_1: W
+  taxonomy_3_upper_length_2: WI
+  taxonomy_3_upper_length_3: WIR
+  taxonomy_3_upper_length_4: WIRE
+  taxonomy_3_upper_length_5: WIRE_
+  taxonomy_4: 3_width
+  taxonomy_4_capital: 3 Width
+  taxonomy_4_first_letter: '3'
+  taxonomy_4_first_letter_upper: '3'
+  taxonomy_4_length_1: '3'
+  taxonomy_4_length_2: '3_'
+  taxonomy_4_length_3: 3_w
+  taxonomy_4_length_4: 3_wi
+  taxonomy_4_length_5: 3_wid
+  taxonomy_4_upper: 3_WIDTH
+  taxonomy_4_upper_length_1: '3'
+  taxonomy_4_upper_length_2: '3_'
+  taxonomy_4_upper_length_3: 3_W
+  taxonomy_4_upper_length_4: 3_WI
+  taxonomy_4_upper_length_5: 3_WID
+  taxonomy_5: 20_height
+  taxonomy_5_capital: 20 Height
+  taxonomy_5_first_letter: '2'
+  taxonomy_5_first_letter_upper: '2'
+  taxonomy_5_length_1: '2'
+  taxonomy_5_length_2: '20'
+  taxonomy_5_length_3: '20_'
+  taxonomy_5_length_4: 20_h
+  taxonomy_5_length_5: 20_he
+  taxonomy_5_upper: 20_HEIGHT
+  taxonomy_5_upper_length_1: '2'
+  taxonomy_5_upper_length_2: '20'
+  taxonomy_5_upper_length_3: '20_'
+  taxonomy_5_upper_length_4: 20_H
+  taxonomy_5_upper_length_5: 20_HE
+  taxonomy_6: 27_mm_depth
+  taxonomy_6_capital: 27 mm Depth
+  taxonomy_6_first_letter: '2'
+  taxonomy_6_first_letter_upper: '2'
+  taxonomy_6_length_1: '2'
+  taxonomy_6_length_2: '27'
+  taxonomy_6_length_3: '27_'
+  taxonomy_6_length_4: 27_m
+  taxonomy_6_length_5: 27_mm
+  taxonomy_6_upper: 27_MM_DEPTH
+  taxonomy_6_upper_length_1: '2'
+  taxonomy_6_upper_length_2: '27'
+  taxonomy_6_upper_length_3: '27_'
+  taxonomy_6_upper_length_4: 27_M
+  taxonomy_6_upper_length_5: 27_MM
+  taxonomy_7: ''
+  taxonomy_8: ''
+  taxonomy_9: ''
+  trunking_kind: straight
+  type: part
+  url_chat: ''
+  width: 3
+  width_mm: 44
+trunking_kind: straight
+url_chat: ''
+width: 3

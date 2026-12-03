@@ -1,0 +1,3707 @@
+bip_39_2_word_array:
+- job
+- size
+bip_39_2_word_no_space: jobsize
+bip_39_2_word_space: job size
+bip_39_2_word_underscore: job_size
+bip_39_3_word_array:
+- job
+- size
+- season
+bip_39_3_word_no_space: jobsizeseason
+bip_39_3_word_space: job size season
+bip_39_3_word_underscore: job_size_season
+bip_39_full_array:
+- job
+- size
+- season
+- divorce
+- wire
+- fuel
+- dentist
+- brief
+- return
+- ocean
+- sleep
+- phone
+bip_39_full_no_space: jobsizeseasondivorcewirefueldentistbriefreturnoceansleepphone
+bip_39_full_space: job size season divorce wire fuel dentist brief return ocean sleep
+  phone
+bip_39_full_underscore: job_size_season_divorce_wire_fuel_dentist_brief_return_ocean_sleep_phone
+depth: 27
+directory: parts/oobb_part_wire_trunking_cross_3_width_27_mm_depth
+id: oobb_part_wire_trunking_cross_3_width_27_mm_depth
+id_no_class: oobb_part_wire_trunking_cross_3_width_27_mm_depth
+id_no_size: oobb_part_wire_trunking_cross_3_width_27_mm_depth
+id_no_type: oobb_part_wire_trunking_cross_3_width_27_mm_depth
+id_oobb: oobb_part_wire_trunking_cross_3_width_27_mm_depth
+kwargs:
+  depth: 27
+  filter: ''
+  modes:
+  - 3dpr
+  navigation: true
+  oomp_mode: project
+  oomp_run: true
+  overwrite: true
+  scad_companions:
+  - cap
+  - link
+  scad_shared_recipes:
+    link: get_trunking_link
+  taxonomy_1: oobb
+  taxonomy_2: part
+  taxonomy_3: wire_trunking
+  taxonomy_4: cross
+  taxonomy_5: 3_width
+  taxonomy_6: 27_mm_depth
+  trunking_kind: cross
+  typ: all
+  width: 3
+link_github: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_wire_trunking_cross_3_width_27_mm_depth
+link_main: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_wire_trunking_cross_3_width_27_mm_depth
+link_redirect: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_wire_trunking_cross_3_width_27_mm_depth
+md5: 78193f08a00fc2bbcea0dfb8331f2cd1
+md5_10: 78193f08a0
+md5_10_upper: 78193F08A0
+md5_5: '78193'
+md5_5_upper: '78193'
+md5_6: 78193f
+md5_6_alpha: 4op4v
+md5_6_alpha_upper: 4OP4V
+md5_6_upper: 78193F
+name: Oobb Part Wire Trunking Cross 3 Width 27 Mm Depth
+name_no_class: Oobb Part Wire Trunking Cross 3 Width 27 Mm Depth
+name_no_size: Oobb Part Wire Trunking Cross 3 Width 27 Mm Depth
+name_no_type: Oobb Part Wire Trunking Cross 3 Width 27 Mm Depth
+name_proper: Oobb Part Wire Trunking Cross 3 Width 27 Mm Depth
+name_space: oobb part wire trunking cross 3 width 27 mm depth
+name_upper: OOBB PART WIRE TRUNKING CROSS 3 WIDTH 27 MM DEPTH
+oobb_details:
+  depth: 27
+  oobb_type: trunking_cross
+  run_scad: true
+  run_solidcraft: false
+  scad_companions: &id003
+  - cap
+  - link
+  scad_shared_recipes: &id004
+    link: get_trunking_link
+  taxonomy_1: oobb
+  taxonomy_2: part
+  taxonomy_3: wire_trunking
+  taxonomy_4: cross
+  taxonomy_5: 3_width
+  taxonomy_6: 27_mm_depth
+  trunking_kind: cross
+  width: 3
+oobb_name: trunking_cross
+oobb_type: trunking_cross
+oomlout_ai_roboclick_1:
+  action_name: step_0_jinja_template_label_oomp.svg
+  actions:
+  - command: text_jinja_template
+    convert_to_pdf: false
+    convert_to_png: false
+    dict_data:
+      depth: 27
+      directory: parts\oobb_part_wire_trunking_cross_3_width_27_mm_depth
+      name: oobb_part_wire_trunking_cross_3_width_27_mm_depth
+      name_proper: Oobb Part Wire Trunking Cross 3 Width 27 Mm Depth
+      name_space: oobb part wire trunking cross 3 width 27 mm depth
+      name_upper: OOBB PART WIRE TRUNKING CROSS 3 WIDTH 27 MM DEPTH
+      oobb_details:
+        depth: 27
+        oobb_type: trunking_cross
+        run_scad: true
+        run_solidcraft: false
+        scad_companions: &id001
+        - cap
+        - link
+        scad_shared_recipes: &id002
+          link: get_trunking_link
+        taxonomy_1: oobb
+        taxonomy_2: part
+        taxonomy_3: wire_trunking
+        taxonomy_4: cross
+        taxonomy_5: 3_width
+        taxonomy_6: 27_mm_depth
+        trunking_kind: cross
+        width: 3
+      oobb_type: trunking_cross
+      scad_companions: *id001
+      scad_shared_recipes: *id002
+      taxonomy_1: oobb
+      taxonomy_10: ''
+      taxonomy_11: ''
+      taxonomy_12: ''
+      taxonomy_13: ''
+      taxonomy_14: ''
+      taxonomy_15: ''
+      taxonomy_2: part
+      taxonomy_3: wire_trunking
+      taxonomy_4: cross
+      taxonomy_5: 3_width
+      taxonomy_6: 27_mm_depth
+      taxonomy_7: ''
+      taxonomy_8: ''
+      taxonomy_9: ''
+      trunking_kind: cross
+      url_chat: ''
+      width: 3
+    dict_data_files: {}
+    dict_data_files_exists: {}
+    file_output: label_oomp.svg
+    file_template: C:\gh\oomlout_oobb_part_holder_electronic_wire_organize_tray_version_5\source_file\template_jinja\template_jinja_label_oomlout_76_2_mm_50_8_mm\working.svg.j2
+    search_and_replace: []
+  file_test: label_oomp.pdf
+  retries_until_complete: 0
+oomp_key: oomp_oobb_part_wire_trunking_cross_3_width_27_mm_depth
+project_name: C:\gh\oomlout_oobb_part_holder_electronic_wire_organize_tray_version_5
+scad_companions: *id003
+scad_shared_recipes: *id004
+taxonomy_1: oobb
+taxonomy_10: ''
+taxonomy_11: ''
+taxonomy_12: ''
+taxonomy_13: ''
+taxonomy_14: ''
+taxonomy_15: ''
+taxonomy_1_capital: Oobb
+taxonomy_1_first_letter: o
+taxonomy_1_first_letter_upper: O
+taxonomy_1_length_1: o
+taxonomy_1_length_2: oo
+taxonomy_1_length_3: oob
+taxonomy_1_length_4: oobb
+taxonomy_1_length_5: oobb
+taxonomy_1_upper: OOBB
+taxonomy_1_upper_length_1: O
+taxonomy_1_upper_length_2: OO
+taxonomy_1_upper_length_3: OOB
+taxonomy_1_upper_length_4: OOBB
+taxonomy_1_upper_length_5: OOBB
+taxonomy_2: part
+taxonomy_2_capital: Part
+taxonomy_2_first_letter: p
+taxonomy_2_first_letter_upper: P
+taxonomy_2_length_1: p
+taxonomy_2_length_2: pa
+taxonomy_2_length_3: par
+taxonomy_2_length_4: part
+taxonomy_2_length_5: part
+taxonomy_2_upper: PART
+taxonomy_2_upper_length_1: P
+taxonomy_2_upper_length_2: PA
+taxonomy_2_upper_length_3: PAR
+taxonomy_2_upper_length_4: PART
+taxonomy_2_upper_length_5: PART
+taxonomy_3: wire_trunking
+taxonomy_3_capital: Wire Trunking
+taxonomy_3_first_letter: w
+taxonomy_3_first_letter_upper: W
+taxonomy_3_length_1: w
+taxonomy_3_length_2: wi
+taxonomy_3_length_3: wir
+taxonomy_3_length_4: wire
+taxonomy_3_length_5: wire_
+taxonomy_3_upper: WIRE_TRUNKING
+taxonomy_3_upper_length_1: W
+taxonomy_3_upper_length_2: WI
+taxonomy_3_upper_length_3: WIR
+taxonomy_3_upper_length_4: WIRE
+taxonomy_3_upper_length_5: WIRE_
+taxonomy_4: cross
+taxonomy_4_capital: Cross
+taxonomy_4_first_letter: c
+taxonomy_4_first_letter_upper: C
+taxonomy_4_length_1: c
+taxonomy_4_length_2: cr
+taxonomy_4_length_3: cro
+taxonomy_4_length_4: cros
+taxonomy_4_length_5: cross
+taxonomy_4_upper: CROSS
+taxonomy_4_upper_length_1: C
+taxonomy_4_upper_length_2: CR
+taxonomy_4_upper_length_3: CRO
+taxonomy_4_upper_length_4: CROS
+taxonomy_4_upper_length_5: CROSS
+taxonomy_5: 3_width
+taxonomy_5_capital: 3 Width
+taxonomy_5_first_letter: '3'
+taxonomy_5_first_letter_upper: '3'
+taxonomy_5_length_1: '3'
+taxonomy_5_length_2: '3_'
+taxonomy_5_length_3: 3_w
+taxonomy_5_length_4: 3_wi
+taxonomy_5_length_5: 3_wid
+taxonomy_5_upper: 3_WIDTH
+taxonomy_5_upper_length_1: '3'
+taxonomy_5_upper_length_2: '3_'
+taxonomy_5_upper_length_3: 3_W
+taxonomy_5_upper_length_4: 3_WI
+taxonomy_5_upper_length_5: 3_WID
+taxonomy_6: 27_mm_depth
+taxonomy_6_capital: 27 mm Depth
+taxonomy_6_first_letter: '2'
+taxonomy_6_first_letter_upper: '2'
+taxonomy_6_length_1: '2'
+taxonomy_6_length_2: '27'
+taxonomy_6_length_3: '27_'
+taxonomy_6_length_4: 27_m
+taxonomy_6_length_5: 27_mm
+taxonomy_6_upper: 27_MM_DEPTH
+taxonomy_6_upper_length_1: '2'
+taxonomy_6_upper_length_2: '27'
+taxonomy_6_upper_length_3: '27_'
+taxonomy_6_upper_length_4: 27_M
+taxonomy_6_upper_length_5: 27_MM
+taxonomy_7: ''
+taxonomy_8: ''
+taxonomy_9: ''
+thing:
+  bip_39_2_word_array:
+  - job
+  - size
+  bip_39_2_word_no_space: jobsize
+  bip_39_2_word_space: job size
+  bip_39_2_word_underscore: job_size
+  bip_39_3_word_array:
+  - job
+  - size
+  - season
+  bip_39_3_word_no_space: jobsizeseason
+  bip_39_3_word_space: job size season
+  bip_39_3_word_underscore: job_size_season
+  bip_39_full_array:
+  - job
+  - size
+  - season
+  - divorce
+  - wire
+  - fuel
+  - dentist
+  - brief
+  - return
+  - ocean
+  - sleep
+  - phone
+  bip_39_full_no_space: jobsizeseasondivorcewirefueldentistbriefreturnoceansleepphone
+  bip_39_full_space: job size season divorce wire fuel dentist brief return ocean
+    sleep phone
+  bip_39_full_underscore: job_size_season_divorce_wire_fuel_dentist_brief_return_ocean_sleep_phone
+  classification: oobb
+  color: ''
+  components:
+  - objects:
+    - - module: trunking_loft
+        module_kwargs:
+          profile:
+          - - 0.0
+            - 0
+          - - 0.0
+            - 8.8
+          - - -1.1000000000000014
+            - 9.9
+          - - -1.1000000000000014
+            - 15.299999999999999
+          - - 0.0
+            - 16.4
+          - - -1.1000000000000014
+            - 18.758957612560515
+          - - -1.1000000000000014
+            - 27
+          reach: 0
+          stations:
+          - - -29.5
+            - -22.5
+            - 0.0
+            - -1.0
+            - 0
+            - 0
+          - - -28.813880017693076
+            - -22.533706913294623
+            - -0.0980171403295606
+            - -0.9951847266721969
+            - 0
+            - 0
+          - - -28.1343677458871
+            - -22.63450303717739
+            - -0.19509032201612825
+            - -0.9807852804032304
+            - 0
+            - 0
+          - - -27.468007259218766
+            - -22.801417649874537
+            - -0.29028467725446233
+            - -0.9569403357322088
+            - 0
+            - 0
+          - - -26.82121597344437
+            - -23.032843272420994
+            - -0.3826834323650898
+            - -0.9238795325112867
+            - 0
+            - 0
+          - - -26.200222842218018
+            - -23.326551149561514
+            - -0.47139673682599764
+            - -0.881921264348355
+            - 0
+            - 0
+          - - -25.611008368862784
+            - -23.679712713882182
+            - -0.5555702330196022
+            - -0.8314696123025452
+            - 0
+            - 0
+          - - -25.05924701085448
+            - -24.088926826460842
+            - -0.6343932841636455
+            - -0.773010453362737
+            - 0
+            - 0
+          - - -24.550252531694166
+            - -24.550252531694166
+            - -0.7071067811865476
+            - -0.7071067811865476
+            - 0
+            - 0
+          - - -24.088926826460842
+            - -25.05924701085448
+            - -0.7730104533627369
+            - -0.6343932841636455
+            - 0
+            - 0
+          - - -23.679712713882182
+            - -25.611008368862784
+            - -0.8314696123025452
+            - -0.5555702330196023
+            - 0
+            - 0
+          - - -23.326551149561517
+            - -26.200222842218015
+            - -0.8819212643483549
+            - -0.4713967368259978
+            - 0
+            - 0
+          - - -23.032843272420994
+            - -26.82121597344437
+            - -0.9238795325112867
+            - -0.38268343236508984
+            - 0
+            - 0
+          - - -22.801417649874537
+            - -27.468007259218766
+            - -0.9569403357322089
+            - -0.29028467725446233
+            - 0
+            - 0
+          - - -22.63450303717739
+            - -28.1343677458871
+            - -0.9807852804032304
+            - -0.19509032201612833
+            - 0
+            - 0
+          - - -22.533706913294623
+            - -28.813880017693073
+            - -0.9951847266721968
+            - -0.09801714032956077
+            - 0
+            - 0
+          - - -22.5
+            - -29.5
+            - -1.0
+            - -6.123233995736766e-17
+            - 0
+            - 0
+          - - -22.5
+            - -45.0
+            - -1.0
+            - -0.0
+            - 0
+            - -1
+          - - 22.5
+            - -45.0
+            - 1.0
+            - -0.0
+            - 0
+            - -1
+          - - 22.5
+            - -29.5
+            - 1.0
+            - -0.0
+            - 0
+            - 0
+          - - 22.533706913294623
+            - -28.813880017693076
+            - 0.9951847266721969
+            - -0.0980171403295606
+            - 0
+            - 0
+          - - 22.63450303717739
+            - -28.1343677458871
+            - 0.9807852804032304
+            - -0.19509032201612825
+            - 0
+            - 0
+          - - 22.801417649874537
+            - -27.468007259218766
+            - 0.9569403357322088
+            - -0.29028467725446233
+            - 0
+            - 0
+          - - 23.032843272420994
+            - -26.82121597344437
+            - 0.9238795325112867
+            - -0.3826834323650898
+            - 0
+            - 0
+          - - 23.326551149561514
+            - -26.200222842218018
+            - 0.881921264348355
+            - -0.47139673682599764
+            - 0
+            - 0
+          - - 23.679712713882182
+            - -25.611008368862784
+            - 0.8314696123025452
+            - -0.5555702330196022
+            - 0
+            - 0
+          - - 24.088926826460842
+            - -25.05924701085448
+            - 0.773010453362737
+            - -0.6343932841636455
+            - 0
+            - 0
+          - - 24.550252531694166
+            - -24.550252531694166
+            - 0.7071067811865476
+            - -0.7071067811865476
+            - 0
+            - 0
+          - - 25.05924701085448
+            - -24.088926826460842
+            - 0.6343932841636455
+            - -0.7730104533627369
+            - 0
+            - 0
+          - - 25.611008368862784
+            - -23.679712713882182
+            - 0.5555702330196023
+            - -0.8314696123025452
+            - 0
+            - 0
+          - - 26.200222842218015
+            - -23.326551149561517
+            - 0.4713967368259978
+            - -0.8819212643483549
+            - 0
+            - 0
+          - - 26.82121597344437
+            - -23.032843272420994
+            - 0.38268343236508984
+            - -0.9238795325112867
+            - 0
+            - 0
+          - - 27.468007259218766
+            - -22.801417649874537
+            - 0.29028467725446233
+            - -0.9569403357322089
+            - 0
+            - 0
+          - - 28.1343677458871
+            - -22.63450303717739
+            - 0.19509032201612833
+            - -0.9807852804032304
+            - 0
+            - 0
+          - - 28.813880017693073
+            - -22.533706913294623
+            - 0.09801714032956077
+            - -0.9951847266721968
+            - 0
+            - 0
+          - - 29.5
+            - -22.5
+            - 6.123233995736766e-17
+            - -1.0
+            - 0
+            - 0
+          - - 45.0
+            - -22.5
+            - 0.0
+            - -1.0
+            - 1
+            - 0
+          - - 45.0
+            - 22.5
+            - 0.0
+            - 1.0
+            - 1
+            - 0
+          - - 29.5
+            - 22.5
+            - 0.0
+            - 1.0
+            - 0
+            - 0
+          - - 28.813880017693076
+            - 22.533706913294623
+            - 0.0980171403295606
+            - 0.9951847266721969
+            - 0
+            - 0
+          - - 28.1343677458871
+            - 22.63450303717739
+            - 0.19509032201612825
+            - 0.9807852804032304
+            - 0
+            - 0
+          - - 27.468007259218766
+            - 22.801417649874537
+            - 0.29028467725446233
+            - 0.9569403357322088
+            - 0
+            - 0
+          - - 26.82121597344437
+            - 23.032843272420994
+            - 0.3826834323650898
+            - 0.9238795325112867
+            - 0
+            - 0
+          - - 26.200222842218018
+            - 23.326551149561514
+            - 0.47139673682599764
+            - 0.881921264348355
+            - 0
+            - 0
+          - - 25.611008368862784
+            - 23.679712713882182
+            - 0.5555702330196022
+            - 0.8314696123025452
+            - 0
+            - 0
+          - - 25.05924701085448
+            - 24.088926826460842
+            - 0.6343932841636455
+            - 0.773010453362737
+            - 0
+            - 0
+          - - 24.550252531694166
+            - 24.550252531694166
+            - 0.7071067811865476
+            - 0.7071067811865476
+            - 0
+            - 0
+          - - 24.088926826460842
+            - 25.05924701085448
+            - 0.7730104533627369
+            - 0.6343932841636455
+            - 0
+            - 0
+          - - 23.679712713882182
+            - 25.611008368862784
+            - 0.8314696123025452
+            - 0.5555702330196023
+            - 0
+            - 0
+          - - 23.326551149561517
+            - 26.200222842218015
+            - 0.8819212643483549
+            - 0.4713967368259978
+            - 0
+            - 0
+          - - 23.032843272420994
+            - 26.82121597344437
+            - 0.9238795325112867
+            - 0.38268343236508984
+            - 0
+            - 0
+          - - 22.801417649874537
+            - 27.468007259218766
+            - 0.9569403357322089
+            - 0.29028467725446233
+            - 0
+            - 0
+          - - 22.63450303717739
+            - 28.1343677458871
+            - 0.9807852804032304
+            - 0.19509032201612833
+            - 0
+            - 0
+          - - 22.533706913294623
+            - 28.813880017693073
+            - 0.9951847266721968
+            - 0.09801714032956077
+            - 0
+            - 0
+          - - 22.5
+            - 29.5
+            - 1.0
+            - 6.123233995736766e-17
+            - 0
+            - 0
+          - - 22.5
+            - 45.0
+            - 1.0
+            - -0.0
+            - 0
+            - 1
+          - - -22.5
+            - 45.0
+            - -1.0
+            - -0.0
+            - 0
+            - 1
+          - - -22.5
+            - 29.5
+            - -1.0
+            - 0.0
+            - 0
+            - 0
+          - - -22.533706913294623
+            - 28.813880017693076
+            - -0.9951847266721969
+            - 0.0980171403295606
+            - 0
+            - 0
+          - - -22.63450303717739
+            - 28.1343677458871
+            - -0.9807852804032304
+            - 0.19509032201612825
+            - 0
+            - 0
+          - - -22.801417649874537
+            - 27.468007259218766
+            - -0.9569403357322088
+            - 0.29028467725446233
+            - 0
+            - 0
+          - - -23.032843272420994
+            - 26.82121597344437
+            - -0.9238795325112867
+            - 0.3826834323650898
+            - 0
+            - 0
+          - - -23.326551149561514
+            - 26.200222842218018
+            - -0.881921264348355
+            - 0.47139673682599764
+            - 0
+            - 0
+          - - -23.679712713882182
+            - 25.611008368862784
+            - -0.8314696123025452
+            - 0.5555702330196022
+            - 0
+            - 0
+          - - -24.088926826460842
+            - 25.05924701085448
+            - -0.773010453362737
+            - 0.6343932841636455
+            - 0
+            - 0
+          - - -24.550252531694166
+            - 24.550252531694166
+            - -0.7071067811865476
+            - 0.7071067811865476
+            - 0
+            - 0
+          - - -25.05924701085448
+            - 24.088926826460842
+            - -0.6343932841636455
+            - 0.7730104533627369
+            - 0
+            - 0
+          - - -25.611008368862784
+            - 23.679712713882182
+            - -0.5555702330196023
+            - 0.8314696123025452
+            - 0
+            - 0
+          - - -26.200222842218015
+            - 23.326551149561517
+            - -0.4713967368259978
+            - 0.8819212643483549
+            - 0
+            - 0
+          - - -26.82121597344437
+            - 23.032843272420994
+            - -0.38268343236508984
+            - 0.9238795325112867
+            - 0
+            - 0
+          - - -27.468007259218766
+            - 22.801417649874537
+            - -0.29028467725446233
+            - 0.9569403357322089
+            - 0
+            - 0
+          - - -28.1343677458871
+            - 22.63450303717739
+            - -0.19509032201612833
+            - 0.9807852804032304
+            - 0
+            - 0
+          - - -28.813880017693073
+            - 22.533706913294623
+            - -0.09801714032956077
+            - 0.9951847266721968
+            - 0
+            - 0
+          - - -29.5
+            - 22.5
+            - -6.123233995736766e-17
+            - 1.0
+            - 0
+            - 0
+          - - -45.0
+            - 22.5
+            - 0.0
+            - 1.0
+            - -1
+            - 0
+          - - -45.0
+            - -22.5
+            - 0.0
+            - -1.0
+            - -1
+            - 0
+        pos:
+        - 0
+        - 0
+        - 0
+        shape: raw_scad
+        source: "// Closed horizontal contours, stacked at each change of the wall\
+          \ profile.\n// Each station gives XY, its outward unit normal and its port\
+          \ extension vector.\nmodule trunking_loft(stations, profile, reach=0) {\n\
+          \    n = len(stations);\n    last = len(profile) - 1;\n    points = [for\
+          \ (row = profile, s = stations)\n        [s[0] + row[0]*s[2] + reach*s[4],\
+          \ s[1] + row[0]*s[3] + reach*s[5], row[1]]];\n    faces = concat(\n    \
+          \    [[for (i = [0:n-1]) i]],\n        [for (k = [0:last-1], i = [0:n-1])\n\
+          \            let(a=k*n+i, b=k*n+(i+1)%n) [a, a+n, b+n, b]],\n        [[for\
+          \ (i = [n-1:-1:0]) last*n+i]]\n    );\n    polyhedron(points, faces, convexity=24);\n\
+          }\n"
+        type: positive
+    - - module: trunking_loft
+        module_kwargs:
+          profile:
+          - - -2.0
+            - 1.6
+          - - -2.0
+            - 8.8
+          - - -2.700000000000003
+            - 9.9
+          - - -2.700000000000003
+            - 27
+          - - -2.700000000000003
+            - 27.1
+          reach: 0.1
+          stations:
+          - - -29.5
+            - -22.5
+            - 0.0
+            - -1.0
+            - 0
+            - 0
+          - - -28.813880017693076
+            - -22.533706913294623
+            - -0.0980171403295606
+            - -0.9951847266721969
+            - 0
+            - 0
+          - - -28.1343677458871
+            - -22.63450303717739
+            - -0.19509032201612825
+            - -0.9807852804032304
+            - 0
+            - 0
+          - - -27.468007259218766
+            - -22.801417649874537
+            - -0.29028467725446233
+            - -0.9569403357322088
+            - 0
+            - 0
+          - - -26.82121597344437
+            - -23.032843272420994
+            - -0.3826834323650898
+            - -0.9238795325112867
+            - 0
+            - 0
+          - - -26.200222842218018
+            - -23.326551149561514
+            - -0.47139673682599764
+            - -0.881921264348355
+            - 0
+            - 0
+          - - -25.611008368862784
+            - -23.679712713882182
+            - -0.5555702330196022
+            - -0.8314696123025452
+            - 0
+            - 0
+          - - -25.05924701085448
+            - -24.088926826460842
+            - -0.6343932841636455
+            - -0.773010453362737
+            - 0
+            - 0
+          - - -24.550252531694166
+            - -24.550252531694166
+            - -0.7071067811865476
+            - -0.7071067811865476
+            - 0
+            - 0
+          - - -24.088926826460842
+            - -25.05924701085448
+            - -0.7730104533627369
+            - -0.6343932841636455
+            - 0
+            - 0
+          - - -23.679712713882182
+            - -25.611008368862784
+            - -0.8314696123025452
+            - -0.5555702330196023
+            - 0
+            - 0
+          - - -23.326551149561517
+            - -26.200222842218015
+            - -0.8819212643483549
+            - -0.4713967368259978
+            - 0
+            - 0
+          - - -23.032843272420994
+            - -26.82121597344437
+            - -0.9238795325112867
+            - -0.38268343236508984
+            - 0
+            - 0
+          - - -22.801417649874537
+            - -27.468007259218766
+            - -0.9569403357322089
+            - -0.29028467725446233
+            - 0
+            - 0
+          - - -22.63450303717739
+            - -28.1343677458871
+            - -0.9807852804032304
+            - -0.19509032201612833
+            - 0
+            - 0
+          - - -22.533706913294623
+            - -28.813880017693073
+            - -0.9951847266721968
+            - -0.09801714032956077
+            - 0
+            - 0
+          - - -22.5
+            - -29.5
+            - -1.0
+            - -6.123233995736766e-17
+            - 0
+            - 0
+          - - -22.5
+            - -45.0
+            - -1.0
+            - -0.0
+            - 0
+            - -1
+          - - 22.5
+            - -45.0
+            - 1.0
+            - -0.0
+            - 0
+            - -1
+          - - 22.5
+            - -29.5
+            - 1.0
+            - -0.0
+            - 0
+            - 0
+          - - 22.533706913294623
+            - -28.813880017693076
+            - 0.9951847266721969
+            - -0.0980171403295606
+            - 0
+            - 0
+          - - 22.63450303717739
+            - -28.1343677458871
+            - 0.9807852804032304
+            - -0.19509032201612825
+            - 0
+            - 0
+          - - 22.801417649874537
+            - -27.468007259218766
+            - 0.9569403357322088
+            - -0.29028467725446233
+            - 0
+            - 0
+          - - 23.032843272420994
+            - -26.82121597344437
+            - 0.9238795325112867
+            - -0.3826834323650898
+            - 0
+            - 0
+          - - 23.326551149561514
+            - -26.200222842218018
+            - 0.881921264348355
+            - -0.47139673682599764
+            - 0
+            - 0
+          - - 23.679712713882182
+            - -25.611008368862784
+            - 0.8314696123025452
+            - -0.5555702330196022
+            - 0
+            - 0
+          - - 24.088926826460842
+            - -25.05924701085448
+            - 0.773010453362737
+            - -0.6343932841636455
+            - 0
+            - 0
+          - - 24.550252531694166
+            - -24.550252531694166
+            - 0.7071067811865476
+            - -0.7071067811865476
+            - 0
+            - 0
+          - - 25.05924701085448
+            - -24.088926826460842
+            - 0.6343932841636455
+            - -0.7730104533627369
+            - 0
+            - 0
+          - - 25.611008368862784
+            - -23.679712713882182
+            - 0.5555702330196023
+            - -0.8314696123025452
+            - 0
+            - 0
+          - - 26.200222842218015
+            - -23.326551149561517
+            - 0.4713967368259978
+            - -0.8819212643483549
+            - 0
+            - 0
+          - - 26.82121597344437
+            - -23.032843272420994
+            - 0.38268343236508984
+            - -0.9238795325112867
+            - 0
+            - 0
+          - - 27.468007259218766
+            - -22.801417649874537
+            - 0.29028467725446233
+            - -0.9569403357322089
+            - 0
+            - 0
+          - - 28.1343677458871
+            - -22.63450303717739
+            - 0.19509032201612833
+            - -0.9807852804032304
+            - 0
+            - 0
+          - - 28.813880017693073
+            - -22.533706913294623
+            - 0.09801714032956077
+            - -0.9951847266721968
+            - 0
+            - 0
+          - - 29.5
+            - -22.5
+            - 6.123233995736766e-17
+            - -1.0
+            - 0
+            - 0
+          - - 45.0
+            - -22.5
+            - 0.0
+            - -1.0
+            - 1
+            - 0
+          - - 45.0
+            - 22.5
+            - 0.0
+            - 1.0
+            - 1
+            - 0
+          - - 29.5
+            - 22.5
+            - 0.0
+            - 1.0
+            - 0
+            - 0
+          - - 28.813880017693076
+            - 22.533706913294623
+            - 0.0980171403295606
+            - 0.9951847266721969
+            - 0
+            - 0
+          - - 28.1343677458871
+            - 22.63450303717739
+            - 0.19509032201612825
+            - 0.9807852804032304
+            - 0
+            - 0
+          - - 27.468007259218766
+            - 22.801417649874537
+            - 0.29028467725446233
+            - 0.9569403357322088
+            - 0
+            - 0
+          - - 26.82121597344437
+            - 23.032843272420994
+            - 0.3826834323650898
+            - 0.9238795325112867
+            - 0
+            - 0
+          - - 26.200222842218018
+            - 23.326551149561514
+            - 0.47139673682599764
+            - 0.881921264348355
+            - 0
+            - 0
+          - - 25.611008368862784
+            - 23.679712713882182
+            - 0.5555702330196022
+            - 0.8314696123025452
+            - 0
+            - 0
+          - - 25.05924701085448
+            - 24.088926826460842
+            - 0.6343932841636455
+            - 0.773010453362737
+            - 0
+            - 0
+          - - 24.550252531694166
+            - 24.550252531694166
+            - 0.7071067811865476
+            - 0.7071067811865476
+            - 0
+            - 0
+          - - 24.088926826460842
+            - 25.05924701085448
+            - 0.7730104533627369
+            - 0.6343932841636455
+            - 0
+            - 0
+          - - 23.679712713882182
+            - 25.611008368862784
+            - 0.8314696123025452
+            - 0.5555702330196023
+            - 0
+            - 0
+          - - 23.326551149561517
+            - 26.200222842218015
+            - 0.8819212643483549
+            - 0.4713967368259978
+            - 0
+            - 0
+          - - 23.032843272420994
+            - 26.82121597344437
+            - 0.9238795325112867
+            - 0.38268343236508984
+            - 0
+            - 0
+          - - 22.801417649874537
+            - 27.468007259218766
+            - 0.9569403357322089
+            - 0.29028467725446233
+            - 0
+            - 0
+          - - 22.63450303717739
+            - 28.1343677458871
+            - 0.9807852804032304
+            - 0.19509032201612833
+            - 0
+            - 0
+          - - 22.533706913294623
+            - 28.813880017693073
+            - 0.9951847266721968
+            - 0.09801714032956077
+            - 0
+            - 0
+          - - 22.5
+            - 29.5
+            - 1.0
+            - 6.123233995736766e-17
+            - 0
+            - 0
+          - - 22.5
+            - 45.0
+            - 1.0
+            - -0.0
+            - 0
+            - 1
+          - - -22.5
+            - 45.0
+            - -1.0
+            - -0.0
+            - 0
+            - 1
+          - - -22.5
+            - 29.5
+            - -1.0
+            - 0.0
+            - 0
+            - 0
+          - - -22.533706913294623
+            - 28.813880017693076
+            - -0.9951847266721969
+            - 0.0980171403295606
+            - 0
+            - 0
+          - - -22.63450303717739
+            - 28.1343677458871
+            - -0.9807852804032304
+            - 0.19509032201612825
+            - 0
+            - 0
+          - - -22.801417649874537
+            - 27.468007259218766
+            - -0.9569403357322088
+            - 0.29028467725446233
+            - 0
+            - 0
+          - - -23.032843272420994
+            - 26.82121597344437
+            - -0.9238795325112867
+            - 0.3826834323650898
+            - 0
+            - 0
+          - - -23.326551149561514
+            - 26.200222842218018
+            - -0.881921264348355
+            - 0.47139673682599764
+            - 0
+            - 0
+          - - -23.679712713882182
+            - 25.611008368862784
+            - -0.8314696123025452
+            - 0.5555702330196022
+            - 0
+            - 0
+          - - -24.088926826460842
+            - 25.05924701085448
+            - -0.773010453362737
+            - 0.6343932841636455
+            - 0
+            - 0
+          - - -24.550252531694166
+            - 24.550252531694166
+            - -0.7071067811865476
+            - 0.7071067811865476
+            - 0
+            - 0
+          - - -25.05924701085448
+            - 24.088926826460842
+            - -0.6343932841636455
+            - 0.7730104533627369
+            - 0
+            - 0
+          - - -25.611008368862784
+            - 23.679712713882182
+            - -0.5555702330196023
+            - 0.8314696123025452
+            - 0
+            - 0
+          - - -26.200222842218015
+            - 23.326551149561517
+            - -0.4713967368259978
+            - 0.8819212643483549
+            - 0
+            - 0
+          - - -26.82121597344437
+            - 23.032843272420994
+            - -0.38268343236508984
+            - 0.9238795325112867
+            - 0
+            - 0
+          - - -27.468007259218766
+            - 22.801417649874537
+            - -0.29028467725446233
+            - 0.9569403357322089
+            - 0
+            - 0
+          - - -28.1343677458871
+            - 22.63450303717739
+            - -0.19509032201612833
+            - 0.9807852804032304
+            - 0
+            - 0
+          - - -28.813880017693073
+            - 22.533706913294623
+            - -0.09801714032956077
+            - 0.9951847266721968
+            - 0
+            - 0
+          - - -29.5
+            - 22.5
+            - -6.123233995736766e-17
+            - 1.0
+            - 0
+            - 0
+          - - -45.0
+            - 22.5
+            - 0.0
+            - 1.0
+            - -1
+            - 0
+          - - -45.0
+            - -22.5
+            - 0.0
+            - -1.0
+            - -1
+            - 0
+        pos:
+        - 0
+        - 0
+        - 0
+        shape: raw_scad
+        source: "// Closed horizontal contours, stacked at each change of the wall\
+          \ profile.\n// Each station gives XY, its outward unit normal and its port\
+          \ extension vector.\nmodule trunking_loft(stations, profile, reach=0) {\n\
+          \    n = len(stations);\n    last = len(profile) - 1;\n    points = [for\
+          \ (row = profile, s = stations)\n        [s[0] + row[0]*s[2] + reach*s[4],\
+          \ s[1] + row[0]*s[3] + reach*s[5], row[1]]];\n    faces = concat(\n    \
+          \    [[for (i = [0:n-1]) i]],\n        [for (k = [0:last-1], i = [0:n-1])\n\
+          \            let(a=k*n+i, b=k*n+(i+1)%n) [a, a+n, b+n, b]],\n        [[for\
+          \ (i = [n-1:-1:0]) last*n+i]]\n    );\n    polyhedron(points, faces, convexity=24);\n\
+          }\n"
+        type: negative
+    pos:
+    - 0
+    - 0
+    - 0
+    rot:
+    - 0
+    - 0
+    - 0
+    type: rotation
+    typetype: positive
+  - - - pos:
+        - -5.0
+        - -45.0
+        - 0
+        shape: cube
+        size:
+        - 10.0
+        - 12.5
+        - 5.8
+        type: positive
+  - - objects:
+      - depth: 3.0
+        height: 3.0
+        inclusion: laser
+        pos:
+        - 0
+        - 0
+        - 0
+        r: 3.1734999999999998
+        shape: polyg
+        sides: 6
+        type: positive
+      - depth: 3.0
+        height: 3.0
+        inclusion: 3dpr
+        pos:
+        - 0
+        - 0
+        - 0
+        r: 3.4619999999999997
+        shape: polyg
+        sides: 6
+        type: positive
+      - depth: 3.0
+        height: 3.0
+        inclusion: 'true'
+        pos:
+        - 0
+        - 0
+        - 0
+        r: 3.1734999999999998
+        shape: polyg
+        sides: 6
+        type: positive
+      pos:
+      - 0.0
+      - -37.5
+      - 0
+      rot:
+      - 0
+      - 0
+      - 0
+      type: rotation
+      typetype: negative
+  - - depth: 5.8
+      h: 5.8
+      inclusion: laser
+      pos:
+      - 0.0
+      - -37.5
+      - 0
+      r: 1.5
+      shape: cylinder
+      type: negative
+    - depth: 5.8
+      h: 5.8
+      inclusion: 3dpr
+      pos:
+      - 0.0
+      - -37.5
+      - 0
+      r: 1.8
+      shape: cylinder
+      type: negative
+    - depth: 5.8
+      h: 5.8
+      inclusion: 'true'
+      pos:
+      - 0.0
+      - -37.5
+      - 0
+      r: 1.5
+      shape: cylinder
+      type: negative
+  - - h: 3.6
+      pos:
+      - 0.0
+      - -22.5
+      - 0
+      r: 5.2
+      shape: cylinder
+      type: positive
+  - - objects:
+      - - depth: 3.6
+          h: 1.7
+          inclusion: laser
+          pos:
+          - 0
+          - 0
+          - -1.7
+          r1: 1.5
+          r2: 2.4
+          shape: cylinder
+          type: positive
+      - - depth: 3.6
+          h: 3.6
+          inclusion: laser
+          pos:
+          - 0
+          - 0
+          - -3.6
+          r: 1.5
+          radius: 1.5
+          shape: cylinder
+          type: positive
+        - depth: 3.6
+          h: 3.6
+          inclusion: 3dpr
+          pos:
+          - 0
+          - 0
+          - -3.6
+          r: 1.5
+          shape: cylinder
+          type: positive
+        - depth: 3.6
+          h: 3.6
+          inclusion: 'true'
+          pos:
+          - 0
+          - 0
+          - -3.6
+          r: 1.5
+          radius: 1.5
+          shape: cylinder
+          type: positive
+      - - depth: 3.6
+          h: 1.9
+          inclusion: 3dpr
+          pos:
+          - 0
+          - 0
+          - -1.9
+          r1: 1.8
+          r2: 3.6
+          shape: cylinder
+          type: positive
+      - - depth: 3.6
+          h: 3.6
+          inclusion: laser
+          pos:
+          - 0
+          - 0
+          - -3.6
+          r: 1.8
+          radius: 1.8
+          shape: cylinder
+          type: positive
+        - depth: 3.6
+          h: 3.6
+          inclusion: 3dpr
+          pos:
+          - 0
+          - 0
+          - -3.6
+          r: 1.8
+          shape: cylinder
+          type: positive
+        - depth: 3.6
+          h: 3.6
+          inclusion: 'true'
+          pos:
+          - 0
+          - 0
+          - -3.6
+          r: 1.8
+          radius: 1.8
+          shape: cylinder
+          type: positive
+      - - depth: 3.6
+          h: 1.7
+          inclusion: 'true'
+          pos:
+          - 0
+          - 0
+          - -1.7
+          r1: 1.5
+          r2: 2.9
+          shape: cylinder
+          type: positive
+      - - depth: 3.6
+          h: 3.6
+          inclusion: laser
+          pos:
+          - 0
+          - 0
+          - -3.6
+          r: 1.5
+          radius: 1.5
+          shape: cylinder
+          type: positive
+        - depth: 3.6
+          h: 3.6
+          inclusion: 3dpr
+          pos:
+          - 0
+          - 0
+          - -3.6
+          r: 1.5
+          shape: cylinder
+          type: positive
+        - depth: 3.6
+          h: 3.6
+          inclusion: 'true'
+          pos:
+          - 0
+          - 0
+          - -3.6
+          r: 1.5
+          radius: 1.5
+          shape: cylinder
+          type: positive
+      pos:
+      - 0.0
+      - -22.5
+      - 3.6
+      rot:
+      - 0
+      - 0
+      - 0
+      type: rotation
+      typetype: negative
+  - - - pos:
+        - 32.5
+        - -5.0
+        - 0
+        shape: cube
+        size:
+        - 12.5
+        - 10.0
+        - 5.8
+        type: positive
+  - - objects:
+      - depth: 3.0
+        height: 3.0
+        inclusion: laser
+        pos:
+        - 0
+        - 0
+        - 0
+        r: 3.1734999999999998
+        shape: polyg
+        sides: 6
+        type: positive
+      - depth: 3.0
+        height: 3.0
+        inclusion: 3dpr
+        pos:
+        - 0
+        - 0
+        - 0
+        r: 3.4619999999999997
+        shape: polyg
+        sides: 6
+        type: positive
+      - depth: 3.0
+        height: 3.0
+        inclusion: 'true'
+        pos:
+        - 0
+        - 0
+        - 0
+        r: 3.1734999999999998
+        shape: polyg
+        sides: 6
+        type: positive
+      pos:
+      - 37.5
+      - 0.0
+      - 0
+      rot:
+      - 0
+      - 0
+      - 0
+      type: rotation
+      typetype: negative
+  - - depth: 5.8
+      h: 5.8
+      inclusion: laser
+      pos:
+      - 37.5
+      - 0.0
+      - 0
+      r: 1.5
+      shape: cylinder
+      type: negative
+    - depth: 5.8
+      h: 5.8
+      inclusion: 3dpr
+      pos:
+      - 37.5
+      - 0.0
+      - 0
+      r: 1.8
+      shape: cylinder
+      type: negative
+    - depth: 5.8
+      h: 5.8
+      inclusion: 'true'
+      pos:
+      - 37.5
+      - 0.0
+      - 0
+      r: 1.5
+      shape: cylinder
+      type: negative
+  - - h: 3.6
+      pos:
+      - 22.5
+      - 0.0
+      - 0
+      r: 5.2
+      shape: cylinder
+      type: positive
+  - - objects:
+      - - depth: 3.6
+          h: 1.7
+          inclusion: laser
+          pos:
+          - 0
+          - 0
+          - -1.7
+          r1: 1.5
+          r2: 2.4
+          shape: cylinder
+          type: positive
+      - - depth: 3.6
+          h: 3.6
+          inclusion: laser
+          pos:
+          - 0
+          - 0
+          - -3.6
+          r: 1.5
+          radius: 1.5
+          shape: cylinder
+          type: positive
+        - depth: 3.6
+          h: 3.6
+          inclusion: 3dpr
+          pos:
+          - 0
+          - 0
+          - -3.6
+          r: 1.5
+          shape: cylinder
+          type: positive
+        - depth: 3.6
+          h: 3.6
+          inclusion: 'true'
+          pos:
+          - 0
+          - 0
+          - -3.6
+          r: 1.5
+          radius: 1.5
+          shape: cylinder
+          type: positive
+      - - depth: 3.6
+          h: 1.9
+          inclusion: 3dpr
+          pos:
+          - 0
+          - 0
+          - -1.9
+          r1: 1.8
+          r2: 3.6
+          shape: cylinder
+          type: positive
+      - - depth: 3.6
+          h: 3.6
+          inclusion: laser
+          pos:
+          - 0
+          - 0
+          - -3.6
+          r: 1.8
+          radius: 1.8
+          shape: cylinder
+          type: positive
+        - depth: 3.6
+          h: 3.6
+          inclusion: 3dpr
+          pos:
+          - 0
+          - 0
+          - -3.6
+          r: 1.8
+          shape: cylinder
+          type: positive
+        - depth: 3.6
+          h: 3.6
+          inclusion: 'true'
+          pos:
+          - 0
+          - 0
+          - -3.6
+          r: 1.8
+          radius: 1.8
+          shape: cylinder
+          type: positive
+      - - depth: 3.6
+          h: 1.7
+          inclusion: 'true'
+          pos:
+          - 0
+          - 0
+          - -1.7
+          r1: 1.5
+          r2: 2.9
+          shape: cylinder
+          type: positive
+      - - depth: 3.6
+          h: 3.6
+          inclusion: laser
+          pos:
+          - 0
+          - 0
+          - -3.6
+          r: 1.5
+          radius: 1.5
+          shape: cylinder
+          type: positive
+        - depth: 3.6
+          h: 3.6
+          inclusion: 3dpr
+          pos:
+          - 0
+          - 0
+          - -3.6
+          r: 1.5
+          shape: cylinder
+          type: positive
+        - depth: 3.6
+          h: 3.6
+          inclusion: 'true'
+          pos:
+          - 0
+          - 0
+          - -3.6
+          r: 1.5
+          radius: 1.5
+          shape: cylinder
+          type: positive
+      pos:
+      - 22.5
+      - 0.0
+      - 3.6
+      rot:
+      - 0
+      - 0
+      - 0
+      type: rotation
+      typetype: negative
+  - - - pos:
+        - -5.0
+        - 32.5
+        - 0
+        shape: cube
+        size:
+        - 10.0
+        - 12.5
+        - 5.8
+        type: positive
+  - - objects:
+      - depth: 3.0
+        height: 3.0
+        inclusion: laser
+        pos:
+        - 0
+        - 0
+        - 0
+        r: 3.1734999999999998
+        shape: polyg
+        sides: 6
+        type: positive
+      - depth: 3.0
+        height: 3.0
+        inclusion: 3dpr
+        pos:
+        - 0
+        - 0
+        - 0
+        r: 3.4619999999999997
+        shape: polyg
+        sides: 6
+        type: positive
+      - depth: 3.0
+        height: 3.0
+        inclusion: 'true'
+        pos:
+        - 0
+        - 0
+        - 0
+        r: 3.1734999999999998
+        shape: polyg
+        sides: 6
+        type: positive
+      pos:
+      - 0.0
+      - 37.5
+      - 0
+      rot:
+      - 0
+      - 0
+      - 0
+      type: rotation
+      typetype: negative
+  - - depth: 5.8
+      h: 5.8
+      inclusion: laser
+      pos:
+      - 0.0
+      - 37.5
+      - 0
+      r: 1.5
+      shape: cylinder
+      type: negative
+    - depth: 5.8
+      h: 5.8
+      inclusion: 3dpr
+      pos:
+      - 0.0
+      - 37.5
+      - 0
+      r: 1.8
+      shape: cylinder
+      type: negative
+    - depth: 5.8
+      h: 5.8
+      inclusion: 'true'
+      pos:
+      - 0.0
+      - 37.5
+      - 0
+      r: 1.5
+      shape: cylinder
+      type: negative
+  - - h: 3.6
+      pos:
+      - 0.0
+      - 22.5
+      - 0
+      r: 5.2
+      shape: cylinder
+      type: positive
+  - - objects:
+      - - depth: 3.6
+          h: 1.7
+          inclusion: laser
+          pos:
+          - 0
+          - 0
+          - -1.7
+          r1: 1.5
+          r2: 2.4
+          shape: cylinder
+          type: positive
+      - - depth: 3.6
+          h: 3.6
+          inclusion: laser
+          pos:
+          - 0
+          - 0
+          - -3.6
+          r: 1.5
+          radius: 1.5
+          shape: cylinder
+          type: positive
+        - depth: 3.6
+          h: 3.6
+          inclusion: 3dpr
+          pos:
+          - 0
+          - 0
+          - -3.6
+          r: 1.5
+          shape: cylinder
+          type: positive
+        - depth: 3.6
+          h: 3.6
+          inclusion: 'true'
+          pos:
+          - 0
+          - 0
+          - -3.6
+          r: 1.5
+          radius: 1.5
+          shape: cylinder
+          type: positive
+      - - depth: 3.6
+          h: 1.9
+          inclusion: 3dpr
+          pos:
+          - 0
+          - 0
+          - -1.9
+          r1: 1.8
+          r2: 3.6
+          shape: cylinder
+          type: positive
+      - - depth: 3.6
+          h: 3.6
+          inclusion: laser
+          pos:
+          - 0
+          - 0
+          - -3.6
+          r: 1.8
+          radius: 1.8
+          shape: cylinder
+          type: positive
+        - depth: 3.6
+          h: 3.6
+          inclusion: 3dpr
+          pos:
+          - 0
+          - 0
+          - -3.6
+          r: 1.8
+          shape: cylinder
+          type: positive
+        - depth: 3.6
+          h: 3.6
+          inclusion: 'true'
+          pos:
+          - 0
+          - 0
+          - -3.6
+          r: 1.8
+          radius: 1.8
+          shape: cylinder
+          type: positive
+      - - depth: 3.6
+          h: 1.7
+          inclusion: 'true'
+          pos:
+          - 0
+          - 0
+          - -1.7
+          r1: 1.5
+          r2: 2.9
+          shape: cylinder
+          type: positive
+      - - depth: 3.6
+          h: 3.6
+          inclusion: laser
+          pos:
+          - 0
+          - 0
+          - -3.6
+          r: 1.5
+          radius: 1.5
+          shape: cylinder
+          type: positive
+        - depth: 3.6
+          h: 3.6
+          inclusion: 3dpr
+          pos:
+          - 0
+          - 0
+          - -3.6
+          r: 1.5
+          shape: cylinder
+          type: positive
+        - depth: 3.6
+          h: 3.6
+          inclusion: 'true'
+          pos:
+          - 0
+          - 0
+          - -3.6
+          r: 1.5
+          radius: 1.5
+          shape: cylinder
+          type: positive
+      pos:
+      - 0.0
+      - 22.5
+      - 3.6
+      rot:
+      - 0
+      - 0
+      - 0
+      type: rotation
+      typetype: negative
+  - - - pos:
+        - -45.0
+        - -5.0
+        - 0
+        shape: cube
+        size:
+        - 12.5
+        - 10.0
+        - 5.8
+        type: positive
+  - - objects:
+      - depth: 3.0
+        height: 3.0
+        inclusion: laser
+        pos:
+        - 0
+        - 0
+        - 0
+        r: 3.1734999999999998
+        shape: polyg
+        sides: 6
+        type: positive
+      - depth: 3.0
+        height: 3.0
+        inclusion: 3dpr
+        pos:
+        - 0
+        - 0
+        - 0
+        r: 3.4619999999999997
+        shape: polyg
+        sides: 6
+        type: positive
+      - depth: 3.0
+        height: 3.0
+        inclusion: 'true'
+        pos:
+        - 0
+        - 0
+        - 0
+        r: 3.1734999999999998
+        shape: polyg
+        sides: 6
+        type: positive
+      pos:
+      - -37.5
+      - 0.0
+      - 0
+      rot:
+      - 0
+      - 0
+      - 0
+      type: rotation
+      typetype: negative
+  - - depth: 5.8
+      h: 5.8
+      inclusion: laser
+      pos:
+      - -37.5
+      - 0.0
+      - 0
+      r: 1.5
+      shape: cylinder
+      type: negative
+    - depth: 5.8
+      h: 5.8
+      inclusion: 3dpr
+      pos:
+      - -37.5
+      - 0.0
+      - 0
+      r: 1.8
+      shape: cylinder
+      type: negative
+    - depth: 5.8
+      h: 5.8
+      inclusion: 'true'
+      pos:
+      - -37.5
+      - 0.0
+      - 0
+      r: 1.5
+      shape: cylinder
+      type: negative
+  - - h: 3.6
+      pos:
+      - -22.5
+      - 0.0
+      - 0
+      r: 5.2
+      shape: cylinder
+      type: positive
+  - - objects:
+      - - depth: 3.6
+          h: 1.7
+          inclusion: laser
+          pos:
+          - 0
+          - 0
+          - -1.7
+          r1: 1.5
+          r2: 2.4
+          shape: cylinder
+          type: positive
+      - - depth: 3.6
+          h: 3.6
+          inclusion: laser
+          pos:
+          - 0
+          - 0
+          - -3.6
+          r: 1.5
+          radius: 1.5
+          shape: cylinder
+          type: positive
+        - depth: 3.6
+          h: 3.6
+          inclusion: 3dpr
+          pos:
+          - 0
+          - 0
+          - -3.6
+          r: 1.5
+          shape: cylinder
+          type: positive
+        - depth: 3.6
+          h: 3.6
+          inclusion: 'true'
+          pos:
+          - 0
+          - 0
+          - -3.6
+          r: 1.5
+          radius: 1.5
+          shape: cylinder
+          type: positive
+      - - depth: 3.6
+          h: 1.9
+          inclusion: 3dpr
+          pos:
+          - 0
+          - 0
+          - -1.9
+          r1: 1.8
+          r2: 3.6
+          shape: cylinder
+          type: positive
+      - - depth: 3.6
+          h: 3.6
+          inclusion: laser
+          pos:
+          - 0
+          - 0
+          - -3.6
+          r: 1.8
+          radius: 1.8
+          shape: cylinder
+          type: positive
+        - depth: 3.6
+          h: 3.6
+          inclusion: 3dpr
+          pos:
+          - 0
+          - 0
+          - -3.6
+          r: 1.8
+          shape: cylinder
+          type: positive
+        - depth: 3.6
+          h: 3.6
+          inclusion: 'true'
+          pos:
+          - 0
+          - 0
+          - -3.6
+          r: 1.8
+          radius: 1.8
+          shape: cylinder
+          type: positive
+      - - depth: 3.6
+          h: 1.7
+          inclusion: 'true'
+          pos:
+          - 0
+          - 0
+          - -1.7
+          r1: 1.5
+          r2: 2.9
+          shape: cylinder
+          type: positive
+      - - depth: 3.6
+          h: 3.6
+          inclusion: laser
+          pos:
+          - 0
+          - 0
+          - -3.6
+          r: 1.5
+          radius: 1.5
+          shape: cylinder
+          type: positive
+        - depth: 3.6
+          h: 3.6
+          inclusion: 3dpr
+          pos:
+          - 0
+          - 0
+          - -3.6
+          r: 1.5
+          shape: cylinder
+          type: positive
+        - depth: 3.6
+          h: 3.6
+          inclusion: 'true'
+          pos:
+          - 0
+          - 0
+          - -3.6
+          r: 1.5
+          radius: 1.5
+          shape: cylinder
+          type: positive
+      pos:
+      - -22.5
+      - 0.0
+      - 3.6
+      rot:
+      - 0
+      - 0
+      - 0
+      type: rotation
+      typetype: negative
+  components_objects:
+  - module: trunking_loft
+    module_kwargs:
+      profile:
+      - - 0.0
+        - 0
+      - - 0.0
+        - 8.8
+      - - -1.1000000000000014
+        - 9.9
+      - - -1.1000000000000014
+        - 15.299999999999999
+      - - 0.0
+        - 16.4
+      - - -1.1000000000000014
+        - 18.758957612560515
+      - - -1.1000000000000014
+        - 27
+      reach: 0
+      stations:
+      - - -29.5
+        - -22.5
+        - 0.0
+        - -1.0
+        - 0
+        - 0
+      - - -28.813880017693076
+        - -22.533706913294623
+        - -0.0980171403295606
+        - -0.9951847266721969
+        - 0
+        - 0
+      - - -28.1343677458871
+        - -22.63450303717739
+        - -0.19509032201612825
+        - -0.9807852804032304
+        - 0
+        - 0
+      - - -27.468007259218766
+        - -22.801417649874537
+        - -0.29028467725446233
+        - -0.9569403357322088
+        - 0
+        - 0
+      - - -26.82121597344437
+        - -23.032843272420994
+        - -0.3826834323650898
+        - -0.9238795325112867
+        - 0
+        - 0
+      - - -26.200222842218018
+        - -23.326551149561514
+        - -0.47139673682599764
+        - -0.881921264348355
+        - 0
+        - 0
+      - - -25.611008368862784
+        - -23.679712713882182
+        - -0.5555702330196022
+        - -0.8314696123025452
+        - 0
+        - 0
+      - - -25.05924701085448
+        - -24.088926826460842
+        - -0.6343932841636455
+        - -0.773010453362737
+        - 0
+        - 0
+      - - -24.550252531694166
+        - -24.550252531694166
+        - -0.7071067811865476
+        - -0.7071067811865476
+        - 0
+        - 0
+      - - -24.088926826460842
+        - -25.05924701085448
+        - -0.7730104533627369
+        - -0.6343932841636455
+        - 0
+        - 0
+      - - -23.679712713882182
+        - -25.611008368862784
+        - -0.8314696123025452
+        - -0.5555702330196023
+        - 0
+        - 0
+      - - -23.326551149561517
+        - -26.200222842218015
+        - -0.8819212643483549
+        - -0.4713967368259978
+        - 0
+        - 0
+      - - -23.032843272420994
+        - -26.82121597344437
+        - -0.9238795325112867
+        - -0.38268343236508984
+        - 0
+        - 0
+      - - -22.801417649874537
+        - -27.468007259218766
+        - -0.9569403357322089
+        - -0.29028467725446233
+        - 0
+        - 0
+      - - -22.63450303717739
+        - -28.1343677458871
+        - -0.9807852804032304
+        - -0.19509032201612833
+        - 0
+        - 0
+      - - -22.533706913294623
+        - -28.813880017693073
+        - -0.9951847266721968
+        - -0.09801714032956077
+        - 0
+        - 0
+      - - -22.5
+        - -29.5
+        - -1.0
+        - -6.123233995736766e-17
+        - 0
+        - 0
+      - - -22.5
+        - -45.0
+        - -1.0
+        - -0.0
+        - 0
+        - -1
+      - - 22.5
+        - -45.0
+        - 1.0
+        - -0.0
+        - 0
+        - -1
+      - - 22.5
+        - -29.5
+        - 1.0
+        - -0.0
+        - 0
+        - 0
+      - - 22.533706913294623
+        - -28.813880017693076
+        - 0.9951847266721969
+        - -0.0980171403295606
+        - 0
+        - 0
+      - - 22.63450303717739
+        - -28.1343677458871
+        - 0.9807852804032304
+        - -0.19509032201612825
+        - 0
+        - 0
+      - - 22.801417649874537
+        - -27.468007259218766
+        - 0.9569403357322088
+        - -0.29028467725446233
+        - 0
+        - 0
+      - - 23.032843272420994
+        - -26.82121597344437
+        - 0.9238795325112867
+        - -0.3826834323650898
+        - 0
+        - 0
+      - - 23.326551149561514
+        - -26.200222842218018
+        - 0.881921264348355
+        - -0.47139673682599764
+        - 0
+        - 0
+      - - 23.679712713882182
+        - -25.611008368862784
+        - 0.8314696123025452
+        - -0.5555702330196022
+        - 0
+        - 0
+      - - 24.088926826460842
+        - -25.05924701085448
+        - 0.773010453362737
+        - -0.6343932841636455
+        - 0
+        - 0
+      - - 24.550252531694166
+        - -24.550252531694166
+        - 0.7071067811865476
+        - -0.7071067811865476
+        - 0
+        - 0
+      - - 25.05924701085448
+        - -24.088926826460842
+        - 0.6343932841636455
+        - -0.7730104533627369
+        - 0
+        - 0
+      - - 25.611008368862784
+        - -23.679712713882182
+        - 0.5555702330196023
+        - -0.8314696123025452
+        - 0
+        - 0
+      - - 26.200222842218015
+        - -23.326551149561517
+        - 0.4713967368259978
+        - -0.8819212643483549
+        - 0
+        - 0
+      - - 26.82121597344437
+        - -23.032843272420994
+        - 0.38268343236508984
+        - -0.9238795325112867
+        - 0
+        - 0
+      - - 27.468007259218766
+        - -22.801417649874537
+        - 0.29028467725446233
+        - -0.9569403357322089
+        - 0
+        - 0
+      - - 28.1343677458871
+        - -22.63450303717739
+        - 0.19509032201612833
+        - -0.9807852804032304
+        - 0
+        - 0
+      - - 28.813880017693073
+        - -22.533706913294623
+        - 0.09801714032956077
+        - -0.9951847266721968
+        - 0
+        - 0
+      - - 29.5
+        - -22.5
+        - 6.123233995736766e-17
+        - -1.0
+        - 0
+        - 0
+      - - 45.0
+        - -22.5
+        - 0.0
+        - -1.0
+        - 1
+        - 0
+      - - 45.0
+        - 22.5
+        - 0.0
+        - 1.0
+        - 1
+        - 0
+      - - 29.5
+        - 22.5
+        - 0.0
+        - 1.0
+        - 0
+        - 0
+      - - 28.813880017693076
+        - 22.533706913294623
+        - 0.0980171403295606
+        - 0.9951847266721969
+        - 0
+        - 0
+      - - 28.1343677458871
+        - 22.63450303717739
+        - 0.19509032201612825
+        - 0.9807852804032304
+        - 0
+        - 0
+      - - 27.468007259218766
+        - 22.801417649874537
+        - 0.29028467725446233
+        - 0.9569403357322088
+        - 0
+        - 0
+      - - 26.82121597344437
+        - 23.032843272420994
+        - 0.3826834323650898
+        - 0.9238795325112867
+        - 0
+        - 0
+      - - 26.200222842218018
+        - 23.326551149561514
+        - 0.47139673682599764
+        - 0.881921264348355
+        - 0
+        - 0
+      - - 25.611008368862784
+        - 23.679712713882182
+        - 0.5555702330196022
+        - 0.8314696123025452
+        - 0
+        - 0
+      - - 25.05924701085448
+        - 24.088926826460842
+        - 0.6343932841636455
+        - 0.773010453362737
+        - 0
+        - 0
+      - - 24.550252531694166
+        - 24.550252531694166
+        - 0.7071067811865476
+        - 0.7071067811865476
+        - 0
+        - 0
+      - - 24.088926826460842
+        - 25.05924701085448
+        - 0.7730104533627369
+        - 0.6343932841636455
+        - 0
+        - 0
+      - - 23.679712713882182
+        - 25.611008368862784
+        - 0.8314696123025452
+        - 0.5555702330196023
+        - 0
+        - 0
+      - - 23.326551149561517
+        - 26.200222842218015
+        - 0.8819212643483549
+        - 0.4713967368259978
+        - 0
+        - 0
+      - - 23.032843272420994
+        - 26.82121597344437
+        - 0.9238795325112867
+        - 0.38268343236508984
+        - 0
+        - 0
+      - - 22.801417649874537
+        - 27.468007259218766
+        - 0.9569403357322089
+        - 0.29028467725446233
+        - 0
+        - 0
+      - - 22.63450303717739
+        - 28.1343677458871
+        - 0.9807852804032304
+        - 0.19509032201612833
+        - 0
+        - 0
+      - - 22.533706913294623
+        - 28.813880017693073
+        - 0.9951847266721968
+        - 0.09801714032956077
+        - 0
+        - 0
+      - - 22.5
+        - 29.5
+        - 1.0
+        - 6.123233995736766e-17
+        - 0
+        - 0
+      - - 22.5
+        - 45.0
+        - 1.0
+        - -0.0
+        - 0
+        - 1
+      - - -22.5
+        - 45.0
+        - -1.0
+        - -0.0
+        - 0
+        - 1
+      - - -22.5
+        - 29.5
+        - -1.0
+        - 0.0
+        - 0
+        - 0
+      - - -22.533706913294623
+        - 28.813880017693076
+        - -0.9951847266721969
+        - 0.0980171403295606
+        - 0
+        - 0
+      - - -22.63450303717739
+        - 28.1343677458871
+        - -0.9807852804032304
+        - 0.19509032201612825
+        - 0
+        - 0
+      - - -22.801417649874537
+        - 27.468007259218766
+        - -0.9569403357322088
+        - 0.29028467725446233
+        - 0
+        - 0
+      - - -23.032843272420994
+        - 26.82121597344437
+        - -0.9238795325112867
+        - 0.3826834323650898
+        - 0
+        - 0
+      - - -23.326551149561514
+        - 26.200222842218018
+        - -0.881921264348355
+        - 0.47139673682599764
+        - 0
+        - 0
+      - - -23.679712713882182
+        - 25.611008368862784
+        - -0.8314696123025452
+        - 0.5555702330196022
+        - 0
+        - 0
+      - - -24.088926826460842
+        - 25.05924701085448
+        - -0.773010453362737
+        - 0.6343932841636455
+        - 0
+        - 0
+      - - -24.550252531694166
+        - 24.550252531694166
+        - -0.7071067811865476
+        - 0.7071067811865476
+        - 0
+        - 0
+      - - -25.05924701085448
+        - 24.088926826460842
+        - -0.6343932841636455
+        - 0.7730104533627369
+        - 0
+        - 0
+      - - -25.611008368862784
+        - 23.679712713882182
+        - -0.5555702330196023
+        - 0.8314696123025452
+        - 0
+        - 0
+      - - -26.200222842218015
+        - 23.326551149561517
+        - -0.4713967368259978
+        - 0.8819212643483549
+        - 0
+        - 0
+      - - -26.82121597344437
+        - 23.032843272420994
+        - -0.38268343236508984
+        - 0.9238795325112867
+        - 0
+        - 0
+      - - -27.468007259218766
+        - 22.801417649874537
+        - -0.29028467725446233
+        - 0.9569403357322089
+        - 0
+        - 0
+      - - -28.1343677458871
+        - 22.63450303717739
+        - -0.19509032201612833
+        - 0.9807852804032304
+        - 0
+        - 0
+      - - -28.813880017693073
+        - 22.533706913294623
+        - -0.09801714032956077
+        - 0.9951847266721968
+        - 0
+        - 0
+      - - -29.5
+        - 22.5
+        - -6.123233995736766e-17
+        - 1.0
+        - 0
+        - 0
+      - - -45.0
+        - 22.5
+        - 0.0
+        - 1.0
+        - -1
+        - 0
+      - - -45.0
+        - -22.5
+        - 0.0
+        - -1.0
+        - -1
+        - 0
+    pos:
+    - 0
+    - 0
+    - 0
+    shape: raw_scad
+    source: "// Closed horizontal contours, stacked at each change of the wall profile.\n\
+      // Each station gives XY, its outward unit normal and its port extension vector.\n\
+      module trunking_loft(stations, profile, reach=0) {\n    n = len(stations);\n\
+      \    last = len(profile) - 1;\n    points = [for (row = profile, s = stations)\n\
+      \        [s[0] + row[0]*s[2] + reach*s[4], s[1] + row[0]*s[3] + reach*s[5],\
+      \ row[1]]];\n    faces = concat(\n        [[for (i = [0:n-1]) i]],\n       \
+      \ [for (k = [0:last-1], i = [0:n-1])\n            let(a=k*n+i, b=k*n+(i+1)%n)\
+      \ [a, a+n, b+n, b]],\n        [[for (i = [n-1:-1:0]) last*n+i]]\n    );\n  \
+      \  polyhedron(points, faces, convexity=24);\n}\n"
+    type: positive
+  - module: trunking_loft
+    module_kwargs:
+      profile:
+      - - -2.0
+        - 1.6
+      - - -2.0
+        - 8.8
+      - - -2.700000000000003
+        - 9.9
+      - - -2.700000000000003
+        - 27
+      - - -2.700000000000003
+        - 27.1
+      reach: 0.1
+      stations:
+      - - -29.5
+        - -22.5
+        - 0.0
+        - -1.0
+        - 0
+        - 0
+      - - -28.813880017693076
+        - -22.533706913294623
+        - -0.0980171403295606
+        - -0.9951847266721969
+        - 0
+        - 0
+      - - -28.1343677458871
+        - -22.63450303717739
+        - -0.19509032201612825
+        - -0.9807852804032304
+        - 0
+        - 0
+      - - -27.468007259218766
+        - -22.801417649874537
+        - -0.29028467725446233
+        - -0.9569403357322088
+        - 0
+        - 0
+      - - -26.82121597344437
+        - -23.032843272420994
+        - -0.3826834323650898
+        - -0.9238795325112867
+        - 0
+        - 0
+      - - -26.200222842218018
+        - -23.326551149561514
+        - -0.47139673682599764
+        - -0.881921264348355
+        - 0
+        - 0
+      - - -25.611008368862784
+        - -23.679712713882182
+        - -0.5555702330196022
+        - -0.8314696123025452
+        - 0
+        - 0
+      - - -25.05924701085448
+        - -24.088926826460842
+        - -0.6343932841636455
+        - -0.773010453362737
+        - 0
+        - 0
+      - - -24.550252531694166
+        - -24.550252531694166
+        - -0.7071067811865476
+        - -0.7071067811865476
+        - 0
+        - 0
+      - - -24.088926826460842
+        - -25.05924701085448
+        - -0.7730104533627369
+        - -0.6343932841636455
+        - 0
+        - 0
+      - - -23.679712713882182
+        - -25.611008368862784
+        - -0.8314696123025452
+        - -0.5555702330196023
+        - 0
+        - 0
+      - - -23.326551149561517
+        - -26.200222842218015
+        - -0.8819212643483549
+        - -0.4713967368259978
+        - 0
+        - 0
+      - - -23.032843272420994
+        - -26.82121597344437
+        - -0.9238795325112867
+        - -0.38268343236508984
+        - 0
+        - 0
+      - - -22.801417649874537
+        - -27.468007259218766
+        - -0.9569403357322089
+        - -0.29028467725446233
+        - 0
+        - 0
+      - - -22.63450303717739
+        - -28.1343677458871
+        - -0.9807852804032304
+        - -0.19509032201612833
+        - 0
+        - 0
+      - - -22.533706913294623
+        - -28.813880017693073
+        - -0.9951847266721968
+        - -0.09801714032956077
+        - 0
+        - 0
+      - - -22.5
+        - -29.5
+        - -1.0
+        - -6.123233995736766e-17
+        - 0
+        - 0
+      - - -22.5
+        - -45.0
+        - -1.0
+        - -0.0
+        - 0
+        - -1
+      - - 22.5
+        - -45.0
+        - 1.0
+        - -0.0
+        - 0
+        - -1
+      - - 22.5
+        - -29.5
+        - 1.0
+        - -0.0
+        - 0
+        - 0
+      - - 22.533706913294623
+        - -28.813880017693076
+        - 0.9951847266721969
+        - -0.0980171403295606
+        - 0
+        - 0
+      - - 22.63450303717739
+        - -28.1343677458871
+        - 0.9807852804032304
+        - -0.19509032201612825
+        - 0
+        - 0
+      - - 22.801417649874537
+        - -27.468007259218766
+        - 0.9569403357322088
+        - -0.29028467725446233
+        - 0
+        - 0
+      - - 23.032843272420994
+        - -26.82121597344437
+        - 0.9238795325112867
+        - -0.3826834323650898
+        - 0
+        - 0
+      - - 23.326551149561514
+        - -26.200222842218018
+        - 0.881921264348355
+        - -0.47139673682599764
+        - 0
+        - 0
+      - - 23.679712713882182
+        - -25.611008368862784
+        - 0.8314696123025452
+        - -0.5555702330196022
+        - 0
+        - 0
+      - - 24.088926826460842
+        - -25.05924701085448
+        - 0.773010453362737
+        - -0.6343932841636455
+        - 0
+        - 0
+      - - 24.550252531694166
+        - -24.550252531694166
+        - 0.7071067811865476
+        - -0.7071067811865476
+        - 0
+        - 0
+      - - 25.05924701085448
+        - -24.088926826460842
+        - 0.6343932841636455
+        - -0.7730104533627369
+        - 0
+        - 0
+      - - 25.611008368862784
+        - -23.679712713882182
+        - 0.5555702330196023
+        - -0.8314696123025452
+        - 0
+        - 0
+      - - 26.200222842218015
+        - -23.326551149561517
+        - 0.4713967368259978
+        - -0.8819212643483549
+        - 0
+        - 0
+      - - 26.82121597344437
+        - -23.032843272420994
+        - 0.38268343236508984
+        - -0.9238795325112867
+        - 0
+        - 0
+      - - 27.468007259218766
+        - -22.801417649874537
+        - 0.29028467725446233
+        - -0.9569403357322089
+        - 0
+        - 0
+      - - 28.1343677458871
+        - -22.63450303717739
+        - 0.19509032201612833
+        - -0.9807852804032304
+        - 0
+        - 0
+      - - 28.813880017693073
+        - -22.533706913294623
+        - 0.09801714032956077
+        - -0.9951847266721968
+        - 0
+        - 0
+      - - 29.5
+        - -22.5
+        - 6.123233995736766e-17
+        - -1.0
+        - 0
+        - 0
+      - - 45.0
+        - -22.5
+        - 0.0
+        - -1.0
+        - 1
+        - 0
+      - - 45.0
+        - 22.5
+        - 0.0
+        - 1.0
+        - 1
+        - 0
+      - - 29.5
+        - 22.5
+        - 0.0
+        - 1.0
+        - 0
+        - 0
+      - - 28.813880017693076
+        - 22.533706913294623
+        - 0.0980171403295606
+        - 0.9951847266721969
+        - 0
+        - 0
+      - - 28.1343677458871
+        - 22.63450303717739
+        - 0.19509032201612825
+        - 0.9807852804032304
+        - 0
+        - 0
+      - - 27.468007259218766
+        - 22.801417649874537
+        - 0.29028467725446233
+        - 0.9569403357322088
+        - 0
+        - 0
+      - - 26.82121597344437
+        - 23.032843272420994
+        - 0.3826834323650898
+        - 0.9238795325112867
+        - 0
+        - 0
+      - - 26.200222842218018
+        - 23.326551149561514
+        - 0.47139673682599764
+        - 0.881921264348355
+        - 0
+        - 0
+      - - 25.611008368862784
+        - 23.679712713882182
+        - 0.5555702330196022
+        - 0.8314696123025452
+        - 0
+        - 0
+      - - 25.05924701085448
+        - 24.088926826460842
+        - 0.6343932841636455
+        - 0.773010453362737
+        - 0
+        - 0
+      - - 24.550252531694166
+        - 24.550252531694166
+        - 0.7071067811865476
+        - 0.7071067811865476
+        - 0
+        - 0
+      - - 24.088926826460842
+        - 25.05924701085448
+        - 0.7730104533627369
+        - 0.6343932841636455
+        - 0
+        - 0
+      - - 23.679712713882182
+        - 25.611008368862784
+        - 0.8314696123025452
+        - 0.5555702330196023
+        - 0
+        - 0
+      - - 23.326551149561517
+        - 26.200222842218015
+        - 0.8819212643483549
+        - 0.4713967368259978
+        - 0
+        - 0
+      - - 23.032843272420994
+        - 26.82121597344437
+        - 0.9238795325112867
+        - 0.38268343236508984
+        - 0
+        - 0
+      - - 22.801417649874537
+        - 27.468007259218766
+        - 0.9569403357322089
+        - 0.29028467725446233
+        - 0
+        - 0
+      - - 22.63450303717739
+        - 28.1343677458871
+        - 0.9807852804032304
+        - 0.19509032201612833
+        - 0
+        - 0
+      - - 22.533706913294623
+        - 28.813880017693073
+        - 0.9951847266721968
+        - 0.09801714032956077
+        - 0
+        - 0
+      - - 22.5
+        - 29.5
+        - 1.0
+        - 6.123233995736766e-17
+        - 0
+        - 0
+      - - 22.5
+        - 45.0
+        - 1.0
+        - -0.0
+        - 0
+        - 1
+      - - -22.5
+        - 45.0
+        - -1.0
+        - -0.0
+        - 0
+        - 1
+      - - -22.5
+        - 29.5
+        - -1.0
+        - 0.0
+        - 0
+        - 0
+      - - -22.533706913294623
+        - 28.813880017693076
+        - -0.9951847266721969
+        - 0.0980171403295606
+        - 0
+        - 0
+      - - -22.63450303717739
+        - 28.1343677458871
+        - -0.9807852804032304
+        - 0.19509032201612825
+        - 0
+        - 0
+      - - -22.801417649874537
+        - 27.468007259218766
+        - -0.9569403357322088
+        - 0.29028467725446233
+        - 0
+        - 0
+      - - -23.032843272420994
+        - 26.82121597344437
+        - -0.9238795325112867
+        - 0.3826834323650898
+        - 0
+        - 0
+      - - -23.326551149561514
+        - 26.200222842218018
+        - -0.881921264348355
+        - 0.47139673682599764
+        - 0
+        - 0
+      - - -23.679712713882182
+        - 25.611008368862784
+        - -0.8314696123025452
+        - 0.5555702330196022
+        - 0
+        - 0
+      - - -24.088926826460842
+        - 25.05924701085448
+        - -0.773010453362737
+        - 0.6343932841636455
+        - 0
+        - 0
+      - - -24.550252531694166
+        - 24.550252531694166
+        - -0.7071067811865476
+        - 0.7071067811865476
+        - 0
+        - 0
+      - - -25.05924701085448
+        - 24.088926826460842
+        - -0.6343932841636455
+        - 0.7730104533627369
+        - 0
+        - 0
+      - - -25.611008368862784
+        - 23.679712713882182
+        - -0.5555702330196023
+        - 0.8314696123025452
+        - 0
+        - 0
+      - - -26.200222842218015
+        - 23.326551149561517
+        - -0.4713967368259978
+        - 0.8819212643483549
+        - 0
+        - 0
+      - - -26.82121597344437
+        - 23.032843272420994
+        - -0.38268343236508984
+        - 0.9238795325112867
+        - 0
+        - 0
+      - - -27.468007259218766
+        - 22.801417649874537
+        - -0.29028467725446233
+        - 0.9569403357322089
+        - 0
+        - 0
+      - - -28.1343677458871
+        - 22.63450303717739
+        - -0.19509032201612833
+        - 0.9807852804032304
+        - 0
+        - 0
+      - - -28.813880017693073
+        - 22.533706913294623
+        - -0.09801714032956077
+        - 0.9951847266721968
+        - 0
+        - 0
+      - - -29.5
+        - 22.5
+        - -6.123233995736766e-17
+        - 1.0
+        - 0
+        - 0
+      - - -45.0
+        - 22.5
+        - 0.0
+        - 1.0
+        - -1
+        - 0
+      - - -45.0
+        - -22.5
+        - 0.0
+        - -1.0
+        - -1
+        - 0
+    pos:
+    - 0
+    - 0
+    - 0
+    shape: raw_scad
+    source: "// Closed horizontal contours, stacked at each change of the wall profile.\n\
+      // Each station gives XY, its outward unit normal and its port extension vector.\n\
+      module trunking_loft(stations, profile, reach=0) {\n    n = len(stations);\n\
+      \    last = len(profile) - 1;\n    points = [for (row = profile, s = stations)\n\
+      \        [s[0] + row[0]*s[2] + reach*s[4], s[1] + row[0]*s[3] + reach*s[5],\
+      \ row[1]]];\n    faces = concat(\n        [[for (i = [0:n-1]) i]],\n       \
+      \ [for (k = [0:last-1], i = [0:n-1])\n            let(a=k*n+i, b=k*n+(i+1)%n)\
+      \ [a, a+n, b+n, b]],\n        [[for (i = [n-1:-1:0]) last*n+i]]\n    );\n  \
+      \  polyhedron(points, faces, convexity=24);\n}\n"
+    type: negative
+  - pos:
+    - 0.0
+    - -38.75
+    - 0
+    shape: oobb_cube_center
+    size:
+    - 10.0
+    - 12.5
+    - 5.8
+    type: positive
+  - depth: 3.0
+    pos:
+    - 0.0
+    - -37.5
+    - 0
+    radius_name: m3
+    shape: oobb_nut
+    type: negative
+    zz: bottom
+  - depth: 5.8
+    pos:
+    - 0.0
+    - -37.5
+    - 0
+    radius_name: m3
+    shape: oobb_hole
+    type: negative
+  - h: 3.6
+    pos:
+    - 0.0
+    - -22.5
+    - 0
+    r: 5.2
+    shape: cylinder
+    type: positive
+  - depth: 3.6
+    hole: true
+    nut_include: false
+    overhang: false
+    pos:
+    - 0.0
+    - -22.5
+    - 3.6
+    radius_name: m3
+    shape: oobb_screw_countersunk
+    type: negative
+    zz: top
+  - pos:
+    - 38.75
+    - 0.0
+    - 0
+    shape: oobb_cube_center
+    size:
+    - 12.5
+    - 10.0
+    - 5.8
+    type: positive
+  - depth: 3.0
+    pos:
+    - 37.5
+    - 0.0
+    - 0
+    radius_name: m3
+    shape: oobb_nut
+    type: negative
+    zz: bottom
+  - depth: 5.8
+    pos:
+    - 37.5
+    - 0.0
+    - 0
+    radius_name: m3
+    shape: oobb_hole
+    type: negative
+  - h: 3.6
+    pos:
+    - 22.5
+    - 0.0
+    - 0
+    r: 5.2
+    shape: cylinder
+    type: positive
+  - depth: 3.6
+    hole: true
+    nut_include: false
+    overhang: false
+    pos:
+    - 22.5
+    - 0.0
+    - 3.6
+    radius_name: m3
+    shape: oobb_screw_countersunk
+    type: negative
+    zz: top
+  - pos:
+    - 0.0
+    - 38.75
+    - 0
+    shape: oobb_cube_center
+    size:
+    - 10.0
+    - 12.5
+    - 5.8
+    type: positive
+  - depth: 3.0
+    pos:
+    - 0.0
+    - 37.5
+    - 0
+    radius_name: m3
+    shape: oobb_nut
+    type: negative
+    zz: bottom
+  - depth: 5.8
+    pos:
+    - 0.0
+    - 37.5
+    - 0
+    radius_name: m3
+    shape: oobb_hole
+    type: negative
+  - h: 3.6
+    pos:
+    - 0.0
+    - 22.5
+    - 0
+    r: 5.2
+    shape: cylinder
+    type: positive
+  - depth: 3.6
+    hole: true
+    nut_include: false
+    overhang: false
+    pos:
+    - 0.0
+    - 22.5
+    - 3.6
+    radius_name: m3
+    shape: oobb_screw_countersunk
+    type: negative
+    zz: top
+  - pos:
+    - -38.75
+    - 0.0
+    - 0
+    shape: oobb_cube_center
+    size:
+    - 12.5
+    - 10.0
+    - 5.8
+    type: positive
+  - depth: 3.0
+    pos:
+    - -37.5
+    - 0.0
+    - 0
+    radius_name: m3
+    shape: oobb_nut
+    type: negative
+    zz: bottom
+  - depth: 5.8
+    pos:
+    - -37.5
+    - 0.0
+    - 0
+    radius_name: m3
+    shape: oobb_hole
+    type: negative
+  - h: 3.6
+    pos:
+    - -22.5
+    - 0.0
+    - 0
+    r: 5.2
+    shape: cylinder
+    type: positive
+  - depth: 3.6
+    hole: true
+    nut_include: false
+    overhang: false
+    pos:
+    - -22.5
+    - 0.0
+    - 3.6
+    radius_name: m3
+    shape: oobb_screw_countersunk
+    type: negative
+    zz: top
+  components_string:
+  - 'raw_scad_shape_positive_type_trunking_loft_module_//closedhorizontalcontours_stackedateachchangeofthewallprofile.
+
+    //eachstationgivesxy_itsoutwardunitnormalanditsportextensionvector.
+
+    moduletrunking_loft(stations_profile_reach=0){
+
+    n=len(stations);
+
+    last=len(profile)-1;
+
+    points=for(row=profile_s=stations)
+
+    s0+row0*s2+reach*s4_s1+row0*s3+reach*s5_row1;
+
+    faces=concat(
+
+    for(i=0:n-1)i_
+
+    for(k=0:last-1_i=0:n-1)
+
+    let(a=k*n+i_b=k*n+(i+1)%n)a_a+n_b+n_b_
+
+    for(i=n-1:-1:0)last*n+i
+
+    );
+
+    polyhedron(points_faces_convexity=24);
+
+    }
+
+    _source_{''stations'':-29.5_-22.5_0.0_-1.0_0_0_-28.813880017693076_-22.533706913294623_-0.0980171403295606_-0.9951847266721969_0_0_-28.1343677458871_-22.63450303717739_-0.19509032201612825_-0.9807852804032304_0_0_-27.468007259218766_-22.801417649874537_-0.29028467725446233_-0.9569403357322088_0_0_-26.82121597344437_-23.032843272420994_-0.3826834323650898_-0.9238795325112867_0_0_-26.200222842218018_-23.326551149561514_-0.47139673682599764_-0.881921264348355_0_0_-25.611008368862784_-23.679712713882182_-0.5555702330196022_-0.8314696123025452_0_0_-25.05924701085448_-24.088926826460842_-0.6343932841636455_-0.773010453362737_0_0_-24.550252531694166_-24.550252531694166_-0.7071067811865476_-0.7071067811865476_0_0_-24.088926826460842_-25.05924701085448_-0.7730104533627369_-0.6343932841636455_0_0_-23.679712713882182_-25.611008368862784_-0.8314696123025452_-0.5555702330196023_0_0_-23.326551149561517_-26.200222842218015_-0.8819212643483549_-0.4713967368259978_0_0_-23.032843272420994_-26.82121597344437_-0.9238795325112867_-0.38268343236508984_0_0_-22.801417649874537_-27.468007259218766_-0.9569403357322089_-0.29028467725446233_0_0_-22.63450303717739_-28.1343677458871_-0.9807852804032304_-0.19509032201612833_0_0_-22.533706913294623_-28.813880017693073_-0.9951847266721968_-0.09801714032956077_0_0_-22.5_-29.5_-1.0_-6.123233995736766e-17_0_0_-22.5_-45.0_-1.0_-0.0_0_-1_22.5_-45.0_1.0_-0.0_0_-1_22.5_-29.5_1.0_-0.0_0_0_22.533706913294623_-28.813880017693076_0.9951847266721969_-0.0980171403295606_0_0_22.63450303717739_-28.1343677458871_0.9807852804032304_-0.19509032201612825_0_0_22.801417649874537_-27.468007259218766_0.9569403357322088_-0.29028467725446233_0_0_23.032843272420994_-26.82121597344437_0.9238795325112867_-0.3826834323650898_0_0_23.326551149561514_-26.200222842218018_0.881921264348355_-0.47139673682599764_0_0_23.679712713882182_-25.611008368862784_0.8314696123025452_-0.5555702330196022_0_0_24.088926826460842_-25.05924701085448_0.773010453362737_-0.6343932841636455_0_0_24.550252531694166_-24.550252531694166_0.7071067811865476_-0.7071067811865476_0_0_25.05924701085448_-24.088926826460842_0.6343932841636455_-0.7730104533627369_0_0_25.611008368862784_-23.679712713882182_0.5555702330196023_-0.8314696123025452_0_0_26.200222842218015_-23.326551149561517_0.4713967368259978_-0.8819212643483549_0_0_26.82121597344437_-23.032843272420994_0.38268343236508984_-0.9238795325112867_0_0_27.468007259218766_-22.801417649874537_0.29028467725446233_-0.9569403357322089_0_0_28.1343677458871_-22.63450303717739_0.19509032201612833_-0.9807852804032304_0_0_28.813880017693073_-22.533706913294623_0.09801714032956077_-0.9951847266721968_0_0_29.5_-22.5_6.123233995736766e-17_-1.0_0_0_45.0_-22.5_0.0_-1.0_1_0_45.0_22.5_0.0_1.0_1_0_29.5_22.5_0.0_1.0_0_0_28.813880017693076_22.533706913294623_0.0980171403295606_0.9951847266721969_0_0_28.1343677458871_22.63450303717739_0.19509032201612825_0.9807852804032304_0_0_27.468007259218766_22.801417649874537_0.29028467725446233_0.9569403357322088_0_0_26.82121597344437_23.032843272420994_0.3826834323650898_0.9238795325112867_0_0_26.200222842218018_23.326551149561514_0.47139673682599764_0.881921264348355_0_0_25.611008368862784_23.679712713882182_0.5555702330196022_0.8314696123025452_0_0_25.05924701085448_24.088926826460842_0.6343932841636455_0.773010453362737_0_0_24.550252531694166_24.550252531694166_0.7071067811865476_0.7071067811865476_0_0_24.088926826460842_25.05924701085448_0.7730104533627369_0.6343932841636455_0_0_23.679712713882182_25.611008368862784_0.8314696123025452_0.5555702330196023_0_0_23.326551149561517_26.200222842218015_0.8819212643483549_0.4713967368259978_0_0_23.032843272420994_26.82121597344437_0.9238795325112867_0.38268343236508984_0_0_22.801417649874537_27.468007259218766_0.9569403357322089_0.29028467725446233_0_0_22.63450303717739_28.1343677458871_0.9807852804032304_0.19509032201612833_0_0_22.533706913294623_28.813880017693073_0.9951847266721968_0.09801714032956077_0_0_22.5_29.5_1.0_6.123233995736766e-17_0_0_22.5_45.0_1.0_-0.0_0_1_-22.5_45.0_-1.0_-0.0_0_1_-22.5_29.5_-1.0_0.0_0_0_-22.533706913294623_28.813880017693076_-0.9951847266721969_0.0980171403295606_0_0_-22.63450303717739_28.1343677458871_-0.9807852804032304_0.19509032201612825_0_0_-22.801417649874537_27.468007259218766_-0.9569403357322088_0.29028467725446233_0_0_-23.032843272420994_26.82121597344437_-0.9238795325112867_0.3826834323650898_0_0_-23.326551149561514_26.200222842218018_-0.881921264348355_0.47139673682599764_0_0_-23.679712713882182_25.611008368862784_-0.8314696123025452_0.5555702330196022_0_0_-24.088926826460842_25.05924701085448_-0.773010453362737_0.6343932841636455_0_0_-24.550252531694166_24.550252531694166_-0.7071067811865476_0.7071067811865476_0_0_-25.05924701085448_24.088926826460842_-0.6343932841636455_0.7730104533627369_0_0_-25.611008368862784_23.679712713882182_-0.5555702330196023_0.8314696123025452_0_0_-26.200222842218015_23.326551149561517_-0.4713967368259978_0.8819212643483549_0_0_-26.82121597344437_23.032843272420994_-0.38268343236508984_0.9238795325112867_0_0_-27.468007259218766_22.801417649874537_-0.29028467725446233_0.9569403357322089_0_0_-28.1343677458871_22.63450303717739_-0.19509032201612833_0.9807852804032304_0_0_-28.813880017693073_22.533706913294623_-0.09801714032956077_0.9951847266721968_0_0_-29.5_22.5_-6.123233995736766e-17_1.0_0_0_-45.0_22.5_0.0_1.0_-1_0_-45.0_-22.5_0.0_-1.0_-1_0_''profile'':0.0_0_0.0_8.8_-1.1000000000000014_9.9_-1.1000000000000014_15.299999999999999_0.0_16.4_-1.1000000000000014_18.758957612560515_-1.1000000000000014_27_''reach'':0}_module_kwargs'
+  - 'raw_scad_shape_negative_type_trunking_loft_module_//closedhorizontalcontours_stackedateachchangeofthewallprofile.
+
+    //eachstationgivesxy_itsoutwardunitnormalanditsportextensionvector.
+
+    moduletrunking_loft(stations_profile_reach=0){
+
+    n=len(stations);
+
+    last=len(profile)-1;
+
+    points=for(row=profile_s=stations)
+
+    s0+row0*s2+reach*s4_s1+row0*s3+reach*s5_row1;
+
+    faces=concat(
+
+    for(i=0:n-1)i_
+
+    for(k=0:last-1_i=0:n-1)
+
+    let(a=k*n+i_b=k*n+(i+1)%n)a_a+n_b+n_b_
+
+    for(i=n-1:-1:0)last*n+i
+
+    );
+
+    polyhedron(points_faces_convexity=24);
+
+    }
+
+    _source_{''stations'':-29.5_-22.5_0.0_-1.0_0_0_-28.813880017693076_-22.533706913294623_-0.0980171403295606_-0.9951847266721969_0_0_-28.1343677458871_-22.63450303717739_-0.19509032201612825_-0.9807852804032304_0_0_-27.468007259218766_-22.801417649874537_-0.29028467725446233_-0.9569403357322088_0_0_-26.82121597344437_-23.032843272420994_-0.3826834323650898_-0.9238795325112867_0_0_-26.200222842218018_-23.326551149561514_-0.47139673682599764_-0.881921264348355_0_0_-25.611008368862784_-23.679712713882182_-0.5555702330196022_-0.8314696123025452_0_0_-25.05924701085448_-24.088926826460842_-0.6343932841636455_-0.773010453362737_0_0_-24.550252531694166_-24.550252531694166_-0.7071067811865476_-0.7071067811865476_0_0_-24.088926826460842_-25.05924701085448_-0.7730104533627369_-0.6343932841636455_0_0_-23.679712713882182_-25.611008368862784_-0.8314696123025452_-0.5555702330196023_0_0_-23.326551149561517_-26.200222842218015_-0.8819212643483549_-0.4713967368259978_0_0_-23.032843272420994_-26.82121597344437_-0.9238795325112867_-0.38268343236508984_0_0_-22.801417649874537_-27.468007259218766_-0.9569403357322089_-0.29028467725446233_0_0_-22.63450303717739_-28.1343677458871_-0.9807852804032304_-0.19509032201612833_0_0_-22.533706913294623_-28.813880017693073_-0.9951847266721968_-0.09801714032956077_0_0_-22.5_-29.5_-1.0_-6.123233995736766e-17_0_0_-22.5_-45.0_-1.0_-0.0_0_-1_22.5_-45.0_1.0_-0.0_0_-1_22.5_-29.5_1.0_-0.0_0_0_22.533706913294623_-28.813880017693076_0.9951847266721969_-0.0980171403295606_0_0_22.63450303717739_-28.1343677458871_0.9807852804032304_-0.19509032201612825_0_0_22.801417649874537_-27.468007259218766_0.9569403357322088_-0.29028467725446233_0_0_23.032843272420994_-26.82121597344437_0.9238795325112867_-0.3826834323650898_0_0_23.326551149561514_-26.200222842218018_0.881921264348355_-0.47139673682599764_0_0_23.679712713882182_-25.611008368862784_0.8314696123025452_-0.5555702330196022_0_0_24.088926826460842_-25.05924701085448_0.773010453362737_-0.6343932841636455_0_0_24.550252531694166_-24.550252531694166_0.7071067811865476_-0.7071067811865476_0_0_25.05924701085448_-24.088926826460842_0.6343932841636455_-0.7730104533627369_0_0_25.611008368862784_-23.679712713882182_0.5555702330196023_-0.8314696123025452_0_0_26.200222842218015_-23.326551149561517_0.4713967368259978_-0.8819212643483549_0_0_26.82121597344437_-23.032843272420994_0.38268343236508984_-0.9238795325112867_0_0_27.468007259218766_-22.801417649874537_0.29028467725446233_-0.9569403357322089_0_0_28.1343677458871_-22.63450303717739_0.19509032201612833_-0.9807852804032304_0_0_28.813880017693073_-22.533706913294623_0.09801714032956077_-0.9951847266721968_0_0_29.5_-22.5_6.123233995736766e-17_-1.0_0_0_45.0_-22.5_0.0_-1.0_1_0_45.0_22.5_0.0_1.0_1_0_29.5_22.5_0.0_1.0_0_0_28.813880017693076_22.533706913294623_0.0980171403295606_0.9951847266721969_0_0_28.1343677458871_22.63450303717739_0.19509032201612825_0.9807852804032304_0_0_27.468007259218766_22.801417649874537_0.29028467725446233_0.9569403357322088_0_0_26.82121597344437_23.032843272420994_0.3826834323650898_0.9238795325112867_0_0_26.200222842218018_23.326551149561514_0.47139673682599764_0.881921264348355_0_0_25.611008368862784_23.679712713882182_0.5555702330196022_0.8314696123025452_0_0_25.05924701085448_24.088926826460842_0.6343932841636455_0.773010453362737_0_0_24.550252531694166_24.550252531694166_0.7071067811865476_0.7071067811865476_0_0_24.088926826460842_25.05924701085448_0.7730104533627369_0.6343932841636455_0_0_23.679712713882182_25.611008368862784_0.8314696123025452_0.5555702330196023_0_0_23.326551149561517_26.200222842218015_0.8819212643483549_0.4713967368259978_0_0_23.032843272420994_26.82121597344437_0.9238795325112867_0.38268343236508984_0_0_22.801417649874537_27.468007259218766_0.9569403357322089_0.29028467725446233_0_0_22.63450303717739_28.1343677458871_0.9807852804032304_0.19509032201612833_0_0_22.533706913294623_28.813880017693073_0.9951847266721968_0.09801714032956077_0_0_22.5_29.5_1.0_6.123233995736766e-17_0_0_22.5_45.0_1.0_-0.0_0_1_-22.5_45.0_-1.0_-0.0_0_1_-22.5_29.5_-1.0_0.0_0_0_-22.533706913294623_28.813880017693076_-0.9951847266721969_0.0980171403295606_0_0_-22.63450303717739_28.1343677458871_-0.9807852804032304_0.19509032201612825_0_0_-22.801417649874537_27.468007259218766_-0.9569403357322088_0.29028467725446233_0_0_-23.032843272420994_26.82121597344437_-0.9238795325112867_0.3826834323650898_0_0_-23.326551149561514_26.200222842218018_-0.881921264348355_0.47139673682599764_0_0_-23.679712713882182_25.611008368862784_-0.8314696123025452_0.5555702330196022_0_0_-24.088926826460842_25.05924701085448_-0.773010453362737_0.6343932841636455_0_0_-24.550252531694166_24.550252531694166_-0.7071067811865476_0.7071067811865476_0_0_-25.05924701085448_24.088926826460842_-0.6343932841636455_0.7730104533627369_0_0_-25.611008368862784_23.679712713882182_-0.5555702330196023_0.8314696123025452_0_0_-26.200222842218015_23.326551149561517_-0.4713967368259978_0.8819212643483549_0_0_-26.82121597344437_23.032843272420994_-0.38268343236508984_0.9238795325112867_0_0_-27.468007259218766_22.801417649874537_-0.29028467725446233_0.9569403357322089_0_0_-28.1343677458871_22.63450303717739_-0.19509032201612833_0.9807852804032304_0_0_-28.813880017693073_22.533706913294623_-0.09801714032956077_0.9951847266721968_0_0_-29.5_22.5_-6.123233995736766e-17_1.0_0_0_-45.0_22.5_0.0_1.0_-1_0_-45.0_-22.5_0.0_-1.0_-1_0_''profile'':-2.0_1.6_-2.0_8.8_-2.700000000000003_9.9_-2.700000000000003_27_-2.700000000000003_27.1_''reach'':0.1}_module_kwargs'
+  - oobb_cube_center_shape_positive_type_0.0_-38.75_0_pos_10.0_12.5_5.8_size
+  - oobb_nut_shape_negative_type_m3_radius_name_3.0_depth_0.0_-37.5_0_pos_bottom_zz
+  - oobb_hole_shape_negative_type_m3_radius_name_5.8_depth_0.0_-37.5_0_pos
+  - cylinder_shape_positive_type_0.0_-22.5_0_pos_5.2_r_3.6_h
+  - oobb_screw_countersunk_shape_negative_type_m3_radius_name_3.6_depth_0.0_-22.5_3.6_pos_top_zz_true_hole_false_nut_include_false_overhang
+  - oobb_cube_center_shape_positive_type_38.75_0.0_0_pos_12.5_10.0_5.8_size
+  - oobb_nut_shape_negative_type_m3_radius_name_3.0_depth_37.5_0.0_0_pos_bottom_zz
+  - oobb_hole_shape_negative_type_m3_radius_name_5.8_depth_37.5_0.0_0_pos
+  - cylinder_shape_positive_type_22.5_0.0_0_pos_5.2_r_3.6_h
+  - oobb_screw_countersunk_shape_negative_type_m3_radius_name_3.6_depth_22.5_0.0_3.6_pos_top_zz_true_hole_false_nut_include_false_overhang
+  - oobb_cube_center_shape_positive_type_0.0_38.75_0_pos_10.0_12.5_5.8_size
+  - oobb_nut_shape_negative_type_m3_radius_name_3.0_depth_0.0_37.5_0_pos_bottom_zz
+  - oobb_hole_shape_negative_type_m3_radius_name_5.8_depth_0.0_37.5_0_pos
+  - cylinder_shape_positive_type_0.0_22.5_0_pos_5.2_r_3.6_h
+  - oobb_screw_countersunk_shape_negative_type_m3_radius_name_3.6_depth_0.0_22.5_3.6_pos_top_zz_true_hole_false_nut_include_false_overhang
+  - oobb_cube_center_shape_positive_type_-38.75_0.0_0_pos_12.5_10.0_5.8_size
+  - oobb_nut_shape_negative_type_m3_radius_name_3.0_depth_-37.5_0.0_0_pos_bottom_zz
+  - oobb_hole_shape_negative_type_m3_radius_name_5.8_depth_-37.5_0.0_0_pos
+  - cylinder_shape_positive_type_-22.5_0.0_0_pos_5.2_r_3.6_h
+  - oobb_screw_countersunk_shape_negative_type_m3_radius_name_3.6_depth_-22.5_0.0_3.6_pos_top_zz_true_hole_false_nut_include_false_overhang
+  depth: 27
+  description: default trunking cross 3x0x0
+  description_extra: 27_depth
+  description_main: 3_width
+  directory: parts/oobb_part_wire_trunking_cross_3_width_27_mm_depth
+  id: oobb_part_wire_trunking_cross_3_width_27_mm_depth
+  id_no_class: oobb_part_wire_trunking_cross_3_width_27_mm_depth
+  id_no_size: oobb_part_wire_trunking_cross_3_width_27_mm_depth
+  id_no_type: oobb_part_wire_trunking_cross_3_width_27_mm_depth
+  kwargs:
+    depth: 27
+    filter: ''
+    modes:
+    - 3dpr
+    navigation: true
+    oomp_mode: project
+    oomp_run: true
+    overwrite: true
+    save_type: all
+    scad_companions:
+    - cap
+    - link
+    scad_shared_recipes:
+      link: get_trunking_link
+    taxonomy_1: oobb
+    taxonomy_2: part
+    taxonomy_3: wire_trunking
+    taxonomy_4: cross
+    taxonomy_5: 3_width
+    taxonomy_6: 27_mm_depth
+    trunking_kind: cross
+    typ: all
+    width: 3
+  link_github: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_wire_trunking_cross_3_width_27_mm_depth
+  link_main: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_wire_trunking_cross_3_width_27_mm_depth
+  link_redirect: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_wire_trunking_cross_3_width_27_mm_depth
+  manufacturer: ''
+  md5: 78193f08a00fc2bbcea0dfb8331f2cd1
+  md5_10: 78193f08a0
+  md5_10_upper: 78193F08A0
+  md5_5: '78193'
+  md5_5_upper: '78193'
+  md5_6: 78193f
+  md5_6_alpha: 4op4v
+  md5_6_alpha_upper: 4OP4V
+  md5_6_upper: 78193F
+  name: Oobb Part Wire Trunking Cross 3 Width 27 Mm Depth
+  name_no_class: Oobb Part Wire Trunking Cross 3 Width 27 Mm Depth
+  name_no_size: Oobb Part Wire Trunking Cross 3 Width 27 Mm Depth
+  name_no_type: Oobb Part Wire Trunking Cross 3 Width 27 Mm Depth
+  name_proper: Oobb Part Wire Trunking Cross 3 Width 27 Mm Depth
+  name_short: Default Trunking Cross 3x27 Depth
+  name_space: oobb part wire trunking cross 3 width 27 mm depth
+  name_text: Oobb Part Default Trunking Cross 3 Width 27 Depth
+  name_upper: OOBB PART WIRE TRUNKING CROSS 3 WIDTH 27 MM DEPTH
+  oobb_details:
+    depth: 27
+    oobb_type: trunking_cross
+    run_scad: true
+    run_solidcraft: false
+    scad_companions: &id007
+    - cap
+    - link
+    scad_shared_recipes: &id008
+      link: get_trunking_link
+    taxonomy_1: oobb
+    taxonomy_2: part
+    taxonomy_3: wire_trunking
+    taxonomy_4: cross
+    taxonomy_5: 3_width
+    taxonomy_6: 27_mm_depth
+    trunking_kind: cross
+    width: 3
+  oobb_name: trunking_cross
+  oobb_type: trunking_cross
+  oomlout_ai_roboclick_1:
+    action_name: step_0_jinja_template_label_oomp.svg
+    actions:
+    - command: text_jinja_template
+      convert_to_pdf: false
+      convert_to_png: false
+      dict_data:
+        depth: 27
+        directory: parts\oobb_part_wire_trunking_cross_3_width_27_mm_depth
+        name: oobb_part_wire_trunking_cross_3_width_27_mm_depth
+        name_proper: Oobb Part Wire Trunking Cross 3 Width 27 Mm Depth
+        name_space: oobb part wire trunking cross 3 width 27 mm depth
+        name_upper: OOBB PART WIRE TRUNKING CROSS 3 WIDTH 27 MM DEPTH
+        oobb_details:
+          depth: 27
+          oobb_type: trunking_cross
+          run_scad: true
+          run_solidcraft: false
+          scad_companions: &id005
+          - cap
+          - link
+          scad_shared_recipes: &id006
+            link: get_trunking_link
+          taxonomy_1: oobb
+          taxonomy_2: part
+          taxonomy_3: wire_trunking
+          taxonomy_4: cross
+          taxonomy_5: 3_width
+          taxonomy_6: 27_mm_depth
+          trunking_kind: cross
+          width: 3
+        oobb_type: trunking_cross
+        scad_companions: *id005
+        scad_shared_recipes: *id006
+        taxonomy_1: oobb
+        taxonomy_10: ''
+        taxonomy_11: ''
+        taxonomy_12: ''
+        taxonomy_13: ''
+        taxonomy_14: ''
+        taxonomy_15: ''
+        taxonomy_2: part
+        taxonomy_3: wire_trunking
+        taxonomy_4: cross
+        taxonomy_5: 3_width
+        taxonomy_6: 27_mm_depth
+        taxonomy_7: ''
+        taxonomy_8: ''
+        taxonomy_9: ''
+        trunking_kind: cross
+        url_chat: ''
+        width: 3
+      dict_data_files: {}
+      dict_data_files_exists: {}
+      file_output: label_oomp.svg
+      file_template: C:\gh\oomlout_oobb_part_holder_electronic_wire_organize_tray_version_5\source_file\template_jinja\template_jinja_label_oomlout_76_2_mm_50_8_mm\working.svg.j2
+      search_and_replace: []
+    file_test: label_oomp.pdf
+    retries_until_complete: 0
+  oomp_key: oomp_oobb_part_wire_trunking_cross_3_width_27_mm_depth
+  part_number: ''
+  scad_companions: *id007
+  scad_shared_recipes: *id008
+  short_name: ''
+  size: default_trunking_cross
+  taxonomy_1: oobb
+  taxonomy_10: ''
+  taxonomy_11: ''
+  taxonomy_12: ''
+  taxonomy_13: ''
+  taxonomy_14: ''
+  taxonomy_15: ''
+  taxonomy_1_capital: Oobb
+  taxonomy_1_first_letter: o
+  taxonomy_1_first_letter_upper: O
+  taxonomy_1_length_1: o
+  taxonomy_1_length_2: oo
+  taxonomy_1_length_3: oob
+  taxonomy_1_length_4: oobb
+  taxonomy_1_length_5: oobb
+  taxonomy_1_upper: OOBB
+  taxonomy_1_upper_length_1: O
+  taxonomy_1_upper_length_2: OO
+  taxonomy_1_upper_length_3: OOB
+  taxonomy_1_upper_length_4: OOBB
+  taxonomy_1_upper_length_5: OOBB
+  taxonomy_2: part
+  taxonomy_2_capital: Part
+  taxonomy_2_first_letter: p
+  taxonomy_2_first_letter_upper: P
+  taxonomy_2_length_1: p
+  taxonomy_2_length_2: pa
+  taxonomy_2_length_3: par
+  taxonomy_2_length_4: part
+  taxonomy_2_length_5: part
+  taxonomy_2_upper: PART
+  taxonomy_2_upper_length_1: P
+  taxonomy_2_upper_length_2: PA
+  taxonomy_2_upper_length_3: PAR
+  taxonomy_2_upper_length_4: PART
+  taxonomy_2_upper_length_5: PART
+  taxonomy_3: wire_trunking
+  taxonomy_3_capital: Wire Trunking
+  taxonomy_3_first_letter: w
+  taxonomy_3_first_letter_upper: W
+  taxonomy_3_length_1: w
+  taxonomy_3_length_2: wi
+  taxonomy_3_length_3: wir
+  taxonomy_3_length_4: wire
+  taxonomy_3_length_5: wire_
+  taxonomy_3_upper: WIRE_TRUNKING
+  taxonomy_3_upper_length_1: W
+  taxonomy_3_upper_length_2: WI
+  taxonomy_3_upper_length_3: WIR
+  taxonomy_3_upper_length_4: WIRE
+  taxonomy_3_upper_length_5: WIRE_
+  taxonomy_4: cross
+  taxonomy_4_capital: Cross
+  taxonomy_4_first_letter: c
+  taxonomy_4_first_letter_upper: C
+  taxonomy_4_length_1: c
+  taxonomy_4_length_2: cr
+  taxonomy_4_length_3: cro
+  taxonomy_4_length_4: cros
+  taxonomy_4_length_5: cross
+  taxonomy_4_upper: CROSS
+  taxonomy_4_upper_length_1: C
+  taxonomy_4_upper_length_2: CR
+  taxonomy_4_upper_length_3: CRO
+  taxonomy_4_upper_length_4: CROS
+  taxonomy_4_upper_length_5: CROSS
+  taxonomy_5: 3_width
+  taxonomy_5_capital: 3 Width
+  taxonomy_5_first_letter: '3'
+  taxonomy_5_first_letter_upper: '3'
+  taxonomy_5_length_1: '3'
+  taxonomy_5_length_2: '3_'
+  taxonomy_5_length_3: 3_w
+  taxonomy_5_length_4: 3_wi
+  taxonomy_5_length_5: 3_wid
+  taxonomy_5_upper: 3_WIDTH
+  taxonomy_5_upper_length_1: '3'
+  taxonomy_5_upper_length_2: '3_'
+  taxonomy_5_upper_length_3: 3_W
+  taxonomy_5_upper_length_4: 3_WI
+  taxonomy_5_upper_length_5: 3_WID
+  taxonomy_6: 27_mm_depth
+  taxonomy_6_capital: 27 mm Depth
+  taxonomy_6_first_letter: '2'
+  taxonomy_6_first_letter_upper: '2'
+  taxonomy_6_length_1: '2'
+  taxonomy_6_length_2: '27'
+  taxonomy_6_length_3: '27_'
+  taxonomy_6_length_4: 27_m
+  taxonomy_6_length_5: 27_mm
+  taxonomy_6_upper: 27_MM_DEPTH
+  taxonomy_6_upper_length_1: '2'
+  taxonomy_6_upper_length_2: '27'
+  taxonomy_6_upper_length_3: '27_'
+  taxonomy_6_upper_length_4: 27_M
+  taxonomy_6_upper_length_5: 27_MM
+  taxonomy_7: ''
+  taxonomy_8: ''
+  taxonomy_9: ''
+  trunking_kind: cross
+  type: part
+  url_chat: ''
+  width: 3
+  width_mm: 44
+trunking_kind: cross
+url_chat: ''
+width: 3
