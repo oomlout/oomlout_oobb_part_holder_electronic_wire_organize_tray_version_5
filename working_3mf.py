@@ -33,6 +33,7 @@ def main(**kwargs):
     if not entries:
         raise ValueError("No matching upright trunking designs")
     plates = []
+    plates_by_width = {}
     for record, part_id, title in entries:
         source = Path("parts") / part_id / "3dpr.stl"
         bodies = sorted(trimesh.load_mesh(ROOT / source).split(only_watertight=False, repair=False),
@@ -48,13 +49,17 @@ def main(**kwargs):
             pieces.append(("Puzzle key", keys[0]))
             note += " Print the key flat."
         pieces.append(("M3 screw joiner", screw_joiner))
-        plates.append(SummaryPlate(part_id=part_id, name=title, pieces=pieces,
-                                   source_stls=[source.as_posix()], keep_layout=True, filaments=[2] * len(pieces),
-                                   notes=note + " Print the lid roof down and the screw joiner countersinks down."))
+        plate = SummaryPlate(part_id=part_id, name=title, pieces=pieces,
+                             source_stls=[source.as_posix()], keep_layout=True, filaments=[2] * len(pieces),
+                             notes=note + " Print the lid roof down and the screw joiner countersinks down.")
+        plates.append(plate)
+        plates_by_width.setdefault(record["width"], []).append(plate)
+    collections = {f"{width}_width": (f"OOBB wire trunking · {width * 15:g} mm wide", members)
+                   for width, members in plates_by_width.items()}
     indexes = publish_print_projects(plates=plates, repo_root=ROOT, title="OOBB slotted wire trunking",
                                      description="Snap-lid cable runs and fittings with centreline M3 screw joiners.",
                                      template=ROOT / "source_file/print_profiles/default.3mf",
-                                     full_catalogue=not selected)
+                                     full_catalogue=not selected, collections=collections)
     if slice_profiles:
         slice_print_projects(indexes)
     from working_trunking_render import render_parts, render_installation

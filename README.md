@@ -6,21 +6,39 @@ AI-generated images and instructions. Errors possible.
 
 This open-slotted wire trunking carries a cable bundle along a mounting surface, around corners and out to individual devices. Lay the wires in from above, bring branches out through the side slots and press the lids over the rim. A bend turns the bundle through 90°. Tees and crosses split it into separate runs.
 
+[3D print downloads for both widths](#3d-print)
+
 ### 15 mm trunking · servo and signal leads
 
 Five 2 mm leads follow a bend into a tee. Three leads continue to the servo and two exit through the other branch. The exploded view shows how the screw joiners bridge the seams. [Editable Blender scene](presentation/wired-trunking-1w-21mm.blend)
 
-| Exploded parts | Assembled and wired | Capped |
-| --- | --- | --- |
-| [![Narrow bases, raised lids and screw joiners](presentation/wired-trunking-1w-21mm-exploded.png)](presentation/wired-trunking-1w-21mm-exploded.png) | [![Signal wires and servo leads routed through the open channel](presentation/wired-trunking-1w-21mm.png)](presentation/wired-trunking-1w-21mm.png) | [![Narrow route with all six lids fitted and leads visible at the ends](presentation/wired-trunking-1w-21mm-capped.png)](presentation/wired-trunking-1w-21mm-capped.png) |
+#### Exploded parts
+
+[![Narrow bases, raised lids and screw joiners](presentation/wired-trunking-1w-21mm-exploded.png)](presentation/wired-trunking-1w-21mm-exploded.png)
+
+#### Assembled and wired
+
+[![Signal wires and servo leads routed through the open channel](presentation/wired-trunking-1w-21mm.png)](presentation/wired-trunking-1w-21mm.png)
+
+#### Capped
+
+[![Narrow route with all six lids fitted and leads visible at the ends](presentation/wired-trunking-1w-21mm-capped.png)](presentation/wired-trunking-1w-21mm-capped.png)
 
 ### 45 mm trunking · power cables
 
 Four 8.2 mm power cables enter the foot of a tee. A red and black pair leaves each side through a straight run and ends at a two-pole plug. The exploded view includes the loose puzzle key. [Editable Blender scene](presentation/wired-trunking.blend)
 
-| Exploded parts | Assembled and wired | Capped |
-| --- | --- | --- |
-| [![Wide tee and straight bases with lids, joiners and puzzle key separated](presentation/wired-trunking-exploded.png)](presentation/wired-trunking-exploded.png) | [![Two pairs of heavy red and black cables routed through the open tee](presentation/wired-trunking.png)](presentation/wired-trunking.png) | [![Wide power cable route with every lid seated](presentation/wired-trunking-capped.png)](presentation/wired-trunking-capped.png) |
+#### Exploded parts
+
+[![Wide tee and straight bases with lids, joiners and puzzle key separated](presentation/wired-trunking-exploded.png)](presentation/wired-trunking-exploded.png)
+
+#### Assembled and wired
+
+[![Two pairs of heavy red and black cables routed through the open tee](presentation/wired-trunking.png)](presentation/wired-trunking.png)
+
+#### Capped
+
+[![Wide power cable route with every lid seated](presentation/wired-trunking-capped.png)](presentation/wired-trunking-capped.png)
 
 The illustrations use the printable trunking meshes. Teal identifies straight bases and all lids. Black identifies bend, tee, cross and end-plate bodies. Yellow identifies loose screw joiners and puzzle keys. In either Blender file, frames 1, 2 and 3 show the exploded, wired and capped views respectively.
 
@@ -51,12 +69,15 @@ Each straight finger flares out by 3 mm and carries a 2.25 mm barb. The 7.5 mm-d
 
 ## 3D Print
 
-The P1S collection contains 26 named plates in three editable projects. Each plate supplies a base, a snap lid and a low-profile M3 screw joiner. The 45 mm plates also include a loose puzzle key. Each design folder has a single-plate download and a separate STL for each piece.
+Choose a print folder by width. Each folder lists the plates in printing order and links to the editable Bambu Studio projects. Each plate holds one base, one snap lid and one M3 screw joiner. The 45 mm plates also include a loose puzzle key.
 
-- [45 mm straight trunking, nine lengths](output/main/working.3mf)
-- [15 mm straight trunking, nine lengths](output/main/working_2.3mf)
-- [End, bend, tee and cross for both widths](output/main/working_3.3mf)
-- [All plates, print notes and slice records](output/main/README.md)
+| Print collection | Designs | 3MF downloads |
+| --- | ---: | --- |
+| [All widths](output/main/) | 26 | [45 mm straights](output/main/working.3mf) · [15 mm straights](output/main/working_2.3mf) · [All fittings](output/main/working_3.3mf) |
+| [3 units wide · 45 mm](output/3_width/) | 13 | [Nine straights](output/3_width/working.3mf) · [Four fittings](output/3_width/working_2.3mf) |
+| [1 unit wide · 15 mm](output/1_width/) | 13 | [Nine straights](output/1_width/working.3mf) · [Four fittings](output/1_width/working_2.3mf) |
+
+Each individual design folder also contains its single-plate 3MF and separate STLs.
 
 ## Assembly
 

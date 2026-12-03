@@ -57,5 +57,5 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 5006198
+    gcode_bytes: 5006200
     warnings: ''

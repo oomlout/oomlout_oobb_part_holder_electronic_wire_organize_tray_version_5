@@ -54,7 +54,7 @@ def owned_part_index(index, part_id):
     return {}
 
 
-def publish_print_projects(*, plates, template, repo_root, title, description=None, full_catalogue=True):
+def publish_print_projects(*, plates, template, repo_root, title, description=None, full_catalogue=True, collections=None):
     """Use stable populate order. A filtered build refreshes only the supplied part IDs."""
     root = Path(repo_root).resolve()
     template = Path(template).resolve()
@@ -67,17 +67,25 @@ def publish_print_projects(*, plates, template, repo_root, title, description=No
         raise ValueError("No printable designs supplied")
     sets = dict(grouped)
     main = Path("output/main")
+    catalogue_titles = {}
     if full_catalogue:
         sets[main] = plates
+        catalogue_titles[main] = title
+        for slug, (heading, members) in (collections or {}).items():
+            if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", slug) or slug == "main":
+                raise ValueError(f"Invalid print collection folder: {slug}")
+            name = Path("output") / slug
+            sets[name] = members
+            catalogue_titles[name] = heading
     with output_lock(output), tempfile.TemporaryDirectory(dir=output) as temp:
         stage = Path(temp)
-        previous_parts = {}
+        previous_files = {}
         for name, records in sets.items():
             folder = stage / name
-            catalogue = name == main
-            heading = title if catalogue else (records[0].name if len(records) == 1 else records[0].part_id)
+            catalogue = name in catalogue_titles
+            heading = catalogue_titles[name] if catalogue else (records[0].name if len(records) == 1 else records[0].part_id)
             publish_summary(plates=records, template=template, folder=folder, title=heading, repo_root=root,
-                            include_listing=catalogue)
+                            include_listing=name == main)
             index = folder / "plates.yaml"
             data = yaml.safe_load(index.read_bytes())
             data.update(format=FORMAT, scope="catalogue" if catalogue else "part",
@@ -88,11 +96,16 @@ def publish_print_projects(*, plates, template, repo_root, title, description=No
             previous = root / name / "plates.yaml"
             if catalogue:
                 old = (yaml.safe_load(previous.read_bytes()) or {}) if previous.is_file() else {}
+                if name != main:
+                    data["scope"] = "collection"
+                    if previous.exists() and (old.get("format") != FORMAT or old.get("scope") != "collection"):
+                        raise FileExistsError(f"Print collection already uses {previous}")
+                    previous_files[name] = file_hashes(old) if old else {}
             else:
                 owned = owned_part_index(previous, name.name)
                 if previous.exists() and not owned:
                     raise FileExistsError(f"Part print project already uses {previous}")
-                previous_parts[name] = file_hashes(owned) if owned else {}
+                previous_files[name] = file_hashes(owned) if owned else {}
                 legacy = output / (name.name + "_main") / "plates.yaml"
                 old = owned or owned_part_index(legacy, name.name)
             if old.get("slice_validation") and file_hashes(old) == file_hashes(data):
@@ -104,7 +117,7 @@ def publish_print_projects(*, plates, template, repo_root, title, description=No
         for name in sets:
             dest = root / name
             dest.mkdir(parents=True, exist_ok=True)
-            if name == main:
+            if name in catalogue_titles:
                 readme = dest / "README.md"
                 existing = readme.read_text(encoding="utf-8") if readme.is_file() else ""
                 catalogue_data = yaml.safe_load((stage / name / "plates.yaml").read_bytes())
@@ -115,14 +128,14 @@ def publish_print_projects(*, plates, template, repo_root, title, description=No
             for src in sorted((stage/name).iterdir(), key=lambda p: p.name == "plates.yaml"):
                 target = dest / src.name
                 if (name != main and VOLUME.fullmatch(target.name) and target.exists()
-                        and target.name not in previous_parts[name]):
-                    raise FileExistsError(f"Part print project already uses {target}")
+                        and target.name not in previous_files[name]):
+                    raise FileExistsError(f"Print project already uses {target}")
                 if not target.is_file() or not filecmp.cmp(src, target, shallow=False):
                     changed.append((target, src))
             if name == main:
                 prior_volumes = [p.name for p in dest.glob("working*.3mf") if VOLUME.fullmatch(p.name)]
             else:
-                prior_volumes = previous_parts[name]
+                prior_volumes = previous_files[name]
             obsolete.extend(dest / filename for filename in prior_volumes
                             if not (stage / name / filename).exists())
 
