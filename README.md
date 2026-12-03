@@ -4,13 +4,25 @@ AI-generated images and instructions. Errors possible.
 
 ## Summary
 
-Build a cable route from 45 mm-wide straight runs, rounded ends, 90° bends, tees and four-way crosses. One OOBB unit is 15 mm. The five-unit straight has 60 mm fingers and a 15 mm exit slot above a continuous 7.5 mm sill. Each channel is 27 mm high at the rim.
+This open-slotted wire trunking carries a cable bundle along a mounting surface, around corners and out to individual devices. Lay the wires in from above, bring branches out through the side slots and press the lids over the rim. A bend turns the bundle through 90°. Tees and crosses split it into separate runs.
 
-[![Production straight base, snap lid and puzzle key](parts/oobb_part_wire_trunking_upright_3_width_5_height_27_mm_depth/studio.png)](parts/oobb_part_wire_trunking_upright_3_width_5_height_27_mm_depth/)
+[![Servo leads routed through open teal trunking, a 90° bend and a tee with a covered branch](presentation/wired-trunking.png)](presentation/wired-trunking.png)
+
+In the illustration, five wires follow the straight trunking around a 90° bend. At the tee, three leads turn toward the servo and two follow the covered branch. The scene uses the printable trunking meshes. [Download the editable Blender scene](presentation/wired-trunking.blend).
 
 This is an entirely AI-generated coding project. The printable files and editable recipes are provided as a starting point for modifications with your own AI tools.
 
 ## Details
+
+The channel is 3 OOBB units (45 mm) wide and 27 mm high. Each straight length fits the same end plate, bend, tee and cross.
+
+| Length in OOBB units | 2 | 3 | 4 | 5 | 7 | 9 | 11 | 15 | 16 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Installed length in mm | 30 | 45 | 60 | 75 | 105 | 135 | 165 | 225 | 240 |
+
+The straight base prints standing on its socket end. The integral tongue adds 9.15 mm to the print height. The 16-unit run reaches 249.15 mm in the supplied 250 mm P1S profile. An additional whole unit would need 264.15 mm, exceeding even the printer’s nominal 256 mm build height. [Bambu Lab P1S specifications](https://cdn1.bambulab.com/documentation/quick-start-2024-01-17/Quick-Start-P1S_en.pdf#page=13).
+
+The five-unit run has a 60 mm finger followed by a 15 mm opening above a 7.5 mm sill. Longer runs also have intermediate 15 mm slots that incline so the following fingers grow from the sill during upright printing.
 
 Each straight finger flares out by 3 mm and carries a 2.25 mm barb. The 7.5 mm-deep lid draws each tip inward by a nominal 1.5 mm when seated. Fitting lids overlap the adjoining straight lid by 3 mm. The slot pattern and clip-over lids draw on [CEF open-slotted trunking](https://www.cef.co.uk/catalogue/products/4349444-25mm-x-25mm-open-slotted-trunking-grey-2m-length) and [RS PRO cable trunking](https://uk.rs-online.com/web/p/cable-trunking/8793713).
 
@@ -20,7 +32,11 @@ Each straight finger flares out by 3 mm and carries a 2.25 mm barb. The 7.5 mm-d
 
 ## 3D Print
 
-[Download the complete editable P1S project](output/main/working.3mf) or [browse its named plates and print notes](output/main/README.md). Each design also has its own one-plate project. Each plate supplies one base, one lid and one loose puzzle key.
+The P1S collection contains 13 named plates in two editable projects. Each plate supplies one base, one lid and one loose puzzle key. Each design folder also has its own single-plate download.
+
+- [Straight trunking, nine lengths](output/main/working.3mf)
+- [End, bend, tee and cross](output/main/working_2.3mf)
+- [All plates, print notes and slice records](output/main/README.md)
 
 ## Assembly
 
@@ -30,4 +46,4 @@ Each straight finger flares out by 3 mm and carries a 2.25 mm barb. The 7.5 mm-d
 
 The published checks cover digital fit and slicing. Physical snap force depends on filament and printer tolerances.
 
-To regenerate the catalogue, run `python action_make_all.py` with OOBB, OOMP, OpenSCAD and Blender installed. Run `python working_3mf.py --slice` for a release check in Bambu Studio. Size declarations live in `working_oomp_populate.py`; snap and puzzle dimensions live in `working_trunking_upright.py`.
+To regenerate the catalogue, run `python action_make_all.py` with OOBB, OOMP, OpenSCAD and Blender installed. Run `python working_3mf.py --slice` for a release check in Bambu Studio. Edit the size declarations in `working_oomp_populate.py` and the snap and puzzle dimensions in `working_trunking_upright.py`.

@@ -1,3 +1,7 @@
-# Upright trunking
+# 3 units wide (45 mm)
 
-- [Straight run (45 mm wide, 27 mm high, 75 mm long)](../../../../../parts/oobb_part_wire_trunking_upright_3_width_5_height_27_mm_depth/)
+- [90° bend](bend/)
+- [Four-way cross](cross/)
+- [End plate](end_plate/)
+- [Tee](tee/)
+- [Straight trunking](trunking/)

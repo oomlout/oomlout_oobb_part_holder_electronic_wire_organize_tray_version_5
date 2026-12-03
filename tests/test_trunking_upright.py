@@ -80,6 +80,30 @@ class UprightTrunkingTests(unittest.TestCase):
                 radii = np.linalg.norm(rings[0] - [0, y], axis=1)
                 np.testing.assert_allclose(radii, radius, atol=0.009)
 
+    def test_run_lengths_and_intermediate_slots(self):
+        folders = Path(__file__).resolve().parents[1] / "parts"
+        for units in (2, 3, 4, 5, 7, 9, 11, 15, 16):
+            with self.subTest(units=units):
+                folder = folders / f"oobb_part_wire_trunking_upright_3_width_{units}_height_27_mm_depth"
+                parts = trimesh.load_mesh(folder / "3dpr.stl").split(only_watertight=False)
+                self.assertEqual(len(parts), 3)
+                key, base, lid = sorted(parts, key=lambda body: body.bounds[0, 0])
+                self.assertTrue(all(body.is_volume for body in parts))
+                self.assertAlmostEqual(base.extents[2], units*15+9.15, places=3)
+                self.assertLess(base.extents[2], 250)
+                self.assertAlmostEqual(lid.extents[1], units*15-0.4, places=3)
+                model = rotated(translated(base, [0, -13.5, 0]), -pi/2, [1, 0, 0])
+                for edge in range(60, units*15-45+1, 75):
+                    for z in (9, 20, 25):
+                        x = 22.5 + 3*(z-7.5)/19.5 - 0.8
+                        start = edge-(27-z)
+                        ys = (start-0.3, start+0.3, start+14.7, start+15.3)
+                        self.assertEqual(model.contains([[x, y, z] for y in ys]).tolist(),
+                                         [True, False, False, True])
+                if units==2:
+                    self.assertFalse(model.contains([[0, 15, 0.8]])[0])
+                    self.assertTrue(model.contains([[2.7, 5, 3.2]])[0])
+
     def test_puzzle_mates_with_both_receivers_and_checks_lengthwise_pull(self):
         for receiver in (self.run_base, self.end):
             for z in (0.05, 1.0, 2.15):

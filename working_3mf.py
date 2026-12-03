@@ -50,9 +50,11 @@ def main(**kwargs):
                                      full_catalogue=not selected)
     if slice_profiles:
         slice_print_projects(indexes)
-    from working_trunking_render import render_parts
+    from working_trunking_render import render_parts, render_installation
     from working_trunking_docs import publish_docs
     render_parts(entries, **kwargs)
+    if not selected:
+        render_installation(entries, **kwargs)
     publish_docs(entries, full_catalogue=not selected)
 
 

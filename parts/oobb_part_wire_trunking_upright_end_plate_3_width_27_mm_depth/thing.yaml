@@ -418,10 +418,16 @@ thing:
         \     translate([key_x,0,0]) pad();\n                translate([key_x,length,0])\
         \ mirror([0,1,0]) pad();\n                translate([key_x,length,0]) key();\n\
         \                for (y=fixings) translate([0,y,0]) fixing_boss();\n     \
-        \       }\n            translate([key_x,0,0]) socket();\n        }\n    }\n\
-        \    module run_lid() {\n        a = -length/2+end_gap;\n        b = length/2-end_gap;\n\
-        \        translate([-outer_lid,a,0]) cube([2*outer_lid,b-a,roof]);\n     \
-        \   for (s=[-1,1]) scale([s,1,1]) {\n            translate([inner_lid,a,0])\
+        \       }\n            translate([key_x,0,0]) socket();\n            // Incline\
+        \ internal slots along the print axis: each next finger grows from the sill.\n\
+        \            if (length >= 7*15)\n                for (start=[4*15 : 5*15\
+        \ : length-3*gap]) {\n                    setback = depth-sill;\n        \
+        \            across_run([[start-setback,sill],[start+gap-setback,sill],\n\
+        \                                [start+gap+eps,depth+eps],[start+eps,depth+eps]],\n\
+        \                               width+2*(flare+barb+wall));\n            \
+        \    }\n        }\n    }\n    module run_lid() {\n        a = -length/2+end_gap;\n\
+        \        b = length/2-end_gap;\n        translate([-outer_lid,a,0]) cube([2*outer_lid,b-a,roof]);\n\
+        \        for (s=[-1,1]) scale([s,1,1]) {\n            translate([inner_lid,a,0])\
         \ cube([skirt,b-a,lid_depth]);\n            hook(a,b);\n        }\n    }\n\
         \    // Set the upper rear wall inwards so the wrapped lid still ends at the\
         \ one-unit datum.\n    end_outer = outer_lid-side;\n    rear = end_length-end_outer;\n\
@@ -703,16 +709,23 @@ thing:
       \   translate([key_x,0,0]) pad();\n                translate([key_x,length,0])\
       \ mirror([0,1,0]) pad();\n                translate([key_x,length,0]) key();\n\
       \                for (y=fixings) translate([0,y,0]) fixing_boss();\n       \
-      \     }\n            translate([key_x,0,0]) socket();\n        }\n    }\n  \
-      \  module run_lid() {\n        a = -length/2+end_gap;\n        b = length/2-end_gap;\n\
-      \        translate([-outer_lid,a,0]) cube([2*outer_lid,b-a,roof]);\n       \
-      \ for (s=[-1,1]) scale([s,1,1]) {\n            translate([inner_lid,a,0]) cube([skirt,b-a,lid_depth]);\n\
-      \            hook(a,b);\n        }\n    }\n    // Set the upper rear wall inwards\
-      \ so the wrapped lid still ends at the one-unit datum.\n    end_outer = outer_lid-side;\n\
-      \    rear = end_length-end_outer;\n    // The lid can move towards the run until\
-      \ its locating tabs clear the open notches.\n    base_rear = rear-(end_notch-end_clearance);\n\
-      \    rim_start = depth-1.85-barb;\n    taper_start = rim_start-(end_length-base_rear);\n\
-      \    assert(run_style || (base_rear>radius && taper_start>floor_t && radius>wall\
+      \     }\n            translate([key_x,0,0]) socket();\n            // Incline\
+      \ internal slots along the print axis: each next finger grows from the sill.\n\
+      \            if (length >= 7*15)\n                for (start=[4*15 : 5*15 :\
+      \ length-3*gap]) {\n                    setback = depth-sill;\n            \
+      \        across_run([[start-setback,sill],[start+gap-setback,sill],\n      \
+      \                          [start+gap+eps,depth+eps],[start+eps,depth+eps]],\n\
+      \                               width+2*(flare+barb+wall));\n              \
+      \  }\n        }\n    }\n    module run_lid() {\n        a = -length/2+end_gap;\n\
+      \        b = length/2-end_gap;\n        translate([-outer_lid,a,0]) cube([2*outer_lid,b-a,roof]);\n\
+      \        for (s=[-1,1]) scale([s,1,1]) {\n            translate([inner_lid,a,0])\
+      \ cube([skirt,b-a,lid_depth]);\n            hook(a,b);\n        }\n    }\n \
+      \   // Set the upper rear wall inwards so the wrapped lid still ends at the\
+      \ one-unit datum.\n    end_outer = outer_lid-side;\n    rear = end_length-end_outer;\n\
+      \    // The lid can move towards the run until its locating tabs clear the open\
+      \ notches.\n    base_rear = rear-(end_notch-end_clearance);\n    rim_start =\
+      \ depth-1.85-barb;\n    taper_start = rim_start-(end_length-base_rear);\n  \
+      \  assert(run_style || (base_rear>radius && taper_start>floor_t && radius>wall\
       \ && end_notch<rear-radius));\n    module end_base() {\n        difference()\
       \ {\n            union() {\n                difference() {\n               \
       \     end_loft([[0,end_length,0],[taper_start,end_length,0],[rim_start,base_rear,0],\n\
@@ -1057,6 +1070,22 @@ thing:
     }
 
     translate(key_x_0_0)socket();
+
+    //inclineinternalslotsalongtheprintaxis:eachnextfingergrowsfromthesill.
+
+    if(length>=7*15)
+
+    for(start=4*15:5*15:length-3*gap){
+
+    setback=depth-sill;
+
+    across_run(start-setback_sill_start+gap-setback_sill_
+
+    start+gap+eps_depth+eps_start+eps_depth+eps_
+
+    width+2*(flare+barb+wall));
+
+    }
 
     }
 

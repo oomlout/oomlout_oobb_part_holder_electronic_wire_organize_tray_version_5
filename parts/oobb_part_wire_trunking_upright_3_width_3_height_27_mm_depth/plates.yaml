@@ -1,0 +1,59 @@
+project: Straight run (45 mm wide, 27 mm high, 45 mm long)
+source_paths_relative_to: repository root
+max_plates_per_file: 9
+total_plates: 1
+files:
+- file: working.3mf
+  sha256: 49b9a07ba7a926e84dc6c34cfb4b69052b4d1c8d4d3b3ad59ee87a4666d6c632
+  plates:
+  - plate: 1
+    catalogue_plate: 1
+    part_id: oobb_part_wire_trunking_upright_3_width_3_height_27_mm_depth
+    name: Straight run (45 mm wide, 27 mm high, 45 mm long)
+    source_stls:
+    - parts/oobb_part_wire_trunking_upright_3_width_3_height_27_mm_depth/3dpr.stl
+    source_sha256:
+    - c22af20dc54d63ef2a9b21e5712415b6954a3b729f3d2b785e7ea453f5b4504c
+    objects:
+    - name: Base
+      filament: 2
+    - name: Snap lid
+      filament: 2
+    - name: Puzzle key
+      filament: 2
+    printed_pieces: 3
+    notes: Stand the base on its recessed end. Print the lid roof down and the loose
+      key flat.
+print_setup:
+  printer: Bambu Lab P1S
+  nozzle_diameter_mm: 0.4
+  filaments:
+  - slot: 2
+    material: PLA
+    preset: Bambu PLA Basic @BBL P1S 0.4 nozzle
+    colour: '#00B1B7'
+  print_settings:
+    process: oobb_base_layer_p1s
+    build_plate: Textured PEI Plate
+    layer_height_mm: 0.2
+    wall_loops: 2
+    infill_density: 30%
+    infill_pattern: tri-hexagon
+    supports_enabled: true
+    support_type: tree(auto)
+format: oobb-print-projects-v1
+scope: part
+template: source_file/print_profiles/default.3mf
+template_sha256: 2dbe41cec9ed16e34dbe2c74a136f2b2d7bc7ec4a4ba0353d2cfd04c581c8d9e
+slice_validation:
+- file: working.3mf
+  sha256: 49b9a07ba7a926e84dc6c34cfb4b69052b4d1c8d4d3b3ad59ee87a4666d6c632
+  slicer: Bambu Studio 02.09.02.62
+  plates:
+  - plate: 1
+    objects: 3
+    filament_changes: 0
+    filament_slots:
+    - 2
+    gcode_bytes: 1174754
+    warnings: ''

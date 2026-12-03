@@ -16,6 +16,22 @@ DESCRIPTIONS = {
     "cross": "Distribute one incoming route to three outlets with a four-port crossing.",
 }
 
+NAV_LABELS = {
+    "trunking": "Straight trunking",
+    "end_plate": "End plate",
+    "bend": "90° bend",
+    "tee": "Tee",
+    "cross": "Four-way cross",
+}
+
+
+def navigation_label(path):
+    amount, _, dimension = path.name.partition("_")
+    if dimension in ("width", "length"):
+        axis = "wide" if dimension == "width" else "long"
+        return f"{amount} units {axis} ({int(amount) * 15} mm)"
+    return NAV_LABELS.get(path.name, path.name.replace("_", " "))
+
 
 def relative(path, page):
     return Path(os.path.relpath(path, page)).as_posix()
@@ -28,10 +44,15 @@ def write(path, text):
 
 def publish_docs(entries, full_catalogue=True):
     children = {}
+    leaves = {}
     for record, part_id, title in entries:
         kind = record["trunking_kind"].removeprefix("upright_")
         folder = ROOT / "parts" / part_id
-        leaf = NAV.joinpath(*(record[f"taxonomy_{i}"] for i in (4,5,6)))
+        leaf = NAV / f"{record['width']}_width" / {"run":"trunking", "end":"end_plate"}.get(kind, kind)
+        if kind == "run":
+            leaf /= f"{record['height']}_length"
+        leaf /= f"{record['depth']}_mm_depth"
+        leaves[leaf] = (part_id, title)
         leaf.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(folder / "3dpr.stl", leaf / "3dpr.stl")
         write(leaf / "oomp_id.txt", part_id)
@@ -91,16 +112,14 @@ One [base]({dest}/3dpr_base.stl), one [lid]({dest}/3dpr_cap.stl) and one [puzzle
     if full_catalogue:
         for parent, folders in children.items():
             links = []
-            for child in sorted(folders):
-                leaves = list(child.rglob("oomp_id.txt"))
-                if len(leaves) == 1:
-                    part_id = leaves[0].read_text(encoding="utf-8").strip()
-                    title = next(name for _, identity, name in entries if identity == part_id)
+            for child in sorted(folders, key=lambda f: (int(f.name.split("_")[0]) if f.name.split("_")[0].isdigit() else 0, f.name)):
+                label = navigation_label(child)
+                target = child
+                if child in leaves:
+                    part_id, label = leaves[child]
                     target = ROOT / "parts" / part_id
-                    links.append(f"- [{title}]({relative(target, parent)}/)")
-                else:
-                    links.append(f"- [{child.name.replace('_',' ')}]({child.name}/)")
-            write(parent / "README.md", "# Upright trunking\n\n" + "\n".join(links))
-        run = next(part_id for record, part_id, title in entries if record["trunking_kind"]=="upright_run")
+                links.append(f"- [{label}]({relative(target, parent)}/)")
+            heading = "Upright wire trunking" if parent == NAV else navigation_label(parent)
+            write(parent / "README.md", f"# {heading}\n\n" + "\n".join(links))
         template = (ROOT/"template/trunking_readme.md").read_text(encoding="utf-8-sig")
-        write(ROOT/"README.md", template.format(run_folder=f"parts/{run}", navigation=relative(NAV, ROOT)))
+        write(ROOT/"README.md", template.format(navigation=relative(NAV, ROOT)))

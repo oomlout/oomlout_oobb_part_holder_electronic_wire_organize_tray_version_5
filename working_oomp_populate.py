@@ -56,7 +56,15 @@ def upright_part(**kwargs):
 
 def get_active_parts(**kwargs):
     ddict_upright_sizes = []
+    ddict_upright_sizes.append({"width": 3, "height": 2, "depth": 27})
+    ddict_upright_sizes.append({"width": 3, "height": 3, "depth": 27})
+    ddict_upright_sizes.append({"width": 3, "height": 4, "depth": 27})
     ddict_upright_sizes.append({"width": 3, "height": 5, "depth": 27})
+    ddict_upright_sizes.append({"width": 3, "height": 7, "depth": 27})
+    ddict_upright_sizes.append({"width": 3, "height": 9, "depth": 27})
+    ddict_upright_sizes.append({"width": 3, "height": 11, "depth": 27})
+    ddict_upright_sizes.append({"width": 3, "height": 15, "depth": 27})
+    ddict_upright_sizes.append({"width": 3, "height": 16, "depth": 27})
     sizes = list(kwargs.get("upright_sizes", ddict_upright_sizes))
     parts = []
     for index, option in enumerate(load_manual_options(Path("working_manual.yaml")), start=1):
@@ -65,8 +73,8 @@ def get_active_parts(**kwargs):
         else:
             parts.append(manual_part(option, index))
     declared = {}
-    for size in sizes:
-        for kind in ("run", "end", "bend", "tee", "cross"):
+    for kind in ("run", "end", "bend", "tee", "cross"):
+        for size in sizes:
             part = upright_part(kind=kind, **size)
             part_id = build_part_id(part)
             if part_id in declared:

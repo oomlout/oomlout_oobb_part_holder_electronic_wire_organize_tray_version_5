@@ -124,6 +124,14 @@ module trunking_upright(piece, width, length, depth, fixings, lifter, gap, sill,
                 for (y=fixings) translate([0,y,0]) fixing_boss();
             }
             translate([key_x,0,0]) socket();
+            // Incline internal slots along the print axis: each next finger grows from the sill.
+            if (length >= 7*15)
+                for (start=[4*15 : 5*15 : length-3*gap]) {
+                    setback = depth-sill;
+                    across_run([[start-setback,sill],[start+gap-setback,sill],
+                                [start+gap+eps,depth+eps],[start+eps,depth+eps]],
+                               width+2*(flare+barb+wall));
+                }
         }
     }
     module run_lid() {

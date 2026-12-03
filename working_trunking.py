@@ -31,6 +31,8 @@ def fixing_centres(length, **kwargs):
     """The facing end fixings of any two sections are exactly three units apart."""
     spacing = kwargs.get("spacing_mm", 3 * PITCH)
     minimum_spacing = kwargs.get("minimum_spacing_mm", 10.4)
+    if length <= spacing:
+        return [0.0]
     last = (length - spacing) / 2
     centres = []
     station = -last
