@@ -6,11 +6,23 @@ AI-generated images and instructions. Errors possible.
 
 This open-slotted wire trunking carries a cable bundle along a mounting surface, around corners and out to individual devices. Lay the wires in from above, bring branches out through the side slots and press the lids over the rim. A bend turns the bundle through 90°. Tees and crosses split it into separate runs.
 
-[![Servo leads routed through open teal trunking, a 90° bend and a tee with a covered branch](presentation/wired-trunking.png)](presentation/wired-trunking.png)
+### 15 mm trunking · servo and signal leads
 
-In the illustration, five wires follow the straight trunking around a 90° bend. At the tee, three leads turn toward the servo and two follow the covered branch. The scene uses the printable trunking meshes. [Download the editable Blender scene](presentation/wired-trunking.blend).
+Five 2 mm leads follow a bend into a tee. Three leads continue to the servo and two exit through the other branch. The exploded view shows how the screw joiners bridge the seams. [Editable Blender scene](presentation/wired-trunking-1w-21mm.blend)
 
-The same route in the 15 mm family shows the M3 screw joiners seated across the seams. [View the narrow installation](presentation/wired-trunking-1w-21mm.png) · [Download the narrow Blender scene](presentation/wired-trunking-1w-21mm.blend).
+| Exploded parts | Assembled and wired | Capped |
+| --- | --- | --- |
+| [![Narrow bases, raised lids and screw joiners](presentation/wired-trunking-1w-21mm-exploded.png)](presentation/wired-trunking-1w-21mm-exploded.png) | [![Signal wires and servo leads routed through the open channel](presentation/wired-trunking-1w-21mm.png)](presentation/wired-trunking-1w-21mm.png) | [![Narrow route with all six lids fitted and leads visible at the ends](presentation/wired-trunking-1w-21mm-capped.png)](presentation/wired-trunking-1w-21mm-capped.png) |
+
+### 45 mm trunking · power cables
+
+Four 8.2 mm power cables enter the foot of a tee. A red and black pair leaves each side through a straight run and ends at a two-pole plug. The exploded view includes the loose puzzle key. [Editable Blender scene](presentation/wired-trunking.blend)
+
+| Exploded parts | Assembled and wired | Capped |
+| --- | --- | --- |
+| [![Wide tee and straight bases with lids, joiners and puzzle key separated](presentation/wired-trunking-exploded.png)](presentation/wired-trunking-exploded.png) | [![Two pairs of heavy red and black cables routed through the open tee](presentation/wired-trunking.png)](presentation/wired-trunking.png) | [![Wide power cable route with every lid seated](presentation/wired-trunking-capped.png)](presentation/wired-trunking-capped.png) |
+
+The illustrations use the printable trunking meshes. In either Blender file, frames 1, 2 and 3 show the exploded, wired and capped views respectively.
 
 This is an entirely AI-generated coding project. The printable files and editable recipes are provided as a starting point for modifications with your own AI tools.
 

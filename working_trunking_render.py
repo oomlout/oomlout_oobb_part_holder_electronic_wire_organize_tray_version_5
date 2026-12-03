@@ -63,8 +63,10 @@ def render_installation(entries, **kwargs):
     for record, identity, _ in entries:
         families.setdefault((record["width"], record["depth"]), []).append(identity)
     for (width, depth), identities in families.items():
-        suffixes = [f"{width}_width_{n}_height_{depth}_mm_depth" for n in (3, 4, 5, 7)]
-        suffixes.extend(f"{kind}_{width}_width_{depth}_mm_depth" for kind in ("bend", "tee"))
+        lengths = (3, 4, 5, 7) if width == 1 else (5, 7)
+        fittings = ("bend", "tee") if width == 1 else ("tee",)
+        suffixes = [f"{width}_width_{n}_height_{depth}_mm_depth" for n in lengths]
+        suffixes.extend(f"{kind}_{width}_width_{depth}_mm_depth" for kind in fittings)
         route_ids = ["oobb_part_wire_trunking_upright_" + suffix for suffix in suffixes]
         if set(route_ids).issubset(identities):
             render_family_route(width, depth, route_ids, **kwargs)
@@ -75,24 +77,32 @@ def render_family_route(width, depth, route_ids, **kwargs):
     target = ROOT / "presentation"
     target.mkdir(exist_ok=True)
     stem = "wired-trunking" if (width, depth) == (3, 27) else f"wired-trunking-{width}w-{depth}mm"
-    picture = target / f"{stem}.png"
+    pictures = [target / f"{stem}{suffix}.png" for suffix in ("-exploded", "", "-capped")]
     scene = target / f"{stem}.blend"
     signature = hashlib.sha256(worker.read_bytes())
     for identity in route_ids:
-        for piece in ("base", "cap", "screw_joiner"):
+        pieces = ["base", "cap", "screw_joiner"]
+        if width != 1 and "_tee_" in identity:
+            pieces.append("link")
+        for piece in pieces:
             signature.update((ROOT/"parts"/identity/f"3dpr_{piece}.stl").read_bytes())
     digest = signature.hexdigest()
-    if picture.exists() and scene.exists():
-        with Image.open(picture) as image:
-            if image.info.get("source_hash") == digest:
-                return
+    if scene.exists() and all(p.is_file() for p in pictures):
+        for picture in pictures:
+            with Image.open(picture) as image:
+                if image.info.get("source_hash") != digest:
+                    break
+        else:
+            return
     with TemporaryDirectory(dir=target) as staging:
         staged = Path(staging)
         subprocess.run([blender_executable(**kwargs), "-b", "--python-exit-code", "1",
                         "-P", str(worker), "--", str(ROOT), str(staged), str(width), str(depth), stem], check=True)
         metadata = PngImagePlugin.PngInfo()
         metadata.add_text("source_hash", digest)
-        with Image.open(staged/picture.name) as image:
-            image.save(staged/"release.png", pnginfo=metadata)
+        for picture in pictures:
+            with Image.open(staged/picture.name) as image:
+                image.save(staged/("release-"+picture.name), pnginfo=metadata)
         (staged/scene.name).replace(scene)
-        (staged/"release.png").replace(picture)
+        for picture in pictures:
+            (staged/("release-"+picture.name)).replace(picture)
