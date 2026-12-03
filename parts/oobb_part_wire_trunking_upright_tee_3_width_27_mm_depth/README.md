@@ -1,0 +1,83 @@
+# Tee (45 mm wide, 27 mm high)
+
+AI-generated images and instructions. Errors possible.
+
+## Summary
+
+Branch one incoming cable route into two outgoing runs with a three-port tee.
+
+![Production geometry, angled and top views](./studio.png)
+
+## Details
+
+Full OOMP ID `oobb_part_wire_trunking_upright_tee_3_width_27_mm_depth`. [Canonical folder](./) · [Browse trunking](../../navigation_oobb/oobb/part/wire_trunking_upright/)
+
+Print the fitting floor down and its lid roof down. The channel has 7 mm corner radii and a 3 mm lid overlap at each mouth. The mounting footprint is 45 mm wide at each port and the open rim is 27 mm high.
+
+<details>
+<summary>Populated part definition</summary>
+
+```yaml
+depth: 27
+oobb_details:
+  depth: 27
+  oobb_type: trunking_upright_junction
+  run_scad: true
+  run_solidcraft: false
+  scad_companions: &id001
+  - cap
+  - link
+  scad_shared_recipes: &id002
+    link: get_trunking_upright_link
+  taxonomy_1: oobb
+  taxonomy_2: part
+  taxonomy_3: wire_trunking_upright
+  taxonomy_4: tee
+  taxonomy_5: 3_width
+  taxonomy_6: 27_mm_depth
+  trunking_kind: upright_tee
+  width: 3
+oobb_type: trunking_upright_junction
+scad_companions: *id001
+scad_shared_recipes: *id002
+taxonomy_1: oobb
+taxonomy_10: ''
+taxonomy_11: ''
+taxonomy_12: ''
+taxonomy_13: ''
+taxonomy_14: ''
+taxonomy_15: ''
+taxonomy_2: part
+taxonomy_3: wire_trunking_upright
+taxonomy_4: tee
+taxonomy_5: 3_width
+taxonomy_6: 27_mm_depth
+taxonomy_7: ''
+taxonomy_8: ''
+taxonomy_9: ''
+trunking_kind: upright_tee
+width: 3
+```
+
+[Full materialized metadata](./working.yaml)
+</details>
+
+## Parts
+
+One [base](./3dpr_base.stl), one [lid](./3dpr_cap.stl) and one [puzzle key](./3dpr_link.stl). [Combined print STL](3dpr.stl) · [Editable OpenSCAD model](./3dpr.scad)
+
+### Print plates
+
+Bambu Lab P1S · 0.4 mm nozzle · PLA
+
+**[working.3mf](working.3mf)**
+
+| Plate | Design | Pieces | Print notes |
+| --- | --- | --- | --- |
+| 1 | Tee (45 mm wide, 27 mm high) | 3 | Print the base floor down. Print the lid roof down and the loose key flat. |
+
+[Plate details (YAML)](plates.yaml)
+
+## Assembly
+
+Seat the incoming tongue in the recessed inlet. Lower the socket ends of outgoing runs over the projecting tongues. Secure the mounting pad, route the cables and press the lid down over the adjoining straight lids. The centreline M3 nut pockets are 5 mm back from each seam. Insert nuts from below before mounting if needed.

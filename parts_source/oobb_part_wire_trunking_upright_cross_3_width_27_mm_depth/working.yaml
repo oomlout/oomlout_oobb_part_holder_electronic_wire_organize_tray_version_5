@@ -1,0 +1,39 @@
+depth: 27
+oobb_details:
+  depth: 27
+  oobb_type: trunking_upright_junction
+  run_scad: true
+  run_solidcraft: false
+  scad_companions: &id001
+  - cap
+  - link
+  scad_shared_recipes: &id002
+    link: get_trunking_upright_link
+  taxonomy_1: oobb
+  taxonomy_2: part
+  taxonomy_3: wire_trunking_upright
+  taxonomy_4: cross
+  taxonomy_5: 3_width
+  taxonomy_6: 27_mm_depth
+  trunking_kind: upright_cross
+  width: 3
+oobb_type: trunking_upright_junction
+scad_companions: *id001
+scad_shared_recipes: *id002
+taxonomy_1: oobb
+taxonomy_10: ''
+taxonomy_11: ''
+taxonomy_12: ''
+taxonomy_13: ''
+taxonomy_14: ''
+taxonomy_15: ''
+taxonomy_2: part
+taxonomy_3: wire_trunking_upright
+taxonomy_4: cross
+taxonomy_5: 3_width
+taxonomy_6: 27_mm_depth
+taxonomy_7: ''
+taxonomy_8: ''
+taxonomy_9: ''
+trunking_kind: upright_cross
+width: 3

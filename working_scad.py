@@ -5,19 +5,11 @@ import os
 import scad_help
 from working_trunking_upright import (
     get_trunking_upright, get_trunking_upright_cap, get_trunking_upright_link,
+    get_trunking_upright_junction, get_trunking_upright_junction_cap,
+    upright_preview as get_trunking_upright_junction_preview,
     get_trunking_upright_end, get_trunking_upright_end_cap,
     upright_preview as get_trunking_upright_preview, upright_preview as get_trunking_upright_end_preview,
 )
-from working_trunking import (
-    get_trunking, get_trunking_cap, get_trunking_link, get_trunking_preview,
-    get_trunking_cap_one_fitting, get_trunking_cap_two_fittings,
-)
-from working_trunking_fittings import (
-    fitting_catalogues, fitting_part_preview,
-    get_trunking_bend, get_trunking_bend_cap, get_trunking_tee, get_trunking_tee_cap,
-    get_trunking_cross, get_trunking_cross_cap, get_trunking_end_plate, get_trunking_end_plate_cap,
-)
-
 def main(**kwargs):
     make_scad(**kwargs)
 
@@ -40,7 +32,7 @@ def make_scad(**kwargs):
     kwargs["parts"] = parts
 
     scad_help.make_parts(**kwargs)
-    fitting_catalogues(**kwargs)
+
 
     if kwargs["navigation"]:
         oobb_style = False  

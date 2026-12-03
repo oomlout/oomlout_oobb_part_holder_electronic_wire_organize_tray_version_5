@@ -10,7 +10,8 @@ if (piece == "all") translate([-38.6, 0, 0]) trunking_joiner();
 // Assembly axes: X across the run, Y along it, Z up from the mounting surface.
 module trunking_upright(piece, width, length, depth, fixings, lifter, gap, sill, wall, floor_t, roof, skirt,
                         lid_depth, barb, hook_gap, flare, preload, end_gap, end_length, radius, lap, lap_gap,
-                        key_neck, key_head, key_t, key_gap, key_bump, key_x, end_notch, end_clearance) {
+                        key_neck, key_head, key_t, key_gap, key_bump, key_x, end_notch, end_clearance,
+                        stations=[], ports=[]) {
     eps = 0.02;
     side = width/2;
     run_style = piece=="run" || piece=="run_lid";
@@ -22,7 +23,8 @@ module trunking_upright(piece, width, length, depth, fixings, lifter, gap, sill,
     inner_lid = side + (finger_height-1.85)*fit_slope + barb + (run_style ? hook_gap : end_clearance);
     outer_lid = inner_lid + skirt;
     // Intersect the 45 degree lid ramp with the wall at its fitted inclination.
-    tip_drop = (1.9 + inner_lid - side - nose_gap - finger_height*fit_slope)/(1-fit_slope);
+    ramp_start = run_style ? 1.9 : 1.5;
+    tip_drop = (ramp_start + inner_lid - side - nose_gap - finger_height*fit_slope)/(1-fit_slope);
     tip = side + (finger_height-tip_drop)*fit_slope + nose_gap;
     pad_top = key_t + 0.15;
     neck = key_neck/2;
@@ -49,21 +51,32 @@ module trunking_upright(piece, width, length, depth, fixings, lifter, gap, sill,
     module across_run(points, span) {
         translate([-span/2,0,0]) rotate([90,0,90]) linear_extrude(span) polygon(points);
     }
-    module end_outline(half_width, front, back, r) {
-        hull() {
-            translate([-half_width,front]) square([2*half_width,eps]);
-            for (s=[-1,1]) translate([s*(half_width-r),back-r]) circle(r=r,$fn=64);
-        }
-    }
-    module end_rim(y0, y1) {
-        // Each flat-printed end rail grows on a 45 degree face.
-        along_run([[side-eps,depth-1.85-barb],[side+barb,depth-1.85],
-                   [side+barb,depth-1.5],[side+0.25,depth],[side-eps,depth]], y0, y1);
+    // Parallel contours share corner centres, so the snap faces stay matched around the back.
+    function end_contour(back, offset, front, mouth_extra=0, plain_front=undef) =
+        let(rad=radius+offset, outer=side+offset,
+            mouth=(is_undef(plain_front) ? outer : side+plain_front)+mouth_extra,
+            right=concat([[mouth,front]], mouth_extra>0 && front<0 ? [[mouth,0]] : [],
+                         is_undef(plain_front) ? [] :
+                             [[mouth-mouth_extra*end_notch/(back-radius),end_notch]],
+                         [for (i=[0:16]) [side-radius+rad*cos(i*90/16), back-radius+rad*sin(i*90/16)]]))
+        concat(right,[for (i=[len(right)-1:-1:0]) [-right[i][0],right[i][1]]]);
+
+    // Each row gives a height, the rear wall datum and the normal offset from that wall.
+    module end_loft(rows, front=0, mouth_extra=0, plain_front=undef) {
+        rings = [for (r=rows) end_contour(r[1],r[2],front,mouth_extra,plain_front)];
+        n = len(rings[0]);
+        last = len(rows)-1;
+        points = [for (i=[0:last], p=rings[i]) [p[0],p[1],rows[i][0]]];
+        faces = concat([[for (i=[0:n-1]) i]],
+                       [for (k=[0:last-1], i=[0:n-1])
+                           let(a=k*n+i, b=k*n+(i+1)%n) [a,a+n,b+n,b]],
+                       [[for (i=[n-1:-1:0]) last*n+i]]);
+        polyhedron(points,faces,convexity=12);
     }
     module hook(y0,y1,extra=0) {
         // Printed roof-down. The locking face grows inward at 45 degrees.
         z = roof+extra;
-        along_run([[inner_lid+eps,z+1.9-eps], [tip,z+tip_drop],
+        along_run([[inner_lid+eps,z+ramp_start-eps], [tip,z+tip_drop],
                    [tip,z+tip_drop+0.2],[inner_lid+eps,z+tip_drop+0.2+0.39*(inner_lid-tip)]],y0,y1);
     }
 
@@ -131,49 +144,117 @@ module trunking_upright(piece, width, length, depth, fixings, lifter, gap, sill,
             hook(a,b);
         }
     }
-    hook_end = end_length-radius-0.5;
-    stop_y = hook_end/2;
-    assert(end_notch < hook_end && end_notch > end_clearance);
+    // Set the upper rear wall inwards so the wrapped lid still ends at the one-unit datum.
+    end_outer = outer_lid-side;
+    rear = end_length-end_outer;
+    // The lid can move towards the run until its locating tabs clear the open notches.
+    base_rear = rear-(end_notch-end_clearance);
+    rim_start = depth-1.85-barb;
+    taper_start = rim_start-(end_length-base_rear);
+    assert(run_style || (base_rear>radius && taper_start>floor_t && radius>wall && end_notch<rear-radius));
     module end_base() {
         difference() {
             union() {
                 difference() {
-                    linear_extrude(depth) end_outline(side,0,end_length,radius);
-                    translate([0,0,floor_t]) linear_extrude(depth)
-                        end_outline(side-wall,-eps,end_length-wall,radius-wall);
+                    end_loft([[0,end_length,0],[taper_start,end_length,0],[rim_start,base_rear,0],
+                              [depth-1.85,base_rear,barb],[depth-1.5,base_rear,barb],[depth,base_rear,0.25]]);
+                    end_loft([[floor_t,end_length,-wall],[taper_start,end_length,-wall],
+                              [rim_start,base_rear,-wall],[depth+eps,base_rear,-wall]],-eps);
                 }
-                for (s=[-1,1]) scale([s,1,1]) end_rim(0,hook_end);
                 translate([key_x,0,0]) pad();
             }
             translate([key_x,0,0]) socket();
-            for (s=[-1,1]) scale([s,1,1])
-                translate([side-wall-eps,stop_y-end_notch/2,depth-end_notch])
-                    cube([wall+barb+2*eps,end_notch,end_notch+eps]);
+            // Open each stop towards the run. Only the shoulder at y=end_notch locates the tab.
+            translate([-side-barb-eps,-eps,depth-end_notch])
+                cube([width+2*barb+2*eps,end_notch+eps,end_notch+eps]);
+            for (s=[-1,1]) scale([s,1,1]) translate([side,-eps,rim_start-eps])
+                cube([barb+eps,end_notch+eps,depth-rim_start+2*eps]);
         }
     }
     module end_lid() {
         seat = cover_top-depth;
         front = -lap-end_gap;
         tab_length = end_notch - 2*end_clearance;
-        // A wide, open lip covers the adjoining run lid without capturing it.
+        mouth_extra = cover_outer-outer_lid;
+        inner = inner_lid-side;
+        tooth = tip-side;
+        skirt_end = seat+lid_depth-roof;
+        // One skirt follows the sides, both corner arcs and the closed back.
         difference() {
-            linear_extrude(lid_depth+roof+lap_gap) end_outline(cover_outer,front,end_length,radius);
+            linear_extrude(skirt_end) polygon(end_contour(rear,end_outer,front,mouth_extra));
             translate([-(cover_outer-skirt),front-eps,roof])
-                cube([2*(cover_outer-skirt),-front+eps,lid_depth+lap_gap+eps]);
-            translate([-cover_outer-1,0,seat]) cube([2*cover_outer+2,end_length+1,lid_depth+1]);
+                cube([2*(cover_outer-skirt),-front+eps,seat-roof+eps]);
+            end_loft([[seat,rear,inner],[seat+ramp_start,rear,inner],
+                      [seat+tip_drop,rear,tooth],[seat+tip_drop+0.2,rear,tooth],
+                      [seat+tip_drop+0.2+0.39*(inner-tooth),rear,inner],
+                      [skirt_end+eps,rear,inner]],front-2*eps,mouth_extra+eps,inner);
         }
-        for (s=[-1,1]) scale([s,1,1]) {
-            translate([inner_lid,0,seat]) cube([skirt,hook_end,lid_depth-roof]);
-            hook(0,hook_end,seat-roof);
-            translate([side-wall,stop_y-tab_length/2,seat-eps])
+        for (s=[-1,1]) scale([s,1,1])
+            translate([side-wall,end_clearance,seat-eps])
                 cube([wall,tab_length,end_notch-end_clearance+eps]);
+    }
+    // Local +Y follows the run. The first port receives its tongue; outlets carry tongues.
+    module port_frame(p, inlet=false) {
+        translate([p[0],p[1],0]) rotate([0,0,atan2(-p[2],p[3])+(inlet ? 180 : 0)]) children();
+    }
+    module junction() {
+        difference() {
+            union() {
+                difference() {
+                    trunking_loft(stations,[[0,0],[0,rim_start],[barb,depth-1.85],
+                                            [barb,depth-1.5],[0.25,depth]]);
+                    trunking_loft(stations,[[-wall,floor_t],[-wall,depth+eps]],eps);
+                }
+                for(i=[0:len(ports)-1]) port_frame(ports[i],i==0) translate([key_x,0,0])
+                    if(i==0) pad(); else { mirror([0,1,0]) pad(); key(); }
+            }
+            port_frame(ports[0],true) translate([key_x,0,0]) socket();
         }
     }
+    module junction_lid() {
+        seat=cover_top-depth;
+        reach=lap+end_gap;
+        extra=cover_outer-outer_lid;
+        widened=[for(s=stations) let(d=(s[4]!=0 || s[5]!=0) ? extra : 0)
+                 [s[0]+s[2]*d,s[1]+s[3]*d,s[2],s[3],s[4],s[5]]];
+        inner=inner_lid-side;
+        tooth=tip-side;
+        top=seat+lid_depth-roof;
+        assert(radius>outer_lid-side && radius>wall);
+        mirror([1,0,0]) difference() {
+            trunking_loft(widened,[[outer_lid-side,0],[outer_lid-side,top]],reach);
+            trunking_loft(widened,[[inner,seat],[inner,seat+ramp_start],[tooth,seat+tip_drop],
+                                   [tooth,seat+tip_drop+0.2],[inner,seat+tip_drop+0.2+0.39*(inner-tooth)],
+                                   [inner,top+eps]],reach+eps);
+            for(p=ports) port_frame(p) translate([-(cover_outer-skirt),0,roof])
+                cube([2*(cover_outer-skirt),reach+eps,top]);
+        }
+    }
+    if (piece=="junction") color("#447f88") junction();
+    if (piece=="junction_lid") color("#c4d1d1") junction_lid();
     if (piece=="run") color("#447f88") run();
     if (piece=="run_lid") color("#c4d1d1") run_lid();
     if (piece=="end") color("#447f88") end_base();
     if (piece=="end_lid") color("#c4d1d1") end_lid();
     if (piece=="key") color("#d08b43") key();
+}
+
+// Closed horizontal contours, stacked at each change of the wall profile.
+// Each station gives XY, its outward unit normal and its port extension vector.
+module trunking_loft(stations, profile, reach=0) {
+    n = len(stations);
+    last = len(profile) - 1;
+    points = [for (row = profile, s = stations)
+        let(rear = len(row) > 2 && s[4] == 0 && s[5] == 0 ? row[2] : 0,
+            side = len(row) > 3 ? row[3]*sign(s[0]) : 0)
+        [s[0] + row[0]*s[2] + reach*s[4] + side, s[1] + row[0]*s[3] + reach*s[5] + rear, row[1]]];
+    faces = concat(
+        [[for (i = [0:n-1]) i]],
+        [for (k = [0:last-1], i = [0:n-1])
+            let(a=k*n+i, b=k*n+(i+1)%n) [a, a+n, b+n, b]],
+        [[for (i = [n-1:-1:0]) last*n+i]]
+    );
+    polyhedron(points, faces, convexity=24);
 }
 
 

@@ -81,18 +81,11 @@ class UprightTrunkingTests(unittest.TestCase):
                 np.testing.assert_allclose(radii, radius, atol=0.009)
 
     def test_puzzle_mates_with_both_receivers_and_checks_lengthwise_pull(self):
-        parts = Path(__file__).resolve().parents[1] / "parts"
-        standard = trimesh.load_mesh(parts / "oobb_part_wire_trunking_3_width_5_height_27_mm_depth" / "3dpr.stl")
-        screw_cap = min(standard.split(), key=lambda body: body.extents[2])
-        screw_cap.apply_translation([-screw_cap.bounds[:, 0].mean(), -screw_cap.bounds[:, 1].mean(), 0])
-        screw_cap = translated(rotated(screw_cap, pi, [0, 1, 0]), [0, 75, 5.6])
-        self.assertLess(overlap(self.run_base, screw_cap), 0.001)
         for receiver in (self.run_base, self.end):
             for z in (0.05, 1.0, 2.15):
                 self.assertEqual(receiver.contains([[11.25, 4, z], [16.8, 4, z]]).tolist(), [False, True])
             self.assertTrue(receiver.contains([[-11.25, 4, 0.1]])[0])
             self.assertLess(overlap(self.run_base, translated(receiver, [0, 75, 0])), 0.001)
-            self.assertLess(overlap(screw_cap, translated(receiver, [0, 75, 0])), 0.001)
             self.assertGreater(overlap(self.run_base, translated(receiver, [0, 76, 0])), 1)
         self.assertTrue(self.run_base.contains([[13.25, 79, 0.05]])[0])
         # Mirror the floor-down base before turning the mouth towards the run's recessed end.
@@ -118,20 +111,71 @@ class UprightTrunkingTests(unittest.TestCase):
             half = translated(trimesh.creation.box([30, 35, 40]), [15*side, 4, 20])
             latch = trimesh.boolean.intersection([self.end, half], engine="manifold")
             self.assertGreater(overlap(latch, lifted), 0.1)
-            # Each three-millimetre notch surrounds a two-millimetre tab, with 0.5 below it.
+            # The 3 mm notch starts at the open mouth; the only shoulder is at its rear.
             x = 21.7*side
-            for sign in (-1, 1):
-                for body, edge, occupancy in ((self.end, 1.5, [False, True]),
-                                             (self.end_cap, 1.0, [True, False])):
-                    points = [[x, 3.75 + sign*(edge+delta), 25] for delta in (-0.05, 0.05)]
-                    self.assertEqual(body.contains(points).tolist(), occupancy)
-            self.assertEqual(self.end.contains([[x, 3.75, z] for z in (23.95, 24.05)]).tolist(), [True, False])
-            self.assertEqual(self.end_cap.contains([[x, 3.75, z] for z in (24.45, 24.55)]).tolist(), [False, True])
-        for direction in (-1, 1):
-            self.assertLess(overlap(self.end, translated(self.end_cap, [0, direction*0.49, 0])), 0.001)
-            self.assertGreater(overlap(self.end, translated(self.end_cap, [0, direction*0.65, 0])), 0.1)
+            self.assertEqual(self.end.contains([[x, y, 25] for y in (0.1, 2.95, 3.05)]).tolist(),
+                             [False, False, True])
+            self.assertEqual(self.end_cap.contains([[x, y, 25] for y in (0.45, 0.55, 2.45, 2.55)]).tolist(),
+                             [False, True, True, False])
+            self.assertEqual(self.end.contains([[x, 1.5, z] for z in (23.95, 24.05)]).tolist(), [True, False])
+            self.assertEqual(self.end_cap.contains([[x, 1.5, z] for z in (24.45, 24.55)]).tolist(), [False, True])
+        for shift in (0.49, -0.5, -1, -1.5, -2, -2.5):
+            self.assertLess(overlap(self.end, translated(self.end_cap, [0, shift, 0])), 0.001)
+        self.assertGreater(overlap(self.end, translated(self.end_cap, [0, 0.65, 0])), 0.1)
         for cap in (translated(self.end_cap, [0, 75, 0]), rotated(self.end_cap, pi, [0, 0, 1])):
             self.assertLess(overlap(self.cap, cap), 0.001)
             self.assertLess(overlap(seated, cap), 0.001)
             lap = min(self.cap.bounds[1, 1], cap.bounds[1, 1]) - max(self.cap.bounds[0, 1], cap.bounds[0, 1])
             self.assertAlmostEqual(lap, 3.0, places=4)
+
+    def test_lip_wraps_the_closed_perimeter_with_an_open_mouth(self):
+        np.testing.assert_allclose(self.end.bounds[:, 1], [0, 15], atol=0.001)
+        np.testing.assert_allclose(self.end_cap.bounds[:, 1], [-3.2, 15], atol=0.001)
+        for side in (-1, 1):
+            # Sample the skirt just above its free edge, and the base at the crest of its bead.
+            for mesh, z, centre_y, sample_radius, angles in (
+                (self.end_cap, 21.3, 3.65, 10.55, np.arange(0, 91, 3)),
+                (self.end, 25.35, 1.15, 8.2, np.arange(15, 91, 3)),
+            ):
+                arc = np.radians(angles)
+                points = np.column_stack([side*(15.5 + sample_radius*np.cos(arc)),
+                                          centre_y + sample_radius*np.sin(arc), np.full(len(arc), z)])
+                self.assertTrue(mesh.contains(points).all())
+                self.assertTrue(mesh.contains([[x, centre_y+sample_radius, z] for x in range(-15, 16)]).all())
+            # The widening skirt continues over the straight lid at the mouth.
+            points = [[side*(26.05 + 2.96*(1-max(0, y)/3.65)), y, 21.3] for y in (-3, -0.5, 1, 2, 3)]
+            self.assertTrue(self.end_cap.contains(points).all())
+        self.assertFalse(self.end_cap.contains([[0, -3, 21.3]])[0])
+
+    def test_all_junction_ports_mate_with_the_upright_run(self):
+        from working_trunking_fittings import fitting_plan
+
+        parts = Path(__file__).resolve().parents[1] / "parts"
+        for kind in ("bend", "tee", "cross"):
+            folder = parts / f"oobb_part_wire_trunking_upright_{kind}_3_width_27_mm_depth"
+            bodies = trimesh.load_mesh(folder / "3dpr.stl").split(only_watertight=False)
+            self.assertEqual(len(bodies), 3)
+            base, lid, key = sorted(bodies, key=lambda mesh: mesh.extents[2], reverse=True)
+            for body in bodies:
+                self.assertTrue(body.is_volume)
+                self.assertAlmostEqual(body.bounds[0, 2], 0, places=4)
+            cap_offset, key_offset = upright_offsets(trunking_kind=f"upright_{kind}")
+            self.assertLess(base.bounds[1, 0], lid.bounds[0, 0])
+            self.assertLess(key.bounds[1, 0], base.bounds[0, 0])
+            lid = translated(rotated(translated(lid, -np.array(cap_offset)), pi, [0, 1, 0]), [0, 0, 30.5])
+            self.assertLess(overlap(base, lid), 0.001)
+            self.assertGreater(overlap(base, translated(lid, [0, 0, 0.9])), 1)
+            _, ports = fitting_plan(kind)
+            for i, (x, y, dx, dy) in enumerate(ports):
+                with self.subTest(kind=kind, port=i):
+                    angle = np.arctan2(-dx, dy) + (pi if i == 0 else 0)
+                    def at_port(mesh):
+                        local = translated(mesh, [0, -75 if i == 0 else 0, 0])
+                        return translated(rotated(local, angle, [0, 0, 1]), [x, y, 0])
+                    run = at_port(self.run_base)
+                    self.assertLess(overlap(base, run), 0.001)
+                    self.assertGreater(overlap(base, translated(run, [dx, dy, 0])), 1)
+                    self.assertLess(overlap(lid, at_port(self.cap)), 0.001)
+                    self.assertLess(overlap(base, at_port(self.cap)), 0.001)
+                    # The screw bore and the floor-through offset joint occupy separate stations.
+                    self.assertFalse(base.contains([[x-5*dx, y-5*dy, 3.3]])[0])

@@ -25,6 +25,7 @@ def run_entry(filename, **kwargs):
     def record(name):
         return SimpleNamespace(main=lambda **options: calls.append((name, options)))
     modules = {name: record(name) for name in BACKENDS}
+    modules["working_3mf"] = SimpleNamespace(main=lambda **options: None)
     modules["working"] = load("working.py")
     with patch.dict(sys.modules, modules):
         load(filename).main(**kwargs)
@@ -32,6 +33,16 @@ def run_entry(filename, **kwargs):
 
 
 class BuildEntryTests(unittest.TestCase):
+    def test_make_all_publishes_print_projects_after_manufacturing(self):
+        calls = []
+        def capture(stage):
+            return lambda **options: calls.append((stage, options.get("filter")))
+        modules = {"working": SimpleNamespace(run=capture("cad")),
+                   "working_3mf": SimpleNamespace(main=capture("print"))}
+        with patch.dict(sys.modules, modules):
+            load("action_make_all.py").main(filter="tee")
+        self.assertEqual(calls, [("cad", "tee"), ("print", "tee")])
+
     def test_make_all_runs_both_backends_after_population(self):
         calls = run_entry("action_make_all.py")
         self.assertEqual([name for name, _ in calls], [name for name in BACKENDS if name != "working_action"])

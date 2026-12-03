@@ -210,6 +210,8 @@ def generate_navigation(folder="parts", sort=["oobb_name", "width", "height"]):
             if root != folder:
                 with open(yaml_file, "r", encoding="utf-8") as file:
                     part = yaml.safe_load(file)
+                    if part.get("trunking_kind", "").startswith("upright_"):
+                        continue  # The print publisher builds compact navigation leaves.
                     part["folder"] = root
                     part_name = root.replace(f"{folder}", "")
                     part_name = part_name.replace("/", "").replace("\\", "")

@@ -1,0 +1,63 @@
+"""Publish one editable P1S plate per upright trunking design."""
+import argparse
+from pathlib import Path
+import sys
+
+import trimesh
+from working_oomp_populate import get_active_parts, build_part_id
+
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT / "components/print_profiles"))
+from print_projects import publish_print_projects, slice_print_projects
+from project_summary import SummaryPlate
+
+NAMES = {"run": "Straight run", "end": "Rounded end", "bend": "90° bend", "tee": "Tee", "cross": "Four-way cross"}
+
+
+def designs(**kwargs):
+    selected = kwargs.get("filter", "")
+    for record in get_active_parts(**kwargs):
+        kind = record.get("trunking_kind", "").removeprefix("upright_")
+        part_id = build_part_id(record)
+        if kind in NAMES and selected in part_id:
+            size = f"{record['width']*15:g} mm wide, {record['depth']:g} mm high"
+            if kind == "run":
+                size += f", {record['height']*15:g} mm long"
+            yield record, part_id, f"{NAMES[kind]} ({size})"
+
+
+def main(**kwargs):
+    selected = kwargs.get("filter", "")
+    slice_profiles = kwargs.get("slice_profiles", False)
+    entries = list(designs(**kwargs))
+    if not entries:
+        raise ValueError("No matching upright trunking designs")
+    plates = []
+    for record, part_id, title in entries:
+        source = Path("parts") / part_id / "3dpr.stl"
+        bodies = sorted(trimesh.load_mesh(ROOT / source).split(only_watertight=False, repair=False),
+                        key=lambda body: body.bounds[0, 0])
+        if len(bodies) != 3 or not all(body.is_volume for body in bodies):
+            raise ValueError(f"Expected three printable solids in {source}")
+        key, base, lid = bodies
+        note = "Stand the base on its recessed end." if record["trunking_kind"] == "upright_run" else "Print the base floor down."
+        plates.append(SummaryPlate(part_id=part_id, name=title, pieces=[("Base", base), ("Snap lid", lid), ("Puzzle key", key)],
+                                   source_stls=[source.as_posix()], keep_layout=True, filaments=[2,2,2],
+                                   notes=note + " Print the lid roof down and the loose key flat."))
+    indexes = publish_print_projects(plates=plates, repo_root=ROOT, title="OOBB slotted wire trunking",
+                                     description="Straight cable runs and snap-lid fittings with offset puzzle joints.",
+                                     template=ROOT / "source_file/print_profiles/default.3mf",
+                                     full_catalogue=not selected)
+    if slice_profiles:
+        slice_print_projects(indexes)
+    from working_trunking_render import render_parts
+    from working_trunking_docs import publish_docs
+    render_parts(entries, **kwargs)
+    publish_docs(entries, full_catalogue=not selected)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--filter", default="")
+    parser.add_argument("--slice", action="store_true", dest="slice_profiles")
+    main(**vars(parser.parse_args()))

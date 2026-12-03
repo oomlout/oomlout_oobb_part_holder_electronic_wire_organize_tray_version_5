@@ -1,0 +1,179 @@
+project: OOBB slotted wire trunking
+source_paths_relative_to: repository root
+max_plates_per_file: 9
+total_plates: 5
+files:
+- file: working.3mf
+  sha256: c38506e7faf01391cb9b66ffecfa0df2c42e2960cc9a356809271c4be8a6e9ef
+  plates:
+  - plate: 1
+    catalogue_plate: 1
+    part_id: oobb_part_wire_trunking_upright_3_width_5_height_27_mm_depth
+    name: Straight run (45 mm wide, 27 mm high, 75 mm long)
+    source_stls:
+    - parts/oobb_part_wire_trunking_upright_3_width_5_height_27_mm_depth/3dpr.stl
+    source_sha256:
+    - 12fa187a2edd95293e871d417078f961b77a745a8b07a78be8f392064a096cc3
+    objects:
+    - name: Base
+      filament: 2
+    - name: Snap lid
+      filament: 2
+    - name: Puzzle key
+      filament: 2
+    printed_pieces: 3
+    notes: Stand the base on its recessed end. Print the lid roof down and the loose
+      key flat.
+  - plate: 2
+    catalogue_plate: 2
+    part_id: oobb_part_wire_trunking_upright_end_plate_3_width_27_mm_depth
+    name: Rounded end (45 mm wide, 27 mm high)
+    source_stls:
+    - parts/oobb_part_wire_trunking_upright_end_plate_3_width_27_mm_depth/3dpr.stl
+    source_sha256:
+    - b0cc753bc1ccb010eff2d92cad3d6e5e8ea037e654daa67af4c6bda60a1b2b8a
+    objects:
+    - name: Base
+      filament: 2
+    - name: Snap lid
+      filament: 2
+    - name: Puzzle key
+      filament: 2
+    printed_pieces: 3
+    notes: Print the base floor down. Print the lid roof down and the loose key flat.
+  - plate: 3
+    catalogue_plate: 3
+    part_id: oobb_part_wire_trunking_upright_bend_3_width_27_mm_depth
+    name: 90° bend (45 mm wide, 27 mm high)
+    source_stls:
+    - parts/oobb_part_wire_trunking_upright_bend_3_width_27_mm_depth/3dpr.stl
+    source_sha256:
+    - e64db4a318d9b0f4c7d3918244abcbc23d20e8105856e566bf57b7e8592a38f3
+    objects:
+    - name: Base
+      filament: 2
+    - name: Snap lid
+      filament: 2
+    - name: Puzzle key
+      filament: 2
+    printed_pieces: 3
+    notes: Print the base floor down. Print the lid roof down and the loose key flat.
+  - plate: 4
+    catalogue_plate: 4
+    part_id: oobb_part_wire_trunking_upright_tee_3_width_27_mm_depth
+    name: Tee (45 mm wide, 27 mm high)
+    source_stls:
+    - parts/oobb_part_wire_trunking_upright_tee_3_width_27_mm_depth/3dpr.stl
+    source_sha256:
+    - 48b1624c2fa8e4faf14e170dd558a861e28ed60675ed6771bdf951ba61949f60
+    objects:
+    - name: Base
+      filament: 2
+    - name: Snap lid
+      filament: 2
+    - name: Puzzle key
+      filament: 2
+    printed_pieces: 3
+    notes: Print the base floor down. Print the lid roof down and the loose key flat.
+  - plate: 5
+    catalogue_plate: 5
+    part_id: oobb_part_wire_trunking_upright_cross_3_width_27_mm_depth
+    name: Four-way cross (45 mm wide, 27 mm high)
+    source_stls:
+    - parts/oobb_part_wire_trunking_upright_cross_3_width_27_mm_depth/3dpr.stl
+    source_sha256:
+    - b2d9944b73b6623040596bc28cfe033012f4115aabf2b528a178a41a00f169d7
+    objects:
+    - name: Base
+      filament: 2
+    - name: Snap lid
+      filament: 2
+    - name: Puzzle key
+      filament: 2
+    printed_pieces: 3
+    notes: Print the base floor down. Print the lid roof down and the loose key flat.
+makerworld:
+  design_type: Original
+  description: 'Modular OOBB cable trunking with a 45 mm mounting footprint and a
+    27 mm rim. Choose a straight, end, bend, tee or cross. Each plate prints a base,
+    a snap-on lid and a loose puzzle key. Centreline pads take M3 hardware for mounting.
+
+    '
+  tags:
+  - cable management
+  - wire trunking
+  - OOBB
+  - cable duct
+  - snap fit
+  credits: Inspired by commercial open-slotted wiring duct and the RS PRO clip-over
+    lid.
+  assembly: Seat the offset puzzle joints before fastening the bases. Route wiring
+    and press the lids down over the rim.
+  model_name: OOBB slotted wire trunking
+  printer: Bambu Lab P1S
+  nozzle_diameter_mm: 0.4
+  filaments:
+  - slot: 2
+    material: PLA
+    preset: Bambu PLA Basic @BBL P1S 0.4 nozzle
+    colour: '#00B1B7'
+  print_settings:
+    process: oobb_base_layer_p1s
+    build_plate: Textured PEI Plate
+    layer_height_mm: 0.2
+    wall_loops: 2
+    infill_density: 30%
+    infill_pattern: tri-hexagon
+    supports_enabled: true
+    support_type: tree(auto)
+  material: PLA
+  print_profiles:
+  - file: working.3mf
+    name: OOBB slotted wire trunking · 1–5
+    description: Catalogue plates 1–5. PLA, 0.2 mm layers, 2 walls and 30% tri-hexagon
+      infill.
+format: oobb-print-projects-v1
+scope: catalogue
+template: source_file/print_profiles/default.3mf
+template_sha256: 2dbe41cec9ed16e34dbe2c74a136f2b2d7bc7ec4a4ba0353d2cfd04c581c8d9e
+description: Straight cable runs and snap-lid fittings with offset puzzle joints.
+slice_validation:
+- file: working.3mf
+  sha256: c38506e7faf01391cb9b66ffecfa0df2c42e2960cc9a356809271c4be8a6e9ef
+  slicer: Bambu Studio 02.09.02.62
+  plates:
+  - plate: 1
+    objects: 3
+    filament_changes: 0
+    filament_slots:
+    - 2
+    gcode_bytes: 1729360
+    warnings: ''
+  - plate: 2
+    objects: 3
+    filament_changes: 0
+    filament_slots:
+    - 2
+    gcode_bytes: 857004
+    warnings: ''
+  - plate: 3
+    objects: 3
+    filament_changes: 0
+    filament_slots:
+    - 2
+    gcode_bytes: 1228263
+    warnings: ''
+  - plate: 4
+    objects: 3
+    filament_changes: 0
+    filament_slots:
+    - 2
+    gcode_bytes: 1460890
+    warnings: ''
+  - plate: 5
+    objects: 3
+    filament_changes: 0
+    filament_slots:
+    - 2
+    gcode_bytes: 1914185
+    warnings: ''

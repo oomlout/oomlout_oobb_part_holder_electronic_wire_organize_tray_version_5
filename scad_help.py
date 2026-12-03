@@ -190,16 +190,14 @@ def export_print_stl(path, openscad):
 
 def save_trunking_primary(path, base_path, cap_path, link_path, **kwargs):
     """Keep the base, channel lid and shared joiner separately printable from this file."""
-    from working_trunking_fittings import cap_print_offset, joiner_print_offset
+    from working_trunking_upright import upright_offsets
 
-    offset = cap_print_offset(**kwargs)
-    joiner_offset = joiner_print_offset(**kwargs)
+    offset, joiner_offset = upright_offsets(**kwargs)
     save_type = kwargs.get("save_type", "all")
-    cap_variants = kwargs.get("cap_variants", ())
     handed_end = kwargs.get("trunking_kind") == "upright_end"
     definitions = []
     libraries = {}
-    for name, source in (("base", base_path), ("cap", cap_path), ("joiner", link_path), *cap_variants):
+    for name, source in (("base", base_path), ("cap", cap_path), ("joiner", link_path)):
         lines = []
         for line in source.read_text(encoding="utf-8").splitlines():
             match = re.fullmatch(r'\s*use\s*<([^>]*trunking_(?:loft|upright)\.scad)>;\s*', line)
@@ -213,13 +211,12 @@ def save_trunking_primary(path, base_path, cap_path, link_path, **kwargs):
             # Turn the socket to the other side while keeping the floor on the bed.
             body = "scale([at_socket_end ? -1 : 1, 1, 1]) {\n" + body + "\n}"
         definitions.append(f"module trunking_{name}() {{\n" + body + "\n}")
-    choices = ", ".join(["all", "both", "base", "cap", "joiner", *(name for name, path in cap_variants)])
     end_selector = ""
     if handed_end:
         end_selector = "// Mirror the end base to close the recessed end of a run with the flat key.\nat_socket_end = false;\n"
     placement = (
         '// Each body is in print orientation. Select joiner to print extra copies.\n'
-        f'piece = "all"; // [{choices}]\n'
+        'piece = "all"; // [all, both, base, cap, joiner]\n'
         f'{end_selector}'
         'if (piece == "base" || piece == "both" || piece == "all") trunking_base();\n'
         'if (piece == "cap") trunking_cap();\n'
@@ -227,8 +224,6 @@ def save_trunking_primary(path, base_path, cap_path, link_path, **kwargs):
         'if (piece == "joiner") trunking_joiner();\n'
         f'if (piece == "all") translate({joiner_offset}) trunking_joiner();\n'
     )
-    for name, source in cap_variants:
-        placement += f'if (piece == "{name}") trunking_{name}();\n'
     path.write_text("\n\n".join([placement, *libraries.values(), *definitions]) + "\n", encoding="utf-8")
     if save_type == "all":
         export_print_stl(path, kwargs["openscad"])
@@ -254,13 +249,9 @@ def save_print_set(folder, mode, base, recipe, companions, **kwargs):
             make_companion(companion, **kwargs)
             save_print_piece(stage / f"{mode}_{name}.scad", companion["components"], **options)
         if paired:
-            variants = [(name, stage / f"{mode}_{name}.scad") for name in companions
-                        if name in ("cap_one_fitting", "cap_two_fittings")]
             save_trunking_primary(stage / "3dpr.scad", base_path, stage / "3dpr_cap.scad", stage / "3dpr_link.scad",
-                                  **dict(kwargs, openscad=openscad, cap_variants=variants))
+                                  **dict(kwargs, openscad=openscad))
         preview = getattr(working_scad, f"{recipe.__name__}_preview", None)
-        if preview is None and kwargs.get("trunking_kind"):
-            preview = working_scad.fitting_part_preview
         if preview and mode == "3dpr" and save_type == "all":
             preview(stage, **dict(kwargs, mode=mode, openscad=openscad))
         # OOBB puts imported modules beside the model directory. Bundle them
@@ -270,7 +261,8 @@ def save_print_set(folder, mode, base, recipe, companions, **kwargs):
             for resource in references.rglob("*.scad"):
                 target = Path(folder) / "scad_reference" / resource.relative_to(references)
                 target.parent.mkdir(parents=True, exist_ok=True)
-                resource.replace(target)
+                if not target.is_file() or resource.read_bytes() != target.read_bytes():
+                    shutil.copyfile(resource, target)
             for model in stage.glob("*.scad"):
                 source = model.read_text(encoding="utf-8")
                 model.write_text(source.replace("<../scad_reference/", "<scad_reference/"), encoding="utf-8")
@@ -410,6 +402,8 @@ def generate_navigation(folder="parts", sort=["width", "height", "thickness"]):
                 with open(yaml_file, 'r') as file:
                     part = yaml.safe_load(file)
                     # Process the loaded YAML content as needed
+                    if part.get("trunking_kind", "").startswith("upright_"):
+                        continue  # The print publisher builds compact navigation leaves.
                     part["folder"] = root
                     part_name = root.replace(f"{folder}","")
                     

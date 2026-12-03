@@ -26,7 +26,7 @@ bip_39_full_array:
 - goddess
 bip_39_full_no_space: patternjackettinygloomapproveintactoffbaseroasttopnoisegoddess
 bip_39_full_space: pattern jacket tiny gloom approve intact off base roast top noise
-    goddess
+  goddess
 bip_39_full_underscore: pattern_jacket_tiny_gloom_approve_intact_off_base_roast_top_noise_goddess
 depth: 27
 directory: parts/oobb_part_wire_trunking_upright_end_plate_3_width_27_mm_depth
@@ -34,6 +34,31 @@ id: oobb_part_wire_trunking_upright_end_plate_3_width_27_mm_depth
 id_no_class: oobb_part_wire_trunking_upright_end_plate_3_width_27_mm_depth
 id_no_size: oobb_part_wire_trunking_upright_end_plate_3_width_27_mm_depth
 id_no_type: oobb_part_wire_trunking_upright_end_plate_3_width_27_mm_depth
+id_oobb: oobb_part_wire_trunking_upright_end_plate_3_width_27_mm_depth
+kwargs:
+  depth: 27
+  filter: ''
+  modes:
+  - 3dpr
+  navigation: true
+  oomp_mode: project
+  oomp_run: true
+  overwrite: true
+  scad_companions:
+  - cap
+  - link
+  scad_shared_recipes:
+    link: get_trunking_upright_link
+  slice_profiles: true
+  taxonomy_1: oobb
+  taxonomy_2: part
+  taxonomy_3: wire_trunking_upright
+  taxonomy_4: end_plate
+  taxonomy_5: 3_width
+  taxonomy_6: 27_mm_depth
+  trunking_kind: upright_end
+  typ: all
+  width: 3
 link_github: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_wire_trunking_upright_end_plate_3_width_27_mm_depth
 link_main: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_wire_trunking_upright_end_plate_3_width_27_mm_depth
 link_redirect: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_wire_trunking_upright_end_plate_3_width_27_mm_depth
@@ -54,86 +79,89 @@ name_proper: Oobb Part Wire Trunking Upright End Plate 3 Width 27 Mm Depth
 name_space: oobb part wire trunking upright end plate 3 width 27 mm depth
 name_upper: OOBB PART WIRE TRUNKING UPRIGHT END PLATE 3 WIDTH 27 MM DEPTH
 oobb_details:
-    depth: 27
-    oobb_type: trunking_upright_end
-    run_scad: true
-    run_solidcraft: false
-    scad_companions: &id003
-    - cap
-    - link
-    scad_shared_recipes: &id004
-        link: get_trunking_upright_link
-    taxonomy_1: oobb
-    taxonomy_2: part
-    taxonomy_3: wire_trunking_upright
-    taxonomy_4: end_plate
-    taxonomy_5: 3_width
-    taxonomy_6: 27_mm_depth
-    trunking_kind: upright_end
-    width: 3
+  depth: 27
+  oobb_type: trunking_upright_end
+  run_scad: true
+  run_solidcraft: false
+  scad_companions: &id003
+  - cap
+  - link
+  scad_shared_recipes: &id004
+    link: get_trunking_upright_link
+  taxonomy_1: oobb
+  taxonomy_2: part
+  taxonomy_3: wire_trunking_upright
+  taxonomy_4: end_plate
+  taxonomy_5: 3_width
+  taxonomy_6: 27_mm_depth
+  trunking_kind: upright_end
+  width: 3
+oobb_name: trunking_upright_end
 oobb_type: trunking_upright_end
 oomlout_ai_roboclick_1:
-    action_name: step_0_jinja_template_label_oomp.svg
-    actions:
-    -   command: text_jinja_template
-        convert_to_pdf: false
-        convert_to_png: false
-        dict_data:
-            depth: 27
-            directory: parts\oobb_part_wire_trunking_upright_end_plate_3_width_27_mm_depth
-            name: oobb_part_wire_trunking_upright_end_plate_3_width_27_mm_depth
-            name_proper: Oobb Part Wire Trunking Upright End Plate 3 Width 27 Mm Depth
-            name_space: oobb part wire trunking upright end plate 3 width 27 mm depth
-            name_upper: OOBB PART WIRE TRUNKING UPRIGHT END PLATE 3 WIDTH 27 MM DEPTH
-            oobb_details:
-                depth: 27
-                oobb_type: trunking_upright_end
-                run_scad: true
-                run_solidcraft: false
-                scad_companions: &id001
-                - cap
-                - link
-                scad_shared_recipes: &id002
-                    link: get_trunking_upright_link
-                taxonomy_1: oobb
-                taxonomy_2: part
-                taxonomy_3: wire_trunking_upright
-                taxonomy_4: end_plate
-                taxonomy_5: 3_width
-                taxonomy_6: 27_mm_depth
-                trunking_kind: upright_end
-                width: 3
-            oobb_type: trunking_upright_end
-            scad_companions: *id001
-            scad_shared_recipes: *id002
-            taxonomy_1: oobb
-            taxonomy_10: ''
-            taxonomy_11: ''
-            taxonomy_12: ''
-            taxonomy_13: ''
-            taxonomy_14: ''
-            taxonomy_15: ''
-            taxonomy_2: part
-            taxonomy_3: wire_trunking_upright
-            taxonomy_4: end_plate
-            taxonomy_5: 3_width
-            taxonomy_6: 27_mm_depth
-            taxonomy_7: ''
-            taxonomy_8: ''
-            taxonomy_9: ''
-            trunking_kind: upright_end
-            url_chat: ''
-            width: 3
-        dict_data_files: {}
-        dict_data_files_exists: {}
-        file_output: label_oomp.svg
-        file_template: source_file\template_jinja\template_jinja_label_oomlout_76_2_mm_50_8_mm\working.svg.j2
-        search_and_replace: []
-    file_test: label_oomp.pdf
-    retries_until_complete: 0
+  action_name: step_0_jinja_template_label_oomp.svg
+  actions:
+  - command: text_jinja_template
+    convert_to_pdf: false
+    convert_to_png: false
+    dict_data:
+      depth: 27
+      directory: parts\oobb_part_wire_trunking_upright_end_plate_3_width_27_mm_depth
+      name: oobb_part_wire_trunking_upright_end_plate_3_width_27_mm_depth
+      name_proper: Oobb Part Wire Trunking Upright End Plate 3 Width 27 Mm Depth
+      name_space: oobb part wire trunking upright end plate 3 width 27 mm depth
+      name_upper: OOBB PART WIRE TRUNKING UPRIGHT END PLATE 3 WIDTH 27 MM DEPTH
+      oobb_details:
+        depth: 27
+        oobb_type: trunking_upright_end
+        run_scad: true
+        run_solidcraft: false
+        scad_companions: &id001
+        - cap
+        - link
+        scad_shared_recipes: &id002
+          link: get_trunking_upright_link
+        taxonomy_1: oobb
+        taxonomy_2: part
+        taxonomy_3: wire_trunking_upright
+        taxonomy_4: end_plate
+        taxonomy_5: 3_width
+        taxonomy_6: 27_mm_depth
+        trunking_kind: upright_end
+        width: 3
+      oobb_type: trunking_upright_end
+      scad_companions: *id001
+      scad_shared_recipes: *id002
+      taxonomy_1: oobb
+      taxonomy_10: ''
+      taxonomy_11: ''
+      taxonomy_12: ''
+      taxonomy_13: ''
+      taxonomy_14: ''
+      taxonomy_15: ''
+      taxonomy_2: part
+      taxonomy_3: wire_trunking_upright
+      taxonomy_4: end_plate
+      taxonomy_5: 3_width
+      taxonomy_6: 27_mm_depth
+      taxonomy_7: ''
+      taxonomy_8: ''
+      taxonomy_9: ''
+      trunking_kind: upright_end
+      url_chat: ''
+      width: 3
+    dict_data_files: {}
+    dict_data_files_exists: {}
+    file_output: label_oomp.svg
+    file_template: C:\gh\oomlout_oobb_part_holder_electronic_wire_organize_tray_version_5\source_file\template_jinja\template_jinja_label_oomlout_76_2_mm_50_8_mm\working.svg.j2
+    search_and_replace: []
+  file_test: label_oomp.pdf
+  retries_until_complete: 0
 oomp_key: oomp_oobb_part_wire_trunking_upright_end_plate_3_width_27_mm_depth
+project_name: C:\gh\oomlout_oobb_part_holder_electronic_wire_organize_tray_version_5
 scad_companions: *id003
 scad_shared_recipes: *id004
+slice_profiles: true
 taxonomy_1: oobb
 taxonomy_10: ''
 taxonomy_11: ''

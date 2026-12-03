@@ -3,7 +3,8 @@
 from pathlib import Path
 import subprocess
 
-from working_trunking import PITCH, countersink, fixing_centres, joint_dimensions, joint_pad, place_for_print
+from working_trunking import PITCH, countersink, fixing_centres, joint_dimensions, joint_pad, mounting_lifter, place_for_print
+from working_trunking_fittings import fitting_plan, rounded_stations
 
 
 def upright_part(thing, piece, **kwargs):
@@ -37,11 +38,23 @@ def upright_part(thing, piece, **kwargs):
     pad_half = options["key_head"]/2 + options["key_gap"] + 1.4
     if abs(key_offset) - pad_half <= joint.link_width/2 or abs(key_offset) + pad_half >= width/2 - options["wall"]:
         raise ValueError("The offset puzzle pad needs room between the centre screw joiner and the side wall")
-    source = (Path(__file__).parent / "source_file" / "trunking_upright.scad").read_text(encoding="utf-8")
+    sources = Path(__file__).parent / "source_file"
+    source = (sources / "trunking_upright.scad").read_text(encoding="utf-8")
+    source += "\n" + (sources / "trunking_loft.scad").read_text(encoding="utf-8")
+    if piece in ("junction", "junction_lid"):
+        corners, ports = fitting_plan(kwargs["trunking_kind"].removeprefix("upright_"), **kwargs)
+        options["stations"] = rounded_stations(corners, ports, **kwargs)
+        options["ports"] = ports
     oobb.append_full(thing, type="positive", shape="raw_scad", module="trunking_upright",
                      source=source, module_kwargs=options)
     if piece in ("run", "end"):
         joint_pad(thing, (0, 0, 0, -1), joint)
+    if piece == "junction":
+        joint.lifter_height = lifter
+        joint.lifter_radius = kwargs.get("lifter_radius_mm", 5.2)
+        for port in ports:
+            joint_pad(thing, port, joint)
+        mounting_lifter(thing, 0, 0, joint)
     if piece == "run":
         joint_pad(thing, (0, length, 0, 1), joint)
         for y in stations:
@@ -70,6 +83,14 @@ def get_trunking_upright_link(thing, **kwargs):
     upright_part(thing, "key", **kwargs)
 
 
+def get_trunking_upright_junction(thing, **kwargs):
+    upright_part(thing, "junction", **kwargs)
+
+
+def get_trunking_upright_junction_cap(thing, **kwargs):
+    upright_part(thing, "junction_lid", **kwargs)
+
+
 def upright_offsets(**kwargs):
     half = kwargs.get("width", 3) * PITCH / 2
     flare = kwargs.get("finger_flare_mm", 3.0)
@@ -83,6 +104,10 @@ def upright_offsets(**kwargs):
     if end:
         cap_edge += kwargs.get("cover_clearance_mm", 0.3) + wall
     key_edge = kwargs.get("key_head_width_mm", 9.0) / 2 + kwargs.get("key_detent_mm", 0.35)
+    if kwargs.get("trunking_kind") in ("upright_bend", "upright_tee", "upright_cross"):
+        arm = kwargs.get("fitting_arm_mm", 1.5 * PITCH)
+        reach = half + arm + kwargs.get("cover_lap_mm", 3) + kwargs.get("cap_end_clearance_mm", 0.2)
+        return [2*reach + 2*key_edge + gap, 0, 0], [-reach - 2*key_edge - gap, 0, 0]
     return [base_edge + cap_edge + gap, 0, 0], [-base_edge - key_edge - gap, 0, 0]
 
 

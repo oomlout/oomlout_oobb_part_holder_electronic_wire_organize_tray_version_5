@@ -24,6 +24,9 @@ def main(**kwargs):
     import working
     working.run(**kwargs)
 
+    import working_3mf
+    working_3mf.main(**kwargs)
+
 if __name__ == '__main__':
     kwargs = {}
     main(**kwargs)

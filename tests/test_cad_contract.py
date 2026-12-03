@@ -31,14 +31,10 @@ class CadContractTests(unittest.TestCase):
                 populate.main()
         options=writer.call_args.args[0]
         self.assertTrue(options)
-        straights = [p for p in options if p.get("trunking_kind") == "straight"]
-        self.assertEqual([(p["width"], p["height"], p["depth"]) for p in straights], [(3, 20, 27), (3, 5, 27)])
-        self.assertEqual(straights[0]["fitting_ids"], straights[1]["fitting_ids"])
-        upright = [p for p in options if p.get("trunking_kind", "").startswith("upright_")]
-        self.assertEqual([p["trunking_kind"] for p in upright], ["upright_run", "upright_end"])
+        upright = [p for p in options if "trunking_kind" in p]
+        self.assertEqual([p["trunking_kind"] for p in upright],
+                         ["upright_run", "upright_end", "upright_bend", "upright_tee", "upright_cross"])
         self.assertEqual((upright[0]["width"], upright[0]["height"], upright[0]["depth"]), (3, 5, 27))
-        fittings = [p for p in options if p.get("trunking_kind") != "straight" and p not in upright]
-        self.assertCountEqual([p["trunking_kind"] for p in fittings], ["bend", "tee", "cross", "end_plate"])
         for option in options:
             self.assertEqual(option['oobb_details']['oobb_type'],option['oobb_type'])
             self.assertTrue(option['oobb_type'])
