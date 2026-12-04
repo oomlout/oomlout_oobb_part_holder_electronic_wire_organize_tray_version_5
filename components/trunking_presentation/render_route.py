@@ -9,11 +9,12 @@ from palette import blender_materials, component_colour
 
 args = sys.argv[sys.argv.index("--")+1:]
 root, destination = map(Path, args[:2])
-width, depth = map(int, args[2:4]) if len(args) > 2 else (3, 27)
+width, depth = (float(args[2]), int(args[3])) if len(args) > 2 else (3, 27)
+width_id = f"{width:g}".replace(".", "_")
 stem = args[4] if len(args) > 4 else "wired-trunking"
 reach = (width + 3) * 7.5
 tee_x = 2 * reach + 75
-family = f"{width}_width_{depth}_mm_depth"
+family = f"{width_id}_width_{depth}_mm_depth"
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
 scene.unit_settings.system = "METRIC"
@@ -88,7 +89,7 @@ def stage_object(obj, *, spread=(0, 0, 0), visible=(EXPLODED, WIRED, CAPPED)):
 
 ducts = collection("01 · OOBB production parts")
 wiring = collection("02 · Cable routing")
-actuator = collection("03 · Servo" if width == 1 else "03 · Power cable connectors")
+actuator = collection("03 · Servo" if width < 3 else "03 · Power cable connectors")
 studio = collection("04 · Studio")
 
 
@@ -123,23 +124,24 @@ def cap_at(suffix, xy, angle, transform, spread):
 
 
 def run(units, xy, angle, spread):
-    suffix = f"{width}_width_{units}_height_{depth}_mm_depth"
+    suffix = f"{width_id}_width_{units}_height_{depth}_mm_depth"
     unstand = Matrix.Rotation(-pi/2,4,"X") @ Matrix.Translation((0,-depth/2,0))
     base = part(suffix,"base",xy,angle,unstand)
     stage_object(base, spread=spread)
     base.shape_key_add(name="Free walls")
     seated = base.shape_key_add(name="Lid preload")
+    crest_drop = 3.12 if width == 1 else 6.12
     for vertex in seated.data:
         v = vertex.co
         if v.z > 1.6 and abs(v.x) > width*7.5-5.5 and v.z > 5:
-            t = min(1, (v.z-1.6)/(depth-6.12-1.6))
+            t = min(1, (v.z-1.6)/(depth-crest_drop-1.6))
             v.x -= (1 if v.x > 0 else -1)*0.82*t*t*(3-t)/2
     for frame in (EXPLODED, WIRED, CAPPED):
         seated.value = float(frame == CAPPED)
         seated.keyframe_insert(data_path="value", frame=frame)
     flipped = Matrix.Translation((0,units*7.5,depth+1.6)) @ Matrix.Rotation(pi,4,"Y")
     lid_spread = Vector(spread)
-    if width != 1 and angle == 180:
+    if width >= 3 and angle == 180:
         # Keep the long feed lid out of the line of sight to the tee and its joiner.
         lid_spread += Vector((58, -12, 0))
     cap_at(suffix, xy, angle, flipped, lid_spread)
@@ -152,7 +154,7 @@ def fitting(kind, xy, angle, spread):
     cap_at(suffix, xy, angle, flipped, spread)
 
 
-if width == 1:
+if width < 3:
     run(5,(0,-reach),180,(-20,-22,0))
     fitting("bend",(0,0),0,(-20,0,0))
     run(5,(reach,0),-90,(0,0,0))
@@ -170,7 +172,7 @@ else:
     seams = [(0,-reach,0,0,-12),(-reach,0,90,-12,0),(reach,0,90,12,0)]
 
 # Every exposed run terminates at the mouth of a floor-down end plate.
-if width == 1:
+if width < 3:
     ends = [(0,-reach-75,180,-20,-36), (tee_x,reach+75,0,20,36), (tee_x,-reach-75,180,20,-36)]
 else:
     ends = [(0,-reach-150,180,0,-40), (-reach-150,0,90,-40,0), (reach+150,0,-90,40,0)]
@@ -180,7 +182,7 @@ for x,y,angle,dx,dy in ends:
 
 seated_bridge = Matrix.Translation((0,0,7)) @ Matrix.Rotation(pi,4,"X")
 for x,y,angle,dx,dy in seams:
-    key_offset = 5.165 if width == 1 else 11.25
+    key_offset = (3.65+width*7.5-0.82)/2 if width < 3 else 11.25
     for side in (-1, 1):
         offset = side * key_offset
         location = (x+offset*cos(radians(angle)), y+offset*sin(radians(angle)))
@@ -208,7 +210,7 @@ def cylinder(name,pos,radius,depth,mat):
     return finish(bpy.context.object,name,actuator,mat)
 
 
-if width == 1:
+if width < 3:
     box("Servo body",(167,125,17),(39,20,34),housing,1.5)
     box("Upper case",(167,125,33),(40,21,7),housing,1.25)
     box("Mounting flange",(167,125,25),(52,19,2.8),housing,1)
@@ -274,7 +276,7 @@ def slot_exit(origin, along, across, lane, station, turn_edge, outside, z):
     return points
 
 
-if width == 1:
+if width < 3:
     for i,mat in enumerate(jackets):
         offset=(i-2)*1.2
         z=8.7+1.65*(i%2)
@@ -326,7 +328,7 @@ else:
 floor=material("Worktop · warm matte stone",(.64,.60,.53),.78)
 bpy.ops.mesh.primitive_plane_add(size=2500, location=(70,-15,-.12))
 finish(bpy.context.object,"Workbench",studio,floor)
-target=Vector((tee_x/2,-18,10)) if width == 1 else Vector((8,-46,15))
+target=Vector((tee_x/2,-18,10)) if width < 3 else Vector((8,-46,15))
 def aim(obj):
     obj.rotation_euler=(target-obj.location).to_track_quat("-Z","Y").to_euler()
 for name,coord,power,size,color in (
@@ -348,7 +350,7 @@ camera.ortho_scale=335+2*reach
 camera.clip_end=3000
 obj=bpy.data.objects.new("Route camera",camera)
 studio.objects.link(obj)
-obj.location=target+(Vector((255,-195,400)) if width == 1 else Vector((-125,-265,330)))
+obj.location=target+(Vector((255,-195,400)) if width < 3 else Vector((-125,-265,330)))
 aim(obj)
 scene.camera=obj
 # Frame both layers of the exploded model and keep the two assembled images registered.

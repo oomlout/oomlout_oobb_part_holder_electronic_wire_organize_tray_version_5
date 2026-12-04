@@ -1,0 +1,375 @@
+bip_39_2_word_array:
+- unfair
+- access
+bip_39_2_word_no_space: unfairaccess
+bip_39_2_word_space: unfair access
+bip_39_2_word_underscore: unfair_access
+bip_39_3_word_array:
+- unfair
+- access
+- tomato
+bip_39_3_word_no_space: unfairaccesstomato
+bip_39_3_word_space: unfair access tomato
+bip_39_3_word_underscore: unfair_access_tomato
+bip_39_full_array:
+- unfair
+- access
+- tomato
+- inner
+- federal
+- crazy
+- glove
+- flash
+- join
+- now
+- umbrella
+- rotate
+bip_39_full_no_space: unfairaccesstomatoinnerfederalcrazygloveflashjoinnowumbrellarotate
+bip_39_full_space: unfair access tomato inner federal crazy glove flash join now umbrella
+  rotate
+bip_39_full_underscore: unfair_access_tomato_inner_federal_crazy_glove_flash_join_now_umbrella_rotate
+cap_catch_edge_inset_mm: 0.0
+cap_interlock_depth_mm: 5.0
+compact_floor_keys: true
+depth: 27
+directory: parts/oobb_part_wire_trunking_upright_1_5_width_10_height_27_mm_depth
+finger_flare_mm: 0.0
+height: 10
+id: oobb_part_wire_trunking_upright_1_5_width_10_height_27_mm_depth
+id_no_class: oobb_part_wire_trunking_upright_1_5_width_10_height_27_mm_depth
+id_no_size: oobb_part_wire_trunking_upright_1_5_width_10_height_27_mm_depth
+id_no_type: oobb_part_wire_trunking_upright_1_5_width_10_height_27_mm_depth
+id_oobb: oobb_part_wire_trunking_upright_1_5_width_10_height_27_mm_depth
+joint_boss_height_mm: 5.0
+key_clearance_mm: 0.18
+key_detent_mm: 0.26
+key_head_width_mm: 2.1
+key_neck_width_mm: 1.3
+key_thickness_mm: 1.6
+kwargs:
+  cap_catch_edge_inset_mm: 0.0
+  cap_interlock_depth_mm: 5.0
+  compact_floor_keys: true
+  depth: 27
+  filter: _1_5_width_
+  finger_flare_mm: 0.0
+  height: 10
+  joint_boss_height_mm: 5.0
+  key_clearance_mm: 0.18
+  key_detent_mm: 0.26
+  key_head_width_mm: 2.1
+  key_neck_width_mm: 1.3
+  key_thickness_mm: 1.6
+  link_skirt_depth_mm: 1.75
+  modes:
+  - 3dpr
+  navigation: false
+  oomp_mode: project
+  oomp_run: true
+  overwrite: true
+  paired_floor_sockets: true
+  puzzle_joint: true
+  rim_barb_mm: 3.0
+  scad_companions:
+  - cap
+  - link
+  - screw_joiner
+  scad_shared_recipes:
+    link: get_trunking_upright_link
+    screw_joiner: get_trunking_screw_joiner
+  skirt_wall_mm: 0.82
+  slot_angle_deg: 45.0
+  solid_span_mm: 60.0
+  straight_cap_depth_mm: 10.5
+  taxonomy_1: oobb
+  taxonomy_2: part
+  taxonomy_3: wire_trunking_upright
+  taxonomy_4: 1_5_width
+  taxonomy_5: 10_height
+  taxonomy_6: 27_mm_depth
+  trunking_kind: upright_run
+  typ: all
+  wall_inset_mm: 3.0
+  wall_mm: 0.82
+  width: 1.5
+link_github: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_wire_trunking_upright_1_5_width_10_height_27_mm_depth
+link_main: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_wire_trunking_upright_1_5_width_10_height_27_mm_depth
+link_redirect: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_wire_trunking_upright_1_5_width_10_height_27_mm_depth
+link_skirt_depth_mm: 1.75
+md5: ed002b903a35466598eac37832e7b0de
+md5_10: ed002b903a
+md5_10_upper: ED002B903A
+md5_5: ed002
+md5_5_upper: ED002
+md5_6: ed002b
+md5_6_alpha: 98wmj
+md5_6_alpha_upper: 98WMJ
+md5_6_upper: ED002B
+name: Oobb Part Wire Trunking Upright 1 5 Width 10 Height 27 Mm Depth
+name_no_class: Oobb Part Wire Trunking Upright 1 5 Width 10 Height 27 Mm Depth
+name_no_size: Oobb Part Wire Trunking Upright 1 5 Width 10 Height 27 Mm Depth
+name_no_type: Oobb Part Wire Trunking Upright 1 5 Width 10 Height 27 Mm Depth
+name_proper: Oobb Part Wire Trunking Upright 1 5 Width 10 Height 27 Mm Depth
+name_space: oobb part wire trunking upright 1 5 width 10 height 27 mm depth
+name_upper: OOBB PART WIRE TRUNKING UPRIGHT 1 5 WIDTH 10 HEIGHT 27 MM DEPTH
+oobb_details:
+  cap_catch_edge_inset_mm: 0.0
+  cap_interlock_depth_mm: 5.0
+  compact_floor_keys: true
+  depth: 27
+  finger_flare_mm: 0.0
+  height: 10
+  joint_boss_height_mm: 5.0
+  key_clearance_mm: 0.18
+  key_detent_mm: 0.26
+  key_head_width_mm: 2.1
+  key_neck_width_mm: 1.3
+  key_thickness_mm: 1.6
+  link_skirt_depth_mm: 1.75
+  oobb_type: trunking_upright
+  paired_floor_sockets: true
+  puzzle_joint: true
+  rim_barb_mm: 3.0
+  run_scad: true
+  run_solidcraft: false
+  scad_companions: &id003
+  - cap
+  - link
+  - screw_joiner
+  scad_shared_recipes: &id004
+    link: get_trunking_upright_link
+    screw_joiner: get_trunking_screw_joiner
+  skirt_wall_mm: 0.82
+  slot_angle_deg: 45.0
+  solid_span_mm: 60.0
+  straight_cap_depth_mm: 10.5
+  taxonomy_1: oobb
+  taxonomy_2: part
+  taxonomy_3: wire_trunking_upright
+  taxonomy_4: 1_5_width
+  taxonomy_5: 10_height
+  taxonomy_6: 27_mm_depth
+  trunking_kind: upright_run
+  wall_inset_mm: 3.0
+  wall_mm: 0.82
+  width: 1.5
+oobb_name: trunking_upright
+oobb_type: trunking_upright
+oomlout_ai_roboclick_1:
+  action_name: step_0_jinja_template_label_oomp.svg
+  actions:
+  - command: text_jinja_template
+    convert_to_pdf: false
+    convert_to_png: false
+    dict_data:
+      cap_catch_edge_inset_mm: 0.0
+      cap_interlock_depth_mm: 5.0
+      compact_floor_keys: true
+      depth: 27
+      directory: parts\oobb_part_wire_trunking_upright_1_5_width_10_height_27_mm_depth
+      finger_flare_mm: 0.0
+      height: 10
+      joint_boss_height_mm: 5.0
+      key_clearance_mm: 0.18
+      key_detent_mm: 0.26
+      key_head_width_mm: 2.1
+      key_neck_width_mm: 1.3
+      key_thickness_mm: 1.6
+      link_skirt_depth_mm: 1.75
+      name: oobb_part_wire_trunking_upright_1_5_width_10_height_27_mm_depth
+      name_proper: Oobb Part Wire Trunking Upright 1 5 Width 10 Height 27 Mm Depth
+      name_space: oobb part wire trunking upright 1 5 width 10 height 27 mm depth
+      name_upper: OOBB PART WIRE TRUNKING UPRIGHT 1 5 WIDTH 10 HEIGHT 27 MM DEPTH
+      oobb_details:
+        cap_catch_edge_inset_mm: 0.0
+        cap_interlock_depth_mm: 5.0
+        compact_floor_keys: true
+        depth: 27
+        finger_flare_mm: 0.0
+        height: 10
+        joint_boss_height_mm: 5.0
+        key_clearance_mm: 0.18
+        key_detent_mm: 0.26
+        key_head_width_mm: 2.1
+        key_neck_width_mm: 1.3
+        key_thickness_mm: 1.6
+        link_skirt_depth_mm: 1.75
+        oobb_type: trunking_upright
+        paired_floor_sockets: true
+        puzzle_joint: true
+        rim_barb_mm: 3.0
+        run_scad: true
+        run_solidcraft: false
+        scad_companions: &id001
+        - cap
+        - link
+        - screw_joiner
+        scad_shared_recipes: &id002
+          link: get_trunking_upright_link
+          screw_joiner: get_trunking_screw_joiner
+        skirt_wall_mm: 0.82
+        slot_angle_deg: 45.0
+        solid_span_mm: 60.0
+        straight_cap_depth_mm: 10.5
+        taxonomy_1: oobb
+        taxonomy_2: part
+        taxonomy_3: wire_trunking_upright
+        taxonomy_4: 1_5_width
+        taxonomy_5: 10_height
+        taxonomy_6: 27_mm_depth
+        trunking_kind: upright_run
+        wall_inset_mm: 3.0
+        wall_mm: 0.82
+        width: 1.5
+      oobb_type: trunking_upright
+      paired_floor_sockets: true
+      puzzle_joint: true
+      rim_barb_mm: 3.0
+      scad_companions: *id001
+      scad_shared_recipes: *id002
+      skirt_wall_mm: 0.82
+      slot_angle_deg: 45.0
+      solid_span_mm: 60.0
+      straight_cap_depth_mm: 10.5
+      taxonomy_1: oobb
+      taxonomy_10: ''
+      taxonomy_11: ''
+      taxonomy_12: ''
+      taxonomy_13: ''
+      taxonomy_14: ''
+      taxonomy_15: ''
+      taxonomy_2: part
+      taxonomy_3: wire_trunking_upright
+      taxonomy_4: 1_5_width
+      taxonomy_5: 10_height
+      taxonomy_6: 27_mm_depth
+      taxonomy_7: ''
+      taxonomy_8: ''
+      taxonomy_9: ''
+      trunking_kind: upright_run
+      url_chat: ''
+      wall_inset_mm: 3.0
+      wall_mm: 0.82
+      width: 1.5
+    dict_data_files: {}
+    dict_data_files_exists: {}
+    file_output: label_oomp.svg
+    file_template: C:\gh\oomlout_oobb_part_holder_electronic_wire_organize_tray_version_5\source_file\template_jinja\template_jinja_label_oomlout_76_2_mm_50_8_mm\working.svg.j2
+    search_and_replace: []
+  file_test: label_oomp.pdf
+  retries_until_complete: 0
+oomp_key: oomp_oobb_part_wire_trunking_upright_1_5_width_10_height_27_mm_depth
+paired_floor_sockets: true
+project_name: C:\gh\oomlout_oobb_part_holder_electronic_wire_organize_tray_version_5
+puzzle_joint: true
+rim_barb_mm: 3.0
+scad_companions: *id003
+scad_shared_recipes: *id004
+skirt_wall_mm: 0.82
+slot_angle_deg: 45.0
+solid_span_mm: 60.0
+straight_cap_depth_mm: 10.5
+taxonomy_1: oobb
+taxonomy_10: ''
+taxonomy_11: ''
+taxonomy_12: ''
+taxonomy_13: ''
+taxonomy_14: ''
+taxonomy_15: ''
+taxonomy_1_capital: Oobb
+taxonomy_1_first_letter: o
+taxonomy_1_first_letter_upper: O
+taxonomy_1_length_1: o
+taxonomy_1_length_2: oo
+taxonomy_1_length_3: oob
+taxonomy_1_length_4: oobb
+taxonomy_1_length_5: oobb
+taxonomy_1_upper: OOBB
+taxonomy_1_upper_length_1: O
+taxonomy_1_upper_length_2: OO
+taxonomy_1_upper_length_3: OOB
+taxonomy_1_upper_length_4: OOBB
+taxonomy_1_upper_length_5: OOBB
+taxonomy_2: part
+taxonomy_2_capital: Part
+taxonomy_2_first_letter: p
+taxonomy_2_first_letter_upper: P
+taxonomy_2_length_1: p
+taxonomy_2_length_2: pa
+taxonomy_2_length_3: par
+taxonomy_2_length_4: part
+taxonomy_2_length_5: part
+taxonomy_2_upper: PART
+taxonomy_2_upper_length_1: P
+taxonomy_2_upper_length_2: PA
+taxonomy_2_upper_length_3: PAR
+taxonomy_2_upper_length_4: PART
+taxonomy_2_upper_length_5: PART
+taxonomy_3: wire_trunking_upright
+taxonomy_3_capital: Wire Trunking Upright
+taxonomy_3_first_letter: w
+taxonomy_3_first_letter_upper: W
+taxonomy_3_length_1: w
+taxonomy_3_length_2: wi
+taxonomy_3_length_3: wir
+taxonomy_3_length_4: wire
+taxonomy_3_length_5: wire_
+taxonomy_3_upper: WIRE_TRUNKING_UPRIGHT
+taxonomy_3_upper_length_1: W
+taxonomy_3_upper_length_2: WI
+taxonomy_3_upper_length_3: WIR
+taxonomy_3_upper_length_4: WIRE
+taxonomy_3_upper_length_5: WIRE_
+taxonomy_4: 1_5_width
+taxonomy_4_capital: 1.5 Width
+taxonomy_4_first_letter: '1'
+taxonomy_4_first_letter_upper: '1'
+taxonomy_4_length_1: '1'
+taxonomy_4_length_2: '1_'
+taxonomy_4_length_3: '1_5'
+taxonomy_4_length_4: '1_5_'
+taxonomy_4_length_5: 1_5_w
+taxonomy_4_upper: 1_5_WIDTH
+taxonomy_4_upper_length_1: '1'
+taxonomy_4_upper_length_2: '1_'
+taxonomy_4_upper_length_3: '1_5'
+taxonomy_4_upper_length_4: '1_5_'
+taxonomy_4_upper_length_5: 1_5_W
+taxonomy_5: 10_height
+taxonomy_5_capital: 10 Height
+taxonomy_5_first_letter: '1'
+taxonomy_5_first_letter_upper: '1'
+taxonomy_5_length_1: '1'
+taxonomy_5_length_2: '10'
+taxonomy_5_length_3: '10_'
+taxonomy_5_length_4: 10_h
+taxonomy_5_length_5: 10_he
+taxonomy_5_upper: 10_HEIGHT
+taxonomy_5_upper_length_1: '1'
+taxonomy_5_upper_length_2: '10'
+taxonomy_5_upper_length_3: '10_'
+taxonomy_5_upper_length_4: 10_H
+taxonomy_5_upper_length_5: 10_HE
+taxonomy_6: 27_mm_depth
+taxonomy_6_capital: 27 mm Depth
+taxonomy_6_first_letter: '2'
+taxonomy_6_first_letter_upper: '2'
+taxonomy_6_length_1: '2'
+taxonomy_6_length_2: '27'
+taxonomy_6_length_3: '27_'
+taxonomy_6_length_4: 27_m
+taxonomy_6_length_5: 27_mm
+taxonomy_6_upper: 27_MM_DEPTH
+taxonomy_6_upper_length_1: '2'
+taxonomy_6_upper_length_2: '27'
+taxonomy_6_upper_length_3: '27_'
+taxonomy_6_upper_length_4: 27_M
+taxonomy_6_upper_length_5: 27_MM
+taxonomy_7: ''
+taxonomy_8: ''
+taxonomy_9: ''
+trunking_kind: upright_run
+url_chat: ''
+wall_inset_mm: 3.0
+wall_mm: 0.82
+width: 1.5

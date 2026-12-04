@@ -30,6 +30,7 @@ bip_39_full_space: dress orient offer slogan elder blouse sketch circle zoo bulk
 bip_39_full_underscore: dress_orient_offer_slogan_elder_blouse_sketch_circle_zoo_bulk_cream_aspect
 cap_catch_edge_inset_mm: 0.0
 cap_interlock_depth_mm: 5.0
+compact_floor_keys: true
 depth: 21
 directory: parts/oobb_part_wire_trunking_upright_end_plate_1_width_21_mm_depth
 finger_flare_mm: 0.0
@@ -47,8 +48,9 @@ key_thickness_mm: 1.6
 kwargs:
   cap_catch_edge_inset_mm: 0.0
   cap_interlock_depth_mm: 5.0
+  compact_floor_keys: true
   depth: 21
-  filter: ''
+  filter: _1_width_
   finger_flare_mm: 0.0
   joint_boss_height_mm: 5.0
   key_clearance_mm: 0.18
@@ -74,7 +76,7 @@ kwargs:
     link: get_trunking_upright_link
     screw_joiner: get_trunking_screw_joiner
   skirt_wall_mm: 0.82
-  straight_cap_depth_mm: 10.5
+  straight_cap_depth_mm: 7.5
   taxonomy_1: oobb
   taxonomy_2: part
   taxonomy_3: wire_trunking_upright
@@ -106,10 +108,10 @@ name_no_type: Oobb Part Wire Trunking Upright End Plate 1 Width 21 Mm Depth
 name_proper: Oobb Part Wire Trunking Upright End Plate 1 Width 21 Mm Depth
 name_space: oobb part wire trunking upright end plate 1 width 21 mm depth
 name_upper: OOBB PART WIRE TRUNKING UPRIGHT END PLATE 1 WIDTH 21 MM DEPTH
-navigation: false
 oobb_details:
   cap_catch_edge_inset_mm: 0.0
   cap_interlock_depth_mm: 5.0
+  compact_floor_keys: true
   depth: 21
   finger_flare_mm: 0.0
   joint_boss_height_mm: 5.0
@@ -133,7 +135,7 @@ oobb_details:
     link: get_trunking_upright_link
     screw_joiner: get_trunking_screw_joiner
   skirt_wall_mm: 0.82
-  straight_cap_depth_mm: 10.5
+  straight_cap_depth_mm: 7.5
   taxonomy_1: oobb
   taxonomy_2: part
   taxonomy_3: wire_trunking_upright
@@ -155,6 +157,7 @@ oomlout_ai_roboclick_1:
     dict_data:
       cap_catch_edge_inset_mm: 0.0
       cap_interlock_depth_mm: 5.0
+      compact_floor_keys: true
       depth: 21
       directory: parts\oobb_part_wire_trunking_upright_end_plate_1_width_21_mm_depth
       finger_flare_mm: 0.0
@@ -172,6 +175,7 @@ oomlout_ai_roboclick_1:
       oobb_details:
         cap_catch_edge_inset_mm: 0.0
         cap_interlock_depth_mm: 5.0
+        compact_floor_keys: true
         depth: 21
         finger_flare_mm: 0.0
         joint_boss_height_mm: 5.0
@@ -195,7 +199,7 @@ oomlout_ai_roboclick_1:
           link: get_trunking_upright_link
           screw_joiner: get_trunking_screw_joiner
         skirt_wall_mm: 0.82
-        straight_cap_depth_mm: 10.5
+        straight_cap_depth_mm: 7.5
         taxonomy_1: oobb
         taxonomy_2: part
         taxonomy_3: wire_trunking_upright
@@ -213,7 +217,7 @@ oomlout_ai_roboclick_1:
       scad_companions: *id001
       scad_shared_recipes: *id002
       skirt_wall_mm: 0.82
-      straight_cap_depth_mm: 10.5
+      straight_cap_depth_mm: 7.5
       taxonomy_1: oobb
       taxonomy_10: ''
       taxonomy_11: ''
@@ -242,7 +246,6 @@ oomlout_ai_roboclick_1:
   file_test: label_oomp.pdf
   retries_until_complete: 0
 oomp_key: oomp_oobb_part_wire_trunking_upright_end_plate_1_width_21_mm_depth
-overwrite: true
 paired_floor_sockets: true
 project_name: C:\gh\oomlout_oobb_part_holder_electronic_wire_organize_tray_version_5
 puzzle_joint: true
@@ -250,7 +253,7 @@ rim_barb_mm: 3.0
 scad_companions: *id003
 scad_shared_recipes: *id004
 skirt_wall_mm: 0.82
-straight_cap_depth_mm: 10.5
+straight_cap_depth_mm: 7.5
 taxonomy_1: oobb
 taxonomy_10: ''
 taxonomy_11: ''
@@ -385,6 +388,7 @@ thing:
   cap_interlock_depth_mm: 5.0
   classification: oobb
   color: ''
+  compact_floor_keys: true
   components:
   - - module: trunking_upright
       module_kwargs:
@@ -414,7 +418,7 @@ thing:
         lap: 3.0
         lap_gap: 0.3
         length: 75.0
-        lid_depth: 10.5
+        lid_depth: 7.5
         lifter: 3.6
         paired_sockets: true
         piece: end
@@ -832,7 +836,7 @@ thing:
       lap: 3.0
       lap_gap: 0.3
       length: 75.0
-      lid_depth: 10.5
+      lid_depth: 7.5
       lifter: 3.6
       paired_sockets: true
       piece: end
@@ -1938,7 +1942,7 @@ thing:
 
     }
 
-    _source_{''piece'':''end''_''width'':15.0_''length'':75.0_''depth'':21_''fixings'':22.5_52.5_''lifter'':3.6_''fixing_top'':5.3_''puzzle_joint'':true_''run_hook_start'':1.8_''gap'':15.0_''sill'':7.5_''wall'':0.82_''floor_t'':1.6_''roof'':1.6_''skirt'':0.82_''lid_depth'':10.5_''barb'':3.0_''hook_gap'':0.2_''flare'':0.0_''preload'':1.5_''end_gap'':0.2_''end_length'':15.0_''radius'':7_''lap'':3.0_''lap_gap'':0.3_''key_neck'':1.3_''key_head'':2.1_''key_t'':1.6_''key_gap'':0.18_''key_bump'':0.26_''key_x'':5.165_''end_notch'':3.0_''paired_sockets'':true_''compact_key'':true_''end_clearance'':0.5_''interlock_depth'':5.0_''wall_inset'':3.0_''catch_edge_inset'':0.0}_module_kwargs'
+    _source_{''piece'':''end''_''width'':15.0_''length'':75.0_''depth'':21_''fixings'':22.5_52.5_''lifter'':3.6_''fixing_top'':5.3_''puzzle_joint'':true_''run_hook_start'':1.8_''gap'':15.0_''sill'':7.5_''wall'':0.82_''floor_t'':1.6_''roof'':1.6_''skirt'':0.82_''lid_depth'':7.5_''barb'':3.0_''hook_gap'':0.2_''flare'':0.0_''preload'':1.5_''end_gap'':0.2_''end_length'':15.0_''radius'':7_''lap'':3.0_''lap_gap'':0.3_''key_neck'':1.3_''key_head'':2.1_''key_t'':1.6_''key_gap'':0.18_''key_bump'':0.26_''key_x'':5.165_''end_notch'':3.0_''paired_sockets'':true_''compact_key'':true_''end_clearance'':0.5_''interlock_depth'':5.0_''wall_inset'':3.0_''catch_edge_inset'':0.0}_module_kwargs'
   - oobb_cube_center_shape_positive_type_0.0_4.425_0_pos_7.300000000000001_8.85_5.0_size
   - oobb_nut_shape_negative_type_m3_radius_name_3.0_depth_0.0_5.0_0_pos_bottom_zz_0_0_90_rot
   - oobb_hole_shape_negative_type_m3_radius_name_5.0_depth_0.0_5.0_0_pos
@@ -1961,8 +1965,9 @@ thing:
   kwargs:
     cap_catch_edge_inset_mm: 0.0
     cap_interlock_depth_mm: 5.0
+    compact_floor_keys: true
     depth: 21
-    filter: ''
+    filter: _1_width_
     finger_flare_mm: 0.0
     joint_boss_height_mm: 5.0
     key_clearance_mm: 0.18
@@ -1989,7 +1994,7 @@ thing:
       link: get_trunking_upright_link
       screw_joiner: get_trunking_screw_joiner
     skirt_wall_mm: 0.82
-    straight_cap_depth_mm: 10.5
+    straight_cap_depth_mm: 7.5
     taxonomy_1: oobb
     taxonomy_2: part
     taxonomy_3: wire_trunking_upright
@@ -2024,10 +2029,10 @@ thing:
   name_space: oobb part wire trunking upright end plate 1 width 21 mm depth
   name_text: Oobb Part Default Trunking Upright End 1 Width 21 Depth
   name_upper: OOBB PART WIRE TRUNKING UPRIGHT END PLATE 1 WIDTH 21 MM DEPTH
-  navigation: false
   oobb_details:
     cap_catch_edge_inset_mm: 0.0
     cap_interlock_depth_mm: 5.0
+    compact_floor_keys: true
     depth: 21
     finger_flare_mm: 0.0
     joint_boss_height_mm: 5.0
@@ -2051,7 +2056,7 @@ thing:
       link: get_trunking_upright_link
       screw_joiner: get_trunking_screw_joiner
     skirt_wall_mm: 0.82
-    straight_cap_depth_mm: 10.5
+    straight_cap_depth_mm: 7.5
     taxonomy_1: oobb
     taxonomy_2: part
     taxonomy_3: wire_trunking_upright
@@ -2073,6 +2078,7 @@ thing:
       dict_data:
         cap_catch_edge_inset_mm: 0.0
         cap_interlock_depth_mm: 5.0
+        compact_floor_keys: true
         depth: 21
         directory: parts\oobb_part_wire_trunking_upright_end_plate_1_width_21_mm_depth
         finger_flare_mm: 0.0
@@ -2090,6 +2096,7 @@ thing:
         oobb_details:
           cap_catch_edge_inset_mm: 0.0
           cap_interlock_depth_mm: 5.0
+          compact_floor_keys: true
           depth: 21
           finger_flare_mm: 0.0
           joint_boss_height_mm: 5.0
@@ -2113,7 +2120,7 @@ thing:
             link: get_trunking_upright_link
             screw_joiner: get_trunking_screw_joiner
           skirt_wall_mm: 0.82
-          straight_cap_depth_mm: 10.5
+          straight_cap_depth_mm: 7.5
           taxonomy_1: oobb
           taxonomy_2: part
           taxonomy_3: wire_trunking_upright
@@ -2131,7 +2138,7 @@ thing:
         scad_companions: *id005
         scad_shared_recipes: *id006
         skirt_wall_mm: 0.82
-        straight_cap_depth_mm: 10.5
+        straight_cap_depth_mm: 7.5
         taxonomy_1: oobb
         taxonomy_10: ''
         taxonomy_11: ''
@@ -2160,7 +2167,6 @@ thing:
     file_test: label_oomp.pdf
     retries_until_complete: 0
   oomp_key: oomp_oobb_part_wire_trunking_upright_end_plate_1_width_21_mm_depth
-  overwrite: true
   paired_floor_sockets: true
   part_number: ''
   puzzle_joint: true
@@ -2170,7 +2176,7 @@ thing:
   short_name: ''
   size: default_trunking_upright_end
   skirt_wall_mm: 0.82
-  straight_cap_depth_mm: 10.5
+  straight_cap_depth_mm: 7.5
   taxonomy_1: oobb
   taxonomy_10: ''
   taxonomy_11: ''

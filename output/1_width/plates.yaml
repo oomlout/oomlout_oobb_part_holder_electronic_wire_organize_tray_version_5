@@ -1,10 +1,10 @@
 project: OOBB wire trunking · 15 mm wide
 source_paths_relative_to: repository root
 max_plates_per_file: 9
-total_plates: 7
+total_plates: 14
 files:
 - file: working.3mf
-  sha256: ace05ab25167396d84a940b357fb507905e99521a0891a652464a87c3d45af7f
+  sha256: b5a8c44f08b542e9d95e28de0739c308508c162dcb281efeee0a6b20d820e2dd
   plates:
   - plate: 1
     catalogue_plate: 1
@@ -13,7 +13,7 @@ files:
     source_stls:
     - parts/oobb_part_wire_trunking_upright_1_width_5_height_21_mm_depth/3dpr.stl
     source_sha256:
-    - dece042fa56c3b4a06e4b1dbb416bbeb120286c64fc456e42b3ee8c92ece0ef8
+    - 87ab20059636abfba8ba7366ec11a58d2428b5db4390ea6120574b4acf58c481
     objects:
     - name: Base
       filament: 2
@@ -36,7 +36,7 @@ files:
     source_stls:
     - parts/oobb_part_wire_trunking_upright_1_width_10_height_21_mm_depth/3dpr.stl
     source_sha256:
-    - 1ede65886ba4117784343c997d182b3480a19c2f606cba824267576de30af617
+    - b7bd4dc3c3a5456cfda9d47209e3ca820e70aa17f15119841aba64017798b0ae
     objects:
     - name: Base
       filament: 2
@@ -59,7 +59,7 @@ files:
     source_stls:
     - parts/oobb_part_wire_trunking_upright_1_width_15_height_21_mm_depth/3dpr.stl
     source_sha256:
-    - fc8cea6d97478b4623c0a0e803a888e79e66b30e11293342bcd90167c5d48c64
+    - e2a42a87bf4d4951a0db87d6e41b4eb7cf35c1fc646ec45de641f08cac475640
     objects:
     - name: Base
       filament: 2
@@ -77,12 +77,222 @@ files:
       down.
   - plate: 4
     catalogue_plate: 4
+    part_id: oobb_part_wire_trunking_upright_1_width_5_height_27_mm_depth
+    name: Straight run (15 mm wide, 27 mm high, 75 mm long)
+    source_stls:
+    - parts/oobb_part_wire_trunking_upright_1_width_5_height_27_mm_depth/3dpr.stl
+    source_sha256:
+    - 42c0b0def24eaa4be53ec964606810a6491b385ae78930b5d58887df505aa2cc
+    objects:
+    - name: Base
+      filament: 2
+    - name: Snap lid
+      filament: 2
+    - name: Puzzle key 1
+      filament: 2
+    - name: Puzzle key 2
+      filament: 2
+    - name: M3 screw joiner
+      filament: 2
+    printed_pieces: 5
+    notes: Stand the base on its full-wall end. Print both keys flat and install one
+      on each side of the seam. Print the lid roof down and the screw joiner countersinks
+      down.
+  - plate: 5
+    catalogue_plate: 5
+    part_id: oobb_part_wire_trunking_upright_1_width_10_height_27_mm_depth
+    name: Straight run (15 mm wide, 27 mm high, 150 mm long)
+    source_stls:
+    - parts/oobb_part_wire_trunking_upright_1_width_10_height_27_mm_depth/3dpr.stl
+    source_sha256:
+    - e57250428c557f79a0042da773f191ade3fe4c4b447f3966df7c1b5868cdfae5
+    objects:
+    - name: Base
+      filament: 2
+    - name: Snap lid
+      filament: 2
+    - name: Puzzle key 1
+      filament: 2
+    - name: Puzzle key 2
+      filament: 2
+    - name: M3 screw joiner
+      filament: 2
+    printed_pieces: 5
+    notes: Stand the base on its full-wall end. Print both keys flat and install one
+      on each side of the seam. Print the lid roof down and the screw joiner countersinks
+      down.
+  - plate: 6
+    catalogue_plate: 6
+    part_id: oobb_part_wire_trunking_upright_1_width_15_height_27_mm_depth
+    name: Straight run (15 mm wide, 27 mm high, 225 mm long)
+    source_stls:
+    - parts/oobb_part_wire_trunking_upright_1_width_15_height_27_mm_depth/3dpr.stl
+    source_sha256:
+    - 36651851165ab42fc00e249ba89bec303cca0e1dda41c9bbaba9738185f7f68a
+    objects:
+    - name: Base
+      filament: 2
+    - name: Snap lid
+      filament: 2
+    - name: Puzzle key 1
+      filament: 2
+    - name: Puzzle key 2
+      filament: 2
+    - name: M3 screw joiner
+      filament: 2
+    printed_pieces: 5
+    notes: Stand the base on its full-wall end. Print both keys flat and install one
+      on each side of the seam. Print the lid roof down and the screw joiner countersinks
+      down.
+  - plate: 7
+    catalogue_plate: 7
     part_id: oobb_part_wire_trunking_upright_end_plate_1_width_21_mm_depth
     name: Rounded end (15 mm wide, 21 mm high)
     source_stls:
     - parts/oobb_part_wire_trunking_upright_end_plate_1_width_21_mm_depth/3dpr.stl
     source_sha256:
-    - 2eabe924063078ec239effbe21755c7366688b5c5216977748b6c49543773013
+    - 5299c73a1bab8ec5e73e1e668d9624d1a9351682b106bc440a891c7465ebb162
+    objects:
+    - name: Base
+      filament: 2
+    - name: Snap lid
+      filament: 2
+    - name: Puzzle key 1
+      filament: 2
+    - name: Puzzle key 2
+      filament: 2
+    - name: M3 screw joiner
+      filament: 2
+    printed_pieces: 5
+    notes: Print the base floor down. Print both keys flat and install one on each
+      side of the seam. Print the lid roof down and the screw joiner countersinks
+      down.
+  - plate: 8
+    catalogue_plate: 8
+    part_id: oobb_part_wire_trunking_upright_end_plate_1_width_27_mm_depth
+    name: Rounded end (15 mm wide, 27 mm high)
+    source_stls:
+    - parts/oobb_part_wire_trunking_upright_end_plate_1_width_27_mm_depth/3dpr.stl
+    source_sha256:
+    - 0b75f4683f6319cb2b0de54b535deb20a32a5c4ed2e994f12a0b349209510b8b
+    objects:
+    - name: Base
+      filament: 2
+    - name: Snap lid
+      filament: 2
+    - name: Puzzle key 1
+      filament: 2
+    - name: Puzzle key 2
+      filament: 2
+    - name: M3 screw joiner
+      filament: 2
+    printed_pieces: 5
+    notes: Print the base floor down. Print both keys flat and install one on each
+      side of the seam. Print the lid roof down and the screw joiner countersinks
+      down.
+  - plate: 9
+    catalogue_plate: 9
+    part_id: oobb_part_wire_trunking_upright_bend_1_width_21_mm_depth
+    name: 90° bend (15 mm wide, 21 mm high)
+    source_stls:
+    - parts/oobb_part_wire_trunking_upright_bend_1_width_21_mm_depth/3dpr.stl
+    source_sha256:
+    - 1391356dcf1b6341db1570ad61903cfb70a8569c9ecd6b7ff99f37662995f147
+    objects:
+    - name: Base
+      filament: 2
+    - name: Snap lid
+      filament: 2
+    - name: Puzzle key 1
+      filament: 2
+    - name: Puzzle key 2
+      filament: 2
+    - name: M3 screw joiner
+      filament: 2
+    printed_pieces: 5
+    notes: Print the base floor down. Print both keys flat and install one on each
+      side of the seam. Print the lid roof down and the screw joiner countersinks
+      down.
+- file: working_2.3mf
+  sha256: a46d401006bc5f83b2d854a7d416695db896316344a743e0818a119b8721489c
+  plates:
+  - plate: 1
+    catalogue_plate: 10
+    part_id: oobb_part_wire_trunking_upright_bend_1_width_27_mm_depth
+    name: 90° bend (15 mm wide, 27 mm high)
+    source_stls:
+    - parts/oobb_part_wire_trunking_upright_bend_1_width_27_mm_depth/3dpr.stl
+    source_sha256:
+    - 0dbe5438ad5d2dd86e73174a323b70463e0b03acbe0a58b7d80a6b309f207f7e
+    objects:
+    - name: Base
+      filament: 2
+    - name: Snap lid
+      filament: 2
+    - name: Puzzle key 1
+      filament: 2
+    - name: Puzzle key 2
+      filament: 2
+    - name: M3 screw joiner
+      filament: 2
+    printed_pieces: 5
+    notes: Print the base floor down. Print both keys flat and install one on each
+      side of the seam. Print the lid roof down and the screw joiner countersinks
+      down.
+  - plate: 2
+    catalogue_plate: 11
+    part_id: oobb_part_wire_trunking_upright_tee_1_width_21_mm_depth
+    name: Tee (15 mm wide, 21 mm high)
+    source_stls:
+    - parts/oobb_part_wire_trunking_upright_tee_1_width_21_mm_depth/3dpr.stl
+    source_sha256:
+    - c85e3be135d9600bcbb320080cce769ea2474fefc082f762c0234c2954afa27b
+    objects:
+    - name: Base
+      filament: 2
+    - name: Snap lid
+      filament: 2
+    - name: Puzzle key 1
+      filament: 2
+    - name: Puzzle key 2
+      filament: 2
+    - name: M3 screw joiner
+      filament: 2
+    printed_pieces: 5
+    notes: Print the base floor down. Print both keys flat and install one on each
+      side of the seam. Print the lid roof down and the screw joiner countersinks
+      down.
+  - plate: 3
+    catalogue_plate: 12
+    part_id: oobb_part_wire_trunking_upright_tee_1_width_27_mm_depth
+    name: Tee (15 mm wide, 27 mm high)
+    source_stls:
+    - parts/oobb_part_wire_trunking_upright_tee_1_width_27_mm_depth/3dpr.stl
+    source_sha256:
+    - de1cc367d455e96d6039ee9130309bbd2319442867753bebf98f66ee73f04796
+    objects:
+    - name: Base
+      filament: 2
+    - name: Snap lid
+      filament: 2
+    - name: Puzzle key 1
+      filament: 2
+    - name: Puzzle key 2
+      filament: 2
+    - name: M3 screw joiner
+      filament: 2
+    printed_pieces: 5
+    notes: Print the base floor down. Print both keys flat and install one on each
+      side of the seam. Print the lid roof down and the screw joiner countersinks
+      down.
+  - plate: 4
+    catalogue_plate: 13
+    part_id: oobb_part_wire_trunking_upright_cross_1_width_21_mm_depth
+    name: Four-way cross (15 mm wide, 21 mm high)
+    source_stls:
+    - parts/oobb_part_wire_trunking_upright_cross_1_width_21_mm_depth/3dpr.stl
+    source_sha256:
+    - 3749eda4f19d4fa405702734fda248b7b11fd5b3a8a56074a209634e61a73089
     objects:
     - name: Base
       filament: 2
@@ -99,59 +309,13 @@ files:
       side of the seam. Print the lid roof down and the screw joiner countersinks
       down.
   - plate: 5
-    catalogue_plate: 5
-    part_id: oobb_part_wire_trunking_upright_bend_1_width_21_mm_depth
-    name: 90° bend (15 mm wide, 21 mm high)
+    catalogue_plate: 14
+    part_id: oobb_part_wire_trunking_upright_cross_1_width_27_mm_depth
+    name: Four-way cross (15 mm wide, 27 mm high)
     source_stls:
-    - parts/oobb_part_wire_trunking_upright_bend_1_width_21_mm_depth/3dpr.stl
+    - parts/oobb_part_wire_trunking_upright_cross_1_width_27_mm_depth/3dpr.stl
     source_sha256:
-    - af3a90bb7782f989e57a636bc1c9ab346f46686e9ade1a27e2fcb3efc2e27f2e
-    objects:
-    - name: Base
-      filament: 2
-    - name: Snap lid
-      filament: 2
-    - name: Puzzle key 1
-      filament: 2
-    - name: Puzzle key 2
-      filament: 2
-    - name: M3 screw joiner
-      filament: 2
-    printed_pieces: 5
-    notes: Print the base floor down. Print both keys flat and install one on each
-      side of the seam. Print the lid roof down and the screw joiner countersinks
-      down.
-  - plate: 6
-    catalogue_plate: 6
-    part_id: oobb_part_wire_trunking_upright_tee_1_width_21_mm_depth
-    name: Tee (15 mm wide, 21 mm high)
-    source_stls:
-    - parts/oobb_part_wire_trunking_upright_tee_1_width_21_mm_depth/3dpr.stl
-    source_sha256:
-    - 1e0028c6242b39ff66423646ad4812bc033c106f4bc327428dbd4bc6ca679cde
-    objects:
-    - name: Base
-      filament: 2
-    - name: Snap lid
-      filament: 2
-    - name: Puzzle key 1
-      filament: 2
-    - name: Puzzle key 2
-      filament: 2
-    - name: M3 screw joiner
-      filament: 2
-    printed_pieces: 5
-    notes: Print the base floor down. Print both keys flat and install one on each
-      side of the seam. Print the lid roof down and the screw joiner countersinks
-      down.
-  - plate: 7
-    catalogue_plate: 7
-    part_id: oobb_part_wire_trunking_upright_cross_1_width_21_mm_depth
-    name: Four-way cross (15 mm wide, 21 mm high)
-    source_stls:
-    - parts/oobb_part_wire_trunking_upright_cross_1_width_21_mm_depth/3dpr.stl
-    source_sha256:
-    - 8171bb1db3e5af34944a2ac1a9efaf93798280fbeac2a1b2c2fd20d4b362eb23
+    - 506346437236fb40997856ed765494d4454438140c3ee2e8274a124193572e71
     objects:
     - name: Base
       filament: 2
@@ -191,7 +355,7 @@ template_sha256: 2dbe41cec9ed16e34dbe2c74a136f2b2d7bc7ec4a4ba0353d2cfd04c581c8d9
 description: Snap-lid cable runs and fittings with centreline M3 screw joiners.
 slice_validation:
 - file: working.3mf
-  sha256: ace05ab25167396d84a940b357fb507905e99521a0891a652464a87c3d45af7f
+  sha256: b5a8c44f08b542e9d95e28de0739c308508c162dcb281efeee0a6b20d820e2dd
   slicer: Bambu Studio 02.09.02.62
   plates:
   - plate: 1
@@ -199,47 +363,100 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 1361165
+    gcode_bytes: 1341769
     warnings: ''
   - plate: 2
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 2415958
+    gcode_bytes: 2377426
     warnings: ''
   - plate: 3
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 3274095
+    gcode_bytes: 3245989
     warnings: ''
   - plate: 4
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 623900
+    gcode_bytes: 1332401
     warnings: ''
   - plate: 5
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 961866
+    gcode_bytes: 2399357
     warnings: ''
   - plate: 6
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 1194409
+    gcode_bytes: 3295099
     warnings: ''
   - plate: 7
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 1597272
+    gcode_bytes: 577767
+    warnings: ''
+  - plate: 8
+    objects: 5
+    filament_changes: 0
+    filament_slots:
+    - 2
+    gcode_bytes: 621233
+    warnings: ''
+  - plate: 9
+    objects: 5
+    filament_changes: 0
+    filament_slots:
+    - 2
+    gcode_bytes: 878762
+    warnings: ''
+- file: working_2.3mf
+  sha256: a46d401006bc5f83b2d854a7d416695db896316344a743e0818a119b8721489c
+  slicer: Bambu Studio 02.09.02.62
+  plates:
+  - plate: 1
+    objects: 5
+    filament_changes: 0
+    filament_slots:
+    - 2
+    gcode_bytes: 923237
+    warnings: ''
+  - plate: 2
+    objects: 5
+    filament_changes: 0
+    filament_slots:
+    - 2
+    gcode_bytes: 1128305
+    warnings: ''
+  - plate: 3
+    objects: 5
+    filament_changes: 0
+    filament_slots:
+    - 2
+    gcode_bytes: 1181333
+    warnings: ''
+  - plate: 4
+    objects: 5
+    filament_changes: 0
+    filament_slots:
+    - 2
+    gcode_bytes: 1463716
+    warnings: ''
+  - plate: 5
+    objects: 5
+    filament_changes: 0
+    filament_slots:
+    - 2
+    gcode_bytes: 1544020
     warnings: ''

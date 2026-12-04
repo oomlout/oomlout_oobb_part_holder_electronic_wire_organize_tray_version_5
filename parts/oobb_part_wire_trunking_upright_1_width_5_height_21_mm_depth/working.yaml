@@ -30,6 +30,7 @@ bip_39_full_space: idea entry alert rocket tiger kingdom kiwi salad aim memory a
 bip_39_full_underscore: idea_entry_alert_rocket_tiger_kingdom_kiwi_salad_aim_memory_angry_upper
 cap_catch_edge_inset_mm: 0.0
 cap_interlock_depth_mm: 5.0
+compact_floor_keys: true
 depth: 21
 directory: parts/oobb_part_wire_trunking_upright_1_width_5_height_21_mm_depth
 finger_flare_mm: 0.0
@@ -48,8 +49,9 @@ key_thickness_mm: 1.6
 kwargs:
   cap_catch_edge_inset_mm: 0.0
   cap_interlock_depth_mm: 5.0
+  compact_floor_keys: true
   depth: 21
-  filter: ''
+  filter: _1_width_
   finger_flare_mm: 0.0
   height: 5
   joint_boss_height_mm: 5.0
@@ -78,7 +80,7 @@ kwargs:
   skirt_wall_mm: 0.82
   slot_angle_deg: 45.0
   solid_span_mm: 60.0
-  straight_cap_depth_mm: 10.5
+  straight_cap_depth_mm: 7.5
   taxonomy_1: oobb
   taxonomy_2: part
   taxonomy_3: wire_trunking_upright
@@ -110,10 +112,10 @@ name_no_type: Oobb Part Wire Trunking Upright 1 Width 5 Height 21 Mm Depth
 name_proper: Oobb Part Wire Trunking Upright 1 Width 5 Height 21 Mm Depth
 name_space: oobb part wire trunking upright 1 width 5 height 21 mm depth
 name_upper: OOBB PART WIRE TRUNKING UPRIGHT 1 WIDTH 5 HEIGHT 21 MM DEPTH
-navigation: false
 oobb_details:
   cap_catch_edge_inset_mm: 0.0
   cap_interlock_depth_mm: 5.0
+  compact_floor_keys: true
   depth: 21
   finger_flare_mm: 0.0
   height: 5
@@ -140,7 +142,7 @@ oobb_details:
   skirt_wall_mm: 0.82
   slot_angle_deg: 45.0
   solid_span_mm: 60.0
-  straight_cap_depth_mm: 10.5
+  straight_cap_depth_mm: 7.5
   taxonomy_1: oobb
   taxonomy_2: part
   taxonomy_3: wire_trunking_upright
@@ -162,6 +164,7 @@ oomlout_ai_roboclick_1:
     dict_data:
       cap_catch_edge_inset_mm: 0.0
       cap_interlock_depth_mm: 5.0
+      compact_floor_keys: true
       depth: 21
       directory: parts\oobb_part_wire_trunking_upright_1_width_5_height_21_mm_depth
       finger_flare_mm: 0.0
@@ -180,6 +183,7 @@ oomlout_ai_roboclick_1:
       oobb_details:
         cap_catch_edge_inset_mm: 0.0
         cap_interlock_depth_mm: 5.0
+        compact_floor_keys: true
         depth: 21
         finger_flare_mm: 0.0
         height: 5
@@ -206,7 +210,7 @@ oomlout_ai_roboclick_1:
         skirt_wall_mm: 0.82
         slot_angle_deg: 45.0
         solid_span_mm: 60.0
-        straight_cap_depth_mm: 10.5
+        straight_cap_depth_mm: 7.5
         taxonomy_1: oobb
         taxonomy_2: part
         taxonomy_3: wire_trunking_upright
@@ -226,7 +230,7 @@ oomlout_ai_roboclick_1:
       skirt_wall_mm: 0.82
       slot_angle_deg: 45.0
       solid_span_mm: 60.0
-      straight_cap_depth_mm: 10.5
+      straight_cap_depth_mm: 7.5
       taxonomy_1: oobb
       taxonomy_10: ''
       taxonomy_11: ''
@@ -255,7 +259,6 @@ oomlout_ai_roboclick_1:
   file_test: label_oomp.pdf
   retries_until_complete: 0
 oomp_key: oomp_oobb_part_wire_trunking_upright_1_width_5_height_21_mm_depth
-overwrite: true
 paired_floor_sockets: true
 project_name: C:\gh\oomlout_oobb_part_holder_electronic_wire_organize_tray_version_5
 puzzle_joint: true
@@ -265,7 +268,7 @@ scad_shared_recipes: *id004
 skirt_wall_mm: 0.82
 slot_angle_deg: 45.0
 solid_span_mm: 60.0
-straight_cap_depth_mm: 10.5
+straight_cap_depth_mm: 7.5
 taxonomy_1: oobb
 taxonomy_10: ''
 taxonomy_11: ''

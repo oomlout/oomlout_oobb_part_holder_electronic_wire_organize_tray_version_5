@@ -32,7 +32,9 @@ class CadContractTests(unittest.TestCase):
         options=writer.call_args.args[0]
         self.assertTrue(options)
         upright = [p for p in options if "trunking_kind" in p]
-        for width, depth in ((1, 21), (3, 27)):
+        families = {(1, 21), (1, 27), (1.5, 27), (3, 27)}
+        self.assertEqual({(part["width"], part["depth"]) for part in upright}, families)
+        for width, depth in families:
             family = [p for p in upright if p["width"] == width and p["depth"] == depth]
             self.assertEqual([p["height"] for p in family if p["trunking_kind"] == "upright_run"],
                              [5, 10, 15])

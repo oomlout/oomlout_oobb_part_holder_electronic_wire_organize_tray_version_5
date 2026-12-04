@@ -2,8 +2,10 @@
 import os
 from pathlib import Path
 import shutil
+import yaml
 
 from print_project_readmes import render_part_print_summary
+from working_oomp_populate import slugify
 
 ROOT = Path(__file__).resolve().parent
 NAV = ROOT / "navigation_oobb/oobb/part/wire_trunking_upright"
@@ -26,12 +28,20 @@ NAV_LABELS = {
 
 
 def navigation_label(path):
-    amount, _, dimension = path.name.partition("_")
+    token, _, dimension = path.name.rpartition("_")
     if dimension in ("width", "length"):
+        amount = float(token.replace("_", "."))
         axis = "wide" if dimension == "width" else "long"
-        unit = "unit" if amount == "1" else "units"
-        return f"{amount} {unit} {axis} ({int(amount) * 15} mm)"
+        unit = "unit" if amount == 1 else "units"
+        return f"{amount:g} {unit} {axis} ({amount * 15:g} mm)"
     return NAV_LABELS.get(path.name, path.name.replace("_", " "))
+
+
+def navigation_order(path):
+    amount, _, dimension = path.name.rpartition("_")
+    if dimension in ("width", "length"):
+        return float(amount.replace("_", ".")), path.name
+    return 0, path.name
 
 
 def relative(path, page):
@@ -49,7 +59,7 @@ def publish_docs(entries, full_catalogue=True):
     for record, part_id, title in entries:
         kind = record["trunking_kind"].removeprefix("upright_")
         folder = ROOT / "parts" / part_id
-        leaf = NAV / f"{record['width']}_width" / {"run":"trunking", "end":"end_plate"}.get(kind, kind)
+        leaf = NAV / f"{slugify(record['width'])}_width" / {"run":"trunking", "end":"end_plate"}.get(kind, kind)
         if kind == "run":
             leaf /= f"{record['height']}_length"
         leaf /= f"{record['depth']}_mm_depth"
@@ -64,7 +74,10 @@ def publish_docs(entries, full_catalogue=True):
         recipe = (ROOT / "parts_source" / part_id / "working.yaml").read_text(encoding="utf-8").strip()
         summary = DESCRIPTIONS[kind]
         if kind == "run":
-            instruction = "Stand the base on its full-wall end. Print the 10.5 mm lid roof down."
+            cap_depth = record["straight_cap_depth_mm"]
+            clearance = record["depth"] + record.get("cap_mm",1.6) - cap_depth - record.get("slot_sill_mm",7.5)
+            instruction = (f"Stand the base on its full-wall end. Print the {cap_depth:g} mm lid roof down. "
+                           f"With the lid fitted, the terminal slot has {clearance:g} mm of vertical clearance above the sill.")
         else:
             instruction = "Print the base floor down and the lid roof down. Each port hood overlaps the adjoining straight lid by 3 mm."
         assembly = "Butt the floors together and press a loose puzzle key into each side of the seam."
@@ -115,7 +128,7 @@ One [base]({dest}/3dpr_base.stl), one [lid]({dest}/3dpr_cap.stl){key_link} and o
     if full_catalogue:
         for parent, folders in children.items():
             links = []
-            for child in sorted(folders, key=lambda f: (int(f.name.split("_")[0]) if f.name.split("_")[0].isdigit() else 0, f.name)):
+            for child in sorted(folders, key=navigation_order):
                 label = navigation_label(child)
                 target = child
                 if child in leaves:
@@ -125,4 +138,19 @@ One [base]({dest}/3dpr_base.stl), one [lid]({dest}/3dpr_cap.stl){key_link} and o
             heading = "Upright wire trunking" if parent == NAV else navigation_label(parent)
             write(parent / "README.md", f"# {heading}\n\n" + "\n".join(links))
         template = (ROOT/"template/trunking_readme.md").read_text(encoding="utf-8-sig")
-        write(ROOT/"README.md", template.format(navigation=relative(NAV, ROOT)))
+        widths = sorted({record["width"] for record, _, _ in entries})
+        print_rows = []
+        collections = [("main", "All widths")]
+        for width in widths:
+            slug = f"{slugify(width)}_width"
+            collections.append((slug, navigation_label(Path(slug))))
+        for slug, label in collections:
+            folder = f"output/{slug}"
+            index = yaml.safe_load((ROOT/folder/"plates.yaml").read_bytes())
+            volumes = []
+            for volume in index["files"]:
+                start, end = (volume["plates"][i]["catalogue_plate"] for i in (0,-1))
+                span = f"Plate {start}" if start == end else f"Plates {start}–{end}"
+                volumes.append(f"[{span}]({folder}/{volume['file']})")
+            print_rows.append(f"| [{label}]({folder}/) | {index['total_plates']} | {' · '.join(volumes)} |")
+        write(ROOT/"README.md", template.format(navigation=relative(NAV, ROOT), print_rows="\n".join(print_rows)))

@@ -52,13 +52,13 @@ def upright_part(**kwargs):
     if kind == "run":
         part.setdefault("solid_span_mm", 60.0)
         part.setdefault("slot_angle_deg", 45.0)
-    if width in (1, 3):
+    if width in (1, 1.5, 3):
         part.setdefault("paired_floor_sockets", True)
         part.setdefault("cap_interlock_depth_mm", 5.0)
         part.setdefault("cap_catch_edge_inset_mm", 0.0)  # Flat ridge face flush with the open skirt edge.
         part.setdefault("wall_mm", 0.82)
         part.setdefault("skirt_wall_mm", 0.82)
-        part.setdefault("straight_cap_depth_mm", 10.5)
+        part.setdefault("straight_cap_depth_mm", 7.5 if width == 1 else 10.5)
         part.setdefault("finger_flare_mm", 0.0)
         # The free crest projects this far beyond both the neck and the lid throat.
         part.setdefault("rim_barb_mm", 3.0)
@@ -66,7 +66,8 @@ def upright_part(**kwargs):
         part.setdefault("joint_boss_height_mm", 5.0)
         # Retain the shared screw cap; the taller nut boss raises its seating plane.
         part.setdefault("link_skirt_depth_mm", 1.75)
-        if width == 1:
+        if width in (1, 1.5):
+            part.setdefault("compact_floor_keys", True)
             part.setdefault("key_head_width_mm", 2.1)
             part.setdefault("key_neck_width_mm", 1.3)
             part.setdefault("key_thickness_mm", 1.6)
@@ -89,6 +90,12 @@ def get_active_parts(**kwargs):
     ddict_upright_sizes.append({"width": 1, "height": 5, "depth": 21})
     ddict_upright_sizes.append({"width": 1, "height": 10, "depth": 21})
     ddict_upright_sizes.append({"width": 1, "height": 15, "depth": 21})
+    ddict_upright_sizes.append({"width": 1, "height": 5, "depth": 27})
+    ddict_upright_sizes.append({"width": 1, "height": 10, "depth": 27})
+    ddict_upright_sizes.append({"width": 1, "height": 15, "depth": 27})
+    ddict_upright_sizes.append({"width": 1.5, "height": 5, "depth": 27})
+    ddict_upright_sizes.append({"width": 1.5, "height": 10, "depth": 27})
+    ddict_upright_sizes.append({"width": 1.5, "height": 15, "depth": 27})
     sizes = list(kwargs.get("upright_sizes", ddict_upright_sizes))
     parts = []
     for index, option in enumerate(load_manual_options(Path("working_manual.yaml")), start=1):

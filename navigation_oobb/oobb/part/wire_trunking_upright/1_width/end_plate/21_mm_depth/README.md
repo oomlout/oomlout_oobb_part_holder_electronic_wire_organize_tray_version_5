@@ -20,6 +20,7 @@ Print the base floor down and the lid roof down. Each port hood overlaps the adj
 ```yaml
 cap_catch_edge_inset_mm: 0.0
 cap_interlock_depth_mm: 5.0
+compact_floor_keys: true
 depth: 21
 finger_flare_mm: 0.0
 joint_boss_height_mm: 5.0
@@ -32,6 +33,7 @@ link_skirt_depth_mm: 1.75
 oobb_details:
   cap_catch_edge_inset_mm: 0.0
   cap_interlock_depth_mm: 5.0
+  compact_floor_keys: true
   depth: 21
   finger_flare_mm: 0.0
   joint_boss_height_mm: 5.0
@@ -55,7 +57,7 @@ oobb_details:
     link: get_trunking_upright_link
     screw_joiner: get_trunking_screw_joiner
   skirt_wall_mm: 0.82
-  straight_cap_depth_mm: 10.5
+  straight_cap_depth_mm: 7.5
   taxonomy_1: oobb
   taxonomy_2: part
   taxonomy_3: wire_trunking_upright
@@ -73,7 +75,7 @@ rim_barb_mm: 3.0
 scad_companions: *id001
 scad_shared_recipes: *id002
 skirt_wall_mm: 0.82
-straight_cap_depth_mm: 10.5
+straight_cap_depth_mm: 7.5
 taxonomy_1: oobb
 taxonomy_10: ''
 taxonomy_11: ''

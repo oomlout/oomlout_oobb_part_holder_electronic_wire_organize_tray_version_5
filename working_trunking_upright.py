@@ -14,7 +14,7 @@ def upright_part(thing, piece, **kwargs):
     depth = kwargs.get("depth", 27)
     puzzle_joint = kwargs.get("puzzle_joint", width != PITCH)
     paired_sockets = kwargs.get("paired_floor_sockets", False)
-    compact_key = paired_sockets and width == PITCH
+    compact_key = paired_sockets and kwargs.get("compact_floor_keys", width == PITCH)
     lifter = kwargs.get("lifter_height_mm", 3.6)
     floor = kwargs.get("floor_mm", 1.6)
     fixing_top = kwargs.get("fixing_half_length_mm", 5.3)

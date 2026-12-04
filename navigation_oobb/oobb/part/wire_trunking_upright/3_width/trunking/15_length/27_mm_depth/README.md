@@ -12,7 +12,7 @@ A straight channel with a flush-width, full-length snap lid. Each 75 mm repeat h
 
 Full OOMP ID `oobb_part_wire_trunking_upright_3_width_15_height_27_mm_depth`. [Canonical folder](../../../../../../../../parts/oobb_part_wire_trunking_upright_3_width_15_height_27_mm_depth/) · [Browse trunking](../../../../)
 
-Stand the base on its full-wall end. Print the 10.5 mm lid roof down. The mounting footprint is 45 mm wide at each port and the open rim is 27 mm high.
+Stand the base on its full-wall end. Print the 10.5 mm lid roof down. With the lid fitted, the terminal slot has 10.6 mm of vertical clearance above the sill. The mounting footprint is 45 mm wide at each port and the open rim is 27 mm high.
 
 <details>
 <summary>Populated part definition</summary>

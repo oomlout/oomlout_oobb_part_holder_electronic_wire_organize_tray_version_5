@@ -4,7 +4,7 @@ from pathlib import Path
 import sys
 
 import trimesh
-from working_oomp_populate import get_active_parts, build_part_id
+from working_oomp_populate import get_active_parts, build_part_id, slugify
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "components/print_profiles"))
@@ -59,7 +59,7 @@ def main(**kwargs):
                              notes=note + " Print the lid roof down and the screw joiner countersinks down.")
         plates.append(plate)
         plates_by_width.setdefault(record["width"], []).append(plate)
-    collections = {f"{width}_width": (f"OOBB wire trunking · {width * 15:g} mm wide", members)
+    collections = {f"{slugify(width)}_width": (f"OOBB wire trunking · {width * 15:g} mm wide", members)
                    for width, members in plates_by_width.items()}
     indexes = publish_print_projects(plates=plates, repo_root=ROOT, title="OOBB slotted wire trunking",
                                      description="Snap-lid cable runs and fittings with centreline M3 screw joiners.",

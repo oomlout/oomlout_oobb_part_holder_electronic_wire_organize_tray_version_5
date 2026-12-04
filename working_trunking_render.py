@@ -89,14 +89,15 @@ def render_parts(designs, **kwargs):
                 image.save(target, pnginfo=metadata, optimize=True)
 
 def render_installation(entries, **kwargs):
+    from working_oomp_populate import slugify
     families = {}
     for record, identity, _ in entries:
         families.setdefault((record["width"], record["depth"]), []).append(identity)
     for (width, depth), identities in families.items():
-        lengths = (5,) if width == 1 else (10,)
-        fittings = ("bend", "tee", "end_plate") if width == 1 else ("tee", "end_plate")
-        suffixes = [f"{width}_width_{n}_height_{depth}_mm_depth" for n in lengths]
-        suffixes.extend(f"{kind}_{width}_width_{depth}_mm_depth" for kind in fittings)
+        lengths = (5,) if width < 3 else (10,)
+        fittings = ("bend", "tee", "end_plate") if width < 3 else ("tee", "end_plate")
+        suffixes = [f"{slugify(width)}_width_{n}_height_{depth}_mm_depth" for n in lengths]
+        suffixes.extend(f"{kind}_{slugify(width)}_width_{depth}_mm_depth" for kind in fittings)
         route_ids = ["oobb_part_wire_trunking_upright_" + suffix for suffix in suffixes]
         if not set(route_ids).issubset(identities):
             raise ValueError(f"Route references an inactive part in the {width}-unit family")

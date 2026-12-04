@@ -6,7 +6,7 @@ AI-generated images and instructions. Errors possible.
 
 This open-slotted wire trunking carries a cable bundle along a mounting surface, around corners and out to individual devices. Lay the wires in from above, bring branches out through the side slots and press the lids over the rim. A bend turns the bundle through 90°. Tees and crosses split it into separate runs.
 
-[3D print downloads for both widths](#3d-print)
+[3D print downloads for all widths](#3d-print)
 
 ### 15 mm trunking · servo and signal leads
 
@@ -24,6 +24,13 @@ Five 1.6 mm leads follow a bend into a tee. All three outer runs have rounded en
 
 [![Capped servo route with rounded end plates and visible side-slot exits](presentation/wired-trunking-1w-21mm-capped.png)](presentation/wired-trunking-1w-21mm-capped.png)
 
+### 27 mm-deep signal trunking
+
+| Channel width | Exploded parts | Assembled and wired | Capped | Editable scene |
+| --- | --- | --- | --- | --- |
+| 15 mm | [Exploded](presentation/wired-trunking-1w-27mm-exploded.png) | [Wired](presentation/wired-trunking-1w-27mm.png) | [Capped](presentation/wired-trunking-1w-27mm-capped.png) | [Blender](presentation/wired-trunking-1w-27mm.blend) |
+| 22.5 mm | [Exploded](presentation/wired-trunking-1.5w-27mm-exploded.png) | [Wired](presentation/wired-trunking-1.5w-27mm.png) | [Capped](presentation/wired-trunking-1.5w-27mm-capped.png) | [Blender](presentation/wired-trunking-1.5w-27mm.blend) |
+
 ### 45 mm trunking · power cables
 
 Four 8.2 mm power cables enter through side slots in the feed run. The tee splits them into two red-and-black pairs. Each pair exits through side slots to a two-pole plug. End plates close all three runs. The exploded view shows the paired puzzle keys at each seam. [Editable Blender scene](presentation/wired-trunking.blend)
@@ -40,7 +47,7 @@ Four 8.2 mm power cables enter through side slots in the feed run. The tee split
 
 [![Wide power cable route with every lid seated](presentation/wired-trunking-capped.png)](presentation/wired-trunking-capped.png)
 
-The illustrations use the printable trunking meshes. Teal identifies straight bases and all lids. Black identifies bend, tee, cross and end-plate bodies. Yellow identifies loose screw joiners and puzzle keys. In either Blender file, frames 1, 2 and 3 show the exploded, wired and capped views respectively.
+The illustrations use the printable trunking meshes. Teal identifies straight bases and all lids. Black identifies bend, tee, cross and end-plate bodies. Yellow identifies loose screw joiners and puzzle keys. In each Blender file, frames 1, 2 and 3 show the exploded, wired and capped views respectively.
 
 This is an entirely AI-generated coding project. The printable files and editable recipes are provided as a starting point for modifications with your own AI tools.
 
@@ -50,7 +57,8 @@ Choose a width before choosing a length. Each family includes a matching end pla
 
 | Family | Base width | Open rim height | Joint between sections |
 | --- | --- | --- | --- |
-| [1 OOBB unit]({navigation}/1_width/) | 15 mm | 21 mm | Two compact floor keys and an M3 screw joiner |
+| [1 OOBB unit]({navigation}/1_width/) | 15 mm | 21 or 27 mm | Two compact floor keys and an M3 screw joiner |
+| [1.5 OOBB units]({navigation}/1_5_width/) | 22.5 mm | 27 mm | Two compact floor keys and an M3 screw joiner |
 | [3 OOBB units]({navigation}/3_width/) | 45 mm | 27 mm | Two floor keys and an M3 screw joiner |
 
 | Straight length | Installed length | Cable entries per side |
@@ -61,7 +69,7 @@ Choose a width before choosing a length. Each family includes a matching end pla
 
 Print straight bases upright on their full-wall end. Every five units repeat 60 mm of wall and a 15 mm opening above a 7.5 mm sill. Interior slots lean at 45° and the terminal slot is vertical.
 
-The straight lid is 10.5 mm deep and sits flush with the base width. Its ridge seats against the 45° locking face of the 0.82 mm finger. The sloping top of the tooth guides the finger inward as the lid is pressed on. Fittings carry the same seated tooth profile around their rounded walls. Their lids overlap the neighbouring straight lids by 3 mm. [Annotated snap interface](presentation/trunking-cap-interface.svg)
+The 15 mm-wide straight lid is 7.5 mm deep. With the lid fitted, the terminal slot has 7.6 mm of vertical clearance above the sill on the 21 mm channel and 13.6 mm on the 27 mm channel. The 22.5 and 45 mm-wide straight lids are 10.5 mm deep. Each lid sits flush with its base width. Its ridge seats against the 45° locking face of the 0.82 mm finger. The sloping top of the tooth guides the finger inward as the lid is pressed on. Fittings carry the same seated tooth profile around their rounded walls. Their lids overlap the neighbouring straight lids by 3 mm. [Annotated snap interface](presentation/trunking-cap-interface.svg)
 
 ## Parts
 
@@ -73,9 +81,7 @@ Choose a print folder by width. Each folder lists the plates in printing order a
 
 | Print collection | Designs | Editable Bambu Studio downloads |
 | --- | ---: | --- |
-| [All widths](output/main/) | 14 | [Plates 1–9](output/main/working.3mf) · [Plates 10–14](output/main/working_2.3mf) |
-| [3 units wide · 45 mm](output/3_width/) | 7 | [All seven plates](output/3_width/working.3mf) |
-| [1 unit wide · 15 mm](output/1_width/) | 7 | [All seven plates](output/1_width/working.3mf) |
+{print_rows}
 
 Each individual design folder also contains its single-plate 3MF and separate STLs.
 

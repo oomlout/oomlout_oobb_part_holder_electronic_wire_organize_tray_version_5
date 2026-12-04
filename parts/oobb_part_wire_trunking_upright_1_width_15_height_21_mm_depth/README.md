@@ -12,7 +12,7 @@ A straight channel with a flush-width, full-length snap lid. Each 75 mm repeat h
 
 Full OOMP ID `oobb_part_wire_trunking_upright_1_width_15_height_21_mm_depth`. [Canonical folder](./) · [Browse trunking](../../navigation_oobb/oobb/part/wire_trunking_upright/)
 
-Stand the base on its full-wall end. Print the 10.5 mm lid roof down. The mounting footprint is 15 mm wide at each port and the open rim is 21 mm high.
+Stand the base on its full-wall end. Print the 7.5 mm lid roof down. With the lid fitted, the terminal slot has 7.6 mm of vertical clearance above the sill. The mounting footprint is 15 mm wide at each port and the open rim is 21 mm high.
 
 <details>
 <summary>Populated part definition</summary>
@@ -20,6 +20,7 @@ Stand the base on its full-wall end. Print the 10.5 mm lid roof down. The mounti
 ```yaml
 cap_catch_edge_inset_mm: 0.0
 cap_interlock_depth_mm: 5.0
+compact_floor_keys: true
 depth: 21
 finger_flare_mm: 0.0
 height: 15
@@ -33,6 +34,7 @@ link_skirt_depth_mm: 1.75
 oobb_details:
   cap_catch_edge_inset_mm: 0.0
   cap_interlock_depth_mm: 5.0
+  compact_floor_keys: true
   depth: 21
   finger_flare_mm: 0.0
   height: 15
@@ -59,7 +61,7 @@ oobb_details:
   skirt_wall_mm: 0.82
   slot_angle_deg: 45.0
   solid_span_mm: 60.0
-  straight_cap_depth_mm: 10.5
+  straight_cap_depth_mm: 7.5
   taxonomy_1: oobb
   taxonomy_2: part
   taxonomy_3: wire_trunking_upright
@@ -79,7 +81,7 @@ scad_shared_recipes: *id002
 skirt_wall_mm: 0.82
 slot_angle_deg: 45.0
 solid_span_mm: 60.0
-straight_cap_depth_mm: 10.5
+straight_cap_depth_mm: 7.5
 taxonomy_1: oobb
 taxonomy_10: ''
 taxonomy_11: ''

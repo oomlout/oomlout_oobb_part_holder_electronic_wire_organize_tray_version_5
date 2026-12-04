@@ -1,6 +1,7 @@
 """Exercise the mating surfaces and print orientations in the two primary STLs."""
 
 from math import pi
+from working_oomp_populate import slugify
 from pathlib import Path
 import shutil
 import subprocess
@@ -40,10 +41,10 @@ class StraightRunCadTests(unittest.TestCase):
     def test_internal_slot_angles_and_square_terminal_slot(self):
         parts = Path(__file__).resolve().parents[1] / "parts"
         openscad = shutil.which("openscad.com") or shutil.which("openscad")
-        for units, depth in ((1, 21), (3, 27)):
+        for units, depth in ((1, 21), (1, 27), (1.5, 27), (3, 27)):
             for repeats in (1, 2, 3):
                 length = 75 * repeats
-                folder = parts / f"oobb_part_wire_trunking_upright_{units}_width_{5*repeats}_height_{depth}_mm_depth"
+                folder = parts / f"oobb_part_wire_trunking_upright_{slugify(units)}_width_{5*repeats}_height_{depth}_mm_depth"
                 with self.subTest(width=units, length=length), TemporaryDirectory() as tmp:
                     target = Path(tmp) / "base.off"
                     subprocess.run([openscad, "--hardwarnings", "-o", str(target), "-D", 'piece="base"',
@@ -72,8 +73,8 @@ class StraightRunCadTests(unittest.TestCase):
     def test_seated_width_and_floor_hardware(self):
         parts = Path(__file__).resolve().parents[1] / "parts"
         openscad = shutil.which("openscad.com") or shutil.which("openscad")
-        for units, depth in ((1, 21), (3, 27)):
-            folder = parts / f"oobb_part_wire_trunking_upright_{units}_width_5_height_{depth}_mm_depth"
+        for units, depth in ((1, 21), (1, 27), (1.5, 27), (3, 27)):
+            folder = parts / f"oobb_part_wire_trunking_upright_{slugify(units)}_width_5_height_{depth}_mm_depth"
             with self.subTest(width=units), TemporaryDirectory() as tmp:
                 def solid(piece, seated=False, stroke=None):
                     path = Path(tmp) / f"{piece}.off"
@@ -88,12 +89,21 @@ class StraightRunCadTests(unittest.TestCase):
 
                 base = rotated(translated(solid("base", seated=True), [0, -depth/2, 0]), -pi/2, [1, 0, 0])
                 cap = translated(rotated(solid("cap"), pi, [0, 1, 0]), [0, 37.5, depth+1.6])
-                np.testing.assert_allclose(cap.extents, [units*15, 74.6, 10.5], atol=0.001)
+                np.testing.assert_allclose(cap.extents, [units*15, 74.6, 7.5 if units == 1 else 10.5], atol=0.001)
                 np.testing.assert_allclose(base.extents, [units*15, 75, depth], atol=0.001)
                 self.assertLess(overlap(base, cap), 0.001)
                 self.assertGreater(overlap(base, translated(cap, [0, 0, 0.8])), 1)
                 # Measure upward from the open skirt edge in assembly coordinates.
                 open_edge = cap.bounds[0, 2]
+                if units == 1:
+                    sill = 7.5
+                    clearance = 7.6 if depth == 21 else 13.6
+                    self.assertAlmostEqual(open_edge-sill, clearance, places=3)
+                    # A wire crossing the terminal slot clears both the sill and the fitted lid.
+                    wire = trimesh.creation.cylinder(radius=(clearance-0.4)/2, height=20)
+                    wire = translated(rotated(wire, pi/2, [0,1,0]), [0,67.5,sill+clearance/2])
+                    self.assertLess(overlap(base,wire),0.001)
+                    self.assertLess(overlap(cap,wire),0.001)
                 locking_start = open_edge + 0.6
                 neck_height = open_edge
                 for side in (-1, 1):
@@ -186,7 +196,7 @@ class StraightRunCadTests(unittest.TestCase):
                         self.assertGreater(interference, 0.0001)
                 key = solid("joiner")
                 screw = translated(rotated(solid("screw_joiner"), pi, [1, 0, 0]), [0, 0, 7])
-                key_x = 5.165 if units == 1 else 11.25
+                key_x = (3.65+units*7.5-0.82)/2 if units < 3 else 11.25
                 for end, inward in ((0, 1), (75, -1)):
                     axis = end + inward*5
                     self.assertEqual(base.contains([[2.7,axis,2.9], [2.7,axis,4.9], [1.7,axis,4.9]]).tolist(),
@@ -220,7 +230,7 @@ class PublishedTrunkingTests(unittest.TestCase):
                 upright = trimesh.load_mesh(folder / "3dpr_base.stl")
                 np.testing.assert_allclose(upright.bounds[:,2], [0,length], atol=0.001)
                 lid = trimesh.load_mesh(folder / "3dpr_cap.stl")
-                np.testing.assert_allclose(lid.extents, [15*record["width"],length-0.4,10.5], atol=0.001)
+                np.testing.assert_allclose(lid.extents, [15*record["width"],length-0.4,record["straight_cap_depth_mm"]], atol=0.001)
                 if length == 75:
                     base = rotated(translated(upright, [0,-depth/2,0]), -pi/2, [1,0,0])
                     self.check_mounting_holes(base)
@@ -245,9 +255,9 @@ class PublishedTrunkingTests(unittest.TestCase):
             if kind == "run":
                 continue
             width, depth = record["width"], record["depth"]
-            key_x = 5.165 if width == 1 else 11.25
+            key_x = (3.65+width*7.5-0.82)/2 if width < 3 else 11.25
             folder = ROOT / "parts" / identity
-            straight = ROOT / "parts" / f"oobb_part_wire_trunking_upright_{width}_width_5_height_{depth}_mm_depth"
+            straight = ROOT / "parts" / f"oobb_part_wire_trunking_upright_{slugify(width)}_width_5_height_{depth}_mm_depth"
             def mesh(folder, piece):
                 return trimesh.load_mesh(folder / f"3dpr_{piece}.stl")
 
