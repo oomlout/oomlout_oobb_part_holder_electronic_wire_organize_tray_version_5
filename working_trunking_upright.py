@@ -1,6 +1,7 @@
 """Upright slotted channels, flat lids and press-in floor keys."""
 
 from pathlib import Path
+from math import sqrt
 
 from working_trunking import PITCH, countersink, fixing_centres, joint_dimensions, joint_pad, mounting_lifter, place_for_print
 from working_trunking_fittings import fitting_plan, rounded_stations
@@ -18,6 +19,7 @@ def upright_part(thing, piece, **kwargs):
     lifter = kwargs.get("lifter_height_mm", 3.6)
     floor = kwargs.get("floor_mm", 1.6)
     fixing_top = kwargs.get("fixing_half_length_mm", 5.3)
+    integral_end = piece == "end" and kwargs.get("integral_end_roof", False)
     stations = [y + length / 2 for y in fixing_centres(length)]
     joint = joint_dimensions(**kwargs)
     wall = kwargs.get("wall_mm", 1.6)
@@ -54,6 +56,29 @@ def upright_part(thing, piece, **kwargs):
     if piece == "run" and "solid_span_mm" in kwargs:
         options["solid_span"] = kwargs["solid_span_mm"]
         options["slot_angle"] = kwargs.get("slot_angle_deg", 45.0)
+        options["sill_extra"] = kwargs.get("sill_extra_lines", 0)*kwargs.get("sill_line_width_mm", 0.41)
+        options["sill_overlap"] = kwargs.get("sill_overlap_mm", 5)
+        options["adapter_half"] = [joint.link_width/2+joint.link_clearance, joint.link_length/2+joint.link_clearance]
+        options["adapter_top"] = joint.boss_height+kwargs.get("link_thickness_mm", 2)+joint.link_clearance
+    if piece == "junction_lid":
+        options["relief_width"] = kwargs.get("skirt_relief_width_mm", 0)
+        options["relief_inset"] = kwargs.get("skirt_relief_inset_mm", 12)
+    if integral_end:
+        pocket_half = joint.link_width/2 + joint.link_clearance
+        pocket_reach = joint.link_length/2 + joint.link_clearance
+        inner_radius = options["radius"]-wall
+        corner_x = max(0, pocket_half-(width/2-options["radius"]))
+        if corner_x >= inner_radius:
+            raise ValueError("The adapter needs more width inside the rounded end")
+        # Leave one wall around the two far corners of the rectangular adapter.
+        end_length = pocket_reach + wall + inner_radius-sqrt(inner_radius**2-corner_x**2)
+        joint.boss_height -= kwargs.get("link_skirt_depth_mm", 1.75)
+        joint.nut_depth = kwargs.get("end_nut_depth_mm", 2.45)
+        if joint.boss_height-joint.nut_depth < 0.79:
+            raise ValueError("The end nut needs a retaining shoulder above the hex")
+        options.update(integral_end=True, end_length=end_length, adapter_half=[pocket_half,pocket_reach],
+                       end_deck=joint.boss_height, screw_inset=joint.joint_inset,
+                       driver_diameter=kwargs.get("driver_access_diameter_mm", 7.8))
     if piece != "key" and "cap_interlock_depth_mm" in kwargs:
         options["interlock_depth"] = kwargs["cap_interlock_depth_mm"]
         if "wall_inset_mm" in kwargs:
@@ -79,7 +104,10 @@ def upright_part(thing, piece, **kwargs):
     oobb.append_full(thing, type="positive", shape="raw_scad", module="trunking_upright",
                      source=source, module_kwargs=options)
     if piece in ("run", "end"):
-        joint_pad(thing, (0, 0, 0, -1), joint)
+        joint_pad(thing, (0, 0, 0, -1), joint, add_pad=not integral_end)
+    if integral_end:
+        top = depth+2*options["roof"]+options["lap_gap"]
+        place_for_print(thing, print_rotation=[0,180,0], pos=[0,0,top])
     if piece == "junction":
         joint.lifter_height = lifter
         joint.lifter_radius = kwargs.get("lifter_radius_mm", 5.2)

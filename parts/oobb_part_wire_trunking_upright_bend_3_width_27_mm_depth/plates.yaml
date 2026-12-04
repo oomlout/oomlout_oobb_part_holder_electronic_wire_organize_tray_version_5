@@ -26,8 +26,8 @@ files:
     - name: M3 screw joiner
       filament: 2
     printed_pieces: 5
-    notes: Print the base floor down. Print both keys flat and install one on each
-      side of the seam. Print the lid roof down and the screw joiner countersinks
+    notes: Print the base floor down. Print the lid roof down. Print both keys flat
+      and install one on each side of the seam. Print the screw joiner countersinks
       down.
 print_setup:
   printer: Bambu Lab P1S

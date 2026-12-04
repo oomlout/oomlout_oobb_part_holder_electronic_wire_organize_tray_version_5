@@ -20,7 +20,10 @@ module trunking_upright(piece, width, length, depth, fixings, lifter, gap, sill,
                         key_neck, key_head, key_t, key_gap, key_bump, key_x, end_notch, end_clearance,
                         stations=[], ports=[], fixing_top=5.3, puzzle_joint=true, run_hook_start=1.9,
                         paired_sockets=false, compact_key=false, solid_span=0, slot_angle=45,
-                        interlock_depth=undef, wall_inset=undef, catch_edge_inset=undef) {
+                        interlock_depth=undef, wall_inset=undef, catch_edge_inset=undef,
+                        sill_extra=0, sill_overlap=5, adapter_half=[0,0], adapter_top=0,
+                        integral_end=false, end_deck=3.25, screw_inset=5, driver_diameter=7.8,
+                        relief_width=0, relief_inset=12) {
     eps = 0.02;
     side = width/2;
     run_style = piece=="run" || piece=="run_lid";
@@ -71,7 +74,7 @@ module trunking_upright(piece, width, length, depth, fixings, lifter, gap, sill,
     assert(key_bump > key_gap && key_neck > slit && (compact_key || (key_t >= 2 && key_neck > 2)));
     assert(key_head > key_neck && (compact_key || floor_t < pad_top) && lifter > floor_t);
     assert(end_clearance > 0 && end_clearance < barb && end_notch > 2*end_clearance);
-    assert(2*pad_length < length && pad_length < end_length-wall && radius < end_length);
+    assert(2*pad_length < length && (integral_end || pad_length < end_length-wall) && radius < end_length);
 
     // An X/Z profile extruded from y0 to y1.
     module along_run(points, y0, y1) {
@@ -191,10 +194,10 @@ module trunking_upright(piece, width, length, depth, fixings, lifter, gap, sill,
         // Offset normal to each face, meeting adjacent offsets at their miter.
         // Intersect the two end offsets with the horizontal floor and rim planes.
         function inward(a,b) = let(d=b-a) [-d[1],d[0]]/norm(d);
-        function inside_point(p,i) = let(last=len(p)-1,
+        function inside_point(p,i,thickness=wall) = let(last=len(p)-1,
             n1=inward(p[max(0,i-1)],p[max(1,i)]),
             n2=inward(p[min(last-1,i)],p[min(last,i+1)]))
-            p[i] + (i==0 || i==last ? [wall/n1[0],0] : wall*(n1+n2)/(1+n1*n2));
+            p[i] + (i==0 || i==last ? [thickness/n1[0],0] : thickness*(n1+n2)/(1+n1*n2));
         assert(!wide_snap || (0 < snap_overlap && snap_overlap < barb && crest_drop > 0 &&
                neck_height > sill && throat-wall-travel(undercut,barb) > 0));
         finger = wide_snap ? concat([[side,0]], tooth_outer,
@@ -207,12 +210,47 @@ module trunking_upright(piece, width, length, depth, fixings, lifter, gap, sill,
         pitch = solid_span + gap;
         // Measured at the rim. The next finger grows from the sill in upright print orientation.
         setback = finger_height*tan(slot_angle);
+        function sill_outline(thickness) = concat([for(i=[0:len(lower)-1]) inside_point(lower,i,wall/2)],
+                                                  [for(i=[len(lower)-1:-1:0]) inside_point(lower,i,thickness)]);
+        module reinforced_span(start,stop) {
+            // Taper the added lines into the neighbouring fingers in upright print orientation.
+            a=max(0,start-sill_overlap);
+            b=min(length,stop+sill_overlap);
+            left=a+(a>0 ? sill_extra : 0);
+            right=b-(b<length ? sill_extra : 0);
+            for(s=[-1,1]) scale([s,1,1]) {
+                along_run(sill_outline(wall+sill_extra),left,right);
+                if (left>a) hull() {
+                    along_run(sill_outline(wall-eps),a,a+eps);
+                    along_run(sill_outline(wall+sill_extra),left,left+eps);
+                }
+                if (right<b) hull() {
+                    along_run(sill_outline(wall+sill_extra),right-eps,right);
+                    along_run(sill_outline(wall-eps),b-eps,b);
+                }
+            }
+        }
+        module sill_reinforcement() {
+            difference() {
+                union() {
+                    // The first 5 mm completes the overlap across the preceding terminal slot.
+                    reinforced_span(0,0);
+                    reinforced_span(length-gap,length);
+                    if (solid_span>0 && solid_span+2*gap<length)
+                        for(start=[solid_span:pitch:length-2*gap-eps])
+                            reinforced_span(start-setback,start+gap-setback);
+                }
+                for(y=[0,length]) translate([-adapter_half[0],y-adapter_half[1],0])
+                    cube([2*adapter_half[0],2*adapter_half[1],adapter_top]);
+            }
+        }
         assert(solid_span == 0 || (solid_span > setback && slot_angle >= 45 && slot_angle < 90));
         if (!run_style && wide_snap)
             fitting_base(tooth_outer,[for(i=[0:len(tooth_outer)-1]) inside_point(tooth_outer,i)]);
         else difference() {
             union() {
                 along_run(channel(finger),0,wide_snap ? length : length-gap);
+                if (wide_snap && sill_extra>0) sill_reinforcement();
                 if (!wide_snap) along_run(channel(rail),length-gap,length);
                 if (paired_sockets) {
                     if (!compact_key) run_ends() pad();
@@ -251,7 +289,7 @@ module trunking_upright(piece, width, length, depth, fixings, lifter, gap, sill,
     base_rear = rear-(end_notch-end_clearance);
     rim_start = depth-1.85-barb;
     taper_start = rim_start-(end_length-base_rear);
-    assert((piece!="end" && piece!="end_lid") || (base_rear>radius && taper_start>floor_t && radius>wall && end_notch<rear-radius));
+    assert(integral_end || (piece!="end" && piece!="end_lid") || (base_rear>radius && taper_start>floor_t && radius>wall && end_notch<rear-radius));
     module end_base() {
         difference() {
             union() {
@@ -323,24 +361,53 @@ module trunking_upright(piece, width, length, depth, fixings, lifter, gap, sill,
                 cube([width,end_notch+eps,end_notch+eps]);
         }
     }
-    module fitting_cover() {
-        seat=cover_top-depth;
-        top=seat+lid_depth-roof;
-        inner=inner_lid-side;
-        nose_offset=tip-side;
+    module mouth_hood(top) {
         hood_inner=side+lap_gap;
         hood_outer=hood_inner+skirt;
-        difference() {
-            fitting_contour([[0,0],[0,top]]);
-            fitting_contour([[inner,seat],[inner,seat+ramp_start],
-                            [nose_offset,seat+tip_drop],[nose_offset,top+eps]],eps);
-        }
-        // Each hood bridges the cap seam. Its pocket clears the neighbouring straight lid.
         for(p=mouths) port_frame(p) {
             translate([-hood_outer,-skirt,0]) cube([2*hood_outer,lap+end_gap+skirt,roof]);
             for(s=[-1,1]) scale([s,1,1]) translate([hood_inner,-skirt,0])
                 cube([skirt,lap+end_gap+skirt,top]);
         }
+    }
+    module terminal() {
+        difference() {
+            union() {
+                fitting_contour([[0,0],[0,cover_top]]);
+                translate([0,0,cover_top]) mirror([0,0,1]) mouth_hood(cover_top-depth+lid_depth-roof);
+            }
+            // The adapter slides in through the mouth. The floor bridges between its two banks
+            // when printed roof down; the end-side skirt bears directly on this nut seat.
+            translate([-adapter_half[0],-eps,end_deck])
+                cube([2*adapter_half[0],adapter_half[1]+eps,cover_top-roof-end_deck]);
+            translate([0,screw_inset,cover_top-roof-eps]) cylinder(d=driver_diameter,h=roof+2*eps,$fn=48);
+            fitting_sockets() socket();
+        }
+    }
+    module fitting_cover() {
+        seat=cover_top-depth;
+        top=seat+lid_depth-roof;
+        inner=inner_lid-side;
+        nose_offset=tip-side;
+        difference() {
+            fitting_contour([[0,0],[0,top]]);
+            fitting_contour([[inner,seat],[inner,seat+ramp_start],
+                            [nose_offset,seat+tip_drop],[nose_offset,top+eps]],eps);
+            // Keep the retaining ridge on the flexible straight tabs. The corner skirts
+            // can pass the base crest without forcing a curved wall to open.
+            if (relief_width>0) difference() {
+                fitting_contour([[inner,seat],[inner,top+eps]],eps);
+                for(p=mouths) port_frame(p,true)
+                    translate([-side-eps,-eps,0]) cube([width+2*eps,relief_inset+eps,top+2*eps]);
+            }
+            // Two rounded-root slots per arm isolate its latch from the rigid corner.
+            if (relief_width>0) for(p=mouths) port_frame(p,true) for(s=[-1,1]) scale([s,1,1])
+                translate([tip-eps,relief_inset,seat+relief_width]) {
+                    translate([0,-relief_width/2,0]) cube([side-tip+2*eps,relief_width,top]);
+                    rotate([0,90,0]) cylinder(d=relief_width,h=side-tip+2*eps,$fn=24);
+                }
+        }
+        mouth_hood(top);
         // Stops sit in open-front notches at the two sides of the end plate.
         if (closed_end) for(s=[-1,1]) scale([s,1,1])
             translate([throat-hook_gap-wall-barb+snap_overlap,end_clearance,seat-eps])
@@ -383,7 +450,7 @@ module trunking_upright(piece, width, length, depth, fixings, lifter, gap, sill,
     if (piece=="junction_lid") color("#c4d1d1") if(wide_snap) mirror([1,0,0]) fitting_cover(); else junction_lid();
     if (piece=="run") color("#447f88") run();
     if (piece=="run_lid") color("#c4d1d1") run_lid();
-    if (piece=="end") color("#447f88") if(wide_snap) run(); else end_base();
+    if (piece=="end") color("#447f88") if(integral_end) terminal(); else if(wide_snap) run(); else end_base();
     if (piece=="end_lid") color("#c4d1d1") if(wide_snap) fitting_cover(); else end_lid();
     if (piece=="key") color("#d08b43") key();
 }
@@ -484,7 +551,7 @@ $fn = 50;
 
 difference() {
 	union() {
-		trunking_upright(barb = 3.0, catch_edge_inset = 0.0, compact_key = true, depth = 27, end_clearance = 0.5, end_gap = 0.2, end_length = 15.0, end_notch = 3.0, fixing_top = 5.3, fixings = [22.5, 52.5], flare = 0.0, floor_t = 1.6, gap = 15.0, hook_gap = 0.2, interlock_depth = 5.0, key_bump = 0.26, key_gap = 0.18, key_head = 2.1, key_neck = 1.3, key_t = 1.6, key_x = 5.165, lap = 3.0, lap_gap = 0.3, length = 75.0, lid_depth = 7.5, lifter = 3.6, paired_sockets = true, piece = "junction_lid", ports = [[0.0, -30.0, 0, -1], [30.0, 0.0, 1, 0]], preload = 1.5, puzzle_joint = true, radius = 7, roof = 1.6, run_hook_start = 1.9, sill = 7.5, skirt = 0.82, stations = [[-7.5, -30.0, -1.0, -0.0, 0, -1], [7.5, -30.0, 1.0, -0.0, 0, -1], [7.5, -14.5, 1.0, -0.0, 0, 0], [7.533706913294622, -13.813880017693076, 0.9951847266721969, -0.0980171403295606, 0, 0], [7.634503037177387, -13.134367745887102, 0.9807852804032304, -0.19509032201612825, 0, 0], [7.801417649874538, -12.468007259218764, 0.9569403357322088, -0.29028467725446233, 0, 0], [8.032843272420994, -11.821215973444371, 0.9238795325112867, -0.3826834323650898, 0, 0], [8.326551149561514, -11.200222842218016, 0.881921264348355, -0.47139673682599764, 0, 0], [8.679712713882182, -10.611008368862784, 0.8314696123025452, -0.5555702330196022, 0, 0], [9.088926826460842, -10.059247010854481, 0.773010453362737, -0.6343932841636455, 0, 0], [9.550252531694166, -9.550252531694166, 0.7071067811865476, -0.7071067811865476, 0, 0], [10.059247010854481, -9.088926826460842, 0.6343932841636455, -0.7730104533627369, 0, 0], [10.611008368862784, -8.679712713882182, 0.5555702330196023, -0.8314696123025452, 0, 0], [11.200222842218015, -8.326551149561515, 0.4713967368259978, -0.8819212643483549, 0, 0], [11.821215973444371, -8.032843272420994, 0.38268343236508984, -0.9238795325112867, 0, 0], [12.468007259218764, -7.801417649874537, 0.29028467725446233, -0.9569403357322089, 0, 0], [13.134367745887102, -7.634503037177387, 0.19509032201612833, -0.9807852804032304, 0, 0], [13.813880017693075, -7.533706913294623, 0.09801714032956077, -0.9951847266721968, 0, 0], [14.5, -7.5, 6.123233995736766e-17, -1.0, 0, 0], [30.0, -7.5, 0.0, -1.0, 1, 0], [30.0, 7.5, 0.0, 1.0, 1, 0], [-0.5, 7.5, 0.0, 1.0, 0, 0], [-1.1861199823069242, 7.466293086705378, -0.0980171403295606, 0.9951847266721969, 0, 0], [-1.8656322541128978, 7.365496962822613, -0.19509032201612825, 0.9807852804032304, 0, 0], [-2.531992740781236, 7.198582350125462, -0.29028467725446233, 0.9569403357322088, 0, 0], [-3.1787840265556286, 6.967156727579007, -0.3826834323650898, 0.9238795325112867, 0, 0], [-3.7997771577819837, 6.6734488504384855, -0.47139673682599764, 0.881921264348355, 0, 0], [-4.388991631137215, 6.320287286117817, -0.5555702330196022, 0.8314696123025452, 0, 0], [-4.940752989145518, 5.911073173539159, -0.6343932841636455, 0.773010453362737, 0, 0], [-5.449747468305833, 5.449747468305833, -0.7071067811865476, 0.7071067811865476, 0, 0], [-5.911073173539158, 4.940752989145518, -0.7730104533627369, 0.6343932841636455, 0, 0], [-6.320287286117817, 4.388991631137216, -0.8314696123025452, 0.5555702330196023, 0, 0], [-6.673448850438485, 3.7997771577819845, -0.8819212643483549, 0.4713967368259978, 0, 0], [-6.967156727579007, 3.178784026555629, -0.9238795325112867, 0.38268343236508984, 0, 0], [-7.198582350125463, 2.531992740781236, -0.9569403357322089, 0.29028467725446233, 0, 0], [-7.365496962822613, 1.8656322541128982, -0.9807852804032304, 0.19509032201612833, 0, 0], [-7.466293086705377, 1.1861199823069253, -0.9951847266721968, 0.09801714032956077, 0, 0], [-7.5, 0.5000000000000004, -1.0, 6.123233995736766e-17, 0, 0]], wall = 0.82, wall_inset = 3.0, width = 15.0);
+		trunking_upright(barb = 3.0, catch_edge_inset = 0.0, compact_key = true, depth = 27, end_clearance = 0.5, end_gap = 0.2, end_length = 15.0, end_notch = 3.0, fixing_top = 5.3, fixings = [22.5, 52.5], flare = 0.0, floor_t = 1.6, gap = 15.0, hook_gap = 0.2, interlock_depth = 5.0, key_bump = 0.26, key_gap = 0.18, key_head = 2.1, key_neck = 1.3, key_t = 1.6, key_x = 5.165, lap = 3.0, lap_gap = 0.3, length = 75.0, lid_depth = 7.5, lifter = 3.6, paired_sockets = true, piece = "junction_lid", ports = [[0.0, -30.0, 0, -1], [30.0, 0.0, 1, 0]], preload = 1.5, puzzle_joint = true, radius = 7, relief_inset = 12, relief_width = 0, roof = 1.6, run_hook_start = 1.9, sill = 7.5, skirt = 0.82, stations = [[-7.5, -30.0, -1.0, -0.0, 0, -1], [7.5, -30.0, 1.0, -0.0, 0, -1], [7.5, -14.5, 1.0, -0.0, 0, 0], [7.533706913294622, -13.813880017693076, 0.9951847266721969, -0.0980171403295606, 0, 0], [7.634503037177387, -13.134367745887102, 0.9807852804032304, -0.19509032201612825, 0, 0], [7.801417649874538, -12.468007259218764, 0.9569403357322088, -0.29028467725446233, 0, 0], [8.032843272420994, -11.821215973444371, 0.9238795325112867, -0.3826834323650898, 0, 0], [8.326551149561514, -11.200222842218016, 0.881921264348355, -0.47139673682599764, 0, 0], [8.679712713882182, -10.611008368862784, 0.8314696123025452, -0.5555702330196022, 0, 0], [9.088926826460842, -10.059247010854481, 0.773010453362737, -0.6343932841636455, 0, 0], [9.550252531694166, -9.550252531694166, 0.7071067811865476, -0.7071067811865476, 0, 0], [10.059247010854481, -9.088926826460842, 0.6343932841636455, -0.7730104533627369, 0, 0], [10.611008368862784, -8.679712713882182, 0.5555702330196023, -0.8314696123025452, 0, 0], [11.200222842218015, -8.326551149561515, 0.4713967368259978, -0.8819212643483549, 0, 0], [11.821215973444371, -8.032843272420994, 0.38268343236508984, -0.9238795325112867, 0, 0], [12.468007259218764, -7.801417649874537, 0.29028467725446233, -0.9569403357322089, 0, 0], [13.134367745887102, -7.634503037177387, 0.19509032201612833, -0.9807852804032304, 0, 0], [13.813880017693075, -7.533706913294623, 0.09801714032956077, -0.9951847266721968, 0, 0], [14.5, -7.5, 6.123233995736766e-17, -1.0, 0, 0], [30.0, -7.5, 0.0, -1.0, 1, 0], [30.0, 7.5, 0.0, 1.0, 1, 0], [-0.5, 7.5, 0.0, 1.0, 0, 0], [-1.1861199823069242, 7.466293086705378, -0.0980171403295606, 0.9951847266721969, 0, 0], [-1.8656322541128978, 7.365496962822613, -0.19509032201612825, 0.9807852804032304, 0, 0], [-2.531992740781236, 7.198582350125462, -0.29028467725446233, 0.9569403357322088, 0, 0], [-3.1787840265556286, 6.967156727579007, -0.3826834323650898, 0.9238795325112867, 0, 0], [-3.7997771577819837, 6.6734488504384855, -0.47139673682599764, 0.881921264348355, 0, 0], [-4.388991631137215, 6.320287286117817, -0.5555702330196022, 0.8314696123025452, 0, 0], [-4.940752989145518, 5.911073173539159, -0.6343932841636455, 0.773010453362737, 0, 0], [-5.449747468305833, 5.449747468305833, -0.7071067811865476, 0.7071067811865476, 0, 0], [-5.911073173539158, 4.940752989145518, -0.7730104533627369, 0.6343932841636455, 0, 0], [-6.320287286117817, 4.388991631137216, -0.8314696123025452, 0.5555702330196023, 0, 0], [-6.673448850438485, 3.7997771577819845, -0.8819212643483549, 0.4713967368259978, 0, 0], [-6.967156727579007, 3.178784026555629, -0.9238795325112867, 0.38268343236508984, 0, 0], [-7.198582350125463, 2.531992740781236, -0.9569403357322089, 0.29028467725446233, 0, 0], [-7.365496962822613, 1.8656322541128982, -0.9807852804032304, 0.19509032201612833, 0, 0], [-7.466293086705377, 1.1861199823069253, -0.9951847266721968, 0.09801714032956077, 0, 0], [-7.5, 0.5000000000000004, -1.0, 6.123233995736766e-17, 0, 0]], wall = 0.82, wall_inset = 3.0, width = 15.0);
 	}
 	union();
 }

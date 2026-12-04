@@ -38,7 +38,8 @@ def render_print_preview(folder, **kwargs):
     with TemporaryDirectory() as scratch:
         scratch = Path(scratch)
         pieces = export_display_pieces(folder / f"{mode}.stl", scratch, puzzle_joint=puzzle,
-                                      paired_floor_sockets=kwargs.get("paired_floor_sockets", False))
+                                      paired_floor_sockets=kwargs.get("paired_floor_sockets", False),
+                                      integral_end_roof=kwargs.get("integral_end_roof", False))
         scene = scratch / "preview.scad"
         lines = []
         for component, path in pieces.items():
@@ -114,7 +115,7 @@ def render_family_route(width, depth, route_ids, **kwargs):
     signature = hashlib.sha256(worker.read_bytes())
     signature.update(worker.with_name("palette.py").read_bytes())
     for identity in route_ids:
-        pieces = ["base", "cap", "screw_joiner"]
+        pieces = ["base", "screw_joiner"] if "_end_plate_" in identity else ["base", "cap", "screw_joiner"]
         if "_tee_" in identity:
             pieces.append("link")
         for piece in pieces:

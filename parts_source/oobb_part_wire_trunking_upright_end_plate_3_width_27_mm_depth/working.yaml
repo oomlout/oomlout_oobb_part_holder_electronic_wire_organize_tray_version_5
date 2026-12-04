@@ -1,14 +1,20 @@
 cap_catch_edge_inset_mm: 0.0
 cap_interlock_depth_mm: 5.0
 depth: 27
+driver_access_diameter_mm: 7.8
+end_nut_depth_mm: 2.45
 finger_flare_mm: 0.0
+integral_end_roof: true
 joint_boss_height_mm: 5.0
 link_skirt_depth_mm: 1.75
 oobb_details:
   cap_catch_edge_inset_mm: 0.0
   cap_interlock_depth_mm: 5.0
   depth: 27
+  driver_access_diameter_mm: 7.8
+  end_nut_depth_mm: 2.45
   finger_flare_mm: 0.0
+  integral_end_roof: true
   joint_boss_height_mm: 5.0
   link_skirt_depth_mm: 1.75
   oobb_type: trunking_upright_end
@@ -18,7 +24,6 @@ oobb_details:
   run_scad: true
   run_solidcraft: false
   scad_companions: &id001
-  - cap
   - link
   - screw_joiner
   scad_shared_recipes: &id002

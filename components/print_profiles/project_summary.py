@@ -30,6 +30,7 @@ class SummaryPlate:
     filaments: list[int] = field(default_factory=list)
     keep_layout: bool = False
     center_layout: bool = True
+    supports_enabled: bool | None = None
 
     def slots(self):
         if self.filaments and len(self.filaments) != len(self.pieces):
@@ -214,7 +215,7 @@ def write_summary(*, plates, template, output, title):
                     transform = f"1 0 0 0 1 0 0 0 1 {x:.8f} {y:.8f} 0"
                     add_printable_copy(serial=serial, name=label, mesh=geometry(mesh), resources=resources,
                                        build=build, settings=config, plate=plate, filament=slot,
-                                       transform=transform)
+                                       transform=transform, supports_enabled=spec.supports_enabled)
                     expected_geometry[str(2*serial)] = mesh.extents, transform
                     points = (mesh.triangles[mesh.face_normals[:, 2] > 0.001, :, :2] + low) * (400 / bed)
                     points[:, :, 1] = 400 - points[:, :, 1]

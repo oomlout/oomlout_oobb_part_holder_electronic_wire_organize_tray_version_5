@@ -43,7 +43,7 @@ kwargs:
   cap_catch_edge_inset_mm: 0.0
   cap_interlock_depth_mm: 5.0
   depth: 27
-  filter: ''
+  filter: wire_trunking_upright
   finger_flare_mm: 0.0
   joint_boss_height_mm: 5.0
   link_skirt_depth_mm: 1.75
@@ -96,7 +96,6 @@ name_no_type: Oobb Part Wire Trunking Upright Bend 3 Width 27 Mm Depth
 name_proper: Oobb Part Wire Trunking Upright Bend 3 Width 27 Mm Depth
 name_space: oobb part wire trunking upright bend 3 width 27 mm depth
 name_upper: OOBB PART WIRE TRUNKING UPRIGHT BEND 3 WIDTH 27 MM DEPTH
-navigation: false
 oobb_details:
   cap_catch_edge_inset_mm: 0.0
   cap_interlock_depth_mm: 5.0
@@ -217,7 +216,6 @@ oomlout_ai_roboclick_1:
   file_test: label_oomp.pdf
   retries_until_complete: 0
 oomp_key: oomp_oobb_part_wire_trunking_upright_bend_3_width_27_mm_depth
-overwrite: true
 paired_floor_sockets: true
 project_name: C:\gh\oomlout_oobb_part_holder_electronic_wire_organize_tray_version_5
 puzzle_joint: true

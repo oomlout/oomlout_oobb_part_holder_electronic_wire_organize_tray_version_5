@@ -12,7 +12,7 @@ NAV = ROOT / "navigation_oobb/oobb/part/wire_trunking_upright"
 
 DESCRIPTIONS = {
     "run": "A straight channel with a flush-width, full-length snap lid. Each 75 mm repeat has 60 mm of solid rim and a 15 mm cable entry. Interior slots lean at 45° and the final slot is vertical.",
-    "end": "A 15 mm end plate with a rounded back and a wraparound snap lid. The two open-front stops locate the lid with 0.5 mm clearance.",
+    "end": "A rounded, one-piece termination with a roof, an adapter pocket and top access for the M3 screw.",
     "bend": "A two-port fitting that turns a cable route through 90°.",
     "tee": "A three-port fitting that branches a cable route to either side.",
     "cross": "A four-port fitting that connects runs on two perpendicular axes.",
@@ -78,16 +78,27 @@ def publish_docs(entries, full_catalogue=True):
             clearance = record["depth"] + record.get("cap_mm",1.6) - cap_depth - record.get("slot_sill_mm",7.5)
             instruction = (f"Stand the base on its full-wall end. Print the {cap_depth:g} mm lid roof down. "
                            f"With the lid fitted, the terminal slot has {clearance:g} mm of vertical clearance above the sill.")
+            summary += " The two extra wall lines follow the foot of each slot and extend 5 mm into its neighbouring walls."
+        elif kind == "end":
+            instruction = ("Print the integral roof and its overlap lip flat on the bed. The lip covers 3 mm of "
+                           "the adjoining straight lid. The nut seat bridges the 9.9 mm-wide adapter pocket.")
         else:
             instruction = "Print the base floor down and the lid roof down. Each port hood overlaps the adjoining straight lid by 3 mm."
+        if kind in ("tee","cross"):
+            summary += " Two 1.2 mm rounded relief cuts per port free the straight latch tabs from the corner skirts."
         assembly = "Butt the floors together and press a loose puzzle key into each side of the seam."
+        assembly += " Insert an M3 nut from below into each facing pad, seat the adapter skirt down and tighten the two countersunk screws from above. Lay in the wires and press on the lid."
         if kind == "end":
-            assembly += " Align the two lid tabs with the open notches at the mouth."
+            assembly = ("Insert both nuts from below. Slide half the screw adapter into the end pocket, skirt down. "
+                        "Bring the end to the run and seat the other half over the run pad. Fit the two floor keys from below "
+                        "and fasten both screws, reaching the end screw through the roof access hole. Slip the straight lid under the lip and press it down.")
         for page in (folder, leaf):
             dest = relative(folder, page)
             key_link = f", one [puzzle key]({dest}/3dpr_link.stl)" if record["puzzle_joint"] else ""
             if record.get("paired_floor_sockets"):
                 key_link = f", two [puzzle keys]({dest}/3dpr_link.stl)"
+            body_links = (f"One [one-piece end cap]({dest}/3dpr_base.stl)" if kind == "end" else
+                          f"One [base]({dest}/3dpr_base.stl), one [lid]({dest}/3dpr_cap.stl)")
             content = f"""# {title}
 
 AI-generated images and instructions. Errors possible.
@@ -116,13 +127,13 @@ Full OOMP ID `{part_id}`. [Canonical folder]({dest}/) · [Browse trunking]({rela
 
 ## Parts
 
-One [base]({dest}/3dpr_base.stl), one [lid]({dest}/3dpr_cap.stl){key_link} and one [M3 screw joiner]({dest}/3dpr_screw_joiner.stl). [Combined print STL](3dpr.stl) · [Editable OpenSCAD model]({dest}/3dpr.scad)
+{body_links}{key_link} and one [M3 screw joiner]({dest}/3dpr_screw_joiner.stl). [Combined print STL](3dpr.stl) · [Editable OpenSCAD model]({dest}/3dpr.scad)
 
 {render_part_print_summary(folder, page, ROOT)}
 
 ## Assembly
 
-{assembly} To secure a seam with screws, insert an M3 nut from below into each facing centreline pad before mounting. Seat the screw joiner over the pads, skirt down, and tighten two M3 countersunk screws from above. Lay in the wires and press the lid onto the retaining faces.
+{assembly}
 """
             write(page / "README.md", content)
     if full_catalogue:

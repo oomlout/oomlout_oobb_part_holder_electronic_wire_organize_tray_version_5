@@ -4,7 +4,7 @@ AI-generated images and instructions. Errors possible.
 
 ## Summary
 
-A four-port fitting that connects runs on two perpendicular axes.
+A four-port fitting that connects runs on two perpendicular axes. Two 1.2 mm rounded relief cuts per port free the straight latch tabs from the corner skirts.
 
 ![Production geometry, angled and top views](../../../../../../../parts/oobb_part_wire_trunking_upright_cross_1_width_27_mm_depth/studio.png)
 
@@ -56,6 +56,8 @@ oobb_details:
   scad_shared_recipes: &id002
     link: get_trunking_upright_link
     screw_joiner: get_trunking_screw_joiner
+  skirt_relief_inset_mm: 12.0
+  skirt_relief_width_mm: 1.2
   skirt_wall_mm: 0.82
   straight_cap_depth_mm: 7.5
   taxonomy_1: oobb
@@ -74,6 +76,8 @@ puzzle_joint: true
 rim_barb_mm: 3.0
 scad_companions: *id001
 scad_shared_recipes: *id002
+skirt_relief_inset_mm: 12.0
+skirt_relief_width_mm: 1.2
 skirt_wall_mm: 0.82
 straight_cap_depth_mm: 7.5
 taxonomy_1: oobb
@@ -112,10 +116,10 @@ Bambu Lab P1S · 0.4 mm nozzle · PLA
 
 | Plate | Design | Pieces | Print notes |
 | --- | --- | --- | --- |
-| 1 | Four-way cross (15 mm wide, 27 mm high) | 5 | Print the base floor down. Print both keys flat and install one on each side of the seam. Print the lid roof down and the screw joiner countersinks down. |
+| 1 | Four-way cross (15 mm wide, 27 mm high) | 5 | Print the base floor down. Print the lid roof down. Print both keys flat and install one on each side of the seam. Print the screw joiner countersinks down. |
 
 [Plate details (YAML)](../../../../../../../parts/oobb_part_wire_trunking_upright_cross_1_width_27_mm_depth/plates.yaml)
 
 ## Assembly
 
-Butt the floors together and press a loose puzzle key into each side of the seam. To secure a seam with screws, insert an M3 nut from below into each facing centreline pad before mounting. Seat the screw joiner over the pads, skirt down, and tighten two M3 countersunk screws from above. Lay in the wires and press the lid onto the retaining faces.
+Butt the floors together and press a loose puzzle key into each side of the seam. Insert an M3 nut from below into each facing pad, seat the adapter skirt down and tighten the two countersunk screws from above. Lay in the wires and press on the lid.

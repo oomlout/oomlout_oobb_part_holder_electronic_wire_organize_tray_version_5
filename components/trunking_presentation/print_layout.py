@@ -8,6 +8,8 @@ def export_display_pieces(source, directory, **kwargs):
     names = ["screw_joiner", "link", "base", "cap"] if puzzle else ["screw_joiner", "base", "cap"]
     if kwargs.get("paired_floor_sockets", False):
         names.insert(2, "link_2")
+    if kwargs.get("integral_end_roof", False):
+        names.remove("cap")
     meshes = trimesh.load_mesh(source).split(only_watertight=False, repair=False)
     meshes = sorted(meshes, key=lambda mesh: mesh.bounds[0, 0])
     paths = {}

@@ -112,10 +112,10 @@ Bambu Lab P1S · 0.4 mm nozzle · PLA
 
 | Plate | Design | Pieces | Print notes |
 | --- | --- | --- | --- |
-| 1 | 90° bend (22.5 mm wide, 27 mm high) | 5 | Print the base floor down. Print both keys flat and install one on each side of the seam. Print the lid roof down and the screw joiner countersinks down. |
+| 1 | 90° bend (22.5 mm wide, 27 mm high) | 5 | Print the base floor down. Print the lid roof down. Print both keys flat and install one on each side of the seam. Print the screw joiner countersinks down. |
 
 [Plate details (YAML)](plates.yaml)
 
 ## Assembly
 
-Butt the floors together and press a loose puzzle key into each side of the seam. To secure a seam with screws, insert an M3 nut from below into each facing centreline pad before mounting. Seat the screw joiner over the pads, skirt down, and tighten two M3 countersunk screws from above. Lay in the wires and press the lid onto the retaining faces.
+Butt the floors together and press a loose puzzle key into each side of the seam. Insert an M3 nut from below into each facing pad, seat the adapter skirt down and tighten the two countersunk screws from above. Lay in the wires and press on the lid.

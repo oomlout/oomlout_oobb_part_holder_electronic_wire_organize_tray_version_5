@@ -4,7 +4,7 @@ AI-generated images and instructions. Errors possible.
 
 ## Summary
 
-A straight channel with a flush-width, full-length snap lid. Each 75 mm repeat has 60 mm of solid rim and a 15 mm cable entry. Interior slots lean at 45° and the final slot is vertical.
+A straight channel with a flush-width, full-length snap lid. Each 75 mm repeat has 60 mm of solid rim and a 15 mm cable entry. Interior slots lean at 45° and the final slot is vertical. The two extra wall lines follow the foot of each slot and extend 5 mm into its neighbouring walls.
 
 ![Production geometry, angled and top views](../../../../../../../../parts/oobb_part_wire_trunking_upright_3_width_5_height_27_mm_depth/studio.png)
 
@@ -46,6 +46,9 @@ oobb_details:
   scad_shared_recipes: &id002
     link: get_trunking_upright_link
     screw_joiner: get_trunking_screw_joiner
+  sill_extra_lines: 2
+  sill_line_width_mm: 0.41
+  sill_overlap_mm: 5.0
   skirt_wall_mm: 0.82
   slot_angle_deg: 45.0
   solid_span_mm: 60.0
@@ -66,6 +69,9 @@ puzzle_joint: true
 rim_barb_mm: 3.0
 scad_companions: *id001
 scad_shared_recipes: *id002
+sill_extra_lines: 2
+sill_line_width_mm: 0.41
+sill_overlap_mm: 5.0
 skirt_wall_mm: 0.82
 slot_angle_deg: 45.0
 solid_span_mm: 60.0
@@ -106,10 +112,10 @@ Bambu Lab P1S · 0.4 mm nozzle · PLA
 
 | Plate | Design | Pieces | Print notes |
 | --- | --- | --- | --- |
-| 1 | Straight run (45 mm wide, 27 mm high, 75 mm long) | 5 | Stand the base on its full-wall end. Print both keys flat and install one on each side of the seam. Print the lid roof down and the screw joiner countersinks down. |
+| 1 | Straight run (45 mm wide, 27 mm high, 75 mm long) | 5 | Stand the base on its full-wall end. Print the lid roof down. Print both keys flat and install one on each side of the seam. Print the screw joiner countersinks down. |
 
 [Plate details (YAML)](../../../../../../../../parts/oobb_part_wire_trunking_upright_3_width_5_height_27_mm_depth/plates.yaml)
 
 ## Assembly
 
-Butt the floors together and press a loose puzzle key into each side of the seam. To secure a seam with screws, insert an M3 nut from below into each facing centreline pad before mounting. Seat the screw joiner over the pads, skirt down, and tighten two M3 countersunk screws from above. Lay in the wires and press the lid onto the retaining faces.
+Butt the floors together and press a loose puzzle key into each side of the seam. Insert an M3 nut from below into each facing pad, seat the adapter skirt down and tighten the two countersunk screws from above. Lay in the wires and press on the lid.

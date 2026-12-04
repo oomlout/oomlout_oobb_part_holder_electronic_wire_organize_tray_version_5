@@ -149,8 +149,11 @@ def run(units, xy, angle, spread):
 
 def fitting(kind, xy, angle, spread):
     suffix = kind + "_" + family
-    stage_object(part(suffix, "base", xy, angle), spread=spread)
     flipped = Matrix.Translation((0,0,depth+3.5)) @ Matrix.Rotation(pi,4,"Y")
+    if kind == "end_plate":
+        stage_object(part(suffix, "base", xy, angle, flipped), spread=spread)
+        return
+    stage_object(part(suffix, "base", xy, angle), spread=spread)
     cap_at(suffix, xy, angle, flipped, spread)
 
 

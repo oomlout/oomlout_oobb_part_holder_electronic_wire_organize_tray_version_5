@@ -49,7 +49,7 @@ kwargs:
   cap_interlock_depth_mm: 5.0
   compact_floor_keys: true
   depth: 27
-  filter: _1_width_
+  filter: wire_trunking_upright
   finger_flare_mm: 0.0
   joint_boss_height_mm: 5.0
   key_clearance_mm: 0.18
@@ -74,6 +74,8 @@ kwargs:
   scad_shared_recipes:
     link: get_trunking_upright_link
     screw_joiner: get_trunking_screw_joiner
+  skirt_relief_inset_mm: 12.0
+  skirt_relief_width_mm: 1.2
   skirt_wall_mm: 0.82
   straight_cap_depth_mm: 7.5
   taxonomy_1: oobb
@@ -133,6 +135,8 @@ oobb_details:
   scad_shared_recipes: &id004
     link: get_trunking_upright_link
     screw_joiner: get_trunking_screw_joiner
+  skirt_relief_inset_mm: 12.0
+  skirt_relief_width_mm: 1.2
   skirt_wall_mm: 0.82
   straight_cap_depth_mm: 7.5
   taxonomy_1: oobb
@@ -197,6 +201,8 @@ oomlout_ai_roboclick_1:
         scad_shared_recipes: &id002
           link: get_trunking_upright_link
           screw_joiner: get_trunking_screw_joiner
+        skirt_relief_inset_mm: 12.0
+        skirt_relief_width_mm: 1.2
         skirt_wall_mm: 0.82
         straight_cap_depth_mm: 7.5
         taxonomy_1: oobb
@@ -215,6 +221,8 @@ oomlout_ai_roboclick_1:
       rim_barb_mm: 3.0
       scad_companions: *id001
       scad_shared_recipes: *id002
+      skirt_relief_inset_mm: 12.0
+      skirt_relief_width_mm: 1.2
       skirt_wall_mm: 0.82
       straight_cap_depth_mm: 7.5
       taxonomy_1: oobb
@@ -251,6 +259,8 @@ puzzle_joint: true
 rim_barb_mm: 3.0
 scad_companions: *id003
 scad_shared_recipes: *id004
+skirt_relief_inset_mm: 12.0
+skirt_relief_width_mm: 1.2
 skirt_wall_mm: 0.82
 straight_cap_depth_mm: 7.5
 taxonomy_1: oobb

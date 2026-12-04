@@ -26,10 +26,8 @@ def designs(**kwargs):
             yield record, part_id, f"{NAMES[kind]} ({size})"
 
 
-def main(**kwargs):
+def publish_plates(entries, **kwargs):
     selected = kwargs.get("filter", "")
-    slice_profiles = kwargs.get("slice_profiles", False)
-    entries = list(designs(**kwargs))
     if not entries:
         raise ValueError("No matching upright trunking designs")
     plates = []
@@ -40,12 +38,18 @@ def main(**kwargs):
                         key=lambda body: body.bounds[0, 0])
         puzzle = record["puzzle_joint"]
         paired = record.get("paired_floor_sockets", False)
-        expected = 3 + int(puzzle) + int(paired)
+        integral = record.get("integral_end_roof", False)
+        expected = 3 + int(puzzle) + int(paired) - int(integral)
         if len(bodies) != expected or not all(body.is_volume for body in bodies):
             raise ValueError(f"Expected {expected} printable solids in {source}")
-        screw_joiner, *keys, base, lid = bodies
+        screw_joiner, *keys, base = bodies[:-1] if not integral else bodies
         note = "Stand the base on its full-wall end." if record["trunking_kind"] == "upright_run" else "Print the base floor down."
-        pieces = [("Base", base), ("Snap lid", lid)]
+        pieces = [("End cap" if integral else "Base", base)]
+        if integral:
+            note = "Print the one-piece end cap roof down with its overlap lip on the bed. Supports are disabled on this plate."
+        else:
+            pieces.append(("Snap lid", bodies[-1]))
+            note += " Print the lid roof down."
         if paired:
             pieces.append(("Puzzle key 1", keys[0]))
             pieces.append(("Puzzle key 2", keys[1]))
@@ -56,16 +60,23 @@ def main(**kwargs):
         pieces.append(("M3 screw joiner", screw_joiner))
         plate = SummaryPlate(part_id=part_id, name=title, pieces=pieces,
                              source_stls=[source.as_posix()], keep_layout=True, filaments=[2] * len(pieces),
-                             notes=note + " Print the lid roof down and the screw joiner countersinks down.")
+                             notes=note + " Print the screw joiner countersinks down.",
+                             supports_enabled=False if integral else None)
         plates.append(plate)
         plates_by_width.setdefault(record["width"], []).append(plate)
     collections = {f"{slugify(width)}_width": (f"OOBB wire trunking · {width * 15:g} mm wide", members)
                    for width, members in plates_by_width.items()}
-    indexes = publish_print_projects(plates=plates, repo_root=ROOT, title="OOBB slotted wire trunking",
-                                     description="Snap-lid cable runs and fittings with centreline M3 screw joiners.",
-                                     template=ROOT / "source_file/print_profiles/default.3mf",
-                                     full_catalogue=not selected, collections=collections)
-    if slice_profiles:
+    return publish_print_projects(plates=plates, repo_root=ROOT, title="OOBB slotted wire trunking",
+                                  description="Slotted cable runs, snap-lid junctions and integral end caps with M3 screw joiners.",
+                                  template=ROOT / "source_file/print_profiles/default.3mf",
+                                  full_catalogue=not selected, collections=collections)
+
+
+def main(**kwargs):
+    selected = kwargs.get("filter", "")
+    entries = list(designs(**kwargs))
+    indexes = publish_plates(entries, **kwargs)
+    if kwargs.get("slice_profiles", False):
         slice_print_projects(indexes)
     from working_trunking_render import render_parts, render_installation
     from working_trunking_docs import publish_docs

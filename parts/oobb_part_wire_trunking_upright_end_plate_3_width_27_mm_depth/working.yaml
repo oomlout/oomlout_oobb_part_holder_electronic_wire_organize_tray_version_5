@@ -32,19 +32,25 @@ cap_catch_edge_inset_mm: 0.0
 cap_interlock_depth_mm: 5.0
 depth: 27
 directory: parts/oobb_part_wire_trunking_upright_end_plate_3_width_27_mm_depth
+driver_access_diameter_mm: 7.8
+end_nut_depth_mm: 2.45
 finger_flare_mm: 0.0
 id: oobb_part_wire_trunking_upright_end_plate_3_width_27_mm_depth
 id_no_class: oobb_part_wire_trunking_upright_end_plate_3_width_27_mm_depth
 id_no_size: oobb_part_wire_trunking_upright_end_plate_3_width_27_mm_depth
 id_no_type: oobb_part_wire_trunking_upright_end_plate_3_width_27_mm_depth
 id_oobb: oobb_part_wire_trunking_upright_end_plate_3_width_27_mm_depth
+integral_end_roof: true
 joint_boss_height_mm: 5.0
 kwargs:
   cap_catch_edge_inset_mm: 0.0
   cap_interlock_depth_mm: 5.0
   depth: 27
-  filter: ''
+  driver_access_diameter_mm: 7.8
+  end_nut_depth_mm: 2.45
+  filter: wire_trunking_upright
   finger_flare_mm: 0.0
+  integral_end_roof: true
   joint_boss_height_mm: 5.0
   link_skirt_depth_mm: 1.75
   modes:
@@ -57,7 +63,6 @@ kwargs:
   puzzle_joint: true
   rim_barb_mm: 3.0
   scad_companions:
-  - cap
   - link
   - screw_joiner
   scad_shared_recipes:
@@ -96,12 +101,14 @@ name_no_type: Oobb Part Wire Trunking Upright End Plate 3 Width 27 Mm Depth
 name_proper: Oobb Part Wire Trunking Upright End Plate 3 Width 27 Mm Depth
 name_space: oobb part wire trunking upright end plate 3 width 27 mm depth
 name_upper: OOBB PART WIRE TRUNKING UPRIGHT END PLATE 3 WIDTH 27 MM DEPTH
-navigation: false
 oobb_details:
   cap_catch_edge_inset_mm: 0.0
   cap_interlock_depth_mm: 5.0
   depth: 27
+  driver_access_diameter_mm: 7.8
+  end_nut_depth_mm: 2.45
   finger_flare_mm: 0.0
+  integral_end_roof: true
   joint_boss_height_mm: 5.0
   link_skirt_depth_mm: 1.75
   oobb_type: trunking_upright_end
@@ -111,7 +118,6 @@ oobb_details:
   run_scad: true
   run_solidcraft: false
   scad_companions: &id003
-  - cap
   - link
   - screw_joiner
   scad_shared_recipes: &id004
@@ -142,7 +148,10 @@ oomlout_ai_roboclick_1:
       cap_interlock_depth_mm: 5.0
       depth: 27
       directory: parts\oobb_part_wire_trunking_upright_end_plate_3_width_27_mm_depth
+      driver_access_diameter_mm: 7.8
+      end_nut_depth_mm: 2.45
       finger_flare_mm: 0.0
+      integral_end_roof: true
       joint_boss_height_mm: 5.0
       link_skirt_depth_mm: 1.75
       name: oobb_part_wire_trunking_upright_end_plate_3_width_27_mm_depth
@@ -153,7 +162,10 @@ oomlout_ai_roboclick_1:
         cap_catch_edge_inset_mm: 0.0
         cap_interlock_depth_mm: 5.0
         depth: 27
+        driver_access_diameter_mm: 7.8
+        end_nut_depth_mm: 2.45
         finger_flare_mm: 0.0
+        integral_end_roof: true
         joint_boss_height_mm: 5.0
         link_skirt_depth_mm: 1.75
         oobb_type: trunking_upright_end
@@ -163,7 +175,6 @@ oomlout_ai_roboclick_1:
         run_scad: true
         run_solidcraft: false
         scad_companions: &id001
-        - cap
         - link
         - screw_joiner
         scad_shared_recipes: &id002
@@ -217,7 +228,6 @@ oomlout_ai_roboclick_1:
   file_test: label_oomp.pdf
   retries_until_complete: 0
 oomp_key: oomp_oobb_part_wire_trunking_upright_end_plate_3_width_27_mm_depth
-overwrite: true
 paired_floor_sockets: true
 project_name: C:\gh\oomlout_oobb_part_holder_electronic_wire_organize_tray_version_5
 puzzle_joint: true

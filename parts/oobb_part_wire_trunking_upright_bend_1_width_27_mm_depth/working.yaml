@@ -50,7 +50,7 @@ kwargs:
   cap_interlock_depth_mm: 5.0
   compact_floor_keys: true
   depth: 27
-  filter: _1_width_
+  filter: wire_trunking_upright
   finger_flare_mm: 0.0
   joint_boss_height_mm: 5.0
   key_clearance_mm: 0.18

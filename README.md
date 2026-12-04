@@ -67,17 +67,19 @@ Choose a width before choosing a length. Each family includes a matching end pla
 | 10 units | 150 mm | 2 |
 | 15 units | 225 mm | 3 |
 
-Print straight bases upright on their full-wall end. Every five units repeat 60 mm of wall and a 15 mm opening above a 7.5 mm sill. Interior slots lean at 45° and the terminal slot is vertical.
+Print straight bases upright on their full-wall end. Every five units repeat 60 mm of wall and a 15 mm opening above a 7.5 mm sill. Interior slots lean at 45° and the terminal slot is vertical. Two additional 0.41 mm wall lines reinforce each low sill. They overlap the neighbouring fingers by 5 mm, including across a straight-to-straight seam.
 
-The 15 mm-wide straight lid is 7.5 mm deep. With the lid fitted, the terminal slot has 7.6 mm of vertical clearance above the sill on the 21 mm channel and 13.6 mm on the 27 mm channel. The 22.5 and 45 mm-wide straight lids are 10.5 mm deep. Each lid sits flush with its base width. Its ridge seats against the 45° locking face of the 0.82 mm finger. The sloping top of the tooth guides the finger inward as the lid is pressed on. Fittings carry the same seated tooth profile around their rounded walls. Their lids overlap the neighbouring straight lids by 3 mm. [Annotated snap interface](presentation/trunking-cap-interface.svg)
+The 15 mm-wide straight lid is 7.5 mm deep. With the lid fitted, the terminal slot has 7.6 mm of vertical clearance above the sill on the 21 mm channel and 13.6 mm on the 27 mm channel. The 22.5 and 45 mm-wide straight lids are 10.5 mm deep. Each lid sits flush with its base width. Its ridge seats against the 45° locking face of the 0.82 mm finger. The sloping top of the tooth guides the finger inward as the lid is pressed on. Tee and cross lids have two rounded relief cuts per port. Their straight latch tabs flex independently of the corner skirts. Their lids overlap the neighbouring straight lids by 3 mm. [Annotated snap interface](presentation/trunking-cap-interface.svg)
 
 ## Parts
+
+The one-piece end cap adds 12.86 mm beyond the seam on 15 mm-wide runs, 11.01 mm on 22.5 mm-wide runs and 10.97 mm on 45 mm-wide runs. Its front lip overlaps the straight lid by 3 mm. The roof has an access hole for the end screw.
 
 [Browse trunking designs, dimensions and individual manufacturing files](navigation_oobb/oobb/part/wire_trunking_upright/).
 
 ## 3D Print
 
-Choose a print folder by width. Each folder lists the plates in printing order and links to the editable Bambu Studio projects. Each plate holds a base, snap lid, two loose puzzle keys and a countersunk M3 screw joiner.
+Choose a print folder by width. Each folder lists the plates in printing order and links to the editable Bambu Studio projects. Each plate holds two loose puzzle keys and a countersunk M3 screw joiner. Runs and junctions have a separate base and lid. The short end cap prints as one piece with its roof and overlap lip on the bed.
 
 | Print collection | Designs | Editable Bambu Studio downloads |
 | --- | ---: | --- |
@@ -92,7 +94,7 @@ Each individual design folder also contains its single-plate 3MF and separate ST
 
 1. Butt the floors together and press two loose puzzle keys into the sockets, one on each side of the seam. Print one pair of keys per seam in the matching width.
 2. For a screwed seam, insert an M3 nut from below into each centreline pad before mounting the bases. Seat the screw joiner skirt down over the pads and tighten two countersunk M3 screws from above.
-3. Lay in the wires. Snap the straight lids on first, then fit each junction or end lid over its neighbouring straight lids. At the end plate, align the two tabs with the open notches.
+3. Lay in the wires. Snap the straight lids on first, then snap the junction lids over them. At a terminal, slide the adapter into the end cap before joining it to the run, install the keys from below and tighten the end screw through the access hole in the roof. Slip the straight lid under the end lip.
 
 The published checks cover digital fit and slicing. Physical snap force depends on filament and printer tolerances.
 

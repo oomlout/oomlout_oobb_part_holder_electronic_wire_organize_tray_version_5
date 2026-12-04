@@ -97,13 +97,14 @@ def place_for_print(thing, **kwargs):
     )
 
 
-def joint_pad(thing, port, d):
+def joint_pad(thing, port, d, *, add_pad=True):
     import oobb
 
     x, y, dx, dy = port
     size = [d.pad_length, d.pad_width] if dx else [d.pad_width, d.pad_length]
     centre = [x - dx * d.pad_length / 2, y - dy * d.pad_length / 2, 0]
-    box(thing, [*size, d.boss_height], centre)
+    if add_pad:
+        box(thing, [*size, d.boss_height], centre)
     axis = [x - dx * d.joint_inset, y - dy * d.joint_inset, 0]
     oobb.append_full(
         thing,

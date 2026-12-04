@@ -44,7 +44,7 @@ kwargs:
   cap_catch_edge_inset_mm: 0.0
   cap_interlock_depth_mm: 5.0
   depth: 27
-  filter: ''
+  filter: wire_trunking_upright
   finger_flare_mm: 0.0
   height: 5
   joint_boss_height_mm: 5.0
@@ -65,6 +65,9 @@ kwargs:
   scad_shared_recipes:
     link: get_trunking_upright_link
     screw_joiner: get_trunking_screw_joiner
+  sill_extra_lines: 2
+  sill_line_width_mm: 0.41
+  sill_overlap_mm: 5.0
   skirt_wall_mm: 0.82
   slot_angle_deg: 45.0
   solid_span_mm: 60.0
@@ -100,7 +103,6 @@ name_no_type: Oobb Part Wire Trunking Upright 3 Width 5 Height 27 Mm Depth
 name_proper: Oobb Part Wire Trunking Upright 3 Width 5 Height 27 Mm Depth
 name_space: oobb part wire trunking upright 3 width 5 height 27 mm depth
 name_upper: OOBB PART WIRE TRUNKING UPRIGHT 3 WIDTH 5 HEIGHT 27 MM DEPTH
-navigation: false
 oobb_details:
   cap_catch_edge_inset_mm: 0.0
   cap_interlock_depth_mm: 5.0
@@ -122,6 +124,9 @@ oobb_details:
   scad_shared_recipes: &id004
     link: get_trunking_upright_link
     screw_joiner: get_trunking_screw_joiner
+  sill_extra_lines: 2
+  sill_line_width_mm: 0.41
+  sill_overlap_mm: 5.0
   skirt_wall_mm: 0.82
   slot_angle_deg: 45.0
   solid_span_mm: 60.0
@@ -178,6 +183,9 @@ oomlout_ai_roboclick_1:
         scad_shared_recipes: &id002
           link: get_trunking_upright_link
           screw_joiner: get_trunking_screw_joiner
+        sill_extra_lines: 2
+        sill_line_width_mm: 0.41
+        sill_overlap_mm: 5.0
         skirt_wall_mm: 0.82
         slot_angle_deg: 45.0
         solid_span_mm: 60.0
@@ -198,6 +206,9 @@ oomlout_ai_roboclick_1:
       rim_barb_mm: 3.0
       scad_companions: *id001
       scad_shared_recipes: *id002
+      sill_extra_lines: 2
+      sill_line_width_mm: 0.41
+      sill_overlap_mm: 5.0
       skirt_wall_mm: 0.82
       slot_angle_deg: 45.0
       solid_span_mm: 60.0
@@ -230,13 +241,15 @@ oomlout_ai_roboclick_1:
   file_test: label_oomp.pdf
   retries_until_complete: 0
 oomp_key: oomp_oobb_part_wire_trunking_upright_3_width_5_height_27_mm_depth
-overwrite: true
 paired_floor_sockets: true
 project_name: C:\gh\oomlout_oobb_part_holder_electronic_wire_organize_tray_version_5
 puzzle_joint: true
 rim_barb_mm: 3.0
 scad_companions: *id003
 scad_shared_recipes: *id004
+sill_extra_lines: 2
+sill_line_width_mm: 0.41
+sill_overlap_mm: 5.0
 skirt_wall_mm: 0.82
 slot_angle_deg: 45.0
 solid_span_mm: 60.0

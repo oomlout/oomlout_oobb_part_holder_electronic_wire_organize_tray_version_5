@@ -237,7 +237,7 @@ def save_trunking_primary(path, base_path, cap_path, link_path, screw_path, **kw
             positions = [[joiner_offset[0], y, 0] for y in (-spacing, spacing)]
         for position in positions:
             key_selector += f'if (piece == "all") translate({position}) trunking_joiner();\n'
-    choices = "all, both, base, cap, " + ("joiner, " if link_path else "") + "screw_joiner"
+    choices = ("all, both, base, cap, " if cap_path else "all, base, ") + ("joiner, " if link_path else "") + "screw_joiner"
     assembly = ""
     if paired:
         choices += ", assembled"
@@ -245,18 +245,22 @@ def save_trunking_primary(path, base_path, cap_path, link_path, screw_path, **kw
         base_pose = f"rotate([-90,0,0]) translate([0,{-depth/2},0]) " if is_run else ""
         cap_y = length/2 if is_run else 0
         cap_z = depth+roof if is_run else depth+2*roof+kwargs.get("cover_clearance_mm", 0.3)
+        if not cap_path:
+            base_pose = f"translate([0,0,{cap_z}]) rotate([0,180,0]) "
+        cap_assembly = f'  translate([0,{cap_y},{cap_z}]) rotate([0,180,0]) trunking_cap();\n' if cap_path else ""
         assembly = ('if (piece == "assembled") {\n'
                     f'  let($trunking_seated=true) {base_pose}trunking_base();\n'
-                    f'  translate([0,{cap_y},{cap_z}]) rotate([0,180,0]) trunking_cap();\n'
+                    f'{cap_assembly}'
                     '}\n')
+    cap_selector = ('if (piece == "cap") trunking_cap();\n'
+                    f'if (piece == "both" || piece == "all") translate({offset}) trunking_cap();\n') if cap_path else ""
     placement = (
         '// Each body is in print orientation.\n'
         f'piece = "all"; // [{choices}]\n'
         f'{end_selector}'
         f'{assembly}'
         'if (piece == "base" || piece == "both" || piece == "all") trunking_base();\n'
-        'if (piece == "cap") trunking_cap();\n'
-        f'if (piece == "both" || piece == "all") translate({offset}) trunking_cap();\n'
+        f'{cap_selector}'
         f'{key_selector}'
         'if (piece == "screw_joiner") trunking_screw_joiner();\n'
         f'if (piece == "all") translate({screw_offset}) trunking_screw_joiner();\n'
@@ -287,7 +291,8 @@ def save_print_set(folder, mode, base, recipe, companions, **kwargs):
             save_print_piece(stage / f"{mode}_{name}.scad", companion["components"], **options)
         if paired:
             link_path = stage / "3dpr_link.scad" if "link" in companions else None
-            save_trunking_primary(stage / "3dpr.scad", base_path, stage / "3dpr_cap.scad", link_path,
+            cap_path = stage / "3dpr_cap.scad" if "cap" in companions else None
+            save_trunking_primary(stage / "3dpr.scad", base_path, cap_path, link_path,
                                   stage / "3dpr_screw_joiner.scad", **dict(kwargs, openscad=openscad))
         preview = getattr(working_scad, f"{recipe.__name__}_preview", None)
         if preview and mode == "3dpr" and save_type == "all":
@@ -306,6 +311,9 @@ def save_print_set(folder, mode, base, recipe, companions, **kwargs):
                 model.write_text(source.replace("<../scad_reference/", "<scad_reference/"), encoding="utf-8")
         for output in stage.iterdir():
             output.replace(Path(folder) / output.name)
+        if paired and kwargs.get("integral_end_roof"):
+            for ext in ("scad","stl"):
+                (Path(folder)/f"{mode}_cap.{ext}").unlink(missing_ok=True)
 
 
 def make_scad_generic(part):

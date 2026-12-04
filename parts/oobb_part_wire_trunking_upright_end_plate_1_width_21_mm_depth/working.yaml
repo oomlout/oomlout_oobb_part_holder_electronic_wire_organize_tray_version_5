@@ -33,12 +33,15 @@ cap_interlock_depth_mm: 5.0
 compact_floor_keys: true
 depth: 21
 directory: parts/oobb_part_wire_trunking_upright_end_plate_1_width_21_mm_depth
+driver_access_diameter_mm: 7.8
+end_nut_depth_mm: 2.45
 finger_flare_mm: 0.0
 id: oobb_part_wire_trunking_upright_end_plate_1_width_21_mm_depth
 id_no_class: oobb_part_wire_trunking_upright_end_plate_1_width_21_mm_depth
 id_no_size: oobb_part_wire_trunking_upright_end_plate_1_width_21_mm_depth
 id_no_type: oobb_part_wire_trunking_upright_end_plate_1_width_21_mm_depth
 id_oobb: oobb_part_wire_trunking_upright_end_plate_1_width_21_mm_depth
+integral_end_roof: true
 joint_boss_height_mm: 5.0
 key_clearance_mm: 0.18
 key_detent_mm: 0.26
@@ -50,8 +53,11 @@ kwargs:
   cap_interlock_depth_mm: 5.0
   compact_floor_keys: true
   depth: 21
-  filter: _1_width_
+  driver_access_diameter_mm: 7.8
+  end_nut_depth_mm: 2.45
+  filter: wire_trunking_upright
   finger_flare_mm: 0.0
+  integral_end_roof: true
   joint_boss_height_mm: 5.0
   key_clearance_mm: 0.18
   key_detent_mm: 0.26
@@ -69,7 +75,6 @@ kwargs:
   puzzle_joint: true
   rim_barb_mm: 3.0
   scad_companions:
-  - cap
   - link
   - screw_joiner
   scad_shared_recipes:
@@ -113,7 +118,10 @@ oobb_details:
   cap_interlock_depth_mm: 5.0
   compact_floor_keys: true
   depth: 21
+  driver_access_diameter_mm: 7.8
+  end_nut_depth_mm: 2.45
   finger_flare_mm: 0.0
+  integral_end_roof: true
   joint_boss_height_mm: 5.0
   key_clearance_mm: 0.18
   key_detent_mm: 0.26
@@ -128,7 +136,6 @@ oobb_details:
   run_scad: true
   run_solidcraft: false
   scad_companions: &id003
-  - cap
   - link
   - screw_joiner
   scad_shared_recipes: &id004
@@ -160,7 +167,10 @@ oomlout_ai_roboclick_1:
       compact_floor_keys: true
       depth: 21
       directory: parts\oobb_part_wire_trunking_upright_end_plate_1_width_21_mm_depth
+      driver_access_diameter_mm: 7.8
+      end_nut_depth_mm: 2.45
       finger_flare_mm: 0.0
+      integral_end_roof: true
       joint_boss_height_mm: 5.0
       key_clearance_mm: 0.18
       key_detent_mm: 0.26
@@ -177,7 +187,10 @@ oomlout_ai_roboclick_1:
         cap_interlock_depth_mm: 5.0
         compact_floor_keys: true
         depth: 21
+        driver_access_diameter_mm: 7.8
+        end_nut_depth_mm: 2.45
         finger_flare_mm: 0.0
+        integral_end_roof: true
         joint_boss_height_mm: 5.0
         key_clearance_mm: 0.18
         key_detent_mm: 0.26
@@ -192,7 +205,6 @@ oomlout_ai_roboclick_1:
         run_scad: true
         run_solidcraft: false
         scad_companions: &id001
-        - cap
         - link
         - screw_joiner
         scad_shared_recipes: &id002

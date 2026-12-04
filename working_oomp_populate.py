@@ -52,6 +52,16 @@ def upright_part(**kwargs):
     if kind == "run":
         part.setdefault("solid_span_mm", 60.0)
         part.setdefault("slot_angle_deg", 45.0)
+        part.setdefault("sill_extra_lines", 2)
+        part.setdefault("sill_line_width_mm", 0.41)
+        part.setdefault("sill_overlap_mm", 5.0)
+    if kind in ("tee", "cross"):
+        part.setdefault("skirt_relief_width_mm", 1.2)
+        part.setdefault("skirt_relief_inset_mm", 12.0)
+    if kind == "end":
+        part.setdefault("integral_end_roof", True)
+        part.setdefault("end_nut_depth_mm", 2.45)
+        part.setdefault("driver_access_diameter_mm", 7.8)
     if width in (1, 1.5, 3):
         part.setdefault("paired_floor_sockets", True)
         part.setdefault("cap_interlock_depth_mm", 5.0)
@@ -74,10 +84,11 @@ def upright_part(**kwargs):
             part.setdefault("key_clearance_mm", 0.18)
             part.setdefault("key_detent_mm", 0.26)
     part.setdefault("puzzle_joint", width != 1 or part.get("paired_floor_sockets", False))
-    part["scad_companions"] = ["cap", "screw_joiner"]
+    part["scad_companions"] = [] if part.get("integral_end_roof") else ["cap"]
+    part["scad_companions"].append("screw_joiner")
     part["scad_shared_recipes"] = {"screw_joiner": "get_trunking_screw_joiner"}
     if part["puzzle_joint"]:
-        part["scad_companions"].insert(1, "link")
+        part["scad_companions"].insert(-1, "link")
         part["scad_shared_recipes"]["link"] = "get_trunking_upright_link"
     return part
 

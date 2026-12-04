@@ -220,7 +220,7 @@ class PublishedTrunkingTests(unittest.TestCase):
             folder = ROOT / "parts" / identity
             with self.subTest(part=identity):
                 bodies = trimesh.load_mesh(folder / "3dpr.stl").split(only_watertight=False, repair=False)
-                self.assertEqual(len(bodies), 5)
+                self.assertEqual(len(bodies), 4 if record.get("integral_end_roof") else 5)
                 self.assertTrue(all(mesh.is_volume for mesh in bodies))
                 np.testing.assert_allclose([mesh.bounds[0,2] for mesh in bodies], 0, atol=0.001)
                 if record["trunking_kind"] != "upright_run":
@@ -234,6 +234,32 @@ class PublishedTrunkingTests(unittest.TestCase):
                 if length == 75:
                     base = rotated(translated(upright, [0,-depth/2,0]), -pi/2, [1,0,0])
                     self.check_mounting_holes(base)
+
+    def test_low_sill_has_two_extra_lines_at_the_feet_of_the_slots(self):
+        from working_3mf import ROOT, designs
+        for rec,identity,_ in designs():
+            if rec["trunking_kind"] != "upright_run":
+                continue
+            depth = rec["depth"]
+            length = rec["height"]*15
+            base = trimesh.load_mesh(ROOT/"parts"/identity/"3dpr_base.stl")
+            base = rotated(translated(base,[0,-depth/2,0]),-pi/2,[1,0,0])
+            def wall_width(y):
+                section = base.section(plane_origin=[0,y,0],plane_normal=[0,1,0])
+                ray = LineString([(0,6),(50,6)])
+                return max(Polygon(ring[:,[0,2]]).intersection(ray).length for ring in section.discrete)
+            # Compare planes at a common height, clear of the central mounting hardware.
+            with self.subTest(part=identity):
+                ordinary = wall_width(12)
+                thick = wall_width(length-16)
+                self.assertAlmostEqual(thick/ordinary,2,places=2)
+                self.assertAlmostEqual(wall_width(2)/ordinary,2,places=2)
+                self.assertAlmostEqual(wall_width(length-21),ordinary,places=3)
+                for start in range(60,int(length)-16,75):
+                    foot = start-(depth-7.5)
+                    for y in (foot-3,foot+7.5,foot+18):
+                        self.assertAlmostEqual(wall_width(y),thick,places=3)
+                    self.assertAlmostEqual(wall_width(foot-6),ordinary,places=3)
 
     def check_mounting_holes(self, base):
         # Measure the whole perimeter at the shank and near the top of the cone.
@@ -262,23 +288,31 @@ class PublishedTrunkingTests(unittest.TestCase):
                 return trimesh.load_mesh(folder / f"3dpr_{piece}.stl")
 
             base = mesh(folder,"base")
-            lid = translated(rotated(mesh(folder,"cap"), pi, [0,1,0]), [0,0,depth+3.5])
+            integrated = kind == "end"
+            if integrated:
+                self.assertFalse((folder/"3dpr_cap.stl").exists())
+                base = translated(rotated(base, pi, [0,1,0]), [0,0,depth+3.5])
+                lid = base
+            else:
+                lid = translated(rotated(mesh(folder,"cap"), pi, [0,1,0]), [0,0,depth+3.5])
             straight_lid = translated(rotated(mesh(straight,"cap"), pi, [0,1,0]), [0,37.5,depth+1.6])
             key = mesh(straight,"link")
             screw = translated(rotated(mesh(straight,"screw_joiner"), pi, [1,0,0]), [0,0,7])
             with self.subTest(part=identity):
-                self.assertLess(overlap(base,lid),0.001)
-                self.assertGreater(overlap(base,translated(lid,[0,0,0.5])),1)
-                if kind == "end":
+                if integrated:
                     ports = [(0,0,0,-1)]
-                    np.testing.assert_allclose(base.bounds[:,1],[0,15],atol=0.001)
-                    np.testing.assert_allclose(lid.bounds[:,1],[-3.2,15],atol=0.001)
-                    # Each tab is narrower than its open-front notch by 0.5 mm at each end.
-                    stop_x = width*7.5-4.2
-                    for side in (-1,1):
-                        points = [[side*stop_x,y,depth-1] for y in (0.45,0.55,2.45,2.55)]
-                        self.assertEqual(lid.contains(points).tolist(),[False,True,True,False])
+                    self.assertLess(base.bounds[1,1],15)
+                    self.assertGreater(base.bounds[1,1],9.9)
+                    self.assertAlmostEqual(base.bounds[0,1],-3.2,places=3)
+                    # The straight lid enters below the hood. The adapter slides in from the mouth.
+                    for offset in (0,2,5,10):
+                        self.assertLess(overlap(base,translated(screw,[0,-offset,0])),0.001)
+                    self.assertEqual(base.contains([[0,5,depth+2.7],[3.95,5,depth+2.7],
+                                                   [2.7,5,2.35],[2.7,5,3.1]]).tolist(),
+                                     [False,True,False,True])
                 else:
+                    self.assertLess(overlap(base,lid),0.001)
+                    self.assertGreater(overlap(base,translated(lid,[0,0,0.5])),1)
                     _, ports = fitting_plan(kind,width=width)
                 for x,y,dx,dy in ports:
                     with self.subTest(port=(x,y)):
@@ -290,6 +324,16 @@ class PublishedTrunkingTests(unittest.TestCase):
                         # Port roof projects 3 mm over the adjacent straight lid and clears it by 0.3 mm.
                         probe = [[x+3.15*dx,y+3.15*dy,depth+2.1],[x+3.25*dx,y+3.25*dy,depth+2.1]]
                         self.assertEqual(lid.contains(probe).tolist(),[True,False])
+                        if kind in ("tee","cross"):
+                            # The slot crosses the skirt, ends below the intact roof and leaves teeth on the tab.
+                            for side in (-1,1):
+                                def latch_point(inset, offset, z):
+                                    return [x-inset*dx+side*dy*offset,y-inset*dy-side*dx*offset,z]
+                                tip = width*7.5-3
+                                edge = depth+1.6-record["straight_cap_depth_mm"]
+                                probe = [latch_point(t,tip+0.3,edge+0.2) for t in (9,12,14)]
+                                self.assertEqual(lid.contains(probe).tolist(),[True,False,False])
+                                self.assertTrue(lid.contains([latch_point(12,width*7.5-0.35,depth+1)])[0])
                         bridge = at_port(screw)
                         self.assertLess(overlap(base,bridge),0.001)
                         self.assertGreater(overlap(base,translated(bridge,[0,0,-0.1])),1)

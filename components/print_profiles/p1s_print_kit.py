@@ -18,6 +18,7 @@ def add_printable_copy(**kwargs):
     plate = kwargs["plate"]
     transform = kwargs["transform"]
     filament = kwargs.get("filament", 1)
+    supports_enabled = kwargs.get("supports_enabled")
 
     if serial < 1 or filament < 1:
         raise ValueError("Printable copy serials and filament slots start at one")
@@ -35,6 +36,8 @@ def add_printable_copy(**kwargs):
     settings.insert(list(settings).index(settings.find("plate")), config)
     ET.SubElement(config, "metadata", key="name", value=name)
     ET.SubElement(config, "metadata", key="extruder", value=str(filament))
+    if supports_enabled is not None:
+        ET.SubElement(config, "metadata", key="enable_support", value="1" if supports_enabled else "0")
     faces = str(len(mesh.find(f"{{{CORE}}}triangles")))
     ET.SubElement(config, "metadata", face_count=faces)
     part = ET.SubElement(config, "part", id=volume_id, subtype="normal_part")
