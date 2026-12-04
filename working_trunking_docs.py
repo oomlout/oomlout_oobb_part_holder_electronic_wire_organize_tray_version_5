@@ -9,11 +9,11 @@ ROOT = Path(__file__).resolve().parent
 NAV = ROOT / "navigation_oobb/oobb/part/wire_trunking_upright"
 
 DESCRIPTIONS = {
-    "run": "A straight channel with outward-flared walls, a full-length clip-over lid and one cable-entry position in the last 15 mm at the puzzle tongue.",
-    "end": "A one-unit end plate with a rounded back, an open-front lid stop and a floor-through puzzle socket.",
-    "bend": "Turn a cable route through 90° with one recessed inlet and one projecting outlet.",
-    "tee": "Branch one incoming cable route into two outgoing runs with a three-port tee.",
-    "cross": "Distribute one incoming route to three outlets with a four-port crossing.",
+    "run": "A straight channel with a flush-width, full-length snap lid. Each 75 mm repeat has 60 mm of solid rim and a 15 mm cable entry. Interior slots lean at 45° and the final slot is vertical.",
+    "end": "A 15 mm end plate with a rounded back and a wraparound snap lid. The two open-front stops locate the lid with 0.5 mm clearance.",
+    "bend": "A two-port fitting that turns a cable route through 90°.",
+    "tee": "A three-port fitting that branches a cable route to either side.",
+    "cross": "A four-port fitting that connects runs on two perpendicular axes.",
 }
 
 NAV_LABELS = {
@@ -64,24 +64,17 @@ def publish_docs(entries, full_catalogue=True):
         recipe = (ROOT / "parts_source" / part_id / "working.yaml").read_text(encoding="utf-8").strip()
         summary = DESCRIPTIONS[kind]
         if kind == "run":
-            instruction = "Stand the base on its recessed socket end. The tongue prints last. Print the 7.5 mm-deep lid roof down."
-            assembly = "Lower the tongue into the next floor socket. Use the loose key when joining two matching recessed ends. Fasten the base, route the wires and press the lid along both edges."
-        elif kind == "end":
-            instruction = "Print the 15 mm end base floor down. Its lid overlaps the adjacent straight lid by 3 mm."
-            assembly = "For the tongue end, use the supplied base. For the recessed end, mirror the base across X or select `at_socket_end = true` in OpenSCAD, then insert the loose key. Align the lid tabs with the open mouth and press down. Each rear shoulder gives 0.5 mm of play."
+            instruction = "Stand the base on its full-wall end. Print the 10.5 mm lid roof down."
         else:
-            instruction = "Print the fitting floor down and its lid roof down. The channel has 7 mm corner radii and a 3 mm lid overlap at each mouth."
-            assembly = "Seat the incoming tongue in the recessed inlet. Lower the socket ends of outgoing runs over the projecting tongues. Secure the mounting pad, route the cables and press the lid down over the adjoining straight lids."
-        if not record["puzzle_joint"]:
-            summary = {"run": "A straight channel with one cable-entry position in the last 15 mm and a full-length snap lid.",
-                       "end": "A one-unit end plate with a rounded back and a snap lid that overlaps the adjacent run.",
-                       "bend": "A 90° bend with a screw-joined port at each end."}.get(kind, summary)
-            if kind == "run":
-                instruction = "Stand the base on its full-wall end. Print the 7.5 mm-deep lid roof down."
-            assembly = "Butt the flat ends together. Route the wires and snap the lids on after securing each seam."
+            instruction = "Print the base floor down and the lid roof down. Each port hood overlaps the adjoining straight lid by 3 mm."
+        assembly = "Butt the floors together and press a loose puzzle key into each side of the seam."
+        if kind == "end":
+            assembly += " Align the two lid tabs with the open notches at the mouth."
         for page in (folder, leaf):
             dest = relative(folder, page)
             key_link = f", one [puzzle key]({dest}/3dpr_link.stl)" if record["puzzle_joint"] else ""
+            if record.get("paired_floor_sockets"):
+                key_link = f", two [puzzle keys]({dest}/3dpr_link.stl)"
             content = f"""# {title}
 
 AI-generated images and instructions. Errors possible.
@@ -116,7 +109,7 @@ One [base]({dest}/3dpr_base.stl), one [lid]({dest}/3dpr_cap.stl){key_link} and o
 
 ## Assembly
 
-{assembly} To secure a seam with screws, insert an M3 nut from below into each facing centreline pad before mounting. Seat the screw joiner over the pads, skirt down, and tighten two M3 countersunk screws from above.
+{assembly} To secure a seam with screws, insert an M3 nut from below into each facing centreline pad before mounting. Seat the screw joiner over the pads, skirt down, and tighten two M3 countersunk screws from above. Lay in the wires and press the lid onto the retaining faces.
 """
             write(page / "README.md", content)
     if full_catalogue:

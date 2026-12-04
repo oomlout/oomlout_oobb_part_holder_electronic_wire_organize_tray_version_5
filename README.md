@@ -10,7 +10,7 @@ This open-slotted wire trunking carries a cable bundle along a mounting surface,
 
 ### 15 mm trunking · servo and signal leads
 
-Five 2 mm leads follow a bend into a tee. Three leads continue to the servo and two exit through the other branch. The exploded view shows how the screw joiners bridge the seams. [Editable Blender scene](presentation/wired-trunking-1w-21mm.blend)
+Five 1.6 mm leads follow a bend into a tee. All three outer runs have rounded end plates. Three leads exit a side slot to the servo and two leave through the opposite branch’s side slot. The exploded view shows how the screw joiners bridge the seams. [Editable Blender scene](presentation/wired-trunking-1w-21mm.blend)
 
 #### Exploded parts
 
@@ -22,11 +22,11 @@ Five 2 mm leads follow a bend into a tee. Three leads continue to the servo and 
 
 #### Capped
 
-[![Narrow route with all six lids fitted and leads visible at the ends](presentation/wired-trunking-1w-21mm-capped.png)](presentation/wired-trunking-1w-21mm-capped.png)
+[![Capped servo route with rounded end plates and visible side-slot exits](presentation/wired-trunking-1w-21mm-capped.png)](presentation/wired-trunking-1w-21mm-capped.png)
 
 ### 45 mm trunking · power cables
 
-Four 8.2 mm power cables enter the foot of a tee. A red and black pair leaves each side through a straight run and ends at a two-pole plug. The exploded view includes the loose puzzle key. [Editable Blender scene](presentation/wired-trunking.blend)
+Four 8.2 mm power cables enter through side slots in the feed run. The tee splits them into two red-and-black pairs. Each pair exits through side slots to a two-pole plug. End plates close all three runs. The exploded view shows the paired puzzle keys at each seam. [Editable Blender scene](presentation/wired-trunking.blend)
 
 #### Exploded parts
 
@@ -50,18 +50,18 @@ Choose a width before choosing a length. Each family includes a matching end pla
 
 | Family | Base width | Open rim height | Joint between sections |
 | --- | --- | --- | --- |
-| [1 OOBB unit](navigation_oobb/oobb/part/wire_trunking_upright/1_width/) | 15 mm | 21 mm | Flat ends with a countersunk M3 screw joiner |
-| [3 OOBB units](navigation_oobb/oobb/part/wire_trunking_upright/3_width/) | 45 mm | 27 mm | Offset puzzle joint and countersunk M3 screw joiner |
+| [1 OOBB unit](navigation_oobb/oobb/part/wire_trunking_upright/1_width/) | 15 mm | 21 mm | Two compact floor keys and an M3 screw joiner |
+| [3 OOBB units](navigation_oobb/oobb/part/wire_trunking_upright/3_width/) | 45 mm | 27 mm | Two floor keys and an M3 screw joiner |
 
-| Length in OOBB units | 2 | 3 | 4 | 5 | 7 | 9 | 11 | 15 | 16 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Installed length in mm | 30 | 45 | 60 | 75 | 105 | 135 | 165 | 225 | 240 |
+| Straight length | Installed length | Cable entries per side |
+| --- | --- | --- |
+| 5 units | 75 mm | 1 |
+| 10 units | 150 mm | 2 |
+| 15 units | 225 mm | 3 |
 
-Print straight bases upright on the full-wall end. The 16-unit narrow base stands 240 mm tall. The wide base stands 249.15 mm tall with its puzzle tongue. Both fit the supplied 250 mm P1S profile.
+Print straight bases upright on their full-wall end. Every five units repeat 60 mm of wall and a 15 mm opening above a 7.5 mm sill. Interior slots lean at 45° and the terminal slot is vertical.
 
-Every straight run has a single cable-entry position. Both side walls are continuous up to the last 15 mm, where the opening sits above a 7.5 mm sill. On the five-unit run, the full-height wall is 60 mm long.
-
-Each straight finger flares out by 3 mm and carries a 2.25 mm barb. The 7.5 mm-deep lid draws each tip inward by a nominal 1.5 mm when seated. Fitting lids overlap the adjoining straight lid by 3 mm. The slot pattern and clip-over lids draw on [CEF open-slotted trunking](https://www.cef.co.uk/catalogue/products/4349444-25mm-x-25mm-open-slotted-trunking-grey-2m-length) and [RS PRO cable trunking](https://uk.rs-online.com/web/p/cable-trunking/8793713).
+The straight lid is 10.5 mm deep and sits flush with the base width. Its ridge seats against the 45° locking face of the 0.82 mm finger. The sloping top of the tooth guides the finger inward as the lid is pressed on. Fittings carry the same seated tooth profile around their rounded walls. Their lids overlap the neighbouring straight lids by 3 mm. [Annotated snap interface](presentation/trunking-cap-interface.svg)
 
 ## Parts
 
@@ -69,21 +69,21 @@ Each straight finger flares out by 3 mm and carries a 2.25 mm barb. The 7.5 mm-d
 
 ## 3D Print
 
-Choose a print folder by width. Each folder lists the plates in printing order and links to the editable Bambu Studio projects. Each plate holds one base, one snap lid and one M3 screw joiner. The 45 mm plates also include a loose puzzle key.
+Choose a print folder by width. Each folder lists the plates in printing order and links to the editable Bambu Studio projects. Each plate holds a base, snap lid, two loose puzzle keys and a countersunk M3 screw joiner.
 
-| Print collection | Designs | 3MF downloads |
+| Print collection | Designs | Editable Bambu Studio downloads |
 | --- | ---: | --- |
-| [All widths](output/main/) | 26 | [45 mm straights](output/main/working.3mf) · [15 mm straights](output/main/working_2.3mf) · [All fittings](output/main/working_3.3mf) |
-| [3 units wide · 45 mm](output/3_width/) | 13 | [Nine straights](output/3_width/working.3mf) · [Four fittings](output/3_width/working_2.3mf) |
-| [1 unit wide · 15 mm](output/1_width/) | 13 | [Nine straights](output/1_width/working.3mf) · [Four fittings](output/1_width/working_2.3mf) |
+| [All widths](output/main/) | 14 | [Plates 1–9](output/main/working.3mf) · [Plates 10–14](output/main/working_2.3mf) |
+| [3 units wide · 45 mm](output/3_width/) | 7 | [All seven plates](output/3_width/working.3mf) |
+| [1 unit wide · 15 mm](output/1_width/) | 7 | [All seven plates](output/1_width/working.3mf) |
 
 Each individual design folder also contains its single-plate 3MF and separate STLs.
 
 ## Assembly
 
-1. Lay out the route. Butt the flat ends together on the 15 mm family. For the 45 mm family, lower each projecting tongue into the next recessed socket until the undersides are flush.
-2. For a screwed seam, insert an M3 nut from below into each facing centreline pad before mounting the bases. Place the screw joiner over both pads, skirt down, and secure it from above with two M3 countersunk screws.
-3. Route the wires and press the lids onto the retaining rails. Follow the individual end-fitting instructions when closing a recessed run end.
+1. Butt the floors together and press two loose puzzle keys into the sockets, one on each side of the seam. Print one pair of keys per seam in the matching width.
+2. For a screwed seam, insert an M3 nut from below into each centreline pad before mounting the bases. Seat the screw joiner skirt down over the pads and tighten two countersunk M3 screws from above.
+3. Lay in the wires. Snap the straight lids on first, then fit each junction or end lid over its neighbouring straight lids. At the end plate, align the two tabs with the open notches.
 
 The published checks cover digital fit and slicing. Physical snap force depends on filament and printer tolerances.
 

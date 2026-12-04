@@ -49,7 +49,30 @@ def upright_part(**kwargs):
     part["taxonomy_6"] = f"{slugify(depth)}_mm_depth"
     part["oobb_type"] = {"run": "trunking_upright", "end": "trunking_upright_end"}.get(kind, "trunking_upright_junction")
     part["trunking_kind"] = f"upright_{kind}"
-    part.setdefault("puzzle_joint", width != 1)
+    if kind == "run":
+        part.setdefault("solid_span_mm", 60.0)
+        part.setdefault("slot_angle_deg", 45.0)
+    if width in (1, 3):
+        part.setdefault("paired_floor_sockets", True)
+        part.setdefault("cap_interlock_depth_mm", 5.0)
+        part.setdefault("cap_catch_edge_inset_mm", 0.0)  # Flat ridge face flush with the open skirt edge.
+        part.setdefault("wall_mm", 0.82)
+        part.setdefault("skirt_wall_mm", 0.82)
+        part.setdefault("straight_cap_depth_mm", 10.5)
+        part.setdefault("finger_flare_mm", 0.0)
+        # The free crest projects this far beyond both the neck and the lid throat.
+        part.setdefault("rim_barb_mm", 3.0)
+        part.setdefault("wall_inset_mm", 3.0)
+        part.setdefault("joint_boss_height_mm", 5.0)
+        # Retain the shared screw cap; the taller nut boss raises its seating plane.
+        part.setdefault("link_skirt_depth_mm", 1.75)
+        if width == 1:
+            part.setdefault("key_head_width_mm", 2.1)
+            part.setdefault("key_neck_width_mm", 1.3)
+            part.setdefault("key_thickness_mm", 1.6)
+            part.setdefault("key_clearance_mm", 0.18)
+            part.setdefault("key_detent_mm", 0.26)
+    part.setdefault("puzzle_joint", width != 1 or part.get("paired_floor_sockets", False))
     part["scad_companions"] = ["cap", "screw_joiner"]
     part["scad_shared_recipes"] = {"screw_joiner": "get_trunking_screw_joiner"}
     if part["puzzle_joint"]:
@@ -60,24 +83,12 @@ def upright_part(**kwargs):
 
 def get_active_parts(**kwargs):
     ddict_upright_sizes = []
-    ddict_upright_sizes.append({"width": 3, "height": 2, "depth": 27})
-    ddict_upright_sizes.append({"width": 3, "height": 3, "depth": 27})
-    ddict_upright_sizes.append({"width": 3, "height": 4, "depth": 27})
     ddict_upright_sizes.append({"width": 3, "height": 5, "depth": 27})
-    ddict_upright_sizes.append({"width": 3, "height": 7, "depth": 27})
-    ddict_upright_sizes.append({"width": 3, "height": 9, "depth": 27})
-    ddict_upright_sizes.append({"width": 3, "height": 11, "depth": 27})
+    ddict_upright_sizes.append({"width": 3, "height": 10, "depth": 27})
     ddict_upright_sizes.append({"width": 3, "height": 15, "depth": 27})
-    ddict_upright_sizes.append({"width": 3, "height": 16, "depth": 27})
-    ddict_upright_sizes.append({"width": 1, "height": 2, "depth": 21})
-    ddict_upright_sizes.append({"width": 1, "height": 3, "depth": 21})
-    ddict_upright_sizes.append({"width": 1, "height": 4, "depth": 21})
     ddict_upright_sizes.append({"width": 1, "height": 5, "depth": 21})
-    ddict_upright_sizes.append({"width": 1, "height": 7, "depth": 21})
-    ddict_upright_sizes.append({"width": 1, "height": 9, "depth": 21})
-    ddict_upright_sizes.append({"width": 1, "height": 11, "depth": 21})
+    ddict_upright_sizes.append({"width": 1, "height": 10, "depth": 21})
     ddict_upright_sizes.append({"width": 1, "height": 15, "depth": 21})
-    ddict_upright_sizes.append({"width": 1, "height": 16, "depth": 21})
     sizes = list(kwargs.get("upright_sizes", ddict_upright_sizes))
     parts = []
     for index, option in enumerate(load_manual_options(Path("working_manual.yaml")), start=1):
@@ -104,6 +115,11 @@ def get_active_parts(**kwargs):
             part["oobb_details"] = details
 
     return parts
+
+
+def active_straight_ids(**kwargs):
+    return {build_part_id(part) for part in get_active_parts(**kwargs)
+            if part.get("trunking_kind") == "upright_run"}
 
 
 def main(**kwargs):

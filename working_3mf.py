@@ -39,13 +39,18 @@ def main(**kwargs):
         bodies = sorted(trimesh.load_mesh(ROOT / source).split(only_watertight=False, repair=False),
                         key=lambda body: body.bounds[0, 0])
         puzzle = record["puzzle_joint"]
-        expected = 4 if puzzle else 3
+        paired = record.get("paired_floor_sockets", False)
+        expected = 3 + int(puzzle) + int(paired)
         if len(bodies) != expected or not all(body.is_volume for body in bodies):
             raise ValueError(f"Expected {expected} printable solids in {source}")
         screw_joiner, *keys, base, lid = bodies
         note = "Stand the base on its full-wall end." if record["trunking_kind"] == "upright_run" else "Print the base floor down."
         pieces = [("Base", base), ("Snap lid", lid)]
-        if puzzle:
+        if paired:
+            pieces.append(("Puzzle key 1", keys[0]))
+            pieces.append(("Puzzle key 2", keys[1]))
+            note += " Print both keys flat and install one on each side of the seam."
+        elif puzzle:
             pieces.append(("Puzzle key", keys[0]))
             note += " Print the key flat."
         pieces.append(("M3 screw joiner", screw_joiner))

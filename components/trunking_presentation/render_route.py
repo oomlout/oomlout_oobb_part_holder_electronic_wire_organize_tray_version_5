@@ -131,14 +131,15 @@ def run(units, xy, angle, spread):
     seated = base.shape_key_add(name="Lid preload")
     for vertex in seated.data:
         v = vertex.co
-        if v.z > 7.5:
-            v.x -= (1 if v.x > 0 else -1)*1.5*(v.z-7.5)/(depth-7.5)
+        if v.z > 1.6 and abs(v.x) > width*7.5-5.5 and v.z > 5:
+            t = min(1, (v.z-1.6)/(depth-6.12-1.6))
+            v.x -= (1 if v.x > 0 else -1)*0.82*t*t*(3-t)/2
     for frame in (EXPLODED, WIRED, CAPPED):
         seated.value = float(frame == CAPPED)
         seated.keyframe_insert(data_path="value", frame=frame)
     flipped = Matrix.Translation((0,units*7.5,depth+1.6)) @ Matrix.Rotation(pi,4,"Y")
     lid_spread = Vector(spread)
-    if width != 1 and angle == 0:
+    if width != 1 and angle == 180:
         # Keep the long feed lid out of the line of sight to the tee and its joiner.
         lid_spread += Vector((58, -12, 0))
     cap_at(suffix, xy, angle, flipped, lid_spread)
@@ -152,26 +153,39 @@ def fitting(kind, xy, angle, spread):
 
 
 if width == 1:
-    run(7,(0,-reach-105),0,(-20,-22,0))
+    run(5,(0,-reach),180,(-20,-22,0))
     fitting("bend",(0,0),0,(-20,0,0))
     run(5,(reach,0),-90,(0,0,0))
     fitting("tee",(tee_x,0),-90,(20,0,0))
-    run(3,(tee_x,reach),0,(20,22,0))
-    run(4,(tee_x,-reach),180,(20,-22,0))
+    run(5,(tee_x,reach),0,(20,22,0))
+    run(5,(tee_x,-reach),180,(20,-22,0))
     seams = [(0,-reach,0,-20,-11),(reach,0,90,-10,0),(tee_x-reach,0,90,10,0),
              (tee_x,reach,0,20,11),(tee_x,-reach,0,20,-11)]
 else:
     # Feed a T from below. Each horizontal outlet carries one red/black power pair.
-    run(7,(0,-reach-105),0,(0,-24,0))
+    run(10,(0,-reach),180,(0,-24,0))
     fitting("tee",(0,0),0,(0,0,0))
-    run(5,(-reach,0),90,(-24,0,0))
-    run(7,(reach,0),-90,(24,0,0))
+    run(10,(-reach,0),90,(-24,0,0))
+    run(10,(reach,0),-90,(24,0,0))
     seams = [(0,-reach,0,0,-12),(-reach,0,90,-12,0),(reach,0,90,12,0)]
-    spare = part("tee_"+family,"link",(-49,-reach-41),-15)
-    stage_object(spare, visible=(EXPLODED,))
 
-seated_bridge = Matrix.Translation((0,0,5.6)) @ Matrix.Rotation(pi,4,"X")
+# Every exposed run terminates at the mouth of a floor-down end plate.
+if width == 1:
+    ends = [(0,-reach-75,180,-20,-36), (tee_x,reach+75,0,20,36), (tee_x,-reach-75,180,20,-36)]
+else:
+    ends = [(0,-reach-150,180,0,-40), (-reach-150,0,90,-40,0), (reach+150,0,-90,40,0)]
+for x,y,angle,dx,dy in ends:
+    fitting("end_plate",(x,y),angle,(dx,dy,0))
+    seams.append((x,y,angle,dx,dy))
+
+seated_bridge = Matrix.Translation((0,0,7)) @ Matrix.Rotation(pi,4,"X")
 for x,y,angle,dx,dy in seams:
+    key_offset = 5.165 if width == 1 else 11.25
+    for side in (-1, 1):
+        offset = side * key_offset
+        location = (x+offset*cos(radians(angle)), y+offset*sin(radians(angle)))
+        key = part("tee_"+family, "link", location, angle)
+        stage_object(key, spread=(dx,dy,9))
     bridge = part("tee_"+family,"screw_joiner",(x,y),angle,seated_bridge)
     stage_object(bridge, spread=(dx,dy,15))
 
@@ -212,17 +226,19 @@ if width == 1:
     cylinder("Horn screw",(158,125,43.4),1.7,.8,metal)
     box("Cable gland",(165,114.5,8),(8,3,4),rubber,1)
     for obj in actuator.objects:
-        obj.location += Vector((tee_x-165,reach-45,0))
+        # Point the gland towards the positive-X exit on the upper run.
+        turn = Matrix.Rotation(-pi/2,3,"Z")
+        obj.location = turn @ (obj.location-Vector((165,114.5,0))) + Vector((tee_x+47,reach+67.5,0))
+        obj.rotation_euler.z -= pi/2
 else:
-    for direction, length in ((-1,75),(1,105)):
-        # A moulded two-pole plug on each outgoing red/black pair.
-        end_x = direction*(reach + length + 27)
-        box("Two-pole power plug",(end_x,0,9.5),(22,21,16),housing,2.5)
-        for y in (-4.8,4.8):
-            box("Recessed contact face",(end_x+direction*10.8,y,9.5),(1.4,6.8,8.5),rubber,1)
-            box("Contact blade",(end_x+direction*13.7,y,9.5),(5.2,4.2,1.6),metal,.45)
+    for direction in (-1,1):
+        plug_x = direction*(reach+100)
+        box("Two-pole power plug",(plug_x,64,10),(21,22,16),housing,2.5)
+        for offset in (-4.8,4.8):
+            box("Recessed contact face",(plug_x+offset,74.8,10),(6.8,1.4,8.5),rubber,1)
+            box("Contact blade",(plug_x+offset,77.7,10),(4.2,5.2,1.6),metal,.45)
         for rib in (-6,-2,2):
-            box("Grip rib",(end_x+direction*rib,0,17.2),(1.8,15,1.6),rubber,.65)
+            box("Grip rib",(plug_x,64+rib,17.7),(15,1.8,1.6),rubber,.65)
 for obj in actuator.objects:
     stage_object(obj, visible=(WIRED,CAPPED))
 
@@ -245,40 +261,66 @@ def cable(name,points,mat,radius):
     stage_object(obj, visible=(WIRED,CAPPED))
 
 
+def slot_exit(origin, along, across, lane, station, turn_edge, outside, z):
+    """Follow a quarter turn, then cross the slotted wall perpendicular to its face."""
+    radius = turn_edge-lane
+    def point(s,t):
+        return (origin[0]+s*along[0]+t*across[0], origin[1]+s*along[1]+t*across[1], z)
+    points = []
+    for angle in (0,15,30,45,60,75,90):
+        a = radians(angle)
+        points.append(point(station-radius+radius*sin(a), lane+radius*(1-cos(a))))
+    points.append(point(station,outside))
+    return points
+
+
 if width == 1:
     for i,mat in enumerate(jackets):
-        offset=(i-2)*2.2
-        z=6.8+.15*i
-        turn_radius = min(22, width*7.5)
-        points=[(offset-12,-reach-129,z-2),(offset,-reach-106,z),(offset,-reach-30,z),(offset,-turn_radius,z)]
+        offset=(i-2)*1.2
+        z=8.7+1.65*(i%2)
+        turn_radius = width*7.5+7
+        # Concentric turns take all five leads through the square terminal slot.
+        feed = slot_exit((0,-reach),(0,-1),(-1,0),-offset,67.5+offset,7.2,18,z)
+        points=[(-34,-reach-67.5-offset,z-1),*reversed(feed),(offset,-reach+4,z),(offset,-turn_radius,z)]
         for deg in (155,130,105,90):
             a=radians(deg)
             points.append((turn_radius+(turn_radius-offset)*cos(a),-turn_radius+(turn_radius-offset)*sin(a),z))
         points.extend([(reach+10,-offset,z),(tee_x-reach-15,-offset,z),(tee_x-turn_radius,-offset,z)])
-        if i<3:
-            dest=tee_x+(i-1)*2.35
-            points.extend([(dest-turn_radius/3,3-offset,z),(dest,turn_radius,z),(dest,reach+15,z),(dest,reach+48,z),(dest,reach+69,8)])
-        else:
-            dest=tee_x+(i-3.5)*3
-            points.extend([(dest-turn_radius/4,-turn_radius/2-offset,z),(dest,-turn_radius,z),(dest,-reach-24,z),(dest,-reach-59,z),(dest+5,-reach-77,z-2)])
-        cable(mat.name,points,mat,1.02)
+        branch = 1 if i<3 else -1
+        lane = branch*offset
+        # A concentric quarter turn follows the 7 mm inside radius of the fitting.
+        radius = turn_radius+lane
+        for step in (15,30,45,60,75,90):
+            a=radians(step)
+            points.append((tee_x-turn_radius+radius*sin(a),branch*(turn_radius-radius*cos(a)),z))
+        points.append((tee_x+lane,branch*(reach+12),z))
+        station = (65.7 if i<3 else 64.8)-lane
+        points.extend(slot_exit((tee_x,branch*reach),(0,branch),(1,0),lane,station,7.2,20,z))
+        points.append((tee_x+(47 if i<3 else 36),branch*(reach+station),z-0.7))
+        cable(mat.name,points,mat,0.8)
 else:
     red = material("Power lead · red elastomer",(.52,.023,.014),.49)
     black = material("Power return · graphite elastomer",(.018,.021,.025),.52)
-    for direction, length in ((-1,75),(1,105)):
-        end_x = direction*(reach + length + 16)
+    z = 12.8
+    # The interior slot leans 45 degrees. Locate its centre at cable height.
+    interior = 67.5-(depth-z)
+    terminal = 142.5
+    for direction in (-1,1):
         for index, mat in enumerate((red,black)):
-            lane = 4.8 + 9.6*index
-            y_out = 4.8 - 9.6*index
-            z = 10.0
-            # Concentric quarter turns keep the two 8.2 mm jackets separated.
-            bend_radius = 33-lane
-            points = [(direction*(lane+6),-reach-133,z-3),
-                      (direction*lane,-reach-102,z),(direction*lane,-33+lane+y_out,z)]
+            lane = 4.8+9.6*index
+            y_out = 4.8-9.6*index
+            feed_station = interior if index else terminal
+            feed = slot_exit((0,-reach),(0,-1),(direction,0),lane,feed_station,20.5,34,z)
+            points = [(direction*53,-reach-feed_station,8),*reversed(feed),
+                      (direction*lane,-reach+4,z),(direction*lane,-33+lane+y_out,z)]
+            bend_radius=33-lane
             for step in (15,30,45,60,75,90):
-                a = radians(step)
-                points.append((direction*(33-bend_radius*cos(a)), y_out-bend_radius+bend_radius*sin(a), z))
-            points.extend([(direction*(reach+20),y_out,z),(end_x,y_out,9.5)])
+                a=radians(step)
+                points.append((direction*(33-bend_radius*cos(a)),y_out-bend_radius+bend_radius*sin(a),z))
+            exit_station = terminal if index else interior
+            points.extend(slot_exit((direction*reach,0),(direction,0),(0,1),y_out,exit_station,18,32,z))
+            plug_pin = direction*(reach+100+(4.8 if index else -4.8))
+            points.extend([(direction*(reach+exit_station),42,z),(plug_pin,50,10),(plug_pin,54,10)])
             cable(mat.name,points,mat,4.1)
 
 floor=material("Worktop · warm matte stone",(.64,.60,.53),.78)

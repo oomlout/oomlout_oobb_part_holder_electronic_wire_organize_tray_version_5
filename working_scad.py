@@ -42,6 +42,8 @@ def make_scad(**kwargs):
 
 def get_parts(kwargs, oomp_mode):
     import working_cad
+    from working_oomp_populate import active_straight_ids
+    active_runs = active_straight_ids(**kwargs)
     parts = []    
 
     #load parts from parts/folder/working.yaml
@@ -62,6 +64,8 @@ def get_parts(kwargs, oomp_mode):
             loaded_part = yaml.safe_load(infile)
 
         if not isinstance(loaded_part, dict):
+            continue
+        if loaded_part.get("trunking_kind") == "upright_run" and folder not in active_runs:
             continue
 
         oobb_details = loaded_part.get("oobb_details")

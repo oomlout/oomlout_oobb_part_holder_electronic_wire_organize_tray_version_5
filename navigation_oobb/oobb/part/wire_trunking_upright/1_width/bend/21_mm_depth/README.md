@@ -4,7 +4,7 @@ AI-generated images and instructions. Errors possible.
 
 ## Summary
 
-A 90° bend with a screw-joined port at each end.
+A two-port fitting that turns a cable route through 90°.
 
 ![Production geometry, angled and top views](../../../../../../../parts/oobb_part_wire_trunking_upright_bend_1_width_21_mm_depth/studio.png)
 
@@ -12,24 +12,50 @@ A 90° bend with a screw-joined port at each end.
 
 Full OOMP ID `oobb_part_wire_trunking_upright_bend_1_width_21_mm_depth`. [Canonical folder](../../../../../../../parts/oobb_part_wire_trunking_upright_bend_1_width_21_mm_depth/) · [Browse trunking](../../../)
 
-Print the fitting floor down and its lid roof down. The channel has 7 mm corner radii and a 3 mm lid overlap at each mouth. The mounting footprint is 15 mm wide at each port and the open rim is 21 mm high.
+Print the base floor down and the lid roof down. Each port hood overlaps the adjoining straight lid by 3 mm. The mounting footprint is 15 mm wide at each port and the open rim is 21 mm high.
 
 <details>
 <summary>Populated part definition</summary>
 
 ```yaml
+cap_catch_edge_inset_mm: 0.0
+cap_interlock_depth_mm: 5.0
 depth: 21
+finger_flare_mm: 0.0
+joint_boss_height_mm: 5.0
+key_clearance_mm: 0.18
+key_detent_mm: 0.26
+key_head_width_mm: 2.1
+key_neck_width_mm: 1.3
+key_thickness_mm: 1.6
+link_skirt_depth_mm: 1.75
 oobb_details:
+  cap_catch_edge_inset_mm: 0.0
+  cap_interlock_depth_mm: 5.0
   depth: 21
+  finger_flare_mm: 0.0
+  joint_boss_height_mm: 5.0
+  key_clearance_mm: 0.18
+  key_detent_mm: 0.26
+  key_head_width_mm: 2.1
+  key_neck_width_mm: 1.3
+  key_thickness_mm: 1.6
+  link_skirt_depth_mm: 1.75
   oobb_type: trunking_upright_junction
-  puzzle_joint: false
+  paired_floor_sockets: true
+  puzzle_joint: true
+  rim_barb_mm: 3.0
   run_scad: true
   run_solidcraft: false
   scad_companions: &id001
   - cap
+  - link
   - screw_joiner
   scad_shared_recipes: &id002
+    link: get_trunking_upright_link
     screw_joiner: get_trunking_screw_joiner
+  skirt_wall_mm: 0.82
+  straight_cap_depth_mm: 10.5
   taxonomy_1: oobb
   taxonomy_2: part
   taxonomy_3: wire_trunking_upright
@@ -37,11 +63,17 @@ oobb_details:
   taxonomy_5: 1_width
   taxonomy_6: 21_mm_depth
   trunking_kind: upright_bend
+  wall_inset_mm: 3.0
+  wall_mm: 0.82
   width: 1
 oobb_type: trunking_upright_junction
-puzzle_joint: false
+paired_floor_sockets: true
+puzzle_joint: true
+rim_barb_mm: 3.0
 scad_companions: *id001
 scad_shared_recipes: *id002
+skirt_wall_mm: 0.82
+straight_cap_depth_mm: 10.5
 taxonomy_1: oobb
 taxonomy_10: ''
 taxonomy_11: ''
@@ -58,6 +90,8 @@ taxonomy_7: ''
 taxonomy_8: ''
 taxonomy_9: ''
 trunking_kind: upright_bend
+wall_inset_mm: 3.0
+wall_mm: 0.82
 width: 1
 ```
 
@@ -66,7 +100,7 @@ width: 1
 
 ## Parts
 
-One [base](../../../../../../../parts/oobb_part_wire_trunking_upright_bend_1_width_21_mm_depth/3dpr_base.stl), one [lid](../../../../../../../parts/oobb_part_wire_trunking_upright_bend_1_width_21_mm_depth/3dpr_cap.stl) and one [M3 screw joiner](../../../../../../../parts/oobb_part_wire_trunking_upright_bend_1_width_21_mm_depth/3dpr_screw_joiner.stl). [Combined print STL](3dpr.stl) · [Editable OpenSCAD model](../../../../../../../parts/oobb_part_wire_trunking_upright_bend_1_width_21_mm_depth/3dpr.scad)
+One [base](../../../../../../../parts/oobb_part_wire_trunking_upright_bend_1_width_21_mm_depth/3dpr_base.stl), one [lid](../../../../../../../parts/oobb_part_wire_trunking_upright_bend_1_width_21_mm_depth/3dpr_cap.stl), two [puzzle keys](../../../../../../../parts/oobb_part_wire_trunking_upright_bend_1_width_21_mm_depth/3dpr_link.stl) and one [M3 screw joiner](../../../../../../../parts/oobb_part_wire_trunking_upright_bend_1_width_21_mm_depth/3dpr_screw_joiner.stl). [Combined print STL](3dpr.stl) · [Editable OpenSCAD model](../../../../../../../parts/oobb_part_wire_trunking_upright_bend_1_width_21_mm_depth/3dpr.scad)
 
 ### Print plates
 
@@ -76,10 +110,10 @@ Bambu Lab P1S · 0.4 mm nozzle · PLA
 
 | Plate | Design | Pieces | Print notes |
 | --- | --- | --- | --- |
-| 1 | 90° bend (15 mm wide, 21 mm high) | 3 | Print the base floor down. Print the lid roof down and the screw joiner countersinks down. |
+| 1 | 90° bend (15 mm wide, 21 mm high) | 5 | Print the base floor down. Print both keys flat and install one on each side of the seam. Print the lid roof down and the screw joiner countersinks down. |
 
 [Plate details (YAML)](../../../../../../../parts/oobb_part_wire_trunking_upright_bend_1_width_21_mm_depth/plates.yaml)
 
 ## Assembly
 
-Butt the flat ends together. Route the wires and snap the lids on after securing each seam. To secure a seam with screws, insert an M3 nut from below into each facing centreline pad before mounting. Seat the screw joiner over the pads, skirt down, and tighten two M3 countersunk screws from above.
+Butt the floors together and press a loose puzzle key into each side of the seam. To secure a seam with screws, insert an M3 nut from below into each facing centreline pad before mounting. Seat the screw joiner over the pads, skirt down, and tighten two M3 countersunk screws from above. Lay in the wires and press the lid onto the retaining faces.

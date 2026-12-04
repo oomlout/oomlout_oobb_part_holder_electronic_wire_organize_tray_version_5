@@ -28,25 +28,36 @@ bip_39_full_no_space: trialvolumedomainbelowglideseatsixborrowtornadohistoryobli
 bip_39_full_space: trial volume domain below glide seat six borrow tornado history
   oblige claw
 bip_39_full_underscore: trial_volume_domain_below_glide_seat_six_borrow_tornado_history_oblige_claw
+cap_catch_edge_inset_mm: 0.0
+cap_interlock_depth_mm: 5.0
 depth: 27
 directory: parts/oobb_part_wire_trunking_upright_3_width_15_height_27_mm_depth
+finger_flare_mm: 0.0
 height: 15
 id: oobb_part_wire_trunking_upright_3_width_15_height_27_mm_depth
 id_no_class: oobb_part_wire_trunking_upright_3_width_15_height_27_mm_depth
 id_no_size: oobb_part_wire_trunking_upright_3_width_15_height_27_mm_depth
 id_no_type: oobb_part_wire_trunking_upright_3_width_15_height_27_mm_depth
 id_oobb: oobb_part_wire_trunking_upright_3_width_15_height_27_mm_depth
+joint_boss_height_mm: 5.0
 kwargs:
+  cap_catch_edge_inset_mm: 0.0
+  cap_interlock_depth_mm: 5.0
   depth: 27
   filter: ''
+  finger_flare_mm: 0.0
   height: 15
+  joint_boss_height_mm: 5.0
+  link_skirt_depth_mm: 1.75
   modes:
   - 3dpr
-  navigation: true
+  navigation: false
   oomp_mode: project
   oomp_run: true
   overwrite: true
+  paired_floor_sockets: true
   puzzle_joint: true
+  rim_barb_mm: 3.0
   scad_companions:
   - cap
   - link
@@ -54,7 +65,10 @@ kwargs:
   scad_shared_recipes:
     link: get_trunking_upright_link
     screw_joiner: get_trunking_screw_joiner
-  slice_profiles: true
+  skirt_wall_mm: 0.82
+  slot_angle_deg: 45.0
+  solid_span_mm: 60.0
+  straight_cap_depth_mm: 10.5
   taxonomy_1: oobb
   taxonomy_2: part
   taxonomy_3: wire_trunking_upright
@@ -63,10 +77,13 @@ kwargs:
   taxonomy_6: 27_mm_depth
   trunking_kind: upright_run
   typ: all
+  wall_inset_mm: 3.0
+  wall_mm: 0.82
   width: 3
 link_github: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_wire_trunking_upright_3_width_15_height_27_mm_depth
 link_main: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_wire_trunking_upright_3_width_15_height_27_mm_depth
 link_redirect: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_wire_trunking_upright_3_width_15_height_27_mm_depth
+link_skirt_depth_mm: 1.75
 md5: e83eb9038a663184b270d0e56d866095
 md5_10: e83eb9038a
 md5_10_upper: E83EB9038A
@@ -83,11 +100,19 @@ name_no_type: Oobb Part Wire Trunking Upright 3 Width 15 Height 27 Mm Depth
 name_proper: Oobb Part Wire Trunking Upright 3 Width 15 Height 27 Mm Depth
 name_space: oobb part wire trunking upright 3 width 15 height 27 mm depth
 name_upper: OOBB PART WIRE TRUNKING UPRIGHT 3 WIDTH 15 HEIGHT 27 MM DEPTH
+navigation: false
 oobb_details:
+  cap_catch_edge_inset_mm: 0.0
+  cap_interlock_depth_mm: 5.0
   depth: 27
+  finger_flare_mm: 0.0
   height: 15
+  joint_boss_height_mm: 5.0
+  link_skirt_depth_mm: 1.75
   oobb_type: trunking_upright
+  paired_floor_sockets: true
   puzzle_joint: true
+  rim_barb_mm: 3.0
   run_scad: true
   run_solidcraft: false
   scad_companions: &id003
@@ -97,6 +122,10 @@ oobb_details:
   scad_shared_recipes: &id004
     link: get_trunking_upright_link
     screw_joiner: get_trunking_screw_joiner
+  skirt_wall_mm: 0.82
+  slot_angle_deg: 45.0
+  solid_span_mm: 60.0
+  straight_cap_depth_mm: 10.5
   taxonomy_1: oobb
   taxonomy_2: part
   taxonomy_3: wire_trunking_upright
@@ -104,6 +133,8 @@ oobb_details:
   taxonomy_5: 15_height
   taxonomy_6: 27_mm_depth
   trunking_kind: upright_run
+  wall_inset_mm: 3.0
+  wall_mm: 0.82
   width: 3
 oobb_name: trunking_upright
 oobb_type: trunking_upright
@@ -114,18 +145,30 @@ oomlout_ai_roboclick_1:
     convert_to_pdf: false
     convert_to_png: false
     dict_data:
+      cap_catch_edge_inset_mm: 0.0
+      cap_interlock_depth_mm: 5.0
       depth: 27
       directory: parts\oobb_part_wire_trunking_upright_3_width_15_height_27_mm_depth
+      finger_flare_mm: 0.0
       height: 15
+      joint_boss_height_mm: 5.0
+      link_skirt_depth_mm: 1.75
       name: oobb_part_wire_trunking_upright_3_width_15_height_27_mm_depth
       name_proper: Oobb Part Wire Trunking Upright 3 Width 15 Height 27 Mm Depth
       name_space: oobb part wire trunking upright 3 width 15 height 27 mm depth
       name_upper: OOBB PART WIRE TRUNKING UPRIGHT 3 WIDTH 15 HEIGHT 27 MM DEPTH
       oobb_details:
+        cap_catch_edge_inset_mm: 0.0
+        cap_interlock_depth_mm: 5.0
         depth: 27
+        finger_flare_mm: 0.0
         height: 15
+        joint_boss_height_mm: 5.0
+        link_skirt_depth_mm: 1.75
         oobb_type: trunking_upright
+        paired_floor_sockets: true
         puzzle_joint: true
+        rim_barb_mm: 3.0
         run_scad: true
         run_solidcraft: false
         scad_companions: &id001
@@ -135,6 +178,10 @@ oomlout_ai_roboclick_1:
         scad_shared_recipes: &id002
           link: get_trunking_upright_link
           screw_joiner: get_trunking_screw_joiner
+        skirt_wall_mm: 0.82
+        slot_angle_deg: 45.0
+        solid_span_mm: 60.0
+        straight_cap_depth_mm: 10.5
         taxonomy_1: oobb
         taxonomy_2: part
         taxonomy_3: wire_trunking_upright
@@ -142,11 +189,19 @@ oomlout_ai_roboclick_1:
         taxonomy_5: 15_height
         taxonomy_6: 27_mm_depth
         trunking_kind: upright_run
+        wall_inset_mm: 3.0
+        wall_mm: 0.82
         width: 3
       oobb_type: trunking_upright
+      paired_floor_sockets: true
       puzzle_joint: true
+      rim_barb_mm: 3.0
       scad_companions: *id001
       scad_shared_recipes: *id002
+      skirt_wall_mm: 0.82
+      slot_angle_deg: 45.0
+      solid_span_mm: 60.0
+      straight_cap_depth_mm: 10.5
       taxonomy_1: oobb
       taxonomy_10: ''
       taxonomy_11: ''
@@ -164,6 +219,8 @@ oomlout_ai_roboclick_1:
       taxonomy_9: ''
       trunking_kind: upright_run
       url_chat: ''
+      wall_inset_mm: 3.0
+      wall_mm: 0.82
       width: 3
     dict_data_files: {}
     dict_data_files_exists: {}
@@ -173,11 +230,17 @@ oomlout_ai_roboclick_1:
   file_test: label_oomp.pdf
   retries_until_complete: 0
 oomp_key: oomp_oobb_part_wire_trunking_upright_3_width_15_height_27_mm_depth
+overwrite: true
+paired_floor_sockets: true
 project_name: C:\gh\oomlout_oobb_part_holder_electronic_wire_organize_tray_version_5
 puzzle_joint: true
+rim_barb_mm: 3.0
 scad_companions: *id003
 scad_shared_recipes: *id004
-slice_profiles: true
+skirt_wall_mm: 0.82
+slot_angle_deg: 45.0
+solid_span_mm: 60.0
+straight_cap_depth_mm: 10.5
 taxonomy_1: oobb
 taxonomy_10: ''
 taxonomy_11: ''
@@ -279,4 +342,6 @@ taxonomy_8: ''
 taxonomy_9: ''
 trunking_kind: upright_run
 url_chat: ''
+wall_inset_mm: 3.0
+wall_mm: 0.82
 width: 3

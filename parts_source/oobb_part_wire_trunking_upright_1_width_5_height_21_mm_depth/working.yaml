@@ -1,17 +1,45 @@
+cap_catch_edge_inset_mm: 0.0
+cap_interlock_depth_mm: 5.0
 depth: 21
+finger_flare_mm: 0.0
 height: 5
+joint_boss_height_mm: 5.0
+key_clearance_mm: 0.18
+key_detent_mm: 0.26
+key_head_width_mm: 2.1
+key_neck_width_mm: 1.3
+key_thickness_mm: 1.6
+link_skirt_depth_mm: 1.75
 oobb_details:
+  cap_catch_edge_inset_mm: 0.0
+  cap_interlock_depth_mm: 5.0
   depth: 21
+  finger_flare_mm: 0.0
   height: 5
+  joint_boss_height_mm: 5.0
+  key_clearance_mm: 0.18
+  key_detent_mm: 0.26
+  key_head_width_mm: 2.1
+  key_neck_width_mm: 1.3
+  key_thickness_mm: 1.6
+  link_skirt_depth_mm: 1.75
   oobb_type: trunking_upright
-  puzzle_joint: false
+  paired_floor_sockets: true
+  puzzle_joint: true
+  rim_barb_mm: 3.0
   run_scad: true
   run_solidcraft: false
   scad_companions: &id001
   - cap
+  - link
   - screw_joiner
   scad_shared_recipes: &id002
+    link: get_trunking_upright_link
     screw_joiner: get_trunking_screw_joiner
+  skirt_wall_mm: 0.82
+  slot_angle_deg: 45.0
+  solid_span_mm: 60.0
+  straight_cap_depth_mm: 10.5
   taxonomy_1: oobb
   taxonomy_2: part
   taxonomy_3: wire_trunking_upright
@@ -19,11 +47,19 @@ oobb_details:
   taxonomy_5: 5_height
   taxonomy_6: 21_mm_depth
   trunking_kind: upright_run
+  wall_inset_mm: 3.0
+  wall_mm: 0.82
   width: 1
 oobb_type: trunking_upright
-puzzle_joint: false
+paired_floor_sockets: true
+puzzle_joint: true
+rim_barb_mm: 3.0
 scad_companions: *id001
 scad_shared_recipes: *id002
+skirt_wall_mm: 0.82
+slot_angle_deg: 45.0
+solid_span_mm: 60.0
+straight_cap_depth_mm: 10.5
 taxonomy_1: oobb
 taxonomy_10: ''
 taxonomy_11: ''
@@ -40,4 +76,6 @@ taxonomy_7: ''
 taxonomy_8: ''
 taxonomy_9: ''
 trunking_kind: upright_run
+wall_inset_mm: 3.0
+wall_mm: 0.82
 width: 1

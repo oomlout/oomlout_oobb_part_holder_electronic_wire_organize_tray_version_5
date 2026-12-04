@@ -35,7 +35,7 @@ class CadContractTests(unittest.TestCase):
         for width, depth in ((1, 21), (3, 27)):
             family = [p for p in upright if p["width"] == width and p["depth"] == depth]
             self.assertEqual([p["height"] for p in family if p["trunking_kind"] == "upright_run"],
-                             [2, 3, 4, 5, 7, 9, 11, 15, 16])
+                             [5, 10, 15])
             self.assertCountEqual([p["trunking_kind"] for p in family if p["trunking_kind"] != "upright_run"],
                                   ["upright_end", "upright_bend", "upright_tee", "upright_cross"])
         for option in options:

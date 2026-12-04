@@ -4,7 +4,7 @@ SWATCHES = {"teal": "#00B1B7", "black": "#222427", "yellow": "#FFCF16"}
 
 
 def component_colour(kind, component):
-    if component in ("screw_joiner", "link"):
+    if component in ("screw_joiner", "link", "link_2"):
         return "yellow"
     if component == "base" and kind != "run":
         return "black"

@@ -1,4 +1,4 @@
-"""Upright single-repeat channel, flat lids and a common press-in floor key."""
+"""Upright slotted channels, flat lids and press-in floor keys."""
 
 from pathlib import Path
 
@@ -13,12 +13,17 @@ def upright_part(thing, piece, **kwargs):
     length = kwargs.get("height", 5) * PITCH
     depth = kwargs.get("depth", 27)
     puzzle_joint = kwargs.get("puzzle_joint", width != PITCH)
-    key_offset = kwargs.get("key_offset_mm", width / 4)
+    paired_sockets = kwargs.get("paired_floor_sockets", False)
+    compact_key = paired_sockets and width == PITCH
     lifter = kwargs.get("lifter_height_mm", 3.6)
     floor = kwargs.get("floor_mm", 1.6)
     fixing_top = kwargs.get("fixing_half_length_mm", 5.3)
     stations = [y + length / 2 for y in fixing_centres(length)]
     joint = joint_dimensions(**kwargs)
+    wall = kwargs.get("wall_mm", 1.6)
+    # Centre the compact socket in the strip of floor between the nut pad and the sill.
+    socket_centre = (joint.pad_width/2 + width/2 - wall)/2 if compact_key else width/4
+    key_offset = kwargs.get("key_offset_mm", socket_centre)
     if piece == "run":
         # Leave space at both seams while retaining the support-free slope of the mounting boss.
         room = min(min(stations), length - max(stations)) - joint.link_length / 2 - joint.link_clearance
@@ -31,7 +36,7 @@ def upright_part(thing, piece, **kwargs):
         fixings=stations, lifter=lifter, fixing_top=fixing_top, puzzle_joint=puzzle_joint,
         run_hook_start=kwargs.get("run_hook_start_mm", 1.8 if depth == 21 else 1.9),
         gap=kwargs.get("gap_mm", PITCH), sill=kwargs.get("slot_sill_mm", PITCH / 2),
-        wall=kwargs.get("wall_mm", 1.6), floor_t=floor,
+        wall=wall, floor_t=floor,
         roof=kwargs.get("cap_mm", 1.6), skirt=kwargs.get("skirt_wall_mm", 1.6),
         lid_depth=kwargs.get("straight_cap_depth_mm", 7.5),
         barb=kwargs.get("rim_barb_mm", 2.25), hook_gap=kwargs.get("hook_clearance_mm", 0.2),
@@ -43,12 +48,26 @@ def upright_part(thing, piece, **kwargs):
         key_t=kwargs.get("key_thickness_mm", 2.2), key_gap=kwargs.get("key_clearance_mm", 0.2),
         key_bump=kwargs.get("key_detent_mm", 0.35),
         key_x=key_offset, end_notch=kwargs.get("end_notch_mm", 3.0),
+        paired_sockets=paired_sockets, compact_key=compact_key,
         end_clearance=kwargs.get("end_latch_clearance_mm", 0.5),
     )
+    if piece == "run" and "solid_span_mm" in kwargs:
+        options["solid_span"] = kwargs["solid_span_mm"]
+        options["slot_angle"] = kwargs.get("slot_angle_deg", 45.0)
+    if piece != "key" and "cap_interlock_depth_mm" in kwargs:
+        options["interlock_depth"] = kwargs["cap_interlock_depth_mm"]
+        if "wall_inset_mm" in kwargs:
+            options["wall_inset"] = kwargs["wall_inset_mm"]
+        if "cap_catch_edge_inset_mm" in kwargs:
+            options["catch_edge_inset"] = kwargs["cap_catch_edge_inset_mm"]
     pad_half = options["key_head"]/2 + options["key_gap"] + 1.4
     if width - 2 * options["wall"] <= joint.link_width:
         raise ValueError("The screw joiner must fit between the channel walls")
-    if puzzle_joint and (abs(key_offset) - pad_half <= joint.link_width/2 or abs(key_offset) + pad_half >= width/2 - options["wall"]):
+    if compact_key:
+        socket_half = options["key_head"]/2 + max(options["key_gap"], options["key_bump"]+0.06)
+        if key_offset-socket_half <= joint.pad_width/2 or key_offset+socket_half >= width/2-wall or options["key_t"] > floor:
+            raise ValueError("The compact floor socket must clear the nut pad and side wall, with the key flush in the floor")
+    elif puzzle_joint and (abs(key_offset) - pad_half <= joint.link_width/2 or abs(key_offset) + pad_half >= width/2 - options["wall"]):
         raise ValueError("The offset puzzle pad needs room between the centre screw joiner and the side wall")
     sources = Path(__file__).parent / "source_file"
     source = (sources / "trunking_upright.scad").read_text(encoding="utf-8")
@@ -113,6 +132,8 @@ def upright_offsets(**kwargs):
     end = kwargs.get("trunking_kind") == "upright_end"
     base_edge = half + barb + (0 if end else flare)
     cap_edge = half + flare - preload + barb + kwargs.get("hook_clearance_mm", 0.2) + wall
+    if kwargs.get("paired_floor_sockets", False):
+        cap_edge = half
     if end:
         cap_edge += kwargs.get("cover_clearance_mm", 0.3) + wall
     key_edge = kwargs.get("key_head_width_mm", 9.0) / 2 + kwargs.get("key_detent_mm", 0.35)

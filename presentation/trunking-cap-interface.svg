@@ -1,0 +1,352 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="993.6pt" height="504pt" viewBox="0 0 993.6 504" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <title>Straight trunking cap and base interface</title>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:title>Straight trunking cap and base interface</dc:title>
+    <dc:description>CAD cross-sections during insertion and after seating, showing the base lead-in ramp and shared locking face.</dc:description>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.9, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 504 
+L 993.6 504 
+L 993.6 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 209.081216 367.018041 
+L 208.389858 353.73083 
+L 232.906684 327.849699 
+L 192.644399 250.846164 
+L 204.557133 250.846164 
+L 245.75539 329.637832 
+L 219.167065 357.704145 
+L 219.570035 365.428818 
+L 225.623829 389.262653 
+L 214.731611 389.262653 
+z
+" clip-path="url(#p23bf86522e)" style="fill: #586c7b; stroke: #182f3c; stroke-width: 0.75"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 265.067073 292.704238 
+L 226.443707 292.704238 
+L 226.443707 284.979564 
+L 254.51002 256.913251 
+L 254.51002 178.121584 
+L 177.520776 178.121584 
+L 177.520776 157.522455 
+L 265.067073 157.522455 
+z
+" clip-path="url(#p23bf86522e)" style="fill: #00b1b7; stroke: #182f3c; stroke-width: 0.75"/>
+   </g>
+   <g id="line2d_1">
+    <defs>
+     <path id="m6041188e3a" d="M 0 1.7 
+C 0.450845 1.7 0.883286 1.520877 1.202082 1.202082 
+C 1.520877 0.883286 1.7 0.450845 1.7 0 
+C 1.7 -0.450845 1.520877 -0.883286 1.202082 -1.202082 
+C 0.883286 -1.520877 0.450845 -1.7 0 -1.7 
+C -0.450845 -1.7 -0.883286 -1.520877 -1.202082 -1.202082 
+C -1.520877 -0.883286 -1.7 -0.450845 -1.7 0 
+C -1.7 0.450845 -1.520877 0.883286 -1.202082 1.202082 
+C -0.883286 1.520877 -0.450845 1.7 0 1.7 
+z
+" style="stroke: #182f3c; stroke-width: 0.8"/>
+    </defs>
+    <g clip-path="url(#p23bf86522e)">
+     <use xlink:href="#m6041188e3a" x="235.455826" y="288.841901" style="fill: #ffffff; stroke: #182f3c; stroke-width: 0.8"/>
+    </g>
+   </g>
+   <g id="line2d_2">
+    <g clip-path="url(#p23bf86522e)">
+     <use xlink:href="#m6041188e3a" x="220.38514" y="281.117228" style="fill: #ffffff; stroke: #182f3c; stroke-width: 0.8"/>
+    </g>
+   </g>
+   <g id="line2d_3">
+    <defs>
+     <path id="mfcb6d7af9a" d="M 0 2.5 
+C 0.663008 2.5 1.29895 2.236584 1.767767 1.767767 
+C 2.236584 1.29895 2.5 0.663008 2.5 0 
+C 2.5 -0.663008 2.236584 -1.29895 1.767767 -1.767767 
+C 1.29895 -2.236584 0.663008 -2.5 0 -2.5 
+C -0.663008 -2.5 -1.29895 -2.236584 -1.767767 -1.767767 
+C -2.236584 -1.29895 -2.5 -0.663008 -2.5 0 
+C -2.5 0.663008 -2.236584 1.29895 -1.767767 1.767767 
+C -1.29895 2.236584 -0.663008 2.5 0 2.5 
+z
+" style="stroke: #a3481b; stroke-width: 1.5"/>
+    </defs>
+    <g clip-path="url(#p23bf86522e)">
+     <use xlink:href="#mfcb6d7af9a" x="226.443707" y="292.704238" style="fill: #ffffff; stroke: #a3481b; stroke-width: 1.5"/>
+    </g>
+   </g>
+   <g id="patch_4">
+    <path d="M 291.025226 257.943208 
+L 249.864123 257.943208 
+L 236.301821 287.027659 
+" style="fill: none; stroke: #506672; stroke-width: 0.85; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <g id="patch_5">
+     <path d="M 293.028321 264.916177 
+L 349.54254 264.916177 
+L 349.54254 250.970239 
+L 293.028321 250.970239 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #182f3c" x="294.678321" y="260.97852" transform="rotate(-0 294.678321 260.97852)">Cap ridge</text>
+   </g>
+   <g id="patch_6">
+    <path d="M 174.732771 266.955327 
+L 226.988943 266.955327 
+L 221.231574 279.302043 
+" style="fill: none; stroke: #506672; stroke-width: 0.85; stroke-linecap: round"/>
+   </g>
+   <g id="text_2">
+    <g id="patch_7">
+     <path d="M 96.551674 273.928295 
+L 172.733549 273.928295 
+L 172.733549 259.982358 
+L 96.551674 259.982358 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #182f3c" x="171.083549" y="269.990639" transform="rotate(-0 171.083549 269.990639)">Lead-in ramp</text>
+   </g>
+   <g id="patch_8">
+    <path d="M 280.51642 191.706241 
+Q 280.51642 214.167882 280.51642 234.84067 
+" style="fill: none; stroke: #a3481b; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 282.51642 230.84067 
+L 280.51642 234.84067 
+L 278.51642 230.84067 
+z
+" style="fill: #a3481b; stroke: #a3481b; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #a3481b" x="290.815984" y="216.929434" transform="rotate(-0 290.815984 216.929434)">Press down</text>
+   </g>
+   <g id="patch_9">
+    <path d="M 215.430798 333.902495 
+Q 198.761778 333.902495 183.881612 333.902495 
+" style="fill: none; stroke: #a3481b; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 187.881612 335.902495 
+L 183.881612 333.902495 
+L 187.881612 331.902495 
+z
+" style="fill: #a3481b; stroke: #a3481b; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #a3481b" x="174.945885" y="336.66187" transform="rotate(-0 174.945885 336.66187)">Finger flexes in</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_10">
+    <path d="M 708.720427 362.959266 
+L 701.954901 328.903215 
+L 694.801853 293.768054 
+L 694.801853 280.606627 
+L 720.476093 254.932259 
+L 680.314229 178.121584 
+L 692.226962 178.121584 
+L 733.42522 256.913251 
+L 705.358907 284.979564 
+L 705.358907 292.704238 
+L 712.304676 326.821545 
+L 719.083076 360.938851 
+L 724.502008 389.262653 
+L 713.752539 389.262653 
+z
+" clip-path="url(#p3d428a1dd6)" style="fill: #586c7b; stroke: #182f3c; stroke-width: 0.75"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 743.982273 292.704238 
+L 705.358907 292.704238 
+L 705.358907 284.979564 
+L 733.42522 256.913251 
+L 733.42522 178.121584 
+L 656.435976 178.121584 
+L 656.435976 157.522455 
+L 743.982273 157.522455 
+z
+" clip-path="url(#p3d428a1dd6)" style="fill: #00b1b7; stroke: #182f3c; stroke-width: 0.75"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 705.358907 284.979564 
+L 733.42522 256.913251 
+" clip-path="url(#p3d428a1dd6)" style="fill: none; stroke: #a3481b; stroke-width: 2.4"/>
+   </g>
+   <g id="line2d_5">
+    <g clip-path="url(#p3d428a1dd6)">
+     <use xlink:href="#m6041188e3a" x="697.143339" y="210.307723" style="fill: #ffffff; stroke: #182f3c; stroke-width: 0.8"/>
+    </g>
+   </g>
+   <g id="line2d_6">
+    <g clip-path="url(#p3d428a1dd6)">
+     <use xlink:href="#m6041188e3a" x="738.832491" y="203.870495" style="fill: #ffffff; stroke: #182f3c; stroke-width: 0.8"/>
+    </g>
+   </g>
+   <g id="line2d_7">
+    <g clip-path="url(#p3d428a1dd6)">
+     <use xlink:href="#m6041188e3a" x="719.392063" y="270.946408" style="fill: #ffffff; stroke: #182f3c; stroke-width: 0.8"/>
+    </g>
+   </g>
+   <g id="line2d_8">
+    <g clip-path="url(#p3d428a1dd6)">
+     <use xlink:href="#m6041188e3a" x="734.326432" y="292.704238" style="fill: #ffffff; stroke: #182f3c; stroke-width: 0.8"/>
+    </g>
+   </g>
+   <g id="line2d_9">
+    <g clip-path="url(#p3d428a1dd6)">
+     <use xlink:href="#m6041188e3a" x="699.303194" y="315.878257" style="fill: #ffffff; stroke: #182f3c; stroke-width: 0.8"/>
+    </g>
+   </g>
+   <g id="patch_12">
+    <path d="M 651.073825 196.145822 
+L 703.747142 196.145822 
+L 697.989774 208.492538 
+" style="fill: none; stroke: #506672; stroke-width: 0.85; stroke-linecap: round"/>
+   </g>
+   <g id="text_5">
+    <g id="patch_13">
+     <path d="M 586.434014 203.118791 
+L 649.073857 203.118791 
+L 649.073857 189.172853 
+L 586.434014 189.172853 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #182f3c" x="647.423857" y="199.181134" transform="rotate(-0 647.423857 199.181134)">Base tooth</text>
+   </g>
+   <g id="patch_14">
+    <path d="M 769.94288 194.858376 
+L 743.034911 194.858376 
+L 739.675848 202.061911 
+" style="fill: none; stroke: #506672; stroke-width: 0.85; stroke-linecap: round"/>
+   </g>
+   <g id="text_6">
+    <g id="patch_15">
+     <path d="M 771.943521 201.831345 
+L 824.135083 201.831345 
+L 824.135083 187.885407 
+L 771.943521 187.885407 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #182f3c" x="773.593521" y="197.893689" transform="rotate(-0 773.593521 197.893689)">Cap skirt</text>
+   </g>
+   <g id="patch_16">
+    <path d="M 651.074933 278.671081 
+L 715.789989 278.671081 
+L 718.546068 272.76065 
+" style="fill: none; stroke: #506672; stroke-width: 0.85; stroke-linecap: round"/>
+   </g>
+   <g id="text_7">
+    <g id="patch_17">
+     <path d="M 532.851982 285.64405 
+L 649.073857 285.64405 
+L 649.073857 271.698112 
+L 532.851982 271.698112 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #182f3c" x="647.423857" y="281.706394" transform="rotate(-0 647.423857 281.706394)">Mating locking faces</text>
+   </g>
+   <g id="patch_18">
+    <path d="M 769.939732 310.728475 
+L 725.921592 310.728475 
+L 733.483075 294.512822 
+" style="fill: none; stroke: #506672; stroke-width: 0.85; stroke-linecap: round"/>
+   </g>
+   <g id="text_8">
+    <g id="patch_19">
+     <path d="M 771.943521 317.701444 
+L 855.443833 317.701444 
+L 855.443833 303.755506 
+L 771.943521 303.755506 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #182f3c" x="773.593521" y="313.763788" transform="rotate(-0 773.593521 313.763788)">Flush end face</text>
+   </g>
+   <g id="patch_20">
+    <path d="M 651.078678 341.627168 
+L 687.29628 341.627168 
+L 698.457492 317.691871 
+" style="fill: none; stroke: #506672; stroke-width: 0.85; stroke-linecap: round"/>
+   </g>
+   <g id="text_9">
+    <g id="patch_21">
+     <path d="M 583.31792 348.600137 
+L 649.073857 348.600137 
+L 649.073857 334.6542 
+L 583.31792 334.6542 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #182f3c" x="647.423857" y="344.662481" transform="rotate(-0 647.423857 344.662481)">Base finger</text>
+   </g>
+  </g>
+  <g id="line2d_10">
+   <path d="M 44.712 94.248 
+L 958.824 94.248 
+" style="fill: none; stroke: #bccbd0; stroke-width: 0.9; stroke-linecap: square"/>
+  </g>
+  <g id="line2d_11">
+   <path d="M 44.712 416.808 
+L 958.824 416.808 
+" style="fill: none; stroke: #bccbd0; stroke-width: 0.9; stroke-linecap: square"/>
+  </g>
+  <g id="text_10">
+   <text style="font-weight: 700; font-size: 27px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #182f3c" x="44.712" y="46.872" transform="rotate(-0 44.712 46.872)">Cap and base interface</text>
+  </g>
+  <g id="text_11">
+   <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #506672" x="44.712" y="73.584" transform="rotate(-0 44.712 73.584)">45 mm straight run  /  right-hand wall in cross-section  /  installed orientation</text>
+  </g>
+  <g id="text_12">
+   <text style="font-weight: 700; font-size: 16px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #182f3c" x="44.712" y="125.496" transform="rotate(-0 44.712 125.496)">Pressing the cap on</text>
+  </g>
+  <g id="text_13">
+   <text style="font-weight: 700; font-size: 16px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #182f3c" x="523.6272" y="125.496" transform="rotate(-0 523.6272 125.496)">Seated joint</text>
+  </g>
+  <g id="text_14">
+   <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #182f3c" x="44.712" y="446.544" transform="rotate(-0 44.712 446.544)">Lead-in ramp</text>
+  </g>
+  <g id="text_15">
+   <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #506672" x="44.712" y="470.232" transform="rotate(-0 44.712 470.232)">The cap ridge cams each finger inward by 3 mm.</text>
+  </g>
+  <g id="text_16">
+   <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #182f3c" x="523.6272" y="446.544" transform="rotate(-0 523.6272 446.544)">Face-to-face contact</text>
+  </g>
+  <g id="text_17">
+   <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #506672" x="523.6272" y="470.232" transform="rotate(-0 523.6272 470.232)">45° locking faces meet. Tooth and finger walls are 0.82 mm thick.</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p23bf86522e">
+   <rect x="82.249806" y="144.648" width="350.185188" height="260.064"/>
+  </clipPath>
+  <clipPath id="p3d428a1dd6">
+   <rect x="561.165006" y="144.648" width="350.185188" height="260.064"/>
+  </clipPath>
+ </defs>
+</svg>

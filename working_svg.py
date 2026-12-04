@@ -8,6 +8,8 @@ import svg_styles
 
 def main(**kwargs):
     make_svg(**kwargs)
+    from working_trunking_interface import main as draw_interface
+    draw_interface(**kwargs)
 
 def make_svg(**kwargs):
     typ = svg_help.get_typ(**kwargs)

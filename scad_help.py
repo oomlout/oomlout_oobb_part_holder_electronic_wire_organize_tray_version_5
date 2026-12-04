@@ -190,17 +190,23 @@ def export_print_stl(path, openscad):
 
 def save_trunking_primary(path, base_path, cap_path, link_path, screw_path, **kwargs):
     """Lay out the base, lid, puzzle key and countersunk screw joiner."""
-    from working_trunking import joint_dimensions
+    from working_trunking import PITCH, joint_dimensions
     from working_trunking_upright import upright_offsets
 
     offset, joiner_offset = upright_offsets(**kwargs)
     gap = kwargs.get("print_gap_mm", 6)
+    paired = kwargs.get("paired_floor_sockets", False)
+    head = kwargs.get("key_head_width_mm", 9.0)
+    neck = kwargs.get("key_neck_width_mm", 4.0)
+    length = kwargs.get("height", 5) * PITCH
+    depth = kwargs.get("depth", 27)
+    roof = kwargs.get("cap_mm", 1.6)
     key_radius = kwargs.get("key_head_width_mm", 9.0) / 2 + kwargs.get("key_detent_mm", 0.35)
     screw_offset = joiner_offset
     if link_path:
         screw_offset = [joiner_offset[0] - key_radius - gap - joint_dimensions(**kwargs).link_width / 2, 0, 0]
     save_type = kwargs.get("save_type", "all")
-    handed_end = link_path and kwargs.get("trunking_kind") == "upright_end"
+    handed_end = link_path and not paired and kwargs.get("trunking_kind") == "upright_end"
     definitions = []
     libraries = {}
     for name, source in (("base", base_path), ("cap", cap_path), ("joiner", link_path), ("screw_joiner", screw_path)):
@@ -224,13 +230,30 @@ def save_trunking_primary(path, base_path, cap_path, link_path, screw_path, **kw
         end_selector = "// Mirror the end base to close the recessed end of a run with the flat key.\nat_socket_end = false;\n"
     key_selector = ""
     if link_path:
-        key_selector = ('if (piece == "joiner") trunking_joiner();\n'
-                        f'if (piece == "all") translate({joiner_offset}) trunking_joiner();\n')
+        key_selector = 'if (piece == "joiner") trunking_joiner();\n'
+        positions = [joiner_offset]
+        if paired:
+            spacing = 2.6 + head - neck / 2 + gap / 2
+            positions = [[joiner_offset[0], y, 0] for y in (-spacing, spacing)]
+        for position in positions:
+            key_selector += f'if (piece == "all") translate({position}) trunking_joiner();\n'
     choices = "all, both, base, cap, " + ("joiner, " if link_path else "") + "screw_joiner"
+    assembly = ""
+    if paired:
+        choices += ", assembled"
+        is_run = kwargs.get("trunking_kind") == "upright_run"
+        base_pose = f"rotate([-90,0,0]) translate([0,{-depth/2},0]) " if is_run else ""
+        cap_y = length/2 if is_run else 0
+        cap_z = depth+roof if is_run else depth+2*roof+kwargs.get("cover_clearance_mm", 0.3)
+        assembly = ('if (piece == "assembled") {\n'
+                    f'  let($trunking_seated=true) {base_pose}trunking_base();\n'
+                    f'  translate([0,{cap_y},{cap_z}]) rotate([0,180,0]) trunking_cap();\n'
+                    '}\n')
     placement = (
         '// Each body is in print orientation.\n'
         f'piece = "all"; // [{choices}]\n'
         f'{end_selector}'
+        f'{assembly}'
         'if (piece == "base" || piece == "both" || piece == "all") trunking_base();\n'
         'if (piece == "cap") trunking_cap();\n'
         f'if (piece == "both" || piece == "all") translate({offset}) trunking_cap();\n'

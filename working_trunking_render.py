@@ -37,7 +37,8 @@ def render_print_preview(folder, **kwargs):
     folder = Path(folder)
     with TemporaryDirectory() as scratch:
         scratch = Path(scratch)
-        pieces = export_display_pieces(folder / f"{mode}.stl", scratch, puzzle_joint=puzzle)
+        pieces = export_display_pieces(folder / f"{mode}.stl", scratch, puzzle_joint=puzzle,
+                                      paired_floor_sockets=kwargs.get("paired_floor_sockets", False))
         scene = scratch / "preview.scad"
         lines = []
         for component, path in pieces.items():
@@ -72,7 +73,7 @@ def render_parts(designs, **kwargs):
                         continue
             directory = scratch / part_id
             directory.mkdir()
-            pieces = export_display_pieces(source, directory, puzzle_joint=record["puzzle_joint"])
+            pieces = export_display_pieces(source, directory, **record)
             jobs.append(dict(key=part_id, kind=kind, pieces=pieces, directory=str(directory)))
             pending.append((directory, target, title, source, digest))
         if jobs:
@@ -92,13 +93,14 @@ def render_installation(entries, **kwargs):
     for record, identity, _ in entries:
         families.setdefault((record["width"], record["depth"]), []).append(identity)
     for (width, depth), identities in families.items():
-        lengths = (3, 4, 5, 7) if width == 1 else (5, 7)
-        fittings = ("bend", "tee") if width == 1 else ("tee",)
+        lengths = (5,) if width == 1 else (10,)
+        fittings = ("bend", "tee", "end_plate") if width == 1 else ("tee", "end_plate")
         suffixes = [f"{width}_width_{n}_height_{depth}_mm_depth" for n in lengths]
         suffixes.extend(f"{kind}_{width}_width_{depth}_mm_depth" for kind in fittings)
         route_ids = ["oobb_part_wire_trunking_upright_" + suffix for suffix in suffixes]
-        if set(route_ids).issubset(identities):
-            render_family_route(width, depth, route_ids, **kwargs)
+        if not set(route_ids).issubset(identities):
+            raise ValueError(f"Route references an inactive part in the {width}-unit family")
+        render_family_route(width, depth, route_ids, **kwargs)
 
 
 def render_family_route(width, depth, route_ids, **kwargs):
@@ -112,7 +114,7 @@ def render_family_route(width, depth, route_ids, **kwargs):
     signature.update(worker.with_name("palette.py").read_bytes())
     for identity in route_ids:
         pieces = ["base", "cap", "screw_joiner"]
-        if width != 1 and "_tee_" in identity:
+        if "_tee_" in identity:
             pieces.append("link")
         for piece in pieces:
             signature.update((ROOT/"parts"/identity/f"3dpr_{piece}.stl").read_bytes())
