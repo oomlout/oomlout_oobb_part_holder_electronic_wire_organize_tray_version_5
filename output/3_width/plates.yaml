@@ -1,10 +1,10 @@
 project: OOBB wire trunking · 45 mm wide
 source_paths_relative_to: repository root
 max_plates_per_file: 9
-total_plates: 7
+total_plates: 8
 files:
 - file: working.3mf
-  sha256: aff32773fd554af125cd8f9050678bbec593e24de573fe63855d664b804323af
+  sha256: ee0e9d5b12c5e9380e7d0f195266a34c090a392e1873cc551cb01dd1d9a18036
   plates:
   - plate: 1
     catalogue_plate: 1
@@ -165,6 +165,29 @@ files:
     notes: Print the base floor down. Print the lid roof down. Print both keys flat
       and install one on each side of the seam. Print the screw joiner countersinks
       down.
+  - plate: 8
+    catalogue_plate: 8
+    part_id: oobb_part_wire_trunking_upright_rise_3_width_27_mm_depth
+    name: Upward 90° bend (45 mm wide, 27 mm high)
+    source_stls:
+    - parts/oobb_part_wire_trunking_upright_rise_3_width_27_mm_depth/3dpr.stl
+    source_sha256:
+    - aa5e522fe52015b858d1f3136114359620ceebec50ea80486cbfe8a799eb9105
+    objects:
+    - name: Base
+      filament: 2
+    - name: Snap lid
+      filament: 2
+    - name: Puzzle key 1
+      filament: 2
+    - name: Puzzle key 2
+      filament: 2
+    - name: M3 screw joiner
+      filament: 2
+    printed_pieces: 5
+    notes: Print the upward bend and its lid on their sides as laid out, with supports
+      enabled. Print both keys flat and install one on each side of the seam. Print
+      the screw joiner countersinks down.
 print_setup:
   printer: Bambu Lab P1S
   nozzle_diameter_mm: 0.4
@@ -190,15 +213,15 @@ description: Slotted cable runs, snap-lid junctions and integral end caps with M
   screw joiners.
 slice_validation:
 - file: working.3mf
-  sha256: aff32773fd554af125cd8f9050678bbec593e24de573fe63855d664b804323af
-  slicer: Bambu Studio 02.09.02.62
+  sha256: ee0e9d5b12c5e9380e7d0f195266a34c090a392e1873cc551cb01dd1d9a18036
+  slicer: Bambu Studio 02.09.02.65
   plates:
   - plate: 1
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 1691641
+    gcode_bytes: 1691628
     warnings: ''
   - plate: 2
     objects: 5
@@ -233,12 +256,19 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 1560651
+    gcode_bytes: 1560646
     warnings: ''
   - plate: 7
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 2039191
+    gcode_bytes: 2039352
+    warnings: ''
+  - plate: 8
+    objects: 5
+    filament_changes: 0
+    filament_slots:
+    - 2
+    gcode_bytes: 4117227
     warnings: ''

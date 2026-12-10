@@ -7,7 +7,7 @@ module trunking_upright(piece, width, length, depth, fixings, lifter, gap, sill,
                         interlock_depth=undef, wall_inset=undef, catch_edge_inset=undef,
                         sill_extra=0, sill_overlap=5, adapter_half=[0,0], adapter_top=0,
                         integral_end=false, end_deck=3.25, screw_inset=5, driver_diameter=7.8,
-                        relief_width=0, relief_inset=12) {
+                        relief_width=0, relief_inset=12, rise_corner=0, rise_arm=15) {
     eps = 0.02;
     side = width/2;
     run_style = piece=="run" || piece=="run_lid";
@@ -137,6 +137,53 @@ module trunking_upright(piece, width, length, depth, fixings, lifter, gap, sill,
         root = fixing_top+0.1+lifter-floor_t;
         across_run([[-root,floor_t-eps],[-fixing_top,lifter],[fixing_top,lifter],[root,floor_t-eps]],10.4);
     }
+    module rise_port(upper) {
+        if (upper) translate([0,rise_corner,rise_corner]) rotate([90,0,0]) children();
+        else children();
+    }
+    // The two legs share the 45-degree joint plane. A small overlap fuses the miter.
+    module rise_leg(profile, upper) {
+        rise_port(upper) scale([1,upper ? -1 : 1,1]) intersection() {
+            along_run(profile,-rise_arm,rise_corner+2*eps);
+            across_run([[-rise_arm-eps,-eps],[rise_corner,-eps],[rise_corner,eps],
+                        [rise_corner-cover_top,cover_top+eps],[-rise_arm-eps,cover_top+eps]],width+2*eps);
+        }
+    }
+    module rise_base(profile) {
+        difference() {
+            union() {
+                for(upper=[false,true]) rise_leg(profile,upper);
+                if (!compact_key) for(upper=[false,true],s=[-1,1]) rise_port(upper)
+                    translate([s*key_x,upper ? rise_arm : -rise_arm,0])
+                        scale([1,upper ? -1 : 1,1]) pad();
+            }
+            for(upper=[false,true],s=[-1,1]) rise_port(upper)
+                translate([s*key_x,upper ? rise_arm : -rise_arm,0]) socket();
+        }
+    }
+    module rise_cover() {
+        skirt_edge=depth+roof-lid_depth;
+        // The corner skirt clears the crest. Retaining teeth sit at the two straight ports.
+        section=[[-side,skirt_edge],[-side,cover_top],[side,cover_top],[side,skirt_edge],
+                 [inner_lid,skirt_edge],[inner_lid,depth],[-inner_lid,depth],[-inner_lid,skirt_edge]];
+        for(upper=[false,true]) {
+            rise_leg(section,upper);
+            rise_port(upper) {
+                for(s=[-1,1]) scale([s,1,1]) {
+                    translate([0,0,depth]) mirror([0,0,1])
+                        hook(upper ? 1.5 : -rise_arm, upper ? rise_arm : -1.5,-roof);
+                }
+                translate([0,upper ? rise_arm : -rise_arm,cover_top])
+                    scale([1,upper ? -1 : 1,-1])
+                        linear_extrude(roof)
+                            translate([-side-lap_gap-skirt,-lap-end_gap])
+                                square([width+2*(lap_gap+skirt),lap+end_gap+skirt]);
+                for(s=[-1,1]) scale([s,1,1])
+                    translate([side+lap_gap,-skirt+(upper ? rise_arm : -rise_arm-lap-end_gap+skirt),skirt_edge])
+                        cube([skirt,lap+end_gap+skirt,cover_top-skirt_edge]);
+            }
+        }
+    }
     module run() {
         // Extrude each U as one outline so the flat wall and barb share vertices.
         // Assembly view uses the nominal seated contour. Print geometry uses the free contour.
@@ -229,7 +276,8 @@ module trunking_upright(piece, width, length, depth, fixings, lifter, gap, sill,
             }
         }
         assert(solid_span == 0 || (solid_span > setback && slot_angle >= 45 && slot_angle < 90));
-        if (!run_style && wide_snap)
+        if (piece=="rise") rise_base(channel(finger));
+        else if (!run_style && wide_snap)
             fitting_base(tooth_outer,[for(i=[0:len(tooth_outer)-1]) inside_point(tooth_outer,i)]);
         else difference() {
             union() {
@@ -434,6 +482,8 @@ module trunking_upright(piece, width, length, depth, fixings, lifter, gap, sill,
     if (piece=="junction_lid") color("#c4d1d1") if(wide_snap) mirror([1,0,0]) fitting_cover(); else junction_lid();
     if (piece=="run") color("#447f88") run();
     if (piece=="run_lid") color("#c4d1d1") run_lid();
+    if (piece=="rise") color("#447f88") run();
+    if (piece=="rise_lid") color("#c4d1d1") rise_cover();
     if (piece=="end") color("#447f88") if(integral_end) terminal(); else if(wide_snap) run(); else end_base();
     if (piece=="end_lid") color("#c4d1d1") if(wide_snap) fitting_cover(); else end_lid();
     if (piece=="key") color("#d08b43") key();

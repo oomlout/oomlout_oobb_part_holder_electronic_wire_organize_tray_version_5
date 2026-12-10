@@ -248,6 +248,11 @@ def save_trunking_primary(path, base_path, cap_path, link_path, screw_path, **kw
         if not cap_path:
             base_pose = f"translate([0,0,{cap_z}]) rotate([0,180,0]) "
         cap_assembly = f'  translate([0,{cap_y},{cap_z}]) rotate([0,180,0]) trunking_cap();\n' if cap_path else ""
+        if kwargs.get("trunking_kind") == "upright_rise":
+            half = kwargs.get("width", 3)*PITCH/2
+            hood = half+kwargs.get("cover_clearance_mm", 0.3)+kwargs.get("skirt_wall_mm", 1.6)
+            base_pose = f"rotate([0,90,0]) translate([0,0,{-half}]) "
+            cap_assembly = f'  rotate([0,90,0]) translate([0,0,{-hood}]) trunking_cap();\n'
         assembly = ('if (piece == "assembled") {\n'
                     f'  let($trunking_seated=true) {base_pose}trunking_base();\n'
                     f'{cap_assembly}'

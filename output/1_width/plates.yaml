@@ -1,7 +1,7 @@
 project: OOBB wire trunking · 15 mm wide
 source_paths_relative_to: repository root
 max_plates_per_file: 9
-total_plates: 14
+total_plates: 16
 files:
 - file: working.3mf
   sha256: c712f6f92316d00a661cca9464fb7872cbf6236dc84f75d91f12bdbada5d7802
@@ -210,7 +210,7 @@ files:
       and install one on each side of the seam. Print the screw joiner countersinks
       down.
 - file: working_2.3mf
-  sha256: af7d4e941795bbed2bdc3c18e176682357718f11702e705177d553b9980d1b94
+  sha256: 42c3845d7af266f593bcb1769f3f3722d6b55179cb531a60c1f09af4b742eb43
   plates:
   - plate: 1
     catalogue_plate: 10
@@ -327,6 +327,52 @@ files:
     notes: Print the base floor down. Print the lid roof down. Print both keys flat
       and install one on each side of the seam. Print the screw joiner countersinks
       down.
+  - plate: 6
+    catalogue_plate: 15
+    part_id: oobb_part_wire_trunking_upright_rise_1_width_21_mm_depth
+    name: Upward 90° bend (15 mm wide, 21 mm high)
+    source_stls:
+    - parts/oobb_part_wire_trunking_upright_rise_1_width_21_mm_depth/3dpr.stl
+    source_sha256:
+    - a0fee90afbc2d1261bffd4d3c35ebe0cd4060aea19ad142207854214a44bc2a8
+    objects:
+    - name: Base
+      filament: 2
+    - name: Snap lid
+      filament: 2
+    - name: Puzzle key 1
+      filament: 2
+    - name: Puzzle key 2
+      filament: 2
+    - name: M3 screw joiner
+      filament: 2
+    printed_pieces: 5
+    notes: Print the upward bend and its lid on their sides as laid out, with supports
+      enabled. Print both keys flat and install one on each side of the seam. Print
+      the screw joiner countersinks down.
+  - plate: 7
+    catalogue_plate: 16
+    part_id: oobb_part_wire_trunking_upright_rise_1_width_27_mm_depth
+    name: Upward 90° bend (15 mm wide, 27 mm high)
+    source_stls:
+    - parts/oobb_part_wire_trunking_upright_rise_1_width_27_mm_depth/3dpr.stl
+    source_sha256:
+    - 9d430daacdb47065227f8d1c3ba31f44690d8a4313bea37008063cf9b85e2ebe
+    objects:
+    - name: Base
+      filament: 2
+    - name: Snap lid
+      filament: 2
+    - name: Puzzle key 1
+      filament: 2
+    - name: Puzzle key 2
+      filament: 2
+    - name: M3 screw joiner
+      filament: 2
+    printed_pieces: 5
+    notes: Print the upward bend and its lid on their sides as laid out, with supports
+      enabled. Print both keys flat and install one on each side of the seam. Print
+      the screw joiner countersinks down.
 print_setup:
   printer: Bambu Lab P1S
   nozzle_diameter_mm: 0.4
@@ -353,21 +399,21 @@ description: Slotted cable runs, snap-lid junctions and integral end caps with M
 slice_validation:
 - file: working.3mf
   sha256: c712f6f92316d00a661cca9464fb7872cbf6236dc84f75d91f12bdbada5d7802
-  slicer: Bambu Studio 02.09.02.62
+  slicer: Bambu Studio 02.09.02.65
   plates:
   - plate: 1
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 1405426
+    gcode_bytes: 1405083
     warnings: ''
   - plate: 2
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 2494798
+    gcode_bytes: 2494822
     warnings: ''
   - plate: 3
     objects: 5
@@ -419,8 +465,8 @@ slice_validation:
     gcode_bytes: 878762
     warnings: ''
 - file: working_2.3mf
-  sha256: af7d4e941795bbed2bdc3c18e176682357718f11702e705177d553b9980d1b94
-  slicer: Bambu Studio 02.09.02.62
+  sha256: 42c3845d7af266f593bcb1769f3f3722d6b55179cb531a60c1f09af4b742eb43
+  slicer: Bambu Studio 02.09.02.65
   plates:
   - plate: 1
     objects: 5
@@ -448,12 +494,26 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 1499285
+    gcode_bytes: 1499325
     warnings: ''
   - plate: 5
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 1578939
+    gcode_bytes: 1578301
+    warnings: ''
+  - plate: 6
+    objects: 5
+    filament_changes: 0
+    filament_slots:
+    - 2
+    gcode_bytes: 1962316
+    warnings: ''
+  - plate: 7
+    objects: 5
+    filament_changes: 0
+    filament_slots:
+    - 2
+    gcode_bytes: 1952269
     warnings: ''

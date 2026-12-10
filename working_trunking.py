@@ -97,9 +97,10 @@ def place_for_print(thing, **kwargs):
     )
 
 
-def joint_pad(thing, port, d, *, add_pad=True):
+def joint_pad(thing, port, d, *, add_pad=True, frame=None):
     import oobb
 
+    first = len(thing["components"])
     x, y, dx, dy = port
     size = [d.pad_length, d.pad_width] if dx else [d.pad_width, d.pad_length]
     centre = [x - dx * d.pad_length / 2, y - dy * d.pad_length / 2, 0]
@@ -119,6 +120,23 @@ def joint_pad(thing, port, d, *, add_pad=True):
     oobb.append_full(
         thing, type="negative", shape="oobb_hole", radius_name="m3", depth=d.boss_height, pos=axis
     )
+    if frame is not None:
+        pos, rot = frame
+        components = thing["components"]
+
+        def turned(shape):
+            if isinstance(shape, list):
+                return [turned(child) for child in shape]
+            # The OOBB nut already wraps its polygons in a negative rotation.
+            local = dict(shape)
+            kind = local.get("typetype", local["type"])
+            if local["type"] == "rotation":
+                local["typetype"] = "positive"
+            else:
+                local["type"] = "positive"
+            return dict(type="rotation", typetype=kind, rot=rot, pos=pos, objects=[local])
+
+        components[first:] = [turned(shape) for shape in components[first:]]
 
 
 def mounting_lifter(thing, x, y, d):

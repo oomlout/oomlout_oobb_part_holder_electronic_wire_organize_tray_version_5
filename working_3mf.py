@@ -11,7 +11,8 @@ sys.path.insert(0, str(ROOT / "components/print_profiles"))
 from print_projects import publish_print_projects, slice_print_projects
 from project_summary import SummaryPlate
 
-NAMES = {"run": "Straight run", "end": "Rounded end", "bend": "90° bend", "tee": "Tee", "cross": "Four-way cross"}
+NAMES = {"run": "Straight run", "end": "Rounded end", "bend": "90° bend", "tee": "Tee",
+         "cross": "Four-way cross", "rise": "Upward 90° bend"}
 
 
 def designs(**kwargs):
@@ -50,6 +51,8 @@ def publish_plates(entries, **kwargs):
         else:
             pieces.append(("Snap lid", bodies[-1]))
             note += " Print the lid roof down."
+        if record["trunking_kind"] == "upright_rise":
+            note = "Print the upward bend and its lid on their sides as laid out, with supports enabled."
         if paired:
             pieces.append(("Puzzle key 1", keys[0]))
             pieces.append(("Puzzle key 2", keys[1]))

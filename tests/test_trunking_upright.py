@@ -213,6 +213,60 @@ class StraightRunCadTests(unittest.TestCase):
 
 
 class PublishedTrunkingTests(unittest.TestCase):
+    def test_upward_bend_fits_straight_runs_at_both_ports(self):
+        from working_3mf import ROOT, designs
+        from working_trunking_upright import rise_dimensions
+
+        for record, identity, _ in designs(filter="_rise_"):
+            depth = record["depth"]
+            half = record["width"]*7.5
+            hood = half+record["skirt_wall_mm"]+0.3
+            corner, arm = rise_dimensions(**record)
+            key_x = (3.65+half-0.82)/2 if record.get("compact_floor_keys") else half/2
+            folder = ROOT/"parts"/identity
+            straight = ROOT/"parts"/f"oobb_part_wire_trunking_upright_{slugify(record['width'])}_width_5_height_{depth}_mm_depth"
+
+            def mesh(part, piece):
+                return trimesh.load_mesh(part/f"3dpr_{piece}.stl")
+
+            def restore(piece, offset):
+                return rotated(translated(mesh(folder,piece),[0,0,-offset]),pi/2,[0,1,0])
+
+            base = restore("base",half)
+            lid = restore("cap",hood)
+            run = rotated(translated(mesh(straight,"base"),[0,-depth/2,0]),-pi/2,[1,0,0])
+            run_lid = translated(rotated(mesh(straight,"cap"),pi,[0,1,0]),[0,37.5,depth+1.6])
+            screw = translated(rotated(mesh(folder,"screw_joiner"),pi,[1,0,0]),[0,0,7])
+            key = mesh(folder,"link")
+            with self.subTest(part=identity):
+                self.assertLess(overlap(base,lid),0.001)
+                self.assertGreater(overlap(base,translated(lid,[0,-0.45,0.45])),1)
+                np.testing.assert_allclose(base.bounds[:,1:], [[-arm,0],[corner,corner+arm]],atol=0.001)
+                # Both exterior floor planes reach the right-angle corner.
+                self.assertTrue(base.contains([[0,corner-2,0.5],[0,corner-0.5,2]]).all())
+                for upper in (False,True):
+                    def at_port(part):
+                        positioned = translated(part,[0,arm if upper else -arm,0])
+                        if upper:
+                            return translated(rotated(positioned,pi/2,[1,0,0]),[0,corner,corner])
+                        return positioned
+
+                    offset = [0,0 if upper else -75,0]
+                    self.assertLess(overlap(base,at_port(translated(run,offset))),0.001)
+                    self.assertLess(overlap(lid,at_port(translated(run_lid,offset))),0.001)
+                    self.assertLess(overlap(base,at_port(screw)),0.001)
+                    self.assertGreater(overlap(base,at_port(translated(screw,[0,0,-0.1]))),1)
+                    for side in (-1,1):
+                        fitted = at_port(translated(key,[side*key_x,0,0]))
+                        self.assertLess(overlap(base,fitted),0.001)
+                        pull = [0,0,1] if upper else [0,-1,0]
+                        self.assertGreater(overlap(base,translated(fitted,pull)),0.05)
+                    # The hood overlaps the straight lid by 3 mm past its 0.2 mm setback.
+                    direction = 1 if upper else -1
+                    for distance, expected in ((3.15,True),(3.25,False)):
+                        probe = at_port(trimesh.points.PointCloud([[0,direction*distance,depth+2.2]]))
+                        self.assertEqual(bool(lid.contains(probe.vertices)[0]),expected)
+
     def test_print_orientations_and_round_mounting_holes(self):
         from working_3mf import ROOT, designs
 
@@ -278,7 +332,7 @@ class PublishedTrunkingTests(unittest.TestCase):
 
         for record, identity, _ in designs():
             kind = record["trunking_kind"].removeprefix("upright_")
-            if kind == "run":
+            if kind in ("run", "rise"):
                 continue
             width, depth = record["width"], record["depth"]
             key_x = (3.65+width*7.5-0.82)/2 if width < 3 else 11.25

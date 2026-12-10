@@ -53,7 +53,7 @@ This is an entirely AI-generated coding project. The printable files and editabl
 
 ## Details
 
-Choose a width before choosing a length. Each family includes a matching end plate, 90° bend, tee and cross.
+Choose a width and depth before choosing a length. Each family includes a matching end plate, a sideways 90° bend, an upward 90° bend, a tee and a cross. The square upward bend connects a horizontal run to a vertical run. Its two ports take the same puzzle keys and M3 screw joiner as a straight seam.
 
 | Family | Base width | Open rim height | Joint between sections |
 | --- | --- | --- | --- |
@@ -83,10 +83,10 @@ Choose a print folder by width. Each folder lists the plates in printing order a
 
 | Print collection | Designs | Editable Bambu Studio downloads |
 | --- | ---: | --- |
-| [All widths](output/main/) | 28 | [Plates 1–9](output/main/working.3mf) · [Plates 10–18](output/main/working_2.3mf) · [Plates 19–27](output/main/working_3.3mf) · [Plate 28](output/main/working_4.3mf) |
-| [1 unit wide (15 mm)](output/1_width/) | 14 | [Plates 1–9](output/1_width/working.3mf) · [Plates 10–14](output/1_width/working_2.3mf) |
-| [1.5 units wide (22.5 mm)](output/1_5_width/) | 7 | [Plates 1–7](output/1_5_width/working.3mf) |
-| [3 units wide (45 mm)](output/3_width/) | 7 | [Plates 1–7](output/3_width/working.3mf) |
+| [All widths](output/main/) | 32 | [Plates 1–9](output/main/working.3mf) · [Plates 10–18](output/main/working_2.3mf) · [Plates 19–27](output/main/working_3.3mf) · [Plates 28–32](output/main/working_4.3mf) |
+| [1 unit wide (15 mm)](output/1_width/) | 16 | [Plates 1–9](output/1_width/working.3mf) · [Plates 10–16](output/1_width/working_2.3mf) |
+| [1.5 units wide (22.5 mm)](output/1_5_width/) | 8 | [Plates 1–8](output/1_5_width/working.3mf) |
+| [3 units wide (45 mm)](output/3_width/) | 8 | [Plates 1–8](output/3_width/working.3mf) |
 
 Each individual design folder also contains its single-plate 3MF and separate STLs.
 

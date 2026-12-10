@@ -1,7 +1,7 @@
 project: OOBB slotted wire trunking
 source_paths_relative_to: repository root
 max_plates_per_file: 9
-total_plates: 28
+total_plates: 32
 files:
 - file: working.3mf
   sha256: d0fa7f67c05e9991f0fca229db94afda6d1822fd45358292379f5350f769232e
@@ -626,7 +626,7 @@ files:
       and install one on each side of the seam. Print the screw joiner countersinks
       down.
 - file: working_4.3mf
-  sha256: 8466ff53a28597b65baded4274a0ab32b087a0d4f945fae7520c607bc3f0b32b
+  sha256: d0de207ddce4e37714ea3c323e50db7794efef9dc0a80ea244fa03951dd2f591
   plates:
   - plate: 1
     catalogue_plate: 28
@@ -651,6 +651,98 @@ files:
     notes: Print the base floor down. Print the lid roof down. Print both keys flat
       and install one on each side of the seam. Print the screw joiner countersinks
       down.
+  - plate: 2
+    catalogue_plate: 29
+    part_id: oobb_part_wire_trunking_upright_rise_3_width_27_mm_depth
+    name: Upward 90° bend (45 mm wide, 27 mm high)
+    source_stls:
+    - parts/oobb_part_wire_trunking_upright_rise_3_width_27_mm_depth/3dpr.stl
+    source_sha256:
+    - aa5e522fe52015b858d1f3136114359620ceebec50ea80486cbfe8a799eb9105
+    objects:
+    - name: Base
+      filament: 2
+    - name: Snap lid
+      filament: 2
+    - name: Puzzle key 1
+      filament: 2
+    - name: Puzzle key 2
+      filament: 2
+    - name: M3 screw joiner
+      filament: 2
+    printed_pieces: 5
+    notes: Print the upward bend and its lid on their sides as laid out, with supports
+      enabled. Print both keys flat and install one on each side of the seam. Print
+      the screw joiner countersinks down.
+  - plate: 3
+    catalogue_plate: 30
+    part_id: oobb_part_wire_trunking_upright_rise_1_width_21_mm_depth
+    name: Upward 90° bend (15 mm wide, 21 mm high)
+    source_stls:
+    - parts/oobb_part_wire_trunking_upright_rise_1_width_21_mm_depth/3dpr.stl
+    source_sha256:
+    - a0fee90afbc2d1261bffd4d3c35ebe0cd4060aea19ad142207854214a44bc2a8
+    objects:
+    - name: Base
+      filament: 2
+    - name: Snap lid
+      filament: 2
+    - name: Puzzle key 1
+      filament: 2
+    - name: Puzzle key 2
+      filament: 2
+    - name: M3 screw joiner
+      filament: 2
+    printed_pieces: 5
+    notes: Print the upward bend and its lid on their sides as laid out, with supports
+      enabled. Print both keys flat and install one on each side of the seam. Print
+      the screw joiner countersinks down.
+  - plate: 4
+    catalogue_plate: 31
+    part_id: oobb_part_wire_trunking_upright_rise_1_width_27_mm_depth
+    name: Upward 90° bend (15 mm wide, 27 mm high)
+    source_stls:
+    - parts/oobb_part_wire_trunking_upright_rise_1_width_27_mm_depth/3dpr.stl
+    source_sha256:
+    - 9d430daacdb47065227f8d1c3ba31f44690d8a4313bea37008063cf9b85e2ebe
+    objects:
+    - name: Base
+      filament: 2
+    - name: Snap lid
+      filament: 2
+    - name: Puzzle key 1
+      filament: 2
+    - name: Puzzle key 2
+      filament: 2
+    - name: M3 screw joiner
+      filament: 2
+    printed_pieces: 5
+    notes: Print the upward bend and its lid on their sides as laid out, with supports
+      enabled. Print both keys flat and install one on each side of the seam. Print
+      the screw joiner countersinks down.
+  - plate: 5
+    catalogue_plate: 32
+    part_id: oobb_part_wire_trunking_upright_rise_1_5_width_27_mm_depth
+    name: Upward 90° bend (22.5 mm wide, 27 mm high)
+    source_stls:
+    - parts/oobb_part_wire_trunking_upright_rise_1_5_width_27_mm_depth/3dpr.stl
+    source_sha256:
+    - c6b4a36f5381356dd7f797a2675a6409d78075427f09675d0c0d9b25fe9acfe6
+    objects:
+    - name: Base
+      filament: 2
+    - name: Snap lid
+      filament: 2
+    - name: Puzzle key 1
+      filament: 2
+    - name: Puzzle key 2
+      filament: 2
+    - name: M3 screw joiner
+      filament: 2
+    printed_pieces: 5
+    notes: Print the upward bend and its lid on their sides as laid out, with supports
+      enabled. Print both keys flat and install one on each side of the seam. Print
+      the screw joiner countersinks down.
 makerworld:
   design_type: Original
   description: 'Modular OOBB cable trunking in 15, 22.5 and 45 mm widths. All widths
@@ -703,8 +795,8 @@ makerworld:
     description: Catalogue plates 19–27. PLA, 0.2 mm layers, 2 walls and 30% tri-hexagon
       infill.
   - file: working_4.3mf
-    name: OOBB slotted wire trunking · 28
-    description: Catalogue plate 28. PLA, 0.2 mm layers, 2 walls and 30% tri-hexagon
+    name: OOBB slotted wire trunking · 28–32
+    description: Catalogue plates 28–32. PLA, 0.2 mm layers, 2 walls and 30% tri-hexagon
       infill.
 format: oobb-print-projects-v1
 scope: catalogue
@@ -715,14 +807,14 @@ description: Slotted cable runs, snap-lid junctions and integral end caps with M
 slice_validation:
 - file: working.3mf
   sha256: d0fa7f67c05e9991f0fca229db94afda6d1822fd45358292379f5350f769232e
-  slicer: Bambu Studio 02.09.02.62
+  slicer: Bambu Studio 02.09.02.65
   plates:
   - plate: 1
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 1691669
+    gcode_bytes: 1691638
     warnings: ''
   - plate: 2
     objects: 5
@@ -743,21 +835,21 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 1407429
+    gcode_bytes: 1407323
     warnings: ''
   - plate: 5
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 2498834
+    gcode_bytes: 2498839
     warnings: ''
   - plate: 6
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 3396053
+    gcode_bytes: 3396028
     warnings: ''
   - plate: 7
     objects: 5
@@ -778,18 +870,18 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 3427958
+    gcode_bytes: 3427957
     warnings: ''
 - file: working_2.3mf
   sha256: bd59a9a0ee2548f3b450a90858cccd4e732201bb7f03cb64f32dda32036acebc
-  slicer: Bambu Studio 02.09.02.62
+  slicer: Bambu Studio 02.09.02.65
   plates:
   - plate: 1
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 1347343
+    gcode_bytes: 1347342
     warnings: ''
   - plate: 2
     objects: 5
@@ -849,7 +941,7 @@ slice_validation:
     warnings: ''
 - file: working_3.3mf
   sha256: add1ff7e24cab265797c1b87b5469d62cb88b316ac4664adf1daa38f542d999d
-  slicer: Bambu Studio 02.09.02.62
+  slicer: Bambu Studio 02.09.02.65
   plates:
   - plate: 1
     objects: 5
@@ -870,7 +962,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 1560647
+    gcode_bytes: 1560652
     warnings: ''
   - plate: 4
     objects: 5
@@ -898,30 +990,58 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 2039210
+    gcode_bytes: 2039144
     warnings: ''
   - plate: 8
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 1499016
+    gcode_bytes: 1499109
     warnings: ''
   - plate: 9
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 1578310
+    gcode_bytes: 1578125
     warnings: ''
 - file: working_4.3mf
-  sha256: 8466ff53a28597b65baded4274a0ab32b087a0d4f945fae7520c607bc3f0b32b
-  slicer: Bambu Studio 02.09.02.62
+  sha256: d0de207ddce4e37714ea3c323e50db7794efef9dc0a80ea244fa03951dd2f591
+  slicer: Bambu Studio 02.09.02.65
   plates:
   - plate: 1
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 1725957
+    gcode_bytes: 1726035
+    warnings: ''
+  - plate: 2
+    objects: 5
+    filament_changes: 0
+    filament_slots:
+    - 2
+    gcode_bytes: 4114790
+    warnings: ''
+  - plate: 3
+    objects: 5
+    filament_changes: 0
+    filament_slots:
+    - 2
+    gcode_bytes: 1962318
+    warnings: ''
+  - plate: 4
+    objects: 5
+    filament_changes: 0
+    filament_slots:
+    - 2
+    gcode_bytes: 1952269
+    warnings: ''
+  - plate: 5
+    objects: 5
+    filament_changes: 0
+    filament_slots:
+    - 2
+    gcode_bytes: 2837897
     warnings: ''

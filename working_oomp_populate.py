@@ -47,7 +47,8 @@ def upright_part(**kwargs):
         part.pop("height", None)
         part.update(taxonomy_4="end_plate" if kind == "end" else kind, taxonomy_5=f"{slugify(width)}_width")
     part["taxonomy_6"] = f"{slugify(depth)}_mm_depth"
-    part["oobb_type"] = {"run": "trunking_upright", "end": "trunking_upright_end"}.get(kind, "trunking_upright_junction")
+    part["oobb_type"] = {"run": "trunking_upright", "end": "trunking_upright_end",
+                         "rise": "trunking_upright_rise"}.get(kind, "trunking_upright_junction")
     part["trunking_kind"] = f"upright_{kind}"
     if kind == "run":
         part.setdefault("solid_span_mm", 60.0)
@@ -58,6 +59,9 @@ def upright_part(**kwargs):
     if kind in ("tee", "cross"):
         part.setdefault("skirt_relief_width_mm", 1.2)
         part.setdefault("skirt_relief_inset_mm", 12.0)
+    if kind == "rise":
+        part.setdefault("rise_arm_mm", 15.0)
+        part.setdefault("print_gap_mm", 18.0)  # Leave room for tree supports beside both bodies.
     if kind == "end":
         part.setdefault("integral_end_roof", True)
         part.setdefault("end_nut_depth_mm", 2.45)
@@ -115,7 +119,7 @@ def get_active_parts(**kwargs):
         else:
             parts.append(manual_part(option, index))
     declared = {}
-    for kind in ("run", "end", "bend", "tee", "cross"):
+    for kind in ("run", "end", "bend", "tee", "cross", "rise"):
         for size in sizes:
             part = upright_part(kind=kind, **size)
             part_id = build_part_id(part)

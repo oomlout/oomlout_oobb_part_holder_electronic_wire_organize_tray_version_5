@@ -1,0 +1,99 @@
+$fn = 50;
+
+use <scad_reference/trunking_upright.scad>;
+
+difference() {
+	union() {
+		translate(v = [0, 0, 11.25]) {
+			rotate(a = [0, -90, 0]) {
+				difference() {
+					union() {
+						translate(v = [0, 30.5, 30.5]) {
+							rotate(a = [90, 0, 0]) {
+								difference() {
+									union() {
+										translate(v = [-3.6500000000000004, 6.1499999999999995, 0]) {
+											cube(size = [7.300000000000001, 8.85, 5.0]);
+										}
+									}
+									union();
+								}
+							}
+						}
+						trunking_upright(barb = 3.0, catch_edge_inset = 0.0, compact_key = true, depth = 27, end_clearance = 0.5, end_gap = 0.2, end_length = 15.0, end_notch = 3.0, fixing_top = 5.3, fixings = [22.5, 52.5], flare = 0.0, floor_t = 1.6, gap = 15.0, hook_gap = 0.2, interlock_depth = 5.0, key_bump = 0.26, key_gap = 0.18, key_head = 2.1, key_neck = 1.3, key_t = 1.6, key_x = 7.04, lap = 3.0, lap_gap = 0.3, length = 75.0, lid_depth = 10.5, lifter = 3.6, paired_sockets = true, piece = "rise", preload = 1.5, puzzle_joint = true, radius = 7, rise_arm = 15.0, rise_corner = 30.5, roof = 1.6, run_hook_start = 1.9, sill = 7.5, skirt = 0.82, wall = 0.82, wall_inset = 3.0, width = 22.5);
+						translate(v = [-3.6500000000000004, -15.0, 0]) {
+							cube(size = [7.300000000000001, 8.85, 5.0]);
+						}
+					}
+					union() {
+						translate(v = [0.0, -10.0, 0]) {
+							rotate(a = [0, 0, 90]) {
+								difference() {
+									union() {
+										linear_extrude(height = 3.0) {
+											polygon(points = [[3.4619999999999997, 0.0], [1.7310000000000003, 2.9981799479017264], [-1.7309999999999992, 2.9981799479017264], [-3.4619999999999997, 4.2397272186481365e-16], [-1.7310000000000014, -2.998179947901726], [1.7309999999999977, -2.9981799479017277]]);
+										}
+									}
+									union();
+								}
+							}
+						}
+						translate(v = [0, 30.5, 30.5]) {
+							rotate(a = [90, 0, 0]) {
+								difference() {
+									union() {
+										translate(v = [0.0, 10.0, 0]) {
+											rotate(a = [0, 0, 90]) {
+												difference() {
+													union() {
+														linear_extrude(height = 3.0) {
+															polygon(points = [[3.4619999999999997, 0.0], [1.7310000000000003, 2.9981799479017264], [-1.7309999999999992, 2.9981799479017264], [-3.4619999999999997, 4.2397272186481365e-16], [-1.7310000000000014, -2.998179947901726], [1.7309999999999977, -2.9981799479017277]]);
+														}
+													}
+													union();
+												}
+											}
+										}
+									}
+									union();
+								}
+							}
+						}
+						translate(v = [0, 30.5, 30.5]) {
+							rotate(a = [90, 0, 0]) {
+								difference() {
+									union();
+									union();
+								}
+							}
+						}
+						translate(v = [0, 30.5, 30.5]) {
+							rotate(a = [90, 0, 0]) {
+								difference() {
+									union() {
+										translate(v = [0.0, 10.0, 0]) {
+											cylinder(h = 5.0, r = 1.8);
+										}
+									}
+									union();
+								}
+							}
+						}
+						translate(v = [0, 30.5, 30.5]) {
+							rotate(a = [90, 0, 0]) {
+								difference() {
+									union();
+									union();
+								}
+							}
+						}
+						translate(v = [0.0, -10.0, 0]) {
+							cylinder(h = 5.0, r = 1.8);
+						}
+					}
+				}
+			}
+		}
+	}
+	union();
+}

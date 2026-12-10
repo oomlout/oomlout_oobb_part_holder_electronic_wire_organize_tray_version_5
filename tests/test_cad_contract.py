@@ -39,7 +39,7 @@ class CadContractTests(unittest.TestCase):
             self.assertEqual([p["height"] for p in family if p["trunking_kind"] == "upright_run"],
                              [5, 10, 15])
             self.assertCountEqual([p["trunking_kind"] for p in family if p["trunking_kind"] != "upright_run"],
-                                  ["upright_end", "upright_bend", "upright_tee", "upright_cross"])
+                                  ["upright_end", "upright_bend", "upright_tee", "upright_cross", "upright_rise"])
         for option in options:
             self.assertEqual(option['oobb_details']['oobb_type'],option['oobb_type'])
             self.assertTrue(option['oobb_type'])

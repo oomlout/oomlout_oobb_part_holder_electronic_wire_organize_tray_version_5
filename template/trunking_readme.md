@@ -53,7 +53,7 @@ This is an entirely AI-generated coding project. The printable files and editabl
 
 ## Details
 
-Choose a width before choosing a length. Each family includes a matching end plate, 90° bend, tee and cross.
+Choose a width and depth before choosing a length. Each family includes a matching end plate, a sideways 90° bend, an upward 90° bend, a tee and a cross. The square upward bend connects a horizontal run to a vertical run. Its two ports take the same puzzle keys and M3 screw joiner as a straight seam.
 
 | Family | Base width | Open rim height | Joint between sections |
 | --- | --- | --- | --- |

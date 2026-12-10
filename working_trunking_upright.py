@@ -7,6 +7,14 @@ from working_trunking import PITCH, countersink, fixing_centres, joint_dimension
 from working_trunking_fittings import fitting_plan, rounded_stations
 
 
+def rise_dimensions(**kwargs):
+    depth = kwargs.get("depth", 27)
+    roof = kwargs.get("cap_mm", 1.6)
+    lap_gap = kwargs.get("cover_clearance_mm", 0.3)
+    arm = kwargs.get("rise_arm_mm", 15)
+    return depth+2*roof+lap_gap, arm
+
+
 def upright_part(thing, piece, **kwargs):
     import oobb
 
@@ -63,6 +71,11 @@ def upright_part(thing, piece, **kwargs):
     if piece == "junction_lid":
         options["relief_width"] = kwargs.get("skirt_relief_width_mm", 0)
         options["relief_inset"] = kwargs.get("skirt_relief_inset_mm", 12)
+    if piece in ("rise", "rise_lid"):
+        corner, arm = rise_dimensions(**kwargs)
+        if arm <= joint.link_length/2+joint.link_clearance:
+            raise ValueError("The rise needs straight ports deep enough for the screw joiner")
+        options.update(rise_corner=corner, rise_arm=arm)
     if integral_end:
         pocket_half = joint.link_width/2 + joint.link_clearance
         pocket_reach = joint.link_length/2 + joint.link_clearance
@@ -105,6 +118,12 @@ def upright_part(thing, piece, **kwargs):
                      source=source, module_kwargs=options)
     if piece in ("run", "end"):
         joint_pad(thing, (0, 0, 0, -1), joint, add_pad=not integral_end)
+    if piece == "rise":
+        joint_pad(thing, (0, -arm, 0, -1), joint)
+        joint_pad(thing, (0, arm, 0, 1), joint, frame=([0,corner,corner],[90,0,0]))
+    if piece in ("rise", "rise_lid"):
+        stand_off = width/2 if piece == "rise" else width/2+options["lap_gap"]+options["skirt"]
+        place_for_print(thing, print_rotation=[0,-90,0], pos=[0,0,stand_off])
     if integral_end:
         top = depth+2*options["roof"]+options["lap_gap"]
         place_for_print(thing, print_rotation=[0,180,0], pos=[0,0,top])
@@ -142,6 +161,14 @@ def get_trunking_upright_link(thing, **kwargs):
     upright_part(thing, "key", **kwargs)
 
 
+def get_trunking_upright_rise(thing, **kwargs):
+    upright_part(thing, "rise", **kwargs)
+
+
+def get_trunking_upright_rise_cap(thing, **kwargs):
+    upright_part(thing, "rise_lid", **kwargs)
+
+
 def get_trunking_upright_junction(thing, **kwargs):
     upright_part(thing, "junction", **kwargs)
 
@@ -165,6 +192,11 @@ def upright_offsets(**kwargs):
     if end:
         cap_edge += kwargs.get("cover_clearance_mm", 0.3) + wall
     key_edge = kwargs.get("key_head_width_mm", 9.0) / 2 + kwargs.get("key_detent_mm", 0.35)
+    if kwargs.get("trunking_kind") == "upright_rise":
+        corner, arm = rise_dimensions(**kwargs)
+        reach = corner+arm
+        lid_reach = reach+kwargs.get("cover_lap_mm", 3)+kwargs.get("cap_end_clearance_mm", 0.2)
+        return [lid_reach+gap,0,0], [-reach-key_edge-gap,0,0]
     if kwargs.get("trunking_kind") in ("upright_bend", "upright_tee", "upright_cross"):
         arm = kwargs.get("fitting_arm_mm", 1.5 * PITCH)
         reach = half + arm + kwargs.get("cover_lap_mm", 3) + kwargs.get("cap_end_clearance_mm", 0.2)

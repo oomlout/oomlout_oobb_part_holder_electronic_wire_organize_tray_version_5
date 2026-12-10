@@ -18,6 +18,7 @@ Open a 3MF in Bambu Studio and select the listed plate.
 | 5 | [90° bend (45 mm wide, 27 mm high)](../../parts/oobb_part_wire_trunking_upright_bend_3_width_27_mm_depth) | 5 | Print the base floor down. Print the lid roof down. Print both keys flat and install one on each side of the seam. Print the screw joiner countersinks down. |
 | 6 | [Tee (45 mm wide, 27 mm high)](../../parts/oobb_part_wire_trunking_upright_tee_3_width_27_mm_depth) | 5 | Print the base floor down. Print the lid roof down. Print both keys flat and install one on each side of the seam. Print the screw joiner countersinks down. |
 | 7 | [Four-way cross (45 mm wide, 27 mm high)](../../parts/oobb_part_wire_trunking_upright_cross_3_width_27_mm_depth) | 5 | Print the base floor down. Print the lid roof down. Print both keys flat and install one on each side of the seam. Print the screw joiner countersinks down. |
+| 8 | [Upward 90° bend (45 mm wide, 27 mm high)](../../parts/oobb_part_wire_trunking_upright_rise_3_width_27_mm_depth) | 5 | Print the upward bend and its lid on their sides as laid out, with supports enabled. Print both keys flat and install one on each side of the seam. Print the screw joiner countersinks down. |
 
 [Plate details (YAML)](plates.yaml) · [Project README](../../README.md)
 <!-- oobb-print-projects:end -->

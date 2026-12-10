@@ -1,0 +1,125 @@
+# Upward 90° bend (22.5 mm wide, 27 mm high)
+
+AI-generated images and instructions. Errors possible.
+
+## Summary
+
+A square 90° corner that takes a horizontal run up onto a vertical face.
+
+![Production geometry, angled and top views](../../../../../../../parts/oobb_part_wire_trunking_upright_rise_1_5_width_27_mm_depth/studio.png)
+
+## Details
+
+Full OOMP ID `oobb_part_wire_trunking_upright_rise_1_5_width_27_mm_depth`. [Canonical folder](../../../../../../../parts/oobb_part_wire_trunking_upright_rise_1_5_width_27_mm_depth/) · [Browse trunking](../../../)
+
+Print the bend and lid on their sides with supports. Each port overlaps the adjoining straight lid by 3 mm. The mounting footprint is 22.5 mm wide at each port and the open rim is 27 mm high.
+
+<details>
+<summary>Populated part definition</summary>
+
+```yaml
+cap_catch_edge_inset_mm: 0.0
+cap_interlock_depth_mm: 5.0
+compact_floor_keys: true
+depth: 27
+finger_flare_mm: 0.0
+joint_boss_height_mm: 5.0
+key_clearance_mm: 0.18
+key_detent_mm: 0.26
+key_head_width_mm: 2.1
+key_neck_width_mm: 1.3
+key_thickness_mm: 1.6
+link_skirt_depth_mm: 1.75
+oobb_details:
+  cap_catch_edge_inset_mm: 0.0
+  cap_interlock_depth_mm: 5.0
+  compact_floor_keys: true
+  depth: 27
+  finger_flare_mm: 0.0
+  joint_boss_height_mm: 5.0
+  key_clearance_mm: 0.18
+  key_detent_mm: 0.26
+  key_head_width_mm: 2.1
+  key_neck_width_mm: 1.3
+  key_thickness_mm: 1.6
+  link_skirt_depth_mm: 1.75
+  oobb_type: trunking_upright_rise
+  paired_floor_sockets: true
+  print_gap_mm: 18.0
+  puzzle_joint: true
+  rim_barb_mm: 3.0
+  rise_arm_mm: 15.0
+  run_scad: true
+  run_solidcraft: false
+  scad_companions: &id001
+  - cap
+  - link
+  - screw_joiner
+  scad_shared_recipes: &id002
+    link: get_trunking_upright_link
+    screw_joiner: get_trunking_screw_joiner
+  skirt_wall_mm: 0.82
+  straight_cap_depth_mm: 10.5
+  taxonomy_1: oobb
+  taxonomy_2: part
+  taxonomy_3: wire_trunking_upright
+  taxonomy_4: rise
+  taxonomy_5: 1_5_width
+  taxonomy_6: 27_mm_depth
+  trunking_kind: upright_rise
+  wall_inset_mm: 3.0
+  wall_mm: 0.82
+  width: 1.5
+oobb_type: trunking_upright_rise
+paired_floor_sockets: true
+print_gap_mm: 18.0
+puzzle_joint: true
+rim_barb_mm: 3.0
+rise_arm_mm: 15.0
+scad_companions: *id001
+scad_shared_recipes: *id002
+skirt_wall_mm: 0.82
+straight_cap_depth_mm: 10.5
+taxonomy_1: oobb
+taxonomy_10: ''
+taxonomy_11: ''
+taxonomy_12: ''
+taxonomy_13: ''
+taxonomy_14: ''
+taxonomy_15: ''
+taxonomy_2: part
+taxonomy_3: wire_trunking_upright
+taxonomy_4: rise
+taxonomy_5: 1_5_width
+taxonomy_6: 27_mm_depth
+taxonomy_7: ''
+taxonomy_8: ''
+taxonomy_9: ''
+trunking_kind: upright_rise
+wall_inset_mm: 3.0
+wall_mm: 0.82
+width: 1.5
+```
+
+[Full materialized metadata](../../../../../../../parts/oobb_part_wire_trunking_upright_rise_1_5_width_27_mm_depth/working.yaml)
+</details>
+
+## Parts
+
+One [base](../../../../../../../parts/oobb_part_wire_trunking_upright_rise_1_5_width_27_mm_depth/3dpr_base.stl), one [lid](../../../../../../../parts/oobb_part_wire_trunking_upright_rise_1_5_width_27_mm_depth/3dpr_cap.stl), two [puzzle keys](../../../../../../../parts/oobb_part_wire_trunking_upright_rise_1_5_width_27_mm_depth/3dpr_link.stl) and one [M3 screw joiner](../../../../../../../parts/oobb_part_wire_trunking_upright_rise_1_5_width_27_mm_depth/3dpr_screw_joiner.stl). [Combined print STL](3dpr.stl) · [Editable OpenSCAD model](../../../../../../../parts/oobb_part_wire_trunking_upright_rise_1_5_width_27_mm_depth/3dpr.scad)
+
+### Print plates
+
+Bambu Lab P1S · 0.4 mm nozzle · PLA
+
+**[working.3mf](../../../../../../../parts/oobb_part_wire_trunking_upright_rise_1_5_width_27_mm_depth/working.3mf)**
+
+| Plate | Design | Pieces | Print notes |
+| --- | --- | --- | --- |
+| 1 | Upward 90° bend (22.5 mm wide, 27 mm high) | 5 | Print the upward bend and its lid on their sides as laid out, with supports enabled. Print both keys flat and install one on each side of the seam. Print the screw joiner countersinks down. |
+
+[Plate details (YAML)](../../../../../../../parts/oobb_part_wire_trunking_upright_rise_1_5_width_27_mm_depth/plates.yaml)
+
+## Assembly
+
+Butt the floors together and press a loose puzzle key into each side of the seam. Insert an M3 nut from below into each facing pad, seat the adapter skirt down and tighten the two countersunk screws from above. Lay in the wires and press on the lid.

@@ -7,6 +7,8 @@ from working_trunking import get_trunking_screw_joiner
 from working_trunking_upright import (
     get_trunking_upright, get_trunking_upright_cap, get_trunking_upright_link,
     get_trunking_upright_junction, get_trunking_upright_junction_cap,
+    get_trunking_upright_rise, get_trunking_upright_rise_cap,
+    upright_preview as get_trunking_upright_rise_preview,
     upright_preview as get_trunking_upright_junction_preview,
     get_trunking_upright_end, get_trunking_upright_end_cap,
     upright_preview as get_trunking_upright_preview, upright_preview as get_trunking_upright_end_preview,

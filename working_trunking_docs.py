@@ -14,6 +14,7 @@ DESCRIPTIONS = {
     "run": "A straight channel with a flush-width, full-length snap lid. Each 75 mm repeat has 60 mm of solid rim and a 15 mm cable entry. Interior slots lean at 45° and the final slot is vertical.",
     "end": "A rounded, one-piece termination with a roof, an adapter pocket and top access for the M3 screw.",
     "bend": "A two-port fitting that turns a cable route through 90°.",
+    "rise": "A square 90° corner that takes a horizontal run up onto a vertical face.",
     "tee": "A three-port fitting that branches a cable route to either side.",
     "cross": "A four-port fitting that connects runs on two perpendicular axes.",
 }
@@ -22,6 +23,7 @@ NAV_LABELS = {
     "trunking": "Straight trunking",
     "end_plate": "End plate",
     "bend": "90° bend",
+    "rise": "Upward 90° bend",
     "tee": "Tee",
     "cross": "Four-way cross",
 }
@@ -82,6 +84,8 @@ def publish_docs(entries, full_catalogue=True):
         elif kind == "end":
             instruction = ("Print the integral roof and its overlap lip flat on the bed. The lip covers 3 mm of "
                            "the adjoining straight lid. The nut seat bridges the 9.9 mm-wide adapter pocket.")
+        elif kind == "rise":
+            instruction = "Print the bend and lid on their sides with supports. Each port overlaps the adjoining straight lid by 3 mm."
         else:
             instruction = "Print the base floor down and the lid roof down. Each port hood overlaps the adjoining straight lid by 3 mm."
         if kind in ("tee","cross"):
