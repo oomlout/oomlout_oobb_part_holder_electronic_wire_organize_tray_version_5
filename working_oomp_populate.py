@@ -5,6 +5,9 @@ from oomp_populate_helper import build_oomp_id, write_extras
 from webserver.config_app import TAXONOMY_FIELD_COUNT, taxonomy_key
 from webserver.services.source_writer import load_manual_options
 from webserver.services.taxonomy_builder import build_part_id, slugify
+from working_trunking import PITCH
+
+RUN_KINDS = ("upright_run", "base_down_run")
 
 
 def manual_part(option, index):
@@ -97,6 +100,24 @@ def upright_part(**kwargs):
     return part
 
 
+def base_down_part(**kwargs):
+    pitch = kwargs.get("slot_pitch_units", 3)
+    height = kwargs.get("height", 6)
+    line_width = kwargs.get("sill_line_width_mm", 0.41)
+    wall_lines = kwargs.get("wall_lines", 3)
+    gap = kwargs.get("gap_mm", PITCH)
+    if not 0 < gap < pitch*PITCH or height <= 0 or height % pitch:
+        raise ValueError("Base-down runs need complete repeats of one finger and one slot")
+    kwargs.setdefault("wall_mm", wall_lines*line_width)
+    kwargs.setdefault("socket_wall_mm", 0.82)  # Keep the compact sockets on the fitting centres.
+    kwargs.update(height=height, slot_pitch_units=pitch, slot_angle_deg=0,
+                  solid_span_mm=pitch*PITCH-gap, taxonomy_3="wire_trunking_base_down",
+                  taxonomy_7=f"{slugify(pitch)}_pitch")
+    part = upright_part(kind="run", **kwargs)
+    part.update(trunking_kind="base_down_run", oobb_type="trunking_base_down")
+    return part
+
+
 def get_active_parts(**kwargs):
     ddict_upright_sizes = []
     ddict_upright_sizes.append({"width": 3, "height": 5, "depth": 27})
@@ -112,12 +133,16 @@ def get_active_parts(**kwargs):
     ddict_upright_sizes.append({"width": 1.5, "height": 10, "depth": 27})
     ddict_upright_sizes.append({"width": 1.5, "height": 15, "depth": 27})
     sizes = list(kwargs.get("upright_sizes", ddict_upright_sizes))
-    parts = []
+    ddict_repeats = []
+    ddict_repeats.append({"slot_pitch_units": 3, "lengths": (6, 12, 15)})
+    ddict_repeats.append({"slot_pitch_units": 2, "lengths": (6, 12, 16)})
+    repeats = kwargs.get("base_down_repeats", ddict_repeats)
+    ddict_parts = []
     for index, option in enumerate(load_manual_options(Path("working_manual.yaml")), start=1):
         if option.get("oobb_type", option.get("type_name")) in ("trunking", "trunking_upright"):
             sizes.append(option)
         else:
-            parts.append(manual_part(option, index))
+            ddict_parts.append(manual_part(option, index))
     declared = {}
     for kind in ("run", "end", "bend", "tee", "cross", "rise"):
         for size in sizes:
@@ -128,20 +153,26 @@ def get_active_parts(**kwargs):
                     raise ValueError(f"Conflicting dimensions for {part_id}")
                 continue
             declared[part_id] = part
-            parts.append(part)
-    for part in parts:
+            ddict_parts.append(part)
+    families = dict.fromkeys((p["width"], p["depth"]) for p in declared.values())
+    for repeat in repeats:
+        for width, depth in families:
+            for height in repeat["lengths"]:
+                ddict_parts.append(base_down_part(width=width, depth=depth, height=height,
+                                                  slot_pitch_units=repeat["slot_pitch_units"]))
+    for part in ddict_parts:
         if part.get("oobb_type"):
             details = {"run_scad": True, "run_solidcraft": False}
             details.update({key: value for key, value in part.items() if key != "oobb_details"})
             details.update(part.get("oobb_details", {}))
             part["oobb_details"] = details
 
-    return parts
+    return ddict_parts
 
 
 def active_straight_ids(**kwargs):
     return {build_part_id(part) for part in get_active_parts(**kwargs)
-            if part.get("trunking_kind") == "upright_run"}
+            if part.get("trunking_kind") in RUN_KINDS}
 
 
 def main(**kwargs):

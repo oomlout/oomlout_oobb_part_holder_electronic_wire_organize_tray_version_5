@@ -1,8 +1,10 @@
 # 1.5 units wide (22.5 mm)
 
+- [Base-down trunking · slots every 2 units (30 mm)](base_down_2_pitch/)
+- [Base-down trunking · slots every 3 units (45 mm)](base_down_3_pitch/)
 - [90° bend](bend/)
 - [Four-way cross](cross/)
 - [End plate](end_plate/)
 - [Upward 90° bend](rise/)
 - [Tee](tee/)
-- [Straight trunking](trunking/)
+- [Upright trunking · slots every 5 units (75 mm)](trunking/)

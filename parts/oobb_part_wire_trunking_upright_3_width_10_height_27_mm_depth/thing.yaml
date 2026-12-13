@@ -44,7 +44,7 @@ kwargs:
   cap_catch_edge_inset_mm: 0.0
   cap_interlock_depth_mm: 5.0
   depth: 27
-  filter: wire_trunking_upright
+  filter: ''
   finger_flare_mm: 0.0
   height: 10
   joint_boss_height_mm: 5.0
@@ -459,30 +459,30 @@ thing:
           \ catch_edge_inset=undef,\n                        sill_extra=0, sill_overlap=5,\
           \ adapter_half=[0,0], adapter_top=0,\n                        integral_end=false,\
           \ end_deck=3.25, screw_inset=5, driver_diameter=7.8,\n                 \
-          \       relief_width=0, relief_inset=12) {\n    eps = 0.02;\n    side =\
-          \ width/2;\n    run_style = piece==\"run\" || piece==\"run_lid\";\n    finger_height\
-          \ = depth-sill;\n    free_slope = flare/finger_height;\n    // At the retaining\
-          \ crest, the compressed finger, barb, running clearance and lid skirt\n\
-          \    // fit exactly inside the base footprint. Both outside lid faces are\
-          \ flat.\n    flush_lid = paired_sockets && piece!=\"key\";\n    wide_snap\
-          \ = flush_lid && !is_undef(interlock_depth) && !is_undef(wall_inset);\n\
-          \    edge_catch = wide_snap && !is_undef(catch_edge_inset);\n    // Draw\
-          \ the solid sill gently inboard above the floor. A vertical seated finger\
-          \ then\n    // needs exactly the free splay in travel, even with a skirt\
-          \ and barb inside the footprint.\n    finger_root = flush_lid ? side-skirt-hook_gap-(wide_snap\
-          \ ? wall : barb) : side;\n    seated_slope = flush_lid ? 0 : (flare-preload)/finger_height;\n\
-          \    fit_slope = run_style ? seated_slope : 0;\n    nose_gap = flush_lid\
-          \ ? hook_gap/2 : (run_style ? 0 : end_clearance);\n    inner_lid = flush_lid\
-          \ ? side-skirt : side + (finger_height-1.85)*fit_slope + barb + (run_style\
-          \ ? hook_gap : end_clearance);\n    outer_lid = inner_lid + skirt;\n   \
-          \ // Intersect the 45 degree lid ramp with the wall at its fitted inclination.\n\
-          \    deep_snap = flush_lid && !is_undef(interlock_depth);\n    // The lower\
-          \ edge of the rib is located from the open skirt edge.\n    throat = wide_snap\
-          \ ? side-wall_inset : undef;\n    rib_height = edge_catch ? 0.6 : 0.2;\n\
-          \    catch_depth = edge_catch ? lid_depth-roof-catch_edge_inset-rib_height\
-          \ : interlock_depth;\n    snap_overlap = wide_snap ? inner_lid-throat :\
-          \ 0;\n    ramp_start = wide_snap ? catch_depth-(inner_lid-throat) :\n  \
-          \               deep_snap ? interlock_depth-(inner_lid-finger_root-nose_gap)\
+          \       relief_width=0, relief_inset=12, rise_corner=0, rise_arm=15, base_down=false)\
+          \ {\n    eps = 0.02;\n    side = width/2;\n    run_style = piece==\"run\"\
+          \ || piece==\"run_lid\";\n    finger_height = depth-sill;\n    free_slope\
+          \ = flare/finger_height;\n    // At the retaining crest, the compressed\
+          \ finger, barb, running clearance and lid skirt\n    // fit exactly inside\
+          \ the base footprint. Both outside lid faces are flat.\n    flush_lid =\
+          \ paired_sockets && piece!=\"key\";\n    wide_snap = flush_lid && !is_undef(interlock_depth)\
+          \ && !is_undef(wall_inset);\n    edge_catch = wide_snap && !is_undef(catch_edge_inset);\n\
+          \    // Draw the solid sill gently inboard above the floor. A vertical seated\
+          \ finger then\n    // needs exactly the free splay in travel, even with\
+          \ a skirt and barb inside the footprint.\n    finger_root = flush_lid ?\
+          \ side-skirt-hook_gap-(wide_snap ? wall : barb) : side;\n    seated_slope\
+          \ = flush_lid ? 0 : (flare-preload)/finger_height;\n    fit_slope = run_style\
+          \ ? seated_slope : 0;\n    nose_gap = flush_lid ? hook_gap/2 : (run_style\
+          \ ? 0 : end_clearance);\n    inner_lid = flush_lid ? side-skirt : side +\
+          \ (finger_height-1.85)*fit_slope + barb + (run_style ? hook_gap : end_clearance);\n\
+          \    outer_lid = inner_lid + skirt;\n    // Intersect the 45 degree lid\
+          \ ramp with the wall at its fitted inclination.\n    deep_snap = flush_lid\
+          \ && !is_undef(interlock_depth);\n    // The lower edge of the rib is located\
+          \ from the open skirt edge.\n    throat = wide_snap ? side-wall_inset :\
+          \ undef;\n    rib_height = edge_catch ? 0.6 : 0.2;\n    catch_depth = edge_catch\
+          \ ? lid_depth-roof-catch_edge_inset-rib_height : interlock_depth;\n    snap_overlap\
+          \ = wide_snap ? inner_lid-throat : 0;\n    ramp_start = wide_snap ? catch_depth-(inner_lid-throat)\
+          \ :\n                 deep_snap ? interlock_depth-(inner_lid-finger_root-nose_gap)\
           \ : (run_style ? run_hook_start : 1.5);\n    tip_drop = wide_snap ? catch_depth\
           \ :\n               (ramp_start + inner_lid - finger_root - nose_gap - finger_height*fit_slope)/(1-fit_slope);\n\
           \    tip = wide_snap ? throat : finger_root + (finger_height-tip_drop)*fit_slope\
@@ -556,13 +556,43 @@ thing:
           \ x=[-key_x,key_x])\n            translate([x,end*length,0]) scale([1,end==0\
           \ ? 1 : -1,1]) children();\n    }\n    module fixing_boss() {\n        root\
           \ = fixing_top+0.1+lifter-floor_t;\n        across_run([[-root,floor_t-eps],[-fixing_top,lifter],[fixing_top,lifter],[root,floor_t-eps]],10.4);\n\
-          \    }\n    module run() {\n        // Extrude each U as one outline so\
-          \ the flat wall and barb share vertices.\n        // Assembly view uses\
-          \ the nominal seated contour. Print geometry uses the free contour.\n  \
-          \      // Closed corner walls carry the nominal seated profile; the lid\
-          \ flexes over them.\n        seated = flush_lid && (!run_style || (!is_undef($trunking_seated)\
-          \ && $trunking_seated));\n        function face(drop) = finger_root + (finger_height-drop)*(seated\
-          \ ? seated_slope : free_slope);\n        root = flush_lid ? [[side,0],[side,floor_t],[finger_root,sill]]\
+          \    }\n    module rise_port(upper) {\n        if (upper) translate([0,rise_corner,rise_corner])\
+          \ rotate([90,0,0]) children();\n        else children();\n    }\n    //\
+          \ The two legs share the 45-degree joint plane. A small overlap fuses the\
+          \ miter.\n    module rise_leg(profile, upper) {\n        rise_port(upper)\
+          \ scale([1,upper ? -1 : 1,1]) intersection() {\n            along_run(profile,-rise_arm,rise_corner+2*eps);\n\
+          \            across_run([[-rise_arm-eps,-eps],[rise_corner,-eps],[rise_corner,eps],\n\
+          \                        [rise_corner-cover_top,cover_top+eps],[-rise_arm-eps,cover_top+eps]],width+2*eps);\n\
+          \        }\n    }\n    module rise_base(profile) {\n        difference()\
+          \ {\n            union() {\n                for(upper=[false,true]) rise_leg(profile,upper);\n\
+          \                if (!compact_key) for(upper=[false,true],s=[-1,1]) rise_port(upper)\n\
+          \                    translate([s*key_x,upper ? rise_arm : -rise_arm,0])\n\
+          \                        scale([1,upper ? -1 : 1,1]) pad();\n          \
+          \  }\n            for(upper=[false,true],s=[-1,1]) rise_port(upper)\n  \
+          \              translate([s*key_x,upper ? rise_arm : -rise_arm,0]) socket();\n\
+          \        }\n    }\n    module rise_cover() {\n        skirt_edge=depth+roof-lid_depth;\n\
+          \        // The corner skirt clears the crest. Retaining teeth sit at the\
+          \ two straight ports.\n        section=[[-side,skirt_edge],[-side,cover_top],[side,cover_top],[side,skirt_edge],\n\
+          \                 [inner_lid,skirt_edge],[inner_lid,depth],[-inner_lid,depth],[-inner_lid,skirt_edge]];\n\
+          \        for(upper=[false,true]) {\n            rise_leg(section,upper);\n\
+          \            rise_port(upper) {\n                for(s=[-1,1]) scale([s,1,1])\
+          \ {\n                    translate([0,0,depth]) mirror([0,0,1])\n      \
+          \                  hook(upper ? 1.5 : -rise_arm, upper ? rise_arm : -1.5,-roof);\n\
+          \                }\n                translate([0,upper ? rise_arm : -rise_arm,cover_top])\n\
+          \                    scale([1,upper ? -1 : 1,-1])\n                    \
+          \    linear_extrude(roof)\n                            translate([-side-lap_gap-skirt,-lap-end_gap])\n\
+          \                                square([width+2*(lap_gap+skirt),lap+end_gap+skirt]);\n\
+          \                for(s=[-1,1]) scale([s,1,1])\n                    translate([side+lap_gap,-skirt+(upper\
+          \ ? rise_arm : -rise_arm-lap-end_gap+skirt),skirt_edge])\n             \
+          \           cube([skirt,lap+end_gap+skirt,cover_top-skirt_edge]);\n    \
+          \        }\n        }\n    }\n    module run() {\n        // Extrude each\
+          \ U as one outline so the flat wall and barb share vertices.\n        //\
+          \ Assembly view uses the nominal seated contour. Print geometry uses the\
+          \ free contour.\n        // Closed corner walls carry the nominal seated\
+          \ profile; the lid flexes over them.\n        seated = flush_lid && (!run_style\
+          \ || (!is_undef($trunking_seated) && $trunking_seated));\n        function\
+          \ face(drop) = finger_root + (finger_height-drop)*(seated ? seated_slope\
+          \ : free_slope);\n        root = flush_lid ? [[side,0],[side,floor_t],[finger_root,sill]]\
           \ : [[side,0],[side,sill]];\n        inside = [[finger_root-wall,sill],[side-wall,floor_t]];\n\
           \        undercut = deep_snap ? catch_depth : 2.35;\n        crest = deep_snap\
           \ ? undercut-barb : 1.85;\n        assert(!deep_snap || ((wide_snap || crest\
@@ -574,11 +604,12 @@ thing:
           \        // Nominal cantilever displacement from the fixed floor, normalized\
           \ at the crest.\n        // The upper lead-in translates with the crest\
           \ as the shaft bends.\n        function travel(drop, stroke) = let(t=min(1,(depth-drop-floor_t)/(depth-crest_drop-floor_t)))\n\
-          \            stroke*t*t*(3-t)/2;\n        seated_stroke = wide_snap ? barb-snap_overlap\
-          \ : 0;\n        stroke = !wide_snap ? 0 : !is_undef($trunking_snap_stroke)\
-          \ ? $trunking_snap_stroke : seated ? seated_stroke : 0;\n        function\
-          \ free_point(x,drop) = [x-travel(drop,stroke),depth-drop];\n        function\
-          \ fitted_point(x,drop) = free_point(x+travel(drop,seated_stroke),drop);\n\
+          \            stroke*t*t*(3-t)/2;\n        // The base-down tooth prints\
+          \ in its seated position, with a 45 degree underside.\n        seated_stroke\
+          \ = wide_snap && !base_down ? barb-snap_overlap : 0;\n        stroke = !wide_snap\
+          \ ? 0 : !is_undef($trunking_snap_stroke) ? $trunking_snap_stroke : seated\
+          \ ? seated_stroke : 0;\n        function free_point(x,drop) = [x-travel(drop,stroke),depth-drop];\n\
+          \        function fitted_point(x,drop) = free_point(x+travel(drop,seated_stroke),drop);\n\
           \        // The seated shaft ends at the ridge nose; its free position includes\
           \ the preload.\n        neck_height = depth-undercut-rib_height;\n     \
           \   neck_x = wide_snap ? throat+travel(undercut+rib_height,seated_stroke)\
@@ -587,13 +618,18 @@ thing:
           \ contour on both sides of every open slot.\n        function shaft_x(z)\
           \ = side+(neck_x-side)*(z-floor_t)/(neck_height-floor_t);\n        function\
           \ shaft_segment(z0,z1) = stroke==0 ? [[shaft_x(z1),z1]] :\n            [for(i=[1:4])\
-          \ let(z=z0+(z1-z0)*i/4) free_point(shaft_x(z),depth-z)];\n        lower\
-          \ = wide_snap ? concat([[side,floor_t]],shaft_segment(floor_t,sill)) : [];\n\
-          \        whole_wall = !wide_snap ? [] : stroke==0 ? [[side,floor_t],[neck_x,neck_height]]\
-          \ :\n            concat(lower,shaft_segment(sill,neck_height));\n      \
-          \  // Both seated endpoints come from the cap's 45-degree locking face.\n\
-          \        // In the free part the rim starts inside the throat so the ridge\
-          \ first contacts the ramp.\n        tooth_outer = wide_snap ? concat(whole_wall,\
+          \ let(z=z0+(z1-z0)*i/4) free_point(shaft_x(z),depth-z)];\n        // The\
+          \ flat print has a plumb shaft and a short bevel only at the latch.\n  \
+          \      shoulder = base_down ? neck_height-wall_inset : undef;\n        assert(!base_down\
+          \ || (wide_snap && shoulder>sill && slot_angle==0));\n        lower = base_down\
+          \ ? [[side,floor_t],[side,sill]] :\n                wide_snap ? concat([[side,floor_t]],shaft_segment(floor_t,sill))\
+          \ : [];\n        whole_wall = !wide_snap ? [] : base_down ?\n          \
+          \  [[side,floor_t],free_point(side,depth-shoulder),free_point(throat,depth-neck_height)]\
+          \ :\n            stroke==0 ? [[side,floor_t],[neck_x,neck_height]] :\n \
+          \           concat(lower,shaft_segment(sill,neck_height));\n        // Both\
+          \ seated endpoints come from the cap's 45-degree locking face.\n       \
+          \ // In the free part the rim starts inside the throat so the ridge first\
+          \ contacts the ramp.\n        tooth_outer = wide_snap ? concat(whole_wall,\
           \ [fitted_point(throat,tip_drop),\n                    fitted_point(inner_lid,crest_drop),\
           \ free_point(throat-hook_gap,0)]) : [];\n        // Offset normal to each\
           \ face, meeting adjacent offsets at their miter.\n        // Intersect the\
@@ -636,8 +672,9 @@ thing:
           \                }\n                for(y=[0,length]) translate([-adapter_half[0],y-adapter_half[1],0])\n\
           \                    cube([2*adapter_half[0],2*adapter_half[1],adapter_top]);\n\
           \            }\n        }\n        assert(solid_span == 0 || (solid_span\
-          \ > setback && slot_angle >= 45 && slot_angle < 90));\n        if (!run_style\
-          \ && wide_snap)\n            fitting_base(tooth_outer,[for(i=[0:len(tooth_outer)-1])\
+          \ > setback && (base_down || slot_angle >= 45) && slot_angle < 90));\n \
+          \       if (piece==\"rise\") rise_base(channel(finger));\n        else if\
+          \ (!run_style && wide_snap)\n            fitting_base(tooth_outer,[for(i=[0:len(tooth_outer)-1])\
           \ inside_point(tooth_outer,i)]);\n        else difference() {\n        \
           \    union() {\n                along_run(channel(finger),0,wide_snap ?\
           \ length : length-gap);\n                if (wide_snap && sill_extra>0)\
@@ -771,13 +808,15 @@ thing:
           \ else junction();\n    if (piece==\"junction_lid\") color(\"#c4d1d1\")\
           \ if(wide_snap) mirror([1,0,0]) fitting_cover(); else junction_lid();\n\
           \    if (piece==\"run\") color(\"#447f88\") run();\n    if (piece==\"run_lid\"\
-          ) color(\"#c4d1d1\") run_lid();\n    if (piece==\"end\") color(\"#447f88\"\
-          ) if(integral_end) terminal(); else if(wide_snap) run(); else end_base();\n\
-          \    if (piece==\"end_lid\") color(\"#c4d1d1\") if(wide_snap) fitting_cover();\
-          \ else end_lid();\n    if (piece==\"key\") color(\"#d08b43\") key();\n}\n\
-          \n// Closed horizontal contours, stacked at each change of the wall profile.\n\
-          // Each station gives XY, its outward unit normal and its port extension\
-          \ vector.\nmodule trunking_loft(stations, profile, reach=0) {\n    n = len(stations);\n\
+          ) color(\"#c4d1d1\") run_lid();\n    if (piece==\"rise\") color(\"#447f88\"\
+          ) run();\n    if (piece==\"rise_lid\") color(\"#c4d1d1\") rise_cover();\n\
+          \    if (piece==\"end\") color(\"#447f88\") if(integral_end) terminal();\
+          \ else if(wide_snap) run(); else end_base();\n    if (piece==\"end_lid\"\
+          ) color(\"#c4d1d1\") if(wide_snap) fitting_cover(); else end_lid();\n  \
+          \  if (piece==\"key\") color(\"#d08b43\") key();\n}\n\n// Closed horizontal\
+          \ contours, stacked at each change of the wall profile.\n// Each station\
+          \ gives XY, its outward unit normal and its port extension vector.\nmodule\
+          \ trunking_loft(stations, profile, reach=0) {\n    n = len(stations);\n\
           \    last = len(profile) - 1;\n    points = [for (row = profile, s = stations)\n\
           \        let(rear = len(row) > 2 && s[4] == 0 && s[5] == 0 ? row[2] : 0,\n\
           \            side = len(row) > 3 ? row[3]*sign(s[0]) : 0)\n        [s[0]\
@@ -956,7 +995,7 @@ thing:
         shape: cylinder
         type: negative
     - - objects:
-        - - depth: 3.6
+        - - depth: 3.602
             h: 1.7
             inclusion: laser
             pos:
@@ -967,39 +1006,39 @@ thing:
             r2: 2.4
             shape: cylinder
             type: positive
-        - - depth: 3.6
-            h: 3.6
+        - - depth: 3.602
+            h: 3.602
             inclusion: laser
             pos:
             - 0
             - 0
-            - -3.6
+            - -3.602
             r: 1.5
             radius: 1.5
             shape: cylinder
             type: positive
-          - depth: 3.6
-            h: 3.6
+          - depth: 3.602
+            h: 3.602
             inclusion: 3dpr
             pos:
             - 0
             - 0
-            - -3.6
+            - -3.602
             r: 1.5
             shape: cylinder
             type: positive
-          - depth: 3.6
-            h: 3.6
+          - depth: 3.602
+            h: 3.602
             inclusion: 'true'
             pos:
             - 0
             - 0
-            - -3.6
+            - -3.602
             r: 1.5
             radius: 1.5
             shape: cylinder
             type: positive
-        - - depth: 3.6
+        - - depth: 3.602
             h: 1.9
             inclusion: 3dpr
             pos:
@@ -1010,39 +1049,39 @@ thing:
             r2: 3.6
             shape: cylinder
             type: positive
-        - - depth: 3.6
-            h: 3.6
+        - - depth: 3.602
+            h: 3.602
             inclusion: laser
             pos:
             - 0
             - 0
-            - -3.6
+            - -3.602
             r: 1.8
             radius: 1.8
             shape: cylinder
             type: positive
-          - depth: 3.6
-            h: 3.6
+          - depth: 3.602
+            h: 3.602
             inclusion: 3dpr
             pos:
             - 0
             - 0
-            - -3.6
+            - -3.602
             r: 1.8
             shape: cylinder
             type: positive
-          - depth: 3.6
-            h: 3.6
+          - depth: 3.602
+            h: 3.602
             inclusion: 'true'
             pos:
             - 0
             - 0
-            - -3.6
+            - -3.602
             r: 1.8
             radius: 1.8
             shape: cylinder
             type: positive
-        - - depth: 3.6
+        - - depth: 3.602
             h: 1.7
             inclusion: 'true'
             pos:
@@ -1053,34 +1092,34 @@ thing:
             r2: 2.9
             shape: cylinder
             type: positive
-        - - depth: 3.6
-            h: 3.6
+        - - depth: 3.602
+            h: 3.602
             inclusion: laser
             pos:
             - 0
             - 0
-            - -3.6
+            - -3.602
             r: 1.5
             radius: 1.5
             shape: cylinder
             type: positive
-          - depth: 3.6
-            h: 3.6
+          - depth: 3.602
+            h: 3.602
             inclusion: 3dpr
             pos:
             - 0
             - 0
-            - -3.6
+            - -3.602
             r: 1.5
             shape: cylinder
             type: positive
-          - depth: 3.6
-            h: 3.6
+          - depth: 3.602
+            h: 3.602
             inclusion: 'true'
             pos:
             - 0
             - 0
-            - -3.6
+            - -3.602
             r: 1.5
             radius: 1.5
             shape: cylinder
@@ -1088,7 +1127,7 @@ thing:
         pos:
         - 0
         - 22.5
-        - 3.6
+        - 3.601
         rot:
         - 0
         - 0
@@ -1096,7 +1135,7 @@ thing:
         type: rotation
         typetype: negative
     - - objects:
-        - - depth: 3.6
+        - - depth: 3.602
             h: 1.7
             inclusion: laser
             pos:
@@ -1107,39 +1146,39 @@ thing:
             r2: 2.4
             shape: cylinder
             type: positive
-        - - depth: 3.6
-            h: 3.6
+        - - depth: 3.602
+            h: 3.602
             inclusion: laser
             pos:
             - 0
             - 0
-            - -3.6
+            - -3.602
             r: 1.5
             radius: 1.5
             shape: cylinder
             type: positive
-          - depth: 3.6
-            h: 3.6
+          - depth: 3.602
+            h: 3.602
             inclusion: 3dpr
             pos:
             - 0
             - 0
-            - -3.6
+            - -3.602
             r: 1.5
             shape: cylinder
             type: positive
-          - depth: 3.6
-            h: 3.6
+          - depth: 3.602
+            h: 3.602
             inclusion: 'true'
             pos:
             - 0
             - 0
-            - -3.6
+            - -3.602
             r: 1.5
             radius: 1.5
             shape: cylinder
             type: positive
-        - - depth: 3.6
+        - - depth: 3.602
             h: 1.9
             inclusion: 3dpr
             pos:
@@ -1150,39 +1189,39 @@ thing:
             r2: 3.6
             shape: cylinder
             type: positive
-        - - depth: 3.6
-            h: 3.6
+        - - depth: 3.602
+            h: 3.602
             inclusion: laser
             pos:
             - 0
             - 0
-            - -3.6
+            - -3.602
             r: 1.8
             radius: 1.8
             shape: cylinder
             type: positive
-          - depth: 3.6
-            h: 3.6
+          - depth: 3.602
+            h: 3.602
             inclusion: 3dpr
             pos:
             - 0
             - 0
-            - -3.6
+            - -3.602
             r: 1.8
             shape: cylinder
             type: positive
-          - depth: 3.6
-            h: 3.6
+          - depth: 3.602
+            h: 3.602
             inclusion: 'true'
             pos:
             - 0
             - 0
-            - -3.6
+            - -3.602
             r: 1.8
             radius: 1.8
             shape: cylinder
             type: positive
-        - - depth: 3.6
+        - - depth: 3.602
             h: 1.7
             inclusion: 'true'
             pos:
@@ -1193,34 +1232,34 @@ thing:
             r2: 2.9
             shape: cylinder
             type: positive
-        - - depth: 3.6
-            h: 3.6
+        - - depth: 3.602
+            h: 3.602
             inclusion: laser
             pos:
             - 0
             - 0
-            - -3.6
+            - -3.602
             r: 1.5
             radius: 1.5
             shape: cylinder
             type: positive
-          - depth: 3.6
-            h: 3.6
+          - depth: 3.602
+            h: 3.602
             inclusion: 3dpr
             pos:
             - 0
             - 0
-            - -3.6
+            - -3.602
             r: 1.5
             shape: cylinder
             type: positive
-          - depth: 3.6
-            h: 3.6
+          - depth: 3.602
+            h: 3.602
             inclusion: 'true'
             pos:
             - 0
             - 0
-            - -3.6
+            - -3.602
             r: 1.5
             radius: 1.5
             shape: cylinder
@@ -1228,7 +1267,7 @@ thing:
         pos:
         - 0
         - 67.5
-        - 3.6
+        - 3.601
         rot:
         - 0
         - 0
@@ -1236,7 +1275,7 @@ thing:
         type: rotation
         typetype: negative
     - - objects:
-        - - depth: 3.6
+        - - depth: 3.602
             h: 1.7
             inclusion: laser
             pos:
@@ -1247,39 +1286,39 @@ thing:
             r2: 2.4
             shape: cylinder
             type: positive
-        - - depth: 3.6
-            h: 3.6
+        - - depth: 3.602
+            h: 3.602
             inclusion: laser
             pos:
             - 0
             - 0
-            - -3.6
+            - -3.602
             r: 1.5
             radius: 1.5
             shape: cylinder
             type: positive
-          - depth: 3.6
-            h: 3.6
+          - depth: 3.602
+            h: 3.602
             inclusion: 3dpr
             pos:
             - 0
             - 0
-            - -3.6
+            - -3.602
             r: 1.5
             shape: cylinder
             type: positive
-          - depth: 3.6
-            h: 3.6
+          - depth: 3.602
+            h: 3.602
             inclusion: 'true'
             pos:
             - 0
             - 0
-            - -3.6
+            - -3.602
             r: 1.5
             radius: 1.5
             shape: cylinder
             type: positive
-        - - depth: 3.6
+        - - depth: 3.602
             h: 1.9
             inclusion: 3dpr
             pos:
@@ -1290,39 +1329,39 @@ thing:
             r2: 3.6
             shape: cylinder
             type: positive
-        - - depth: 3.6
-            h: 3.6
+        - - depth: 3.602
+            h: 3.602
             inclusion: laser
             pos:
             - 0
             - 0
-            - -3.6
+            - -3.602
             r: 1.8
             radius: 1.8
             shape: cylinder
             type: positive
-          - depth: 3.6
-            h: 3.6
+          - depth: 3.602
+            h: 3.602
             inclusion: 3dpr
             pos:
             - 0
             - 0
-            - -3.6
+            - -3.602
             r: 1.8
             shape: cylinder
             type: positive
-          - depth: 3.6
-            h: 3.6
+          - depth: 3.602
+            h: 3.602
             inclusion: 'true'
             pos:
             - 0
             - 0
-            - -3.6
+            - -3.602
             r: 1.8
             radius: 1.8
             shape: cylinder
             type: positive
-        - - depth: 3.6
+        - - depth: 3.602
             h: 1.7
             inclusion: 'true'
             pos:
@@ -1333,34 +1372,34 @@ thing:
             r2: 2.9
             shape: cylinder
             type: positive
-        - - depth: 3.6
-            h: 3.6
+        - - depth: 3.602
+            h: 3.602
             inclusion: laser
             pos:
             - 0
             - 0
-            - -3.6
+            - -3.602
             r: 1.5
             radius: 1.5
             shape: cylinder
             type: positive
-          - depth: 3.6
-            h: 3.6
+          - depth: 3.602
+            h: 3.602
             inclusion: 3dpr
             pos:
             - 0
             - 0
-            - -3.6
+            - -3.602
             r: 1.5
             shape: cylinder
             type: positive
-          - depth: 3.6
-            h: 3.6
+          - depth: 3.602
+            h: 3.602
             inclusion: 'true'
             pos:
             - 0
             - 0
-            - -3.6
+            - -3.602
             r: 1.5
             radius: 1.5
             shape: cylinder
@@ -1368,7 +1407,7 @@ thing:
         pos:
         - 0
         - 112.5
-        - 3.6
+        - 3.601
         rot:
         - 0
         - 0
@@ -1376,7 +1415,7 @@ thing:
         type: rotation
         typetype: negative
     - - objects:
-        - - depth: 3.6
+        - - depth: 3.602
             h: 1.7
             inclusion: laser
             pos:
@@ -1387,39 +1426,39 @@ thing:
             r2: 2.4
             shape: cylinder
             type: positive
-        - - depth: 3.6
-            h: 3.6
+        - - depth: 3.602
+            h: 3.602
             inclusion: laser
             pos:
             - 0
             - 0
-            - -3.6
+            - -3.602
             r: 1.5
             radius: 1.5
             shape: cylinder
             type: positive
-          - depth: 3.6
-            h: 3.6
+          - depth: 3.602
+            h: 3.602
             inclusion: 3dpr
             pos:
             - 0
             - 0
-            - -3.6
+            - -3.602
             r: 1.5
             shape: cylinder
             type: positive
-          - depth: 3.6
-            h: 3.6
+          - depth: 3.602
+            h: 3.602
             inclusion: 'true'
             pos:
             - 0
             - 0
-            - -3.6
+            - -3.602
             r: 1.5
             radius: 1.5
             shape: cylinder
             type: positive
-        - - depth: 3.6
+        - - depth: 3.602
             h: 1.9
             inclusion: 3dpr
             pos:
@@ -1430,39 +1469,39 @@ thing:
             r2: 3.6
             shape: cylinder
             type: positive
-        - - depth: 3.6
-            h: 3.6
+        - - depth: 3.602
+            h: 3.602
             inclusion: laser
             pos:
             - 0
             - 0
-            - -3.6
+            - -3.602
             r: 1.8
             radius: 1.8
             shape: cylinder
             type: positive
-          - depth: 3.6
-            h: 3.6
+          - depth: 3.602
+            h: 3.602
             inclusion: 3dpr
             pos:
             - 0
             - 0
-            - -3.6
+            - -3.602
             r: 1.8
             shape: cylinder
             type: positive
-          - depth: 3.6
-            h: 3.6
+          - depth: 3.602
+            h: 3.602
             inclusion: 'true'
             pos:
             - 0
             - 0
-            - -3.6
+            - -3.602
             r: 1.8
             radius: 1.8
             shape: cylinder
             type: positive
-        - - depth: 3.6
+        - - depth: 3.602
             h: 1.7
             inclusion: 'true'
             pos:
@@ -1473,34 +1512,34 @@ thing:
             r2: 2.9
             shape: cylinder
             type: positive
-        - - depth: 3.6
-            h: 3.6
+        - - depth: 3.602
+            h: 3.602
             inclusion: laser
             pos:
             - 0
             - 0
-            - -3.6
+            - -3.602
             r: 1.5
             radius: 1.5
             shape: cylinder
             type: positive
-          - depth: 3.6
-            h: 3.6
+          - depth: 3.602
+            h: 3.602
             inclusion: 3dpr
             pos:
             - 0
             - 0
-            - -3.6
+            - -3.602
             r: 1.5
             shape: cylinder
             type: positive
-          - depth: 3.6
-            h: 3.6
+          - depth: 3.602
+            h: 3.602
             inclusion: 'true'
             pos:
             - 0
             - 0
-            - -3.6
+            - -3.602
             r: 1.5
             radius: 1.5
             shape: cylinder
@@ -1508,7 +1547,7 @@ thing:
         pos:
         - 0
         - 127.5
-        - 3.6
+        - 3.601
         rot:
         - 0
         - 0
@@ -1594,17 +1633,17 @@ thing:
       \                        interlock_depth=undef, wall_inset=undef, catch_edge_inset=undef,\n\
       \                        sill_extra=0, sill_overlap=5, adapter_half=[0,0], adapter_top=0,\n\
       \                        integral_end=false, end_deck=3.25, screw_inset=5, driver_diameter=7.8,\n\
-      \                        relief_width=0, relief_inset=12) {\n    eps = 0.02;\n\
-      \    side = width/2;\n    run_style = piece==\"run\" || piece==\"run_lid\";\n\
-      \    finger_height = depth-sill;\n    free_slope = flare/finger_height;\n  \
-      \  // At the retaining crest, the compressed finger, barb, running clearance\
-      \ and lid skirt\n    // fit exactly inside the base footprint. Both outside\
-      \ lid faces are flat.\n    flush_lid = paired_sockets && piece!=\"key\";\n \
-      \   wide_snap = flush_lid && !is_undef(interlock_depth) && !is_undef(wall_inset);\n\
-      \    edge_catch = wide_snap && !is_undef(catch_edge_inset);\n    // Draw the\
-      \ solid sill gently inboard above the floor. A vertical seated finger then\n\
-      \    // needs exactly the free splay in travel, even with a skirt and barb inside\
-      \ the footprint.\n    finger_root = flush_lid ? side-skirt-hook_gap-(wide_snap\
+      \                        relief_width=0, relief_inset=12, rise_corner=0, rise_arm=15,\
+      \ base_down=false) {\n    eps = 0.02;\n    side = width/2;\n    run_style =\
+      \ piece==\"run\" || piece==\"run_lid\";\n    finger_height = depth-sill;\n \
+      \   free_slope = flare/finger_height;\n    // At the retaining crest, the compressed\
+      \ finger, barb, running clearance and lid skirt\n    // fit exactly inside the\
+      \ base footprint. Both outside lid faces are flat.\n    flush_lid = paired_sockets\
+      \ && piece!=\"key\";\n    wide_snap = flush_lid && !is_undef(interlock_depth)\
+      \ && !is_undef(wall_inset);\n    edge_catch = wide_snap && !is_undef(catch_edge_inset);\n\
+      \    // Draw the solid sill gently inboard above the floor. A vertical seated\
+      \ finger then\n    // needs exactly the free splay in travel, even with a skirt\
+      \ and barb inside the footprint.\n    finger_root = flush_lid ? side-skirt-hook_gap-(wide_snap\
       \ ? wall : barb) : side;\n    seated_slope = flush_lid ? 0 : (flare-preload)/finger_height;\n\
       \    fit_slope = run_style ? seated_slope : 0;\n    nose_gap = flush_lid ? hook_gap/2\
       \ : (run_style ? 0 : end_clearance);\n    inner_lid = flush_lid ? side-skirt\
@@ -1686,13 +1725,42 @@ thing:
       \            translate([x,end*length,0]) scale([1,end==0 ? 1 : -1,1]) children();\n\
       \    }\n    module fixing_boss() {\n        root = fixing_top+0.1+lifter-floor_t;\n\
       \        across_run([[-root,floor_t-eps],[-fixing_top,lifter],[fixing_top,lifter],[root,floor_t-eps]],10.4);\n\
-      \    }\n    module run() {\n        // Extrude each U as one outline so the\
-      \ flat wall and barb share vertices.\n        // Assembly view uses the nominal\
-      \ seated contour. Print geometry uses the free contour.\n        // Closed corner\
-      \ walls carry the nominal seated profile; the lid flexes over them.\n      \
-      \  seated = flush_lid && (!run_style || (!is_undef($trunking_seated) && $trunking_seated));\n\
-      \        function face(drop) = finger_root + (finger_height-drop)*(seated ?\
-      \ seated_slope : free_slope);\n        root = flush_lid ? [[side,0],[side,floor_t],[finger_root,sill]]\
+      \    }\n    module rise_port(upper) {\n        if (upper) translate([0,rise_corner,rise_corner])\
+      \ rotate([90,0,0]) children();\n        else children();\n    }\n    // The\
+      \ two legs share the 45-degree joint plane. A small overlap fuses the miter.\n\
+      \    module rise_leg(profile, upper) {\n        rise_port(upper) scale([1,upper\
+      \ ? -1 : 1,1]) intersection() {\n            along_run(profile,-rise_arm,rise_corner+2*eps);\n\
+      \            across_run([[-rise_arm-eps,-eps],[rise_corner,-eps],[rise_corner,eps],\n\
+      \                        [rise_corner-cover_top,cover_top+eps],[-rise_arm-eps,cover_top+eps]],width+2*eps);\n\
+      \        }\n    }\n    module rise_base(profile) {\n        difference() {\n\
+      \            union() {\n                for(upper=[false,true]) rise_leg(profile,upper);\n\
+      \                if (!compact_key) for(upper=[false,true],s=[-1,1]) rise_port(upper)\n\
+      \                    translate([s*key_x,upper ? rise_arm : -rise_arm,0])\n \
+      \                       scale([1,upper ? -1 : 1,1]) pad();\n            }\n\
+      \            for(upper=[false,true],s=[-1,1]) rise_port(upper)\n           \
+      \     translate([s*key_x,upper ? rise_arm : -rise_arm,0]) socket();\n      \
+      \  }\n    }\n    module rise_cover() {\n        skirt_edge=depth+roof-lid_depth;\n\
+      \        // The corner skirt clears the crest. Retaining teeth sit at the two\
+      \ straight ports.\n        section=[[-side,skirt_edge],[-side,cover_top],[side,cover_top],[side,skirt_edge],\n\
+      \                 [inner_lid,skirt_edge],[inner_lid,depth],[-inner_lid,depth],[-inner_lid,skirt_edge]];\n\
+      \        for(upper=[false,true]) {\n            rise_leg(section,upper);\n \
+      \           rise_port(upper) {\n                for(s=[-1,1]) scale([s,1,1])\
+      \ {\n                    translate([0,0,depth]) mirror([0,0,1])\n          \
+      \              hook(upper ? 1.5 : -rise_arm, upper ? rise_arm : -1.5,-roof);\n\
+      \                }\n                translate([0,upper ? rise_arm : -rise_arm,cover_top])\n\
+      \                    scale([1,upper ? -1 : 1,-1])\n                        linear_extrude(roof)\n\
+      \                            translate([-side-lap_gap-skirt,-lap-end_gap])\n\
+      \                                square([width+2*(lap_gap+skirt),lap+end_gap+skirt]);\n\
+      \                for(s=[-1,1]) scale([s,1,1])\n                    translate([side+lap_gap,-skirt+(upper\
+      \ ? rise_arm : -rise_arm-lap-end_gap+skirt),skirt_edge])\n                 \
+      \       cube([skirt,lap+end_gap+skirt,cover_top-skirt_edge]);\n            }\n\
+      \        }\n    }\n    module run() {\n        // Extrude each U as one outline\
+      \ so the flat wall and barb share vertices.\n        // Assembly view uses the\
+      \ nominal seated contour. Print geometry uses the free contour.\n        //\
+      \ Closed corner walls carry the nominal seated profile; the lid flexes over\
+      \ them.\n        seated = flush_lid && (!run_style || (!is_undef($trunking_seated)\
+      \ && $trunking_seated));\n        function face(drop) = finger_root + (finger_height-drop)*(seated\
+      \ ? seated_slope : free_slope);\n        root = flush_lid ? [[side,0],[side,floor_t],[finger_root,sill]]\
       \ : [[side,0],[side,sill]];\n        inside = [[finger_root-wall,sill],[side-wall,floor_t]];\n\
       \        undercut = deep_snap ? catch_depth : 2.35;\n        crest = deep_snap\
       \ ? undercut-barb : 1.85;\n        assert(!deep_snap || ((wide_snap || crest\
@@ -1704,24 +1772,30 @@ thing:
       \ cantilever displacement from the fixed floor, normalized at the crest.\n \
       \       // The upper lead-in translates with the crest as the shaft bends.\n\
       \        function travel(drop, stroke) = let(t=min(1,(depth-drop-floor_t)/(depth-crest_drop-floor_t)))\n\
-      \            stroke*t*t*(3-t)/2;\n        seated_stroke = wide_snap ? barb-snap_overlap\
-      \ : 0;\n        stroke = !wide_snap ? 0 : !is_undef($trunking_snap_stroke) ?\
-      \ $trunking_snap_stroke : seated ? seated_stroke : 0;\n        function free_point(x,drop)\
-      \ = [x-travel(drop,stroke),depth-drop];\n        function fitted_point(x,drop)\
-      \ = free_point(x+travel(drop,seated_stroke),drop);\n        // The seated shaft\
-      \ ends at the ridge nose; its free position includes the preload.\n        neck_height\
-      \ = depth-undercut-rib_height;\n        neck_x = wide_snap ? throat+travel(undercut+rib_height,seated_stroke)\
-      \ : 0;\n        // In the free part this is one straight face from the floor\
-      \ to the retaining neck.\n        // Include the sill station in the flexed\
-      \ contour on both sides of every open slot.\n        function shaft_x(z) = side+(neck_x-side)*(z-floor_t)/(neck_height-floor_t);\n\
+      \            stroke*t*t*(3-t)/2;\n        // The base-down tooth prints in its\
+      \ seated position, with a 45 degree underside.\n        seated_stroke = wide_snap\
+      \ && !base_down ? barb-snap_overlap : 0;\n        stroke = !wide_snap ? 0 :\
+      \ !is_undef($trunking_snap_stroke) ? $trunking_snap_stroke : seated ? seated_stroke\
+      \ : 0;\n        function free_point(x,drop) = [x-travel(drop,stroke),depth-drop];\n\
+      \        function fitted_point(x,drop) = free_point(x+travel(drop,seated_stroke),drop);\n\
+      \        // The seated shaft ends at the ridge nose; its free position includes\
+      \ the preload.\n        neck_height = depth-undercut-rib_height;\n        neck_x\
+      \ = wide_snap ? throat+travel(undercut+rib_height,seated_stroke) : 0;\n    \
+      \    // In the free part this is one straight face from the floor to the retaining\
+      \ neck.\n        // Include the sill station in the flexed contour on both sides\
+      \ of every open slot.\n        function shaft_x(z) = side+(neck_x-side)*(z-floor_t)/(neck_height-floor_t);\n\
       \        function shaft_segment(z0,z1) = stroke==0 ? [[shaft_x(z1),z1]] :\n\
       \            [for(i=[1:4]) let(z=z0+(z1-z0)*i/4) free_point(shaft_x(z),depth-z)];\n\
-      \        lower = wide_snap ? concat([[side,floor_t]],shaft_segment(floor_t,sill))\
-      \ : [];\n        whole_wall = !wide_snap ? [] : stroke==0 ? [[side,floor_t],[neck_x,neck_height]]\
-      \ :\n            concat(lower,shaft_segment(sill,neck_height));\n        //\
-      \ Both seated endpoints come from the cap's 45-degree locking face.\n      \
-      \  // In the free part the rim starts inside the throat so the ridge first contacts\
-      \ the ramp.\n        tooth_outer = wide_snap ? concat(whole_wall, [fitted_point(throat,tip_drop),\n\
+      \        // The flat print has a plumb shaft and a short bevel only at the latch.\n\
+      \        shoulder = base_down ? neck_height-wall_inset : undef;\n        assert(!base_down\
+      \ || (wide_snap && shoulder>sill && slot_angle==0));\n        lower = base_down\
+      \ ? [[side,floor_t],[side,sill]] :\n                wide_snap ? concat([[side,floor_t]],shaft_segment(floor_t,sill))\
+      \ : [];\n        whole_wall = !wide_snap ? [] : base_down ?\n            [[side,floor_t],free_point(side,depth-shoulder),free_point(throat,depth-neck_height)]\
+      \ :\n            stroke==0 ? [[side,floor_t],[neck_x,neck_height]] :\n     \
+      \       concat(lower,shaft_segment(sill,neck_height));\n        // Both seated\
+      \ endpoints come from the cap's 45-degree locking face.\n        // In the free\
+      \ part the rim starts inside the throat so the ridge first contacts the ramp.\n\
+      \        tooth_outer = wide_snap ? concat(whole_wall, [fitted_point(throat,tip_drop),\n\
       \                    fitted_point(inner_lid,crest_drop), free_point(throat-hook_gap,0)])\
       \ : [];\n        // Offset normal to each face, meeting adjacent offsets at\
       \ their miter.\n        // Intersect the two end offsets with the horizontal\
@@ -1763,7 +1837,8 @@ thing:
       \           }\n                for(y=[0,length]) translate([-adapter_half[0],y-adapter_half[1],0])\n\
       \                    cube([2*adapter_half[0],2*adapter_half[1],adapter_top]);\n\
       \            }\n        }\n        assert(solid_span == 0 || (solid_span > setback\
-      \ && slot_angle >= 45 && slot_angle < 90));\n        if (!run_style && wide_snap)\n\
+      \ && (base_down || slot_angle >= 45) && slot_angle < 90));\n        if (piece==\"\
+      rise\") rise_base(channel(finger));\n        else if (!run_style && wide_snap)\n\
       \            fitting_base(tooth_outer,[for(i=[0:len(tooth_outer)-1]) inside_point(tooth_outer,i)]);\n\
       \        else difference() {\n            union() {\n                along_run(channel(finger),0,wide_snap\
       \ ? length : length-gap);\n                if (wide_snap && sill_extra>0) sill_reinforcement();\n\
@@ -1891,21 +1966,22 @@ thing:
       \ junction();\n    if (piece==\"junction_lid\") color(\"#c4d1d1\") if(wide_snap)\
       \ mirror([1,0,0]) fitting_cover(); else junction_lid();\n    if (piece==\"run\"\
       ) color(\"#447f88\") run();\n    if (piece==\"run_lid\") color(\"#c4d1d1\")\
-      \ run_lid();\n    if (piece==\"end\") color(\"#447f88\") if(integral_end) terminal();\
-      \ else if(wide_snap) run(); else end_base();\n    if (piece==\"end_lid\") color(\"\
-      #c4d1d1\") if(wide_snap) fitting_cover(); else end_lid();\n    if (piece==\"\
-      key\") color(\"#d08b43\") key();\n}\n\n// Closed horizontal contours, stacked\
-      \ at each change of the wall profile.\n// Each station gives XY, its outward\
-      \ unit normal and its port extension vector.\nmodule trunking_loft(stations,\
-      \ profile, reach=0) {\n    n = len(stations);\n    last = len(profile) - 1;\n\
-      \    points = [for (row = profile, s = stations)\n        let(rear = len(row)\
-      \ > 2 && s[4] == 0 && s[5] == 0 ? row[2] : 0,\n            side = len(row) >\
-      \ 3 ? row[3]*sign(s[0]) : 0)\n        [s[0] + row[0]*s[2] + reach*s[4] + side,\
-      \ s[1] + row[0]*s[3] + reach*s[5] + rear, row[1]]];\n    faces = concat(\n \
-      \       [[for (i = [0:n-1]) i]],\n        [for (k = [0:last-1], i = [0:n-1])\n\
-      \            let(a=k*n+i, b=k*n+(i+1)%n) [a, a+n, b+n, b]],\n        [[for (i\
-      \ = [n-1:-1:0]) last*n+i]]\n    );\n    polyhedron(points, faces, convexity=24);\n\
-      }\n"
+      \ run_lid();\n    if (piece==\"rise\") color(\"#447f88\") run();\n    if (piece==\"\
+      rise_lid\") color(\"#c4d1d1\") rise_cover();\n    if (piece==\"end\") color(\"\
+      #447f88\") if(integral_end) terminal(); else if(wide_snap) run(); else end_base();\n\
+      \    if (piece==\"end_lid\") color(\"#c4d1d1\") if(wide_snap) fitting_cover();\
+      \ else end_lid();\n    if (piece==\"key\") color(\"#d08b43\") key();\n}\n\n\
+      // Closed horizontal contours, stacked at each change of the wall profile.\n\
+      // Each station gives XY, its outward unit normal and its port extension vector.\n\
+      module trunking_loft(stations, profile, reach=0) {\n    n = len(stations);\n\
+      \    last = len(profile) - 1;\n    points = [for (row = profile, s = stations)\n\
+      \        let(rear = len(row) > 2 && s[4] == 0 && s[5] == 0 ? row[2] : 0,\n \
+      \           side = len(row) > 3 ? row[3]*sign(s[0]) : 0)\n        [s[0] + row[0]*s[2]\
+      \ + reach*s[4] + side, s[1] + row[0]*s[3] + reach*s[5] + rear, row[1]]];\n \
+      \   faces = concat(\n        [[for (i = [0:n-1]) i]],\n        [for (k = [0:last-1],\
+      \ i = [0:n-1])\n            let(a=k*n+i, b=k*n+(i+1)%n) [a, a+n, b+n, b]],\n\
+      \        [[for (i = [n-1:-1:0]) last*n+i]]\n    );\n    polyhedron(points, faces,\
+      \ convexity=24);\n}\n"
     type: positive
   - pos:
     - 0.0
@@ -1969,50 +2045,50 @@ thing:
     radius_name: m3
     shape: oobb_hole
     type: negative
-  - depth: 3.6
+  - depth: 3.602
     hole: true
     nut_include: false
     overhang: false
     pos:
     - 0
     - 22.5
-    - 3.6
+    - 3.601
     radius_name: m3
     shape: oobb_screw_countersunk
     type: negative
     zz: top
-  - depth: 3.6
+  - depth: 3.602
     hole: true
     nut_include: false
     overhang: false
     pos:
     - 0
     - 67.5
-    - 3.6
+    - 3.601
     radius_name: m3
     shape: oobb_screw_countersunk
     type: negative
     zz: top
-  - depth: 3.6
+  - depth: 3.602
     hole: true
     nut_include: false
     overhang: false
     pos:
     - 0
     - 112.5
-    - 3.6
+    - 3.601
     radius_name: m3
     shape: oobb_screw_countersunk
     type: negative
     zz: top
-  - depth: 3.6
+  - depth: 3.602
     hole: true
     nut_include: false
     overhang: false
     pos:
     - 0
     - 127.5
-    - 3.6
+    - 3.601
     radius_name: m3
     shape: oobb_screw_countersunk
     type: negative
@@ -2036,7 +2112,7 @@ thing:
 
     integral_end=false_end_deck=3.25_screw_inset=5_driver_diameter=7.8_
 
-    relief_width=0_relief_inset=12){
+    relief_width=0_relief_inset=12_rise_corner=0_rise_arm=15_base_down=false){
 
     eps=0.02;
 
@@ -2293,6 +2369,100 @@ thing:
 
     }
 
+    modulerise_port(upper){
+
+    if(upper)translate(0_rise_corner_rise_corner)rotate(90_0_0)children();
+
+    elsechildren();
+
+    }
+
+    //thetwolegssharethe45-degreejointplane.asmalloverlapfusesthemiter.
+
+    modulerise_leg(profile_upper){
+
+    rise_port(upper)scale(1_upper?-1:1_1)intersection(){
+
+    along_run(profile_-rise_arm_rise_corner+2*eps);
+
+    across_run(-rise_arm-eps_-eps_rise_corner_-eps_rise_corner_eps_
+
+    rise_corner-cover_top_cover_top+eps_-rise_arm-eps_cover_top+eps_width+2*eps);
+
+    }
+
+    }
+
+    modulerise_base(profile){
+
+    difference(){
+
+    union(){
+
+    for(upper=false_true)rise_leg(profile_upper);
+
+    if(!compact_key)for(upper=false_true_s=-1_1)rise_port(upper)
+
+    translate(s*key_x_upper?rise_arm:-rise_arm_0)
+
+    scale(1_upper?-1:1_1)pad();
+
+    }
+
+    for(upper=false_true_s=-1_1)rise_port(upper)
+
+    translate(s*key_x_upper?rise_arm:-rise_arm_0)socket();
+
+    }
+
+    }
+
+    modulerise_cover(){
+
+    skirt_edge=depth+roof-lid_depth;
+
+    //thecornerskirtclearsthecrest.retainingteethsitatthetwostraightports.
+
+    section=-side_skirt_edge_-side_cover_top_side_cover_top_side_skirt_edge_
+
+    inner_lid_skirt_edge_inner_lid_depth_-inner_lid_depth_-inner_lid_skirt_edge;
+
+    for(upper=false_true){
+
+    rise_leg(section_upper);
+
+    rise_port(upper){
+
+    for(s=-1_1)scale(s_1_1){
+
+    translate(0_0_depth)mirror(0_0_1)
+
+    hook(upper?1.5:-rise_arm_upper?rise_arm:-1.5_-roof);
+
+    }
+
+    translate(0_upper?rise_arm:-rise_arm_cover_top)
+
+    scale(1_upper?-1:1_-1)
+
+    linear_extrude(roof)
+
+    translate(-side-lap_gap-skirt_-lap-end_gap)
+
+    square(width+2*(lap_gap+skirt)_lap+end_gap+skirt);
+
+    for(s=-1_1)scale(s_1_1)
+
+    translate(side+lap_gap_-skirt+(upper?rise_arm:-rise_arm-lap-end_gap+skirt)_skirt_edge)
+
+    cube(skirt_lap+end_gap+skirt_cover_top-skirt_edge);
+
+    }
+
+    }
+
+    }
+
     modulerun(){
 
     //extrudeeachuasoneoutlinesotheflatwallandbarbsharevertices.
@@ -2331,7 +2501,9 @@ thing:
 
     stroke*t*t*(3-t)/2;
 
-    seated_stroke=wide_snap?barb-snap_overlap:0;
+    //thebase-downtoothprintsinitsseatedposition_witha45degreeunderside.
+
+    seated_stroke=wide_snap&&!base_down?barb-snap_overlap:0;
 
     stroke=!wide_snap?0:!is_undef($trunking_snap_stroke)?$trunking_snap_stroke:seated?seated_stroke:0;
 
@@ -2355,9 +2527,21 @@ thing:
 
     for(i=1:4)let(z=z0+(z1-z0)*i/4)free_point(shaft_x(z)_depth-z);
 
-    lower=wide_snap?concat(side_floor_t_shaft_segment(floor_t_sill)):;
+    //theflatprinthasaplumbshaftandashortbevelonlyatthelatch.
 
-    whole_wall=!wide_snap?:stroke==0?side_floor_t_neck_x_neck_height:
+    shoulder=base_down?neck_height-wall_inset:undef;
+
+    assert(!base_down||(wide_snap&&shoulder>sill&&slot_angle==0));
+
+    lower=base_down?side_floor_t_side_sill:
+
+    wide_snap?concat(side_floor_t_shaft_segment(floor_t_sill)):;
+
+    whole_wall=!wide_snap?:base_down?
+
+    side_floor_t_free_point(side_depth-shoulder)_free_point(throat_depth-neck_height):
+
+    stroke==0?side_floor_t_neck_x_neck_height:
 
     concat(lower_shaft_segment(sill_neck_height));
 
@@ -2475,9 +2659,11 @@ thing:
 
     }
 
-    assert(solid_span==0||(solid_span>setback&&slot_angle>=45&&slot_angle<90));
+    assert(solid_span==0||(solid_span>setback&&(base_down||slot_angle>=45)&&slot_angle<90));
 
-    if(!run_style&&wide_snap)
+    if(piece=="rise")rise_base(channel(finger));
+
+    elseif(!run_style&&wide_snap)
 
     fitting_base(tooth_outer_for(i=0:len(tooth_outer)-1)inside_point(tooth_outer_i));
 
@@ -2887,6 +3073,10 @@ thing:
 
     if(piece=="run_lid")color("#c4d1d1")run_lid();
 
+    if(piece=="rise")color("#447f88")run();
+
+    if(piece=="rise_lid")color("#c4d1d1")rise_cover();
+
     if(piece=="end")color("#447f88")if(integral_end)terminal();elseif(wide_snap)run();elseend_base();
 
     if(piece=="end_lid")color("#c4d1d1")if(wide_snap)fitting_cover();elseend_lid();
@@ -2937,12 +3127,13 @@ thing:
   - oobb_cube_center_shape_positive_type_0.0_145.575_0_pos_7.300000000000001_8.85_5.0_size
   - oobb_nut_shape_negative_type_m3_radius_name_3.0_depth_0.0_145.0_0_pos_bottom_zz_0_0_90_rot
   - oobb_hole_shape_negative_type_m3_radius_name_5.0_depth_0.0_145.0_0_pos
-  - oobb_screw_countersunk_shape_negative_type_m3_radius_name_3.6_depth_0_22.5_3.6_pos_top_zz_true_hole_false_nut_include_false_overhang
-  - oobb_screw_countersunk_shape_negative_type_m3_radius_name_3.6_depth_0_67.5_3.6_pos_top_zz_true_hole_false_nut_include_false_overhang
-  - oobb_screw_countersunk_shape_negative_type_m3_radius_name_3.6_depth_0_112.5_3.6_pos_top_zz_true_hole_false_nut_include_false_overhang
-  - oobb_screw_countersunk_shape_negative_type_m3_radius_name_3.6_depth_0_127.5_3.6_pos_top_zz_true_hole_false_nut_include_false_overhang
+  - oobb_screw_countersunk_shape_negative_type_m3_radius_name_3.602_depth_0_22.5_3.601_pos_top_zz_true_hole_false_nut_include_false_overhang
+  - oobb_screw_countersunk_shape_negative_type_m3_radius_name_3.602_depth_0_67.5_3.601_pos_top_zz_true_hole_false_nut_include_false_overhang
+  - oobb_screw_countersunk_shape_negative_type_m3_radius_name_3.602_depth_0_112.5_3.601_pos_top_zz_true_hole_false_nut_include_false_overhang
+  - oobb_screw_countersunk_shape_negative_type_m3_radius_name_3.602_depth_0_127.5_3.601_pos_top_zz_true_hole_false_nut_include_false_overhang
   depth: 27
-  description: default trunking upright 3x10x0
+  description: C:\gh\oomlout oobb part holder electronic wire organize tray version
+    5 trunking upright 3x10x0
   description_extra: 27_depth
   description_main: 3_width_10_height
   directory: parts/oobb_part_wire_trunking_upright_3_width_10_height_27_mm_depth
@@ -2953,12 +3144,13 @@ thing:
   id_no_class: oobb_part_wire_trunking_upright_3_width_10_height_27_mm_depth
   id_no_size: oobb_part_wire_trunking_upright_3_width_10_height_27_mm_depth
   id_no_type: oobb_part_wire_trunking_upright_3_width_10_height_27_mm_depth
+  id_oobb: oobb_part_wire_trunking_upright_3_width_10_height_27_mm_depth
   joint_boss_height_mm: 5.0
   kwargs:
     cap_catch_edge_inset_mm: 0.0
     cap_interlock_depth_mm: 5.0
     depth: 27
-    filter: wire_trunking_upright
+    filter: ''
     finger_flare_mm: 0.0
     height: 10
     joint_boss_height_mm: 5.0
@@ -3017,9 +3209,10 @@ thing:
   name_no_size: Oobb Part Wire Trunking Upright 3 Width 10 Height 27 Mm Depth
   name_no_type: Oobb Part Wire Trunking Upright 3 Width 10 Height 27 Mm Depth
   name_proper: Oobb Part Wire Trunking Upright 3 Width 10 Height 27 Mm Depth
-  name_short: Default Trunking Upright 3x10x27 Depth
+  name_short: C:\Gh\Oomlout Holder Electronic Wire
   name_space: oobb part wire trunking upright 3 width 10 height 27 mm depth
-  name_text: Oobb Part Default Trunking Upright 3 Width 10 Height 27 Depth
+  name_text: Oobb Part C:\Gh\Oomlout Oobb Part Holder Electronic Wire Organize Tray
+    Version 5 Trunking Upright 3 Width 10 Height 27 Depth
   name_upper: OOBB PART WIRE TRUNKING UPRIGHT 3 WIDTH 10 HEIGHT 27 MM DEPTH
   oobb_details:
     cap_catch_edge_inset_mm: 0.0
@@ -3161,6 +3354,7 @@ thing:
   oomp_key: oomp_oobb_part_wire_trunking_upright_3_width_10_height_27_mm_depth
   paired_floor_sockets: true
   part_number: ''
+  project_name: C:\gh\oomlout_oobb_part_holder_electronic_wire_organize_tray_version_5
   puzzle_joint: true
   rim_barb_mm: 3.0
   scad_companions: *id007
@@ -3169,7 +3363,7 @@ thing:
   sill_extra_lines: 2
   sill_line_width_mm: 0.41
   sill_overlap_mm: 5.0
-  size: default_trunking_upright
+  size: C:\gh\oomlout_oobb_part_holder_electronic_wire_organize_tray_version_5_trunking_upright
   skirt_wall_mm: 0.82
   slot_angle_deg: 45.0
   solid_span_mm: 60.0

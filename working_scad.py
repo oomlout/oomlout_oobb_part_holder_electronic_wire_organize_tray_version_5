@@ -5,6 +5,8 @@ import os
 import scad_help
 from working_trunking import get_trunking_screw_joiner
 from working_trunking_upright import (
+    get_trunking_base_down, get_trunking_upright_cap as get_trunking_base_down_cap,
+    upright_preview as get_trunking_base_down_preview,
     get_trunking_upright, get_trunking_upright_cap, get_trunking_upright_link,
     get_trunking_upright_junction, get_trunking_upright_junction_cap,
     get_trunking_upright_rise, get_trunking_upright_rise_cap,
@@ -44,7 +46,7 @@ def make_scad(**kwargs):
 
 def get_parts(kwargs, oomp_mode):
     import working_cad
-    from working_oomp_populate import active_straight_ids
+    from working_oomp_populate import active_straight_ids, RUN_KINDS
     active_runs = active_straight_ids(**kwargs)
     parts = []    
 
@@ -67,7 +69,7 @@ def get_parts(kwargs, oomp_mode):
 
         if not isinstance(loaded_part, dict):
             continue
-        if loaded_part.get("trunking_kind") == "upright_run" and folder not in active_runs:
+        if loaded_part.get("trunking_kind") in RUN_KINDS and folder not in active_runs:
             continue
 
         oobb_details = loaded_part.get("oobb_details")

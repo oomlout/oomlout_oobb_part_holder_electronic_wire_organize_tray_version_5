@@ -6,7 +6,7 @@ AI-generated images and instructions. Errors possible.
 
 This open-slotted wire trunking carries a cable bundle along a mounting surface, around corners and out to individual devices. Lay the wires in from above, bring branches out through the side slots and press the lids over the rim. A bend turns the bundle through 90°. Tees and crosses split it into separate runs.
 
-[3D print downloads for all widths](#3d-print)
+[Base-down runs](#base-down-straight-runs) · [Upright runs](#upright-straight-runs) · [3D print downloads for all widths](#3d-print)
 
 ### 15 mm trunking · servo and signal leads
 
@@ -61,15 +61,35 @@ Choose a width and depth before choosing a length. Each family includes a matchi
 | [1.5 OOBB units]({navigation}/1_5_width/) | 22.5 mm | 27 mm | Two compact floor keys and an M3 screw joiner |
 | [3 OOBB units]({navigation}/3_width/) | 45 mm | 27 mm | Two floor keys and an M3 screw joiner |
 
+### Base-down straight runs
+
+Print the floor against the bed and the lid roof down, with supports off. The vertical walls are 1.23 mm thick (three nominal 0.41 mm lines). Only the latch area angles inward. Two extra lines reinforce the sill under each opening and extend 5 mm into the adjacent walls. Both versions use the existing snap lid, floor keys and M3 screw joiner.
+
+| Slot spacing | Solid wall then vertical opening | Lengths | Openings per side |
+| --- | --- | --- | --- |
+| Every 3 units (45 mm) | 30 mm then 15 mm | 90, 180, 225 mm | 2, 4, 5 |
+| Every 2 units (30 mm) | 15 mm then 15 mm | 90, 180, 240 mm | 3, 6, 8 |
+
+Each run ends with a full opening. Join runs of the same pitch to keep the spacing continuous across the seam.
+
+| 90 mm sample with two openings per side | 90 mm sample with three openings per side |
+| --- | --- |
+| [![45 mm pitch](parts/oobb_part_wire_trunking_base_down_3_width_6_height_27_mm_depth_3_pitch/studio.png)](parts/oobb_part_wire_trunking_base_down_3_width_6_height_27_mm_depth_3_pitch/) | [![30 mm pitch](parts/oobb_part_wire_trunking_base_down_3_width_6_height_27_mm_depth_2_pitch/studio.png)](parts/oobb_part_wire_trunking_base_down_3_width_6_height_27_mm_depth_2_pitch/) |
+| [Download 45 mm pitch 3MF](parts/oobb_part_wire_trunking_base_down_3_width_6_height_27_mm_depth_3_pitch/working.3mf) | [Download 30 mm pitch 3MF](parts/oobb_part_wire_trunking_base_down_3_width_6_height_27_mm_depth_2_pitch/working.3mf) |
+
+### Upright straight runs
+
 | Straight length | Installed length | Cable entries per side |
 | --- | --- | --- |
 | 5 units | 75 mm | 1 |
 | 10 units | 150 mm | 2 |
 | 15 units | 225 mm | 3 |
 
-Print straight bases upright on their full-wall end. Every five units repeat 60 mm of wall and a 15 mm opening above a 7.5 mm sill. Interior slots lean at 45° and the terminal slot is vertical. Two additional 0.41 mm wall lines reinforce each low sill. They overlap the neighbouring fingers by 5 mm, including across a straight-to-straight seam.
+Print these bases upright on their full-wall end. Every five units repeat 60 mm of wall and a 15 mm opening above a 7.5 mm sill. Interior slots lean at 45° and the terminal slot is vertical. Two additional 0.41 mm wall lines reinforce each low sill. They overlap the neighbouring fingers by 5 mm, including across a straight-to-straight seam.
 
-The 15 mm-wide straight lid is 7.5 mm deep. With the lid fitted, the terminal slot has 7.6 mm of vertical clearance above the sill on the 21 mm channel and 13.6 mm on the 27 mm channel. The 22.5 and 45 mm-wide straight lids are 10.5 mm deep. Each lid sits flush with its base width. Its ridge seats against the 45° locking face of the 0.82 mm finger. The sloping top of the tooth guides the finger inward as the lid is pressed on. Tee and cross lids have two rounded relief cuts per port. Their straight latch tabs flex independently of the corner skirts. Their lids overlap the neighbouring straight lids by 3 mm. [Annotated snap interface](presentation/trunking-cap-interface.svg)
+### Lids and fittings
+
+The 15 mm-wide straight lid is 7.5 mm deep. With the lid fitted, the terminal slot has 7.6 mm of vertical clearance above the sill on the 21 mm channel and 13.6 mm on the 27 mm channel. The 22.5 and 45 mm-wide straight lids are 10.5 mm deep. Each lid sits flush with its base width. Its ridge seats against the 45° locking face of the finger. The sloping top of the tooth guides the finger inward as the lid is pressed on. Tee and cross lids have two rounded relief cuts per port. Their straight latch tabs flex independently of the corner skirts. Their lids overlap the neighbouring straight lids by 3 mm. [Annotated upright snap interface](presentation/trunking-cap-interface.svg)
 
 ## Parts
 

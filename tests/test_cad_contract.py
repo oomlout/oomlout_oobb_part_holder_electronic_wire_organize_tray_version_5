@@ -31,15 +31,27 @@ class CadContractTests(unittest.TestCase):
                 populate.main()
         options=writer.call_args.args[0]
         self.assertTrue(options)
-        upright = [p for p in options if "trunking_kind" in p]
+        upright = [p for p in options if p.get("trunking_kind","").startswith("upright_")]
+        flat = [p for p in options if p.get("trunking_kind") == "base_down_run"]
         families = {(1, 21), (1, 27), (1.5, 27), (3, 27)}
         self.assertEqual({(part["width"], part["depth"]) for part in upright}, families)
         for width, depth in families:
+            runs = [p for p in flat if (p["width"],p["depth"]) == (width,depth)]
+            self.assertCountEqual([(p["slot_pitch_units"],p["height"]) for p in runs],
+                                  [(3,6),(3,12),(3,15),(2,6),(2,12),(2,16)])
+            self.assertEqual(len({populate.build_part_id(p) for p in runs}),6)
+            for p in runs:
+                self.assertEqual(p["scad_companions"], ["cap", "link", "screw_joiner"])
+                self.assertEqual(p["wall_mm"], 1.23)
+                self.assertEqual(p["slot_angle_deg"], 0)
+                self.assertEqual(p["solid_span_mm"], 15*(p["slot_pitch_units"]-1))
             family = [p for p in upright if p["width"] == width and p["depth"] == depth]
             self.assertEqual([p["height"] for p in family if p["trunking_kind"] == "upright_run"],
                              [5, 10, 15])
             self.assertCountEqual([p["trunking_kind"] for p in family if p["trunking_kind"] != "upright_run"],
                                   ["upright_end", "upright_bend", "upright_tee", "upright_cross", "upright_rise"])
+        with self.assertRaises(ValueError):
+            populate.base_down_part(height=5, slot_pitch_units=3)
         for option in options:
             self.assertEqual(option['oobb_details']['oobb_type'],option['oobb_type'])
             self.assertTrue(option['oobb_type'])

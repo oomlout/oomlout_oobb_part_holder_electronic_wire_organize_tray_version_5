@@ -1,17 +1,17 @@
-"""Publish one editable P1S plate per upright trunking design."""
+"""Publish one editable P1S plate per trunking design."""
 import argparse
 from pathlib import Path
 import sys
 
 import trimesh
-from working_oomp_populate import get_active_parts, build_part_id, slugify
+from working_oomp_populate import get_active_parts, build_part_id, slugify, RUN_KINDS
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "components/print_profiles"))
 from print_projects import publish_print_projects, slice_print_projects
 from project_summary import SummaryPlate
 
-NAMES = {"run": "Straight run", "end": "Rounded end", "bend": "90° bend", "tee": "Tee",
+NAMES = {"run": "Straight run", "base_down_run": "Base-down run", "end": "Rounded end", "bend": "90° bend", "tee": "Tee",
          "cross": "Four-way cross", "rise": "Upward 90° bend"}
 
 
@@ -22,15 +22,17 @@ def designs(**kwargs):
         part_id = build_part_id(record)
         if kind in NAMES and selected in part_id:
             size = f"{record['width']*15:g} mm wide, {record['depth']:g} mm high"
-            if kind == "run":
+            if record["trunking_kind"] in RUN_KINDS:
                 size += f", {record['height']*15:g} mm long"
+            if kind == "base_down_run":
+                size += f", {record['slot_pitch_units']*15:g} mm pitch"
             yield record, part_id, f"{NAMES[kind]} ({size})"
 
 
 def publish_plates(entries, **kwargs):
     selected = kwargs.get("filter", "")
     if not entries:
-        raise ValueError("No matching upright trunking designs")
+        raise ValueError("No matching trunking designs")
     plates = []
     plates_by_width = {}
     for record, part_id, title in entries:
@@ -40,6 +42,7 @@ def publish_plates(entries, **kwargs):
         puzzle = record["puzzle_joint"]
         paired = record.get("paired_floor_sockets", False)
         integral = record.get("integral_end_roof", False)
+        flat = record["trunking_kind"] == "base_down_run"
         expected = 3 + int(puzzle) + int(paired) - int(integral)
         if len(bodies) != expected or not all(body.is_volume for body in bodies):
             raise ValueError(f"Expected {expected} printable solids in {source}")
@@ -53,6 +56,8 @@ def publish_plates(entries, **kwargs):
             note += " Print the lid roof down."
         if record["trunking_kind"] == "upright_rise":
             note = "Print the upward bend and its lid on their sides as laid out, with supports enabled."
+        if flat:
+            note += " The slots are vertical. Supports are disabled on this plate."
         if paired:
             pieces.append(("Puzzle key 1", keys[0]))
             pieces.append(("Puzzle key 2", keys[1]))
@@ -64,7 +69,7 @@ def publish_plates(entries, **kwargs):
         plate = SummaryPlate(part_id=part_id, name=title, pieces=pieces,
                              source_stls=[source.as_posix()], keep_layout=True, filaments=[2] * len(pieces),
                              notes=note + " Print the screw joiner countersinks down.",
-                             supports_enabled=False if integral else None)
+                             supports_enabled=False if integral or flat else None)
         plates.append(plate)
         plates_by_width.setdefault(record["width"], []).append(plate)
     collections = {f"{slugify(width)}_width": (f"OOBB wire trunking · {width * 15:g} mm wide", members)

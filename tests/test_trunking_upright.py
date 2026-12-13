@@ -213,6 +213,53 @@ class StraightRunCadTests(unittest.TestCase):
 
 
 class PublishedTrunkingTests(unittest.TestCase):
+    def test_base_down_straight_walls_slots_and_seams(self):
+        from working_3mf import ROOT, designs
+
+        for record, identity, _ in designs(filter="_base_down_"):
+            folder = ROOT/"parts"/identity
+            half = 7.5*record["width"]
+            length = 15*record["height"]
+            depth = record["depth"]
+            pitch = 15*record["slot_pitch_units"]
+            with self.subTest(part=identity):
+                base = trimesh.load_mesh(folder/"3dpr_base.stl")
+                np.testing.assert_allclose(base.bounds, [[-half,-length/2,0],[half,length/2,depth]], atol=0.001)
+                # Both sides must keep exactly the same open intervals from sill to rim.
+                expected = [(y-length/2,y+pitch-15-length/2) for y in range(0,length,pitch)]
+                for z in (7.51, 10, depth-0.1):
+                    rings = base.section([0,0,1],[0,0,z]).discrete
+                    for sign in (-1,1):
+                        walls = [ring for ring in rings if sign*ring[:,0].mean()>0]
+                        spans = sorted((ring[:,1].min(),ring[:,1].max()) for ring in walls)
+                        np.testing.assert_allclose(spans, expected, atol=0.001)
+                        if z <= 10:
+                            for ring in walls:
+                                x = sign*ring[:,0]
+                                np.testing.assert_allclose([x.min(),x.max()],[half-1.23,half],atol=0.001)
+                # Check the five-line sill below the last slot and the three-line shaft.
+                for y,thickness in ((-length/2+7.5,1.23),(length/2-7.5,2.05)):
+                    section = base.section([0,1,0],[0,y,0])
+                    cut = LineString([(0,6),(half+1,6)])
+                    spans = [Polygon(ring[:,[0,2]]).intersection(cut).length for ring in section.discrete]
+                    self.assertAlmostEqual(max(spans),thickness,places=3)
+                lid = trimesh.load_mesh(folder/"3dpr_cap.stl")
+                lid = translated(rotated(lid,pi,[0,1,0]),[0,0,depth+1.6])
+                self.assertLess(overlap(base,lid),0.001)
+                self.assertGreater(overlap(base,translated(lid,[0,0,0.8])),1)
+                # Use the hardware from an existing upright run on both new ends.
+                if length == 90:
+                    ref = ROOT/"parts"/f"oobb_part_wire_trunking_upright_{slugify(record['width'])}_width_5_height_{depth}_mm_depth"
+                    key = trimesh.load_mesh(ref/"3dpr_link.stl")
+                    screw = rotated(trimesh.load_mesh(ref/"3dpr_screw_joiner.stl"),pi,[1,0,0])
+                    key_x = (3.65+half-0.82)/2 if half<15 else half/2
+                    for end in (-length/2,length/2):
+                        self.assertLess(overlap(base,translated(screw,[0,end,7])),0.001)
+                        for x in (-key_x,key_x):
+                            installed = translated(key,[x,end,0])
+                            self.assertLess(overlap(base,installed),0.001)
+                            self.assertGreater(overlap(base,translated(installed,[0,0,0.6])),0.005)
+
     def test_upward_bend_fits_straight_runs_at_both_ports(self):
         from working_3mf import ROOT, designs
         from working_trunking_upright import rise_dimensions
@@ -269,6 +316,8 @@ class PublishedTrunkingTests(unittest.TestCase):
 
     def test_print_orientations_and_round_mounting_holes(self):
         from working_3mf import ROOT, designs
+        from working_oomp_populate import RUN_KINDS
+        from working_trunking import fixing_centres
 
         for record, identity, _ in designs():
             folder = ROOT / "parts" / identity
@@ -277,16 +326,22 @@ class PublishedTrunkingTests(unittest.TestCase):
                 self.assertEqual(len(bodies), 4 if record.get("integral_end_roof") else 5)
                 self.assertTrue(all(mesh.is_volume for mesh in bodies))
                 np.testing.assert_allclose([mesh.bounds[0,2] for mesh in bodies], 0, atol=0.001)
-                if record["trunking_kind"] != "upright_run":
+                if record["trunking_kind"] not in RUN_KINDS:
                     continue
                 depth = record["depth"]
                 length = 15 * record["height"]
-                upright = trimesh.load_mesh(folder / "3dpr_base.stl")
-                np.testing.assert_allclose(upright.bounds[:,2], [0,length], atol=0.001)
+                base = trimesh.load_mesh(folder / "3dpr_base.stl")
+                if record["trunking_kind"] == "upright_run":
+                    np.testing.assert_allclose(base.bounds[:,2], [0,length], atol=0.001)
+                    base = rotated(translated(base, [0,-depth/2,0]), -pi/2, [1,0,0])
+                else:
+                    base = translated(base,[0,length/2,0])
+                # A coplanar cutter can leave an invisible membrane at the top of a boss.
+                axes = [[0,y+length/2,-1] for y in fixing_centres(length)]
+                self.assertFalse(base.ray.intersects_any(axes, [[0,0,1]]*len(axes)).any())
                 lid = trimesh.load_mesh(folder / "3dpr_cap.stl")
                 np.testing.assert_allclose(lid.extents, [15*record["width"],length-0.4,record["straight_cap_depth_mm"]], atol=0.001)
                 if length == 75:
-                    base = rotated(translated(upright, [0,-depth/2,0]), -pi/2, [1,0,0])
                     self.check_mounting_holes(base)
 
     def test_low_sill_has_two_extra_lines_at_the_feet_of_the_slots(self):
@@ -332,7 +387,7 @@ class PublishedTrunkingTests(unittest.TestCase):
 
         for record, identity, _ in designs():
             kind = record["trunking_kind"].removeprefix("upright_")
-            if kind in ("run", "rise"):
+            if kind in ("run", "base_down_run", "rise"):
                 continue
             width, depth = record["width"], record["depth"]
             key_x = (3.65+width*7.5-0.82)/2 if width < 3 else 11.25

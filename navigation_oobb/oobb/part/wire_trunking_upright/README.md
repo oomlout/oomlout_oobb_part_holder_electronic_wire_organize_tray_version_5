@@ -1,4 +1,4 @@
-# Upright wire trunking
+# OOBB wire trunking
 
 - [1 unit wide (15 mm)](1_width/)
 - [1.5 units wide (22.5 mm)](1_5_width/)

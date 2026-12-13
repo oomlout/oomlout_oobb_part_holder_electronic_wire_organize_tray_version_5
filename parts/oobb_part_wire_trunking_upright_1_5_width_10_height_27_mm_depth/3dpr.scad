@@ -23,7 +23,7 @@ module trunking_upright(piece, width, length, depth, fixings, lifter, gap, sill,
                         interlock_depth=undef, wall_inset=undef, catch_edge_inset=undef,
                         sill_extra=0, sill_overlap=5, adapter_half=[0,0], adapter_top=0,
                         integral_end=false, end_deck=3.25, screw_inset=5, driver_diameter=7.8,
-                        relief_width=0, relief_inset=12) {
+                        relief_width=0, relief_inset=12, rise_corner=0, rise_arm=15, base_down=false) {
     eps = 0.02;
     side = width/2;
     run_style = piece=="run" || piece=="run_lid";
@@ -153,6 +153,53 @@ module trunking_upright(piece, width, length, depth, fixings, lifter, gap, sill,
         root = fixing_top+0.1+lifter-floor_t;
         across_run([[-root,floor_t-eps],[-fixing_top,lifter],[fixing_top,lifter],[root,floor_t-eps]],10.4);
     }
+    module rise_port(upper) {
+        if (upper) translate([0,rise_corner,rise_corner]) rotate([90,0,0]) children();
+        else children();
+    }
+    // The two legs share the 45-degree joint plane. A small overlap fuses the miter.
+    module rise_leg(profile, upper) {
+        rise_port(upper) scale([1,upper ? -1 : 1,1]) intersection() {
+            along_run(profile,-rise_arm,rise_corner+2*eps);
+            across_run([[-rise_arm-eps,-eps],[rise_corner,-eps],[rise_corner,eps],
+                        [rise_corner-cover_top,cover_top+eps],[-rise_arm-eps,cover_top+eps]],width+2*eps);
+        }
+    }
+    module rise_base(profile) {
+        difference() {
+            union() {
+                for(upper=[false,true]) rise_leg(profile,upper);
+                if (!compact_key) for(upper=[false,true],s=[-1,1]) rise_port(upper)
+                    translate([s*key_x,upper ? rise_arm : -rise_arm,0])
+                        scale([1,upper ? -1 : 1,1]) pad();
+            }
+            for(upper=[false,true],s=[-1,1]) rise_port(upper)
+                translate([s*key_x,upper ? rise_arm : -rise_arm,0]) socket();
+        }
+    }
+    module rise_cover() {
+        skirt_edge=depth+roof-lid_depth;
+        // The corner skirt clears the crest. Retaining teeth sit at the two straight ports.
+        section=[[-side,skirt_edge],[-side,cover_top],[side,cover_top],[side,skirt_edge],
+                 [inner_lid,skirt_edge],[inner_lid,depth],[-inner_lid,depth],[-inner_lid,skirt_edge]];
+        for(upper=[false,true]) {
+            rise_leg(section,upper);
+            rise_port(upper) {
+                for(s=[-1,1]) scale([s,1,1]) {
+                    translate([0,0,depth]) mirror([0,0,1])
+                        hook(upper ? 1.5 : -rise_arm, upper ? rise_arm : -1.5,-roof);
+                }
+                translate([0,upper ? rise_arm : -rise_arm,cover_top])
+                    scale([1,upper ? -1 : 1,-1])
+                        linear_extrude(roof)
+                            translate([-side-lap_gap-skirt,-lap-end_gap])
+                                square([width+2*(lap_gap+skirt),lap+end_gap+skirt]);
+                for(s=[-1,1]) scale([s,1,1])
+                    translate([side+lap_gap,-skirt+(upper ? rise_arm : -rise_arm-lap-end_gap+skirt),skirt_edge])
+                        cube([skirt,lap+end_gap+skirt,cover_top-skirt_edge]);
+            }
+        }
+    }
     module run() {
         // Extrude each U as one outline so the flat wall and barb share vertices.
         // Assembly view uses the nominal seated contour. Print geometry uses the free contour.
@@ -172,7 +219,8 @@ module trunking_upright(piece, width, length, depth, fixings, lifter, gap, sill,
         // The upper lead-in translates with the crest as the shaft bends.
         function travel(drop, stroke) = let(t=min(1,(depth-drop-floor_t)/(depth-crest_drop-floor_t)))
             stroke*t*t*(3-t)/2;
-        seated_stroke = wide_snap ? barb-snap_overlap : 0;
+        // The base-down tooth prints in its seated position, with a 45 degree underside.
+        seated_stroke = wide_snap && !base_down ? barb-snap_overlap : 0;
         stroke = !wide_snap ? 0 : !is_undef($trunking_snap_stroke) ? $trunking_snap_stroke : seated ? seated_stroke : 0;
         function free_point(x,drop) = [x-travel(drop,stroke),depth-drop];
         function fitted_point(x,drop) = free_point(x+travel(drop,seated_stroke),drop);
@@ -184,8 +232,14 @@ module trunking_upright(piece, width, length, depth, fixings, lifter, gap, sill,
         function shaft_x(z) = side+(neck_x-side)*(z-floor_t)/(neck_height-floor_t);
         function shaft_segment(z0,z1) = stroke==0 ? [[shaft_x(z1),z1]] :
             [for(i=[1:4]) let(z=z0+(z1-z0)*i/4) free_point(shaft_x(z),depth-z)];
-        lower = wide_snap ? concat([[side,floor_t]],shaft_segment(floor_t,sill)) : [];
-        whole_wall = !wide_snap ? [] : stroke==0 ? [[side,floor_t],[neck_x,neck_height]] :
+        // The flat print has a plumb shaft and a short bevel only at the latch.
+        shoulder = base_down ? neck_height-wall_inset : undef;
+        assert(!base_down || (wide_snap && shoulder>sill && slot_angle==0));
+        lower = base_down ? [[side,floor_t],[side,sill]] :
+                wide_snap ? concat([[side,floor_t]],shaft_segment(floor_t,sill)) : [];
+        whole_wall = !wide_snap ? [] : base_down ?
+            [[side,floor_t],free_point(side,depth-shoulder),free_point(throat,depth-neck_height)] :
+            stroke==0 ? [[side,floor_t],[neck_x,neck_height]] :
             concat(lower,shaft_segment(sill,neck_height));
         // Both seated endpoints come from the cap's 45-degree locking face.
         // In the free part the rim starts inside the throat so the ridge first contacts the ramp.
@@ -244,8 +298,9 @@ module trunking_upright(piece, width, length, depth, fixings, lifter, gap, sill,
                     cube([2*adapter_half[0],2*adapter_half[1],adapter_top]);
             }
         }
-        assert(solid_span == 0 || (solid_span > setback && slot_angle >= 45 && slot_angle < 90));
-        if (!run_style && wide_snap)
+        assert(solid_span == 0 || (solid_span > setback && (base_down || slot_angle >= 45) && slot_angle < 90));
+        if (piece=="rise") rise_base(channel(finger));
+        else if (!run_style && wide_snap)
             fitting_base(tooth_outer,[for(i=[0:len(tooth_outer)-1]) inside_point(tooth_outer,i)]);
         else difference() {
             union() {
@@ -450,6 +505,8 @@ module trunking_upright(piece, width, length, depth, fixings, lifter, gap, sill,
     if (piece=="junction_lid") color("#c4d1d1") if(wide_snap) mirror([1,0,0]) fitting_cover(); else junction_lid();
     if (piece=="run") color("#447f88") run();
     if (piece=="run_lid") color("#c4d1d1") run_lid();
+    if (piece=="rise") color("#447f88") run();
+    if (piece=="rise_lid") color("#c4d1d1") rise_cover();
     if (piece=="end") color("#447f88") if(integral_end) terminal(); else if(wide_snap) run(); else end_base();
     if (piece=="end_lid") color("#c4d1d1") if(wide_snap) fitting_cover(); else end_lid();
     if (piece=="key") color("#d08b43") key();
@@ -517,84 +574,84 @@ difference() {
 								}
 							}
 						}
-						translate(v = [0, 22.5, 3.6]) {
+						translate(v = [0, 22.5, 3.601]) {
 							rotate(a = [0, 0, 0]) {
 								difference() {
 									union() {
-										translate(v = [0, 0, -3.6]) {
-											cylinder(h = 3.6, r = 1.5);
+										translate(v = [0, 0, -3.602]) {
+											cylinder(h = 3.602, r = 1.5);
 										}
 										translate(v = [0, 0, -1.9]) {
 											cylinder(h = 1.9, r1 = 1.8, r2 = 3.6);
 										}
-										translate(v = [0, 0, -3.6]) {
-											cylinder(h = 3.6, r = 1.8);
+										translate(v = [0, 0, -3.602]) {
+											cylinder(h = 3.602, r = 1.8);
 										}
-										translate(v = [0, 0, -3.6]) {
-											cylinder(h = 3.6, r = 1.5);
+										translate(v = [0, 0, -3.602]) {
+											cylinder(h = 3.602, r = 1.5);
 										}
 									}
 									union();
 								}
 							}
 						}
-						translate(v = [0, 67.5, 3.6]) {
+						translate(v = [0, 67.5, 3.601]) {
 							rotate(a = [0, 0, 0]) {
 								difference() {
 									union() {
-										translate(v = [0, 0, -3.6]) {
-											cylinder(h = 3.6, r = 1.5);
+										translate(v = [0, 0, -3.602]) {
+											cylinder(h = 3.602, r = 1.5);
 										}
 										translate(v = [0, 0, -1.9]) {
 											cylinder(h = 1.9, r1 = 1.8, r2 = 3.6);
 										}
-										translate(v = [0, 0, -3.6]) {
-											cylinder(h = 3.6, r = 1.8);
+										translate(v = [0, 0, -3.602]) {
+											cylinder(h = 3.602, r = 1.8);
 										}
-										translate(v = [0, 0, -3.6]) {
-											cylinder(h = 3.6, r = 1.5);
+										translate(v = [0, 0, -3.602]) {
+											cylinder(h = 3.602, r = 1.5);
 										}
 									}
 									union();
 								}
 							}
 						}
-						translate(v = [0, 112.5, 3.6]) {
+						translate(v = [0, 112.5, 3.601]) {
 							rotate(a = [0, 0, 0]) {
 								difference() {
 									union() {
-										translate(v = [0, 0, -3.6]) {
-											cylinder(h = 3.6, r = 1.5);
+										translate(v = [0, 0, -3.602]) {
+											cylinder(h = 3.602, r = 1.5);
 										}
 										translate(v = [0, 0, -1.9]) {
 											cylinder(h = 1.9, r1 = 1.8, r2 = 3.6);
 										}
-										translate(v = [0, 0, -3.6]) {
-											cylinder(h = 3.6, r = 1.8);
+										translate(v = [0, 0, -3.602]) {
+											cylinder(h = 3.602, r = 1.8);
 										}
-										translate(v = [0, 0, -3.6]) {
-											cylinder(h = 3.6, r = 1.5);
+										translate(v = [0, 0, -3.602]) {
+											cylinder(h = 3.602, r = 1.5);
 										}
 									}
 									union();
 								}
 							}
 						}
-						translate(v = [0, 127.5, 3.6]) {
+						translate(v = [0, 127.5, 3.601]) {
 							rotate(a = [0, 0, 0]) {
 								difference() {
 									union() {
-										translate(v = [0, 0, -3.6]) {
-											cylinder(h = 3.6, r = 1.5);
+										translate(v = [0, 0, -3.602]) {
+											cylinder(h = 3.602, r = 1.5);
 										}
 										translate(v = [0, 0, -1.9]) {
 											cylinder(h = 1.9, r1 = 1.8, r2 = 3.6);
 										}
-										translate(v = [0, 0, -3.6]) {
-											cylinder(h = 3.6, r = 1.8);
+										translate(v = [0, 0, -3.602]) {
+											cylinder(h = 3.602, r = 1.8);
 										}
-										translate(v = [0, 0, -3.6]) {
-											cylinder(h = 3.6, r = 1.5);
+										translate(v = [0, 0, -3.602]) {
+											cylinder(h = 3.602, r = 1.5);
 										}
 									}
 									union();

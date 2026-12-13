@@ -44,7 +44,7 @@ kwargs:
   cap_catch_edge_inset_mm: 0.0
   cap_interlock_depth_mm: 5.0
   depth: 27
-  filter: wire_trunking_upright
+  filter: ''
   finger_flare_mm: 0.0
   height: 15
   joint_boss_height_mm: 5.0

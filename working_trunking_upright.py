@@ -25,14 +25,17 @@ def upright_part(thing, piece, **kwargs):
     paired_sockets = kwargs.get("paired_floor_sockets", False)
     compact_key = paired_sockets and kwargs.get("compact_floor_keys", width == PITCH)
     lifter = kwargs.get("lifter_height_mm", 3.6)
+    cut_extra = kwargs.get("fixing_cut_extra_mm", 0.001)
     floor = kwargs.get("floor_mm", 1.6)
     fixing_top = kwargs.get("fixing_half_length_mm", 5.3)
     integral_end = piece == "end" and kwargs.get("integral_end_roof", False)
     stations = [y + length / 2 for y in fixing_centres(length)]
     joint = joint_dimensions(**kwargs)
     wall = kwargs.get("wall_mm", 1.6)
+    base_down = kwargs.get("trunking_kind") == "base_down_run"
+    socket_wall = kwargs.get("socket_wall_mm", wall)
     # Centre the compact socket in the strip of floor between the nut pad and the sill.
-    socket_centre = (joint.pad_width/2 + width/2 - wall)/2 if compact_key else width/4
+    socket_centre = (joint.pad_width/2 + width/2 - socket_wall)/2 if compact_key else width/4
     key_offset = kwargs.get("key_offset_mm", socket_centre)
     if piece == "run":
         # Leave space at both seams while retaining the support-free slope of the mounting boss.
@@ -62,6 +65,8 @@ def upright_part(thing, piece, **kwargs):
         end_clearance=kwargs.get("end_latch_clearance_mm", 0.5),
     )
     if piece == "run" and "solid_span_mm" in kwargs:
+        if base_down:
+            options["base_down"] = True
         options["solid_span"] = kwargs["solid_span_mm"]
         options["slot_angle"] = kwargs.get("slot_angle_deg", 45.0)
         options["sill_extra"] = kwargs.get("sill_extra_lines", 0)*kwargs.get("sill_line_width_mm", 0.41)
@@ -103,7 +108,7 @@ def upright_part(thing, piece, **kwargs):
         raise ValueError("The screw joiner must fit between the channel walls")
     if compact_key:
         socket_half = options["key_head"]/2 + max(options["key_gap"], options["key_bump"]+0.06)
-        if key_offset-socket_half <= joint.pad_width/2 or key_offset+socket_half >= width/2-wall or options["key_t"] > floor:
+        if key_offset-socket_half <= joint.pad_width/2 or key_offset+socket_half >= width/2-socket_wall or options["key_t"] > floor:
             raise ValueError("The compact floor socket must clear the nut pad and side wall, with the key flush in the floor")
     elif puzzle_joint and (abs(key_offset) - pad_half <= joint.link_width/2 or abs(key_offset) + pad_half >= width/2 - options["wall"]):
         raise ValueError("The offset puzzle pad needs room between the centre screw joiner and the side wall")
@@ -136,9 +141,18 @@ def upright_part(thing, piece, **kwargs):
     if piece == "run":
         joint_pad(thing, (0, length, 0, 1), joint)
         for y in stations:
-            countersink(thing, [0, y, lifter], depth=lifter)
-        # Cut hardware in assembly coordinates before standing the complete base on its socket end.
-        place_for_print(thing, print_rotation=[90, 0, 0], pos=[0, depth/2, 0])
+            # Extend the cutter past both planes to avoid a coincident skin over the cone.
+            countersink(thing, [0, y, lifter+cut_extra], depth=lifter+2*cut_extra)
+        # Keep the long floor centred beside its roof-down lid on the same plate.
+        if base_down:
+            place_for_print(thing, print_rotation=[0, 0, 0], pos=[0, -length/2, 0])
+        else:
+            place_for_print(thing, print_rotation=[90, 0, 0], pos=[0, depth/2, 0])
+
+
+def get_trunking_base_down(thing, **kwargs):
+    kwargs.setdefault("trunking_kind", "base_down_run")
+    upright_part(thing, "run", **kwargs)
 
 
 def get_trunking_upright(thing, **kwargs):

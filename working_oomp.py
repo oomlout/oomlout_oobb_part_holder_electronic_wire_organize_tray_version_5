@@ -13,7 +13,7 @@ def load_parts(**kwargs):
     create_generic(**kwargs)
 
 def create_generic(**kwargs):
-    from working_oomp_populate import active_straight_ids
+    from working_oomp_populate import active_straight_ids, RUN_KINDS
     selected_ids = kwargs.pop("part_ids", None)
     active_runs = active_straight_ids(**kwargs)
     print(f"  loading parts from part_source")
@@ -40,7 +40,7 @@ def create_generic(**kwargs):
                 file_path = os.path.join(directory_full, filename)
                 with open(file_path, 'r', encoding='utf-8') as file:
                     data = yaml.safe_load(file)
-                    if data.get("trunking_kind") == "upright_run" and directory not in active_runs:
+                    if data.get("trunking_kind") in RUN_KINDS and directory not in active_runs:
                         continue
                     thing_details = {}
                     for deet in data:

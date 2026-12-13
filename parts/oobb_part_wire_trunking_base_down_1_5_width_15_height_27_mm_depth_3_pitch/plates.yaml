@@ -1,0 +1,64 @@
+project: Base-down run (22.5 mm wide, 27 mm high, 225 mm long, 45 mm pitch)
+source_paths_relative_to: repository root
+max_plates_per_file: 9
+total_plates: 1
+files:
+- file: working.3mf
+  sha256: 282758d8e121534ca4ee73b9ea0239af41194c79b46165d55989f6fae0d4cb89
+  plates:
+  - plate: 1
+    catalogue_plate: 1
+    part_id: oobb_part_wire_trunking_base_down_1_5_width_15_height_27_mm_depth_3_pitch
+    name: Base-down run (22.5 mm wide, 27 mm high, 225 mm long, 45 mm pitch)
+    source_stls:
+    - parts/oobb_part_wire_trunking_base_down_1_5_width_15_height_27_mm_depth_3_pitch/3dpr.stl
+    source_sha256:
+    - e0753d25dcdb46f15a71be91b34d1a01ff85384b3c5e244805f07a8918c59452
+    objects:
+    - name: Base
+      filament: 2
+    - name: Snap lid
+      filament: 2
+    - name: Puzzle key 1
+      filament: 2
+    - name: Puzzle key 2
+      filament: 2
+    - name: M3 screw joiner
+      filament: 2
+    printed_pieces: 5
+    notes: Print the base floor down. Print the lid roof down. The slots are vertical.
+      Supports are disabled on this plate. Print both keys flat and install one on
+      each side of the seam. Print the screw joiner countersinks down.
+print_setup:
+  printer: Bambu Lab P1S
+  nozzle_diameter_mm: 0.4
+  filaments:
+  - slot: 2
+    material: PLA
+    preset: Bambu PLA Basic @BBL P1S 0.4 nozzle
+    colour: '#00B1B7'
+  print_settings:
+    process: oobb_base_layer_p1s
+    build_plate: Textured PEI Plate
+    layer_height_mm: 0.2
+    wall_loops: 2
+    infill_density: 30%
+    infill_pattern: tri-hexagon
+    supports_enabled: true
+    support_type: tree(auto)
+format: oobb-print-projects-v1
+scope: part
+template: source_file/print_profiles/default.3mf
+template_sha256: 2dbe41cec9ed16e34dbe2c74a136f2b2d7bc7ec4a4ba0353d2cfd04c581c8d9e
+slice_validation:
+- file: working.3mf
+  sha256: 282758d8e121534ca4ee73b9ea0239af41194c79b46165d55989f6fae0d4cb89
+  slicer: Bambu Studio 02.09.02.65
+  plates:
+  - plate: 1
+    objects: 5
+    filament_changes: 0
+    filament_slots:
+    - 2
+    gcode_bytes: 1788308
+    warnings: ''

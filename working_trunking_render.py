@@ -32,7 +32,7 @@ def blender_executable(**kwargs):
 def render_print_preview(folder, **kwargs):
     openscad = kwargs["openscad"]
     mode = kwargs.get("mode", "3dpr")
-    kind = kwargs.get("trunking_kind", "upright_run").removeprefix("upright_")
+    kind = kwargs.get("trunking_kind", "upright_run").removeprefix("upright_").removeprefix("base_down_")
     puzzle = kwargs.get("puzzle_joint", kwargs.get("width", 3) != 1)
     folder = Path(folder)
     with TemporaryDirectory() as scratch:
@@ -65,7 +65,7 @@ def render_parts(designs, **kwargs):
             signature = hashlib.sha256(source.read_bytes() + worker.read_bytes() + title.encode())
             for name in ("studio.py", "palette.py", "print_layout.py"):
                 signature.update(worker.with_name(name).read_bytes())
-            kind = record["trunking_kind"].removeprefix("upright_")
+            kind = record["trunking_kind"].removeprefix("upright_").removeprefix("base_down_")
             signature.update(kind.encode())
             digest = signature.hexdigest()
             if target.exists():

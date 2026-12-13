@@ -241,10 +241,10 @@ def save_trunking_primary(path, base_path, cap_path, link_path, screw_path, **kw
     assembly = ""
     if paired:
         choices += ", assembled"
-        is_run = kwargs.get("trunking_kind") == "upright_run"
-        base_pose = f"rotate([-90,0,0]) translate([0,{-depth/2},0]) " if is_run else ""
-        cap_y = length/2 if is_run else 0
-        cap_z = depth+roof if is_run else depth+2*roof+kwargs.get("cover_clearance_mm", 0.3)
+        upright = kwargs.get("trunking_kind") == "upright_run"
+        base_pose = f"rotate([-90,0,0]) translate([0,{-depth/2},0]) " if upright else ""
+        cap_y = length/2 if upright else 0
+        cap_z = depth+roof if upright or kwargs.get("trunking_kind") == "base_down_run" else depth+2*roof+kwargs.get("cover_clearance_mm", 0.3)
         if not cap_path:
             base_pose = f"translate([0,0,{cap_z}]) rotate([0,180,0]) "
         cap_assembly = f'  translate([0,{cap_y},{cap_z}]) rotate([0,180,0]) trunking_cap();\n' if cap_path else ""
@@ -453,7 +453,7 @@ def generate_navigation(folder="parts", sort=["width", "height", "thickness"]):
                 with open(yaml_file, 'r') as file:
                     part = yaml.safe_load(file)
                     # Process the loaded YAML content as needed
-                    if part.get("trunking_kind", "").startswith("upright_"):
+                    if part.get("trunking_kind", "").startswith(("upright_", "base_down_")):
                         continue  # The print publisher builds compact navigation leaves.
                     part["folder"] = root
                     part_name = root.replace(f"{folder}","")

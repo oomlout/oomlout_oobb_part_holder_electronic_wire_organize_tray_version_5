@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parent
 NAV = ROOT / "navigation_oobb/oobb/part/wire_trunking_upright"
 
 DESCRIPTIONS = {
+    "base_down_run": "A straight channel printed with the floor on the bed. The side walls are vertical up to the bevel below the snap tooth.",
     "run": "A straight channel with a flush-width, full-length snap lid. Each 75 mm repeat has 60 mm of solid rim and a 15 mm cable entry. Interior slots lean at 45° and the final slot is vertical.",
     "end": "A rounded, one-piece termination with a roof, an adapter pocket and top access for the M3 screw.",
     "bend": "A two-port fitting that turns a cable route through 90°.",
@@ -20,7 +21,9 @@ DESCRIPTIONS = {
 }
 
 NAV_LABELS = {
-    "trunking": "Straight trunking",
+    "trunking": "Upright trunking · slots every 5 units (75 mm)",
+    "base_down_3_pitch": "Base-down trunking · slots every 3 units (45 mm)",
+    "base_down_2_pitch": "Base-down trunking · slots every 2 units (30 mm)",
     "end_plate": "End plate",
     "bend": "90° bend",
     "rise": "Upward 90° bend",
@@ -61,8 +64,11 @@ def publish_docs(entries, full_catalogue=True):
     for record, part_id, title in entries:
         kind = record["trunking_kind"].removeprefix("upright_")
         folder = ROOT / "parts" / part_id
-        leaf = NAV / f"{slugify(record['width'])}_width" / {"run":"trunking", "end":"end_plate"}.get(kind, kind)
-        if kind == "run":
+        category = {"run":"trunking", "end":"end_plate"}.get(kind, kind)
+        if kind == "base_down_run":
+            category = f"base_down_{record['slot_pitch_units']}_pitch"
+        leaf = NAV / f"{slugify(record['width'])}_width" / category
+        if kind in ("run", "base_down_run"):
             leaf /= f"{record['height']}_length"
         leaf /= f"{record['depth']}_mm_depth"
         leaves[leaf] = (part_id, title)
@@ -75,10 +81,18 @@ def publish_docs(entries, full_catalogue=True):
             cursor = cursor.parent
         recipe = (ROOT / "parts_source" / part_id / "working.yaml").read_text(encoding="utf-8").strip()
         summary = DESCRIPTIONS[kind]
-        if kind == "run":
+        if kind in ("run", "base_down_run"):
             cap_depth = record["straight_cap_depth_mm"]
             clearance = record["depth"] + record.get("cap_mm",1.6) - cap_depth - record.get("slot_sill_mm",7.5)
-            instruction = (f"Stand the base on its full-wall end. Print the {cap_depth:g} mm lid roof down. "
+            orientation = "Stand the base on its full-wall end."
+            if kind == "base_down_run":
+                orientation = "Print the base floor down with supports off."
+                pitch = record["slot_pitch_units"]
+                count = record["height"] // pitch
+                summary += (f" Each side has {count} vertical slots at {pitch*15:g} mm centres. "
+                            f"Each repeat has {record['solid_span_mm']:g} mm of wall and a {record.get('gap_mm',15):g} mm opening. "
+                            f"The {record['wall_mm']:g} mm walls use three nominal 0.41 mm lines.")
+            instruction = (f"{orientation} Print the {cap_depth:g} mm lid roof down. "
                            f"With the lid fitted, the terminal slot has {clearance:g} mm of vertical clearance above the sill.")
             summary += " The two extra wall lines follow the foot of each slot and extend 5 mm into its neighbouring walls."
         elif kind == "end":
@@ -150,7 +164,7 @@ Full OOMP ID `{part_id}`. [Canonical folder]({dest}/) · [Browse trunking]({rela
                     part_id, label = leaves[child]
                     target = ROOT / "parts" / part_id
                 links.append(f"- [{label}]({relative(target, parent)}/)")
-            heading = "Upright wire trunking" if parent == NAV else navigation_label(parent)
+            heading = "OOBB wire trunking" if parent == NAV else navigation_label(parent)
             write(parent / "README.md", f"# {heading}\n\n" + "\n".join(links))
         template = (ROOT/"template/trunking_readme.md").read_text(encoding="utf-8-sig")
         widths = sorted({record["width"] for record, _, _ in entries})

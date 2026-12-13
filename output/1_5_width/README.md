@@ -19,6 +19,17 @@ Open a 3MF in Bambu Studio and select the listed plate.
 | 6 | [Tee (22.5 mm wide, 27 mm high)](../../parts/oobb_part_wire_trunking_upright_tee_1_5_width_27_mm_depth) | 5 | Print the base floor down. Print the lid roof down. Print both keys flat and install one on each side of the seam. Print the screw joiner countersinks down. |
 | 7 | [Four-way cross (22.5 mm wide, 27 mm high)](../../parts/oobb_part_wire_trunking_upright_cross_1_5_width_27_mm_depth) | 5 | Print the base floor down. Print the lid roof down. Print both keys flat and install one on each side of the seam. Print the screw joiner countersinks down. |
 | 8 | [Upward 90° bend (22.5 mm wide, 27 mm high)](../../parts/oobb_part_wire_trunking_upright_rise_1_5_width_27_mm_depth) | 5 | Print the upward bend and its lid on their sides as laid out, with supports enabled. Print both keys flat and install one on each side of the seam. Print the screw joiner countersinks down. |
+| 9 | [Base-down run (22.5 mm wide, 27 mm high, 90 mm long, 45 mm pitch)](../../parts/oobb_part_wire_trunking_base_down_1_5_width_6_height_27_mm_depth_3_pitch) | 5 | Print the base floor down. Print the lid roof down. The slots are vertical. Supports are disabled on this plate. Print both keys flat and install one on each side of the seam. Print the screw joiner countersinks down. |
+
+**[working_2.3mf](working_2.3mf)**
+
+| Plate | Design | Pieces | Print notes |
+| --- | --- | --- | --- |
+| 1 | [Base-down run (22.5 mm wide, 27 mm high, 180 mm long, 45 mm pitch)](../../parts/oobb_part_wire_trunking_base_down_1_5_width_12_height_27_mm_depth_3_pitch) | 5 | Print the base floor down. Print the lid roof down. The slots are vertical. Supports are disabled on this plate. Print both keys flat and install one on each side of the seam. Print the screw joiner countersinks down. |
+| 2 | [Base-down run (22.5 mm wide, 27 mm high, 225 mm long, 45 mm pitch)](../../parts/oobb_part_wire_trunking_base_down_1_5_width_15_height_27_mm_depth_3_pitch) | 5 | Print the base floor down. Print the lid roof down. The slots are vertical. Supports are disabled on this plate. Print both keys flat and install one on each side of the seam. Print the screw joiner countersinks down. |
+| 3 | [Base-down run (22.5 mm wide, 27 mm high, 90 mm long, 30 mm pitch)](../../parts/oobb_part_wire_trunking_base_down_1_5_width_6_height_27_mm_depth_2_pitch) | 5 | Print the base floor down. Print the lid roof down. The slots are vertical. Supports are disabled on this plate. Print both keys flat and install one on each side of the seam. Print the screw joiner countersinks down. |
+| 4 | [Base-down run (22.5 mm wide, 27 mm high, 180 mm long, 30 mm pitch)](../../parts/oobb_part_wire_trunking_base_down_1_5_width_12_height_27_mm_depth_2_pitch) | 5 | Print the base floor down. Print the lid roof down. The slots are vertical. Supports are disabled on this plate. Print both keys flat and install one on each side of the seam. Print the screw joiner countersinks down. |
+| 5 | [Base-down run (22.5 mm wide, 27 mm high, 240 mm long, 30 mm pitch)](../../parts/oobb_part_wire_trunking_base_down_1_5_width_16_height_27_mm_depth_2_pitch) | 5 | Print the base floor down. Print the lid roof down. The slots are vertical. Supports are disabled on this plate. Print both keys flat and install one on each side of the seam. Print the screw joiner countersinks down. |
 
 [Plate details (YAML)](plates.yaml) · [Project README](../../README.md)
 <!-- oobb-print-projects:end -->
