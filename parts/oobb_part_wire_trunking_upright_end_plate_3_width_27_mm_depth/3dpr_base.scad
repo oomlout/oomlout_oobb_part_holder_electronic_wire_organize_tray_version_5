@@ -8,7 +8,7 @@ difference() {
 			rotate(a = [0, 180, 0]) {
 				difference() {
 					union() {
-						trunking_upright(adapter_half = [4.95, 10.15], barb = 3.0, catch_edge_inset = 0.0, compact_key = false, depth = 27, driver_diameter = 7.8, end_clearance = 0.5, end_deck = 3.25, end_gap = 0.2, end_length = 10.969999999999999, end_notch = 3.0, fixing_top = 5.3, fixings = [22.5, 52.5], flare = 0.0, floor_t = 1.6, gap = 15.0, hook_gap = 0.2, integral_end = true, interlock_depth = 5.0, key_bump = 0.35, key_gap = 0.2, key_head = 9.0, key_neck = 4.0, key_t = 2.2, key_x = 11.25, lap = 3.0, lap_gap = 0.3, length = 75.0, lid_depth = 10.5, lifter = 3.6, paired_sockets = true, piece = "end", preload = 1.5, puzzle_joint = true, radius = 7, roof = 1.6, run_hook_start = 1.9, screw_inset = 5.0, sill = 7.5, skirt = 0.82, wall = 0.82, wall_inset = 3.0, width = 45.0);
+						trunking_upright(adapter_half = [4.95, 10.15], barb = 3.0, catch_edge_inset = 0.0, compact_key = false, depth = 27, driver_diameter = 7.8, end_clearance = 0.5, end_deck = 3.25, end_gap = 0.2, end_length = 10.969999999999999, end_notch = 3.0, flare = 0.0, floor_t = 1.6, gap = 15.0, hook_gap = 0.2, integral_end = true, interlock_depth = 5.0, key_bump = 0.35, key_gap = 0.2, key_head = 9.0, key_neck = 4.0, key_t = 2.2, key_x = 11.25, lap = 3.0, lap_gap = 0.3, length = 75.0, lid_depth = 10.5, lobe_length = 1.4, neck_reach = 1.2, paired_sockets = true, piece = "end", preload = 1.5, puzzle_joint = true, radius = 7, roof = 1.6, run_hook_start = 1.9, screw_inset = 5.0, sill = 7.5, skirt = 0.82, wall = 0.82, wall_inset = 3.0, width = 45.0);
 					}
 					union() {
 						translate(v = [0.0, 5.0, 0]) {

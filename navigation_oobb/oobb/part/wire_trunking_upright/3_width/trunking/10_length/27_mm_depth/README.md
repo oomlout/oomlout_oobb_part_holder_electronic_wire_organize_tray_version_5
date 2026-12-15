@@ -4,7 +4,7 @@ AI-generated images and instructions. Errors possible.
 
 ## Summary
 
-A straight channel with a flush-width, full-length snap lid. Each 75 mm repeat has 60 mm of solid rim and a 15 mm cable entry. Interior slots lean at 45° and the final slot is vertical. The two extra wall lines follow the foot of each slot and extend 5 mm into its neighbouring walls.
+A straight channel with a flush-width, full-length snap lid. Each 75 mm repeat has 60 mm of solid rim and a 15 mm cable entry. Interior slots lean at 45° and the final slot is vertical. The two extra wall lines follow the foot of each slot and extend 5 mm into its neighbouring walls. Plain 6.5 mm M6 clearance holes pass through the flat 1.6 mm floor.
 
 ![Production geometry, angled and top views](../../../../../../../../parts/oobb_part_wire_trunking_upright_3_width_10_height_27_mm_depth/studio.png)
 
@@ -25,6 +25,7 @@ finger_flare_mm: 0.0
 height: 10
 joint_boss_height_mm: 5.0
 link_skirt_depth_mm: 1.75
+mounting_hole_size: m6
 oobb_details:
   cap_catch_edge_inset_mm: 0.0
   cap_interlock_depth_mm: 5.0
@@ -33,6 +34,7 @@ oobb_details:
   height: 10
   joint_boss_height_mm: 5.0
   link_skirt_depth_mm: 1.75
+  mounting_hole_size: m6
   oobb_type: trunking_upright
   paired_floor_sockets: true
   puzzle_joint: true
@@ -118,4 +120,4 @@ Bambu Lab P1S · 0.4 mm nozzle · PLA
 
 ## Assembly
 
-Butt the floors together and press a loose puzzle key into each side of the seam. Insert an M3 nut from below into each facing pad, seat the adapter skirt down and tighten the two countersunk screws from above. Lay in the wires and press on the lid.
+Butt the floors together and press the two keys in from below, one on each side of the seam. Insert an M3 nut from below into each facing pad, seat the adapter skirt down and tighten the two countersunk screws from above. Fasten the base through the M6 floor mounting holes. Lay in the wires and press on the lid.

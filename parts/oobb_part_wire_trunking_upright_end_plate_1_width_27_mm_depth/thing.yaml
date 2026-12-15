@@ -45,9 +45,11 @@ integral_end_roof: true
 joint_boss_height_mm: 5.0
 key_clearance_mm: 0.18
 key_detent_mm: 0.26
-key_head_width_mm: 2.1
-key_neck_width_mm: 1.3
-key_thickness_mm: 1.6
+key_head_width_mm: 2.35
+key_lobe_length_mm: 3.8
+key_neck_reach_mm: 2.0
+key_neck_width_mm: 1.65
+key_thickness_mm: 2.4
 kwargs:
   cap_catch_edge_inset_mm: 0.0
   cap_interlock_depth_mm: 5.0
@@ -55,15 +57,17 @@ kwargs:
   depth: 27
   driver_access_diameter_mm: 7.8
   end_nut_depth_mm: 2.45
-  filter: wire_trunking_upright
+  filter: ''
   finger_flare_mm: 0.0
   integral_end_roof: true
   joint_boss_height_mm: 5.0
   key_clearance_mm: 0.18
   key_detent_mm: 0.26
-  key_head_width_mm: 2.1
-  key_neck_width_mm: 1.3
-  key_thickness_mm: 1.6
+  key_head_width_mm: 2.35
+  key_lobe_length_mm: 3.8
+  key_neck_reach_mm: 2.0
+  key_neck_width_mm: 1.65
+  key_thickness_mm: 2.4
   link_skirt_depth_mm: 1.75
   modes:
   - 3dpr
@@ -89,7 +93,6 @@ kwargs:
   taxonomy_5: 1_width
   taxonomy_6: 27_mm_depth
   trunking_kind: upright_end
-  typ: all
   wall_inset_mm: 3.0
   wall_mm: 0.82
   width: 1
@@ -125,9 +128,11 @@ oobb_details:
   joint_boss_height_mm: 5.0
   key_clearance_mm: 0.18
   key_detent_mm: 0.26
-  key_head_width_mm: 2.1
-  key_neck_width_mm: 1.3
-  key_thickness_mm: 1.6
+  key_head_width_mm: 2.35
+  key_lobe_length_mm: 3.8
+  key_neck_reach_mm: 2.0
+  key_neck_width_mm: 1.65
+  key_thickness_mm: 2.4
   link_skirt_depth_mm: 1.75
   oobb_type: trunking_upright_end
   paired_floor_sockets: true
@@ -174,9 +179,11 @@ oomlout_ai_roboclick_1:
       joint_boss_height_mm: 5.0
       key_clearance_mm: 0.18
       key_detent_mm: 0.26
-      key_head_width_mm: 2.1
-      key_neck_width_mm: 1.3
-      key_thickness_mm: 1.6
+      key_head_width_mm: 2.35
+      key_lobe_length_mm: 3.8
+      key_neck_reach_mm: 2.0
+      key_neck_width_mm: 1.65
+      key_thickness_mm: 2.4
       link_skirt_depth_mm: 1.75
       name: oobb_part_wire_trunking_upright_end_plate_1_width_27_mm_depth
       name_proper: Oobb Part Wire Trunking Upright End Plate 1 Width 27 Mm Depth
@@ -194,9 +201,11 @@ oomlout_ai_roboclick_1:
         joint_boss_height_mm: 5.0
         key_clearance_mm: 0.18
         key_detent_mm: 0.26
-        key_head_width_mm: 2.1
-        key_neck_width_mm: 1.3
-        key_thickness_mm: 1.6
+        key_head_width_mm: 2.35
+        key_lobe_length_mm: 3.8
+        key_neck_reach_mm: 2.0
+        key_neck_width_mm: 1.65
+        key_thickness_mm: 2.4
         link_skirt_depth_mm: 1.75
         oobb_type: trunking_upright_end
         paired_floor_sockets: true
@@ -418,10 +427,6 @@ thing:
           end_gap: 0.2
           end_length: 12.861655331016406
           end_notch: 3.0
-          fixing_top: 5.3
-          fixings:
-          - 22.5
-          - 52.5
           flare: 0.0
           floor_t: 1.6
           gap: 15.0
@@ -430,15 +435,16 @@ thing:
           interlock_depth: 5.0
           key_bump: 0.26
           key_gap: 0.18
-          key_head: 2.1
-          key_neck: 1.3
-          key_t: 1.6
+          key_head: 2.35
+          key_neck: 1.65
+          key_t: 2.4
           key_x: 5.165
           lap: 3.0
           lap_gap: 0.3
           length: 75.0
           lid_depth: 7.5
-          lifter: 3.6
+          lobe_length: 3.8
+          neck_reach: 2.0
           paired_sockets: true
           piece: end
           preload: 1.5
@@ -458,19 +464,20 @@ thing:
         - 0
         shape: raw_scad
         source: "// Assembly axes: X across the run, Y along it, Z up from the mounting\
-          \ surface.\nmodule trunking_upright(piece, width, length, depth, fixings,\
-          \ lifter, gap, sill, wall, floor_t, roof, skirt,\n                     \
-          \   lid_depth, barb, hook_gap, flare, preload, end_gap, end_length, radius,\
-          \ lap, lap_gap,\n                        key_neck, key_head, key_t, key_gap,\
-          \ key_bump, key_x, end_notch, end_clearance,\n                        stations=[],\
-          \ ports=[], fixing_top=5.3, puzzle_joint=true, run_hook_start=1.9,\n   \
-          \                     paired_sockets=false, compact_key=false, solid_span=0,\
-          \ slot_angle=45,\n                        interlock_depth=undef, wall_inset=undef,\
-          \ catch_edge_inset=undef,\n                        sill_extra=0, sill_overlap=5,\
-          \ adapter_half=[0,0], adapter_top=0,\n                        integral_end=false,\
-          \ end_deck=3.25, screw_inset=5, driver_diameter=7.8,\n                 \
-          \       relief_width=0, relief_inset=12) {\n    eps = 0.02;\n    side =\
-          \ width/2;\n    run_style = piece==\"run\" || piece==\"run_lid\";\n    finger_height\
+          \ surface.\nmodule trunking_upright(piece, width, length, depth, gap, sill,\
+          \ wall, floor_t, roof, skirt,\n                        lid_depth, barb,\
+          \ hook_gap, flare, preload, end_gap, end_length, radius, lap, lap_gap,\n\
+          \                        key_neck, key_head, key_t, key_gap, key_bump, key_x,\
+          \ end_notch, end_clearance,\n                        stations=[], ports=[],\
+          \ puzzle_joint=true, run_hook_start=1.9,\n                        neck_reach=1.2,\
+          \ lobe_length=1.4,\n                        paired_sockets=false, compact_key=false,\
+          \ solid_span=0, slot_angle=45,\n                        interlock_depth=undef,\
+          \ wall_inset=undef, catch_edge_inset=undef,\n                        sill_extra=0,\
+          \ sill_overlap=5, adapter_half=[0,0], adapter_top=0,\n                 \
+          \       integral_end=false, end_deck=3.25, screw_inset=5, driver_diameter=7.8,\n\
+          \                        relief_width=0, relief_inset=12, rise_corner=0,\
+          \ rise_arm=15, base_down=false) {\n    eps = 0.02;\n    side = width/2;\n\
+          \    run_style = piece==\"run\" || piece==\"run_lid\";\n    finger_height\
           \ = depth-sill;\n    free_slope = flare/finger_height;\n    // At the retaining\
           \ crest, the compressed finger, barb, running clearance and lid skirt\n\
           \    // fit exactly inside the base footprint. Both outside lid faces are\
@@ -498,35 +505,37 @@ thing:
           \    tip = wide_snap ? throat : finger_root + (finger_height-tip_drop)*fit_slope\
           \ + nose_gap;\n    lead_drop = wide_snap ? lid_depth-roof-tip_drop-0.2 :\
           \ 0.39*(inner_lid-tip);\n    pad_top = key_t + 0.15;\n    neck = key_neck/2;\n\
-          \    head = key_head/2;\n    head_start = 1.2 + head - neck;\n    head_end\
-          \ = head_start + 1.4;\n    nose = head_end + head;\n    pad_length = nose\
-          \ + key_gap + 1.1 + pad_top - floor_t;\n    slit = compact_key ? 0.4 : 0.9;\n\
-          \    detent_clearance = compact_key ? 0.06 : 0.14;\n    cover_top = depth\
-          \ + 2*roof + lap_gap;\n    cover_outer = side + (finger_height-1.85)*seated_slope\
-          \ + barb + hook_gap + 2*skirt + lap_gap;\n    assert(length > gap && depth\
-          \ > sill && sill > floor_t);\n    assert(!edge_catch || (catch_edge_inset\
-          \ >= 0 && ramp_start > 0));\n    assert(!puzzle_joint || width > key_head\
-          \ + 2*wall + 4);\n    assert(piece==\"key\" || ((flush_lid || (flare >=\
-          \ preload && preload > 0)) && free_slope < 1));\n    assert(piece==\"key\"\
-          \ || (barb > hook_gap && lead_drop > 0 && tip_drop + 0.2 + lead_drop <=\
-          \ lid_depth-roof+eps));\n    assert(key_bump > key_gap && key_neck > slit\
-          \ && (compact_key || (key_t >= 2 && key_neck > 2)));\n    assert(key_head\
-          \ > key_neck && (compact_key || floor_t < pad_top) && lifter > floor_t);\n\
-          \    assert(end_clearance > 0 && end_clearance < barb && end_notch > 2*end_clearance);\n\
-          \    assert(2*pad_length < length && (integral_end || pad_length < end_length-wall)\
-          \ && radius < end_length);\n\n    // An X/Z profile extruded from y0 to\
-          \ y1.\n    module along_run(points, y0, y1) {\n        translate([0,y1,0])\
-          \ rotate([90,0,0]) linear_extrude(y1-y0) polygon(points);\n    }\n    //\
-          \ A Y/Z section extruded across X. Its sloping ends support the upright\
-          \ print.\n    module across_run(points, span) {\n        translate([-span/2,0,0])\
-          \ rotate([90,0,90]) linear_extrude(span) polygon(points);\n    }\n    //\
-          \ Parallel contours share corner centres, so the snap faces stay matched\
-          \ around the back.\n    function end_contour(back, offset, front, mouth_extra=0,\
-          \ plain_front=undef) =\n        let(rad=radius+offset, outer=side+offset,\n\
-          \            mouth=(is_undef(plain_front) ? outer : side+plain_front)+mouth_extra,\n\
-          \            right=concat([[mouth,front]], mouth_extra>0 && front<0 ? [[mouth,0]]\
-          \ : [],\n                         is_undef(plain_front) ? [] :\n       \
-          \                      [[mouth-mouth_extra*end_notch/(back-radius),end_notch]],\n\
+          \    head = key_head/2;\n    head_start = neck_reach + head - neck;\n  \
+          \  head_end = head_start + lobe_length;\n    nose = head_end + head;\n \
+          \   pad_length = nose + key_gap + 1.1 + pad_top - floor_t;\n    slit = compact_key\
+          \ ? min(0.6,key_neck/4) : 0.9;\n    // Keep the centre solid and put the\
+          \ detents near the flexible ends.\n    slit_start = neck_reach - 0.5;\n\
+          \    detent_start = max(head_start,head_end-1.4);\n    detent_clearance\
+          \ = compact_key ? 0.06 : 0.14;\n    cover_top = depth + 2*roof + lap_gap;\n\
+          \    cover_outer = side + (finger_height-1.85)*seated_slope + barb + hook_gap\
+          \ + 2*skirt + lap_gap;\n    assert(length > gap && depth > sill && sill\
+          \ > floor_t);\n    assert(!edge_catch || (catch_edge_inset >= 0 && ramp_start\
+          \ > 0));\n    assert(!puzzle_joint || width > key_head + 2*wall + 4);\n\
+          \    assert(piece==\"key\" || ((flush_lid || (flare >= preload && preload\
+          \ > 0)) && free_slope < 1));\n    assert(piece==\"key\" || (barb > hook_gap\
+          \ && lead_drop > 0 && tip_drop + 0.2 + lead_drop <= lid_depth-roof+eps));\n\
+          \    assert(key_bump > key_gap && key_neck > slit && (compact_key || (key_t\
+          \ >= 2 && key_neck > 2)));\n    assert(key_head > key_neck && (compact_key\
+          \ || floor_t < pad_top));\n    assert(end_clearance > 0 && end_clearance\
+          \ < barb && end_notch > 2*end_clearance);\n    assert(2*pad_length < length\
+          \ && (integral_end || pad_length < end_length-wall) && radius < end_length);\n\
+          \n    // An X/Z profile extruded from y0 to y1.\n    module along_run(points,\
+          \ y0, y1) {\n        translate([0,y1,0]) rotate([90,0,0]) linear_extrude(y1-y0)\
+          \ polygon(points);\n    }\n    // A Y/Z section extruded across X. Its sloping\
+          \ ends support the upright print.\n    module across_run(points, span) {\n\
+          \        translate([-span/2,0,0]) rotate([90,0,90]) linear_extrude(span)\
+          \ polygon(points);\n    }\n    // Parallel contours share corner centres,\
+          \ so the snap faces stay matched around the back.\n    function end_contour(back,\
+          \ offset, front, mouth_extra=0, plain_front=undef) =\n        let(rad=radius+offset,\
+          \ outer=side+offset,\n            mouth=(is_undef(plain_front) ? outer :\
+          \ side+plain_front)+mouth_extra,\n            right=concat([[mouth,front]],\
+          \ mouth_extra>0 && front<0 ? [[mouth,0]] : [],\n                       \
+          \  is_undef(plain_front) ? [] :\n                             [[mouth-mouth_extra*end_notch/(back-radius),end_notch]],\n\
           \                         [for (i=[0:16]) [side-radius+rad*cos(i*90/16),\
           \ back-radius+rad*sin(i*90/16)]]))\n        concat(right,[for (i=[len(right)-1:-1:0])\
           \ [-right[i][0],right[i][1]]]);\n\n    // Each row gives a height, the rear\
@@ -543,36 +552,65 @@ thing:
           \        along_run([[inner_lid+eps,z+ramp_start-eps], [tip,z+tip_drop],\n\
           \                   [tip,z+tip_drop+rib_height],\n                   [inner_lid+eps,z+tip_drop+rib_height+(edge_catch\
           \ ? 0 : lead_drop)]],y0,y1);\n    }\n\n    module puzzle_plan(clearance=0)\
-          \ {\n        points = [[neck,0],[neck,1.2],[head,head_start],[head,head_end],[0,nose],\n\
-          \                  [-head,head_end],[-head,head_start],[-neck,1.2],[-neck,0],\n\
-          \                  [-neck,-1.2],[-head,-head_start],[-head,-head_end],[0,-nose],\n\
-          \                  [head,-head_end],[head,-head_start],[neck,-1.2]];\n \
-          \       offset(delta=clearance) polygon(points);\n    }\n    module key()\
+          \ {\n        points = [[neck,0],[neck,neck_reach],[head,head_start],[head,head_end],[0,nose],\n\
+          \                  [-head,head_end],[-head,head_start],[-neck,neck_reach],[-neck,0],\n\
+          \                  [-neck,-neck_reach],[-head,-head_start],[-head,-head_end],[0,-nose],\n\
+          \                  [head,-head_end],[head,-head_start],[neck,-neck_reach]];\n\
+          \        offset(delta=clearance) polygon(points);\n    }\n    module key()\
           \ {\n        difference() {\n            union() {\n                linear_extrude(key_t)\
           \ puzzle_plan();\n                for (sx=[-1,1], sy=[-1,1]) scale([sx,sy,1])\n\
           \                    along_run([[head-eps,0.3],[head+key_bump,compact_key\
           \ ? 0.7 : 0.95],\n                               [head+key_bump,compact_key\
           \ ? 0.9 : 1.2],[head-eps,compact_key ? 1.3 : 1.7]],\n                  \
-          \            head_start+0.15,head_end-0.15);\n            }\n          \
-          \  // Separate spring fingers on both lobes compress as the key enters.\n\
-          \            for (s=[-1,1]) scale([1,s,1]) translate([-slit/2,0.7,-eps])\n\
+          \            detent_start+0.15,head_end-0.15);\n            }\n        \
+          \    // Separate spring fingers on both lobes compress as the key enters.\n\
+          \            for (s=[-1,1]) scale([1,s,1]) translate([-slit/2,slit_start,-eps])\n\
           \                cube([slit,nose+1,key_t+2*eps]);\n        }\n    }\n  \
           \  module pad() {\n        across_run([[0,floor_t-eps],[pad_length,floor_t-eps],\n\
           \                    [pad_length-(pad_top-floor_t),pad_top],[0,pad_top]],key_head+2*(key_gap+1.4));\n\
           \    }\n    module socket() {\n        translate([0,0,-eps]) linear_extrude(pad_top+2*eps)\
           \ puzzle_plan(key_gap);\n        for (sx=[-1,1],sy=[-1,1]) scale([sx,sy,1])\n\
-          \            translate([head-eps,head_start,0.25])\n                cube([key_bump+detent_clearance,head_end-head_start,compact_key\
+          \            translate([head-eps,detent_start,0.25])\n                cube([key_bump+detent_clearance,head_end-detent_start,compact_key\
           \ ? 1.1 : 1.55]);\n    }\n    module run_ends() {\n        for (end=[0,1],\
           \ x=[-key_x,key_x])\n            translate([x,end*length,0]) scale([1,end==0\
-          \ ? 1 : -1,1]) children();\n    }\n    module fixing_boss() {\n        root\
-          \ = fixing_top+0.1+lifter-floor_t;\n        across_run([[-root,floor_t-eps],[-fixing_top,lifter],[fixing_top,lifter],[root,floor_t-eps]],10.4);\n\
-          \    }\n    module run() {\n        // Extrude each U as one outline so\
-          \ the flat wall and barb share vertices.\n        // Assembly view uses\
-          \ the nominal seated contour. Print geometry uses the free contour.\n  \
-          \      // Closed corner walls carry the nominal seated profile; the lid\
-          \ flexes over them.\n        seated = flush_lid && (!run_style || (!is_undef($trunking_seated)\
-          \ && $trunking_seated));\n        function face(drop) = finger_root + (finger_height-drop)*(seated\
-          \ ? seated_slope : free_slope);\n        root = flush_lid ? [[side,0],[side,floor_t],[finger_root,sill]]\
+          \ ? 1 : -1,1]) children();\n    }\n    module rise_port(upper) {\n     \
+          \   if (upper) translate([0,rise_corner,rise_corner]) rotate([90,0,0]) children();\n\
+          \        else children();\n    }\n    // The two legs share the 45-degree\
+          \ joint plane. A small overlap fuses the miter.\n    module rise_leg(profile,\
+          \ upper) {\n        rise_port(upper) scale([1,upper ? -1 : 1,1]) intersection()\
+          \ {\n            along_run(profile,-rise_arm,rise_corner+2*eps);\n     \
+          \       across_run([[-rise_arm-eps,-eps],[rise_corner,-eps],[rise_corner,eps],\n\
+          \                        [rise_corner-cover_top,cover_top+eps],[-rise_arm-eps,cover_top+eps]],width+2*eps);\n\
+          \        }\n    }\n    module rise_base(profile) {\n        difference()\
+          \ {\n            union() {\n                for(upper=[false,true]) rise_leg(profile,upper);\n\
+          \                if (!compact_key) for(upper=[false,true],s=[-1,1]) rise_port(upper)\n\
+          \                    translate([s*key_x,upper ? rise_arm : -rise_arm,0])\n\
+          \                        scale([1,upper ? -1 : 1,1]) pad();\n          \
+          \  }\n            for(upper=[false,true],s=[-1,1]) rise_port(upper)\n  \
+          \              translate([s*key_x,upper ? rise_arm : -rise_arm,0]) socket();\n\
+          \        }\n    }\n    module rise_cover() {\n        skirt_edge=depth+roof-lid_depth;\n\
+          \        // The corner skirt clears the crest. Retaining teeth sit at the\
+          \ two straight ports.\n        section=[[-side,skirt_edge],[-side,cover_top],[side,cover_top],[side,skirt_edge],\n\
+          \                 [inner_lid,skirt_edge],[inner_lid,depth],[-inner_lid,depth],[-inner_lid,skirt_edge]];\n\
+          \        for(upper=[false,true]) {\n            rise_leg(section,upper);\n\
+          \            rise_port(upper) {\n                for(s=[-1,1]) scale([s,1,1])\
+          \ {\n                    translate([0,0,depth]) mirror([0,0,1])\n      \
+          \                  hook(upper ? 1.5 : -rise_arm, upper ? rise_arm : -1.5,-roof);\n\
+          \                }\n                translate([0,upper ? rise_arm : -rise_arm,cover_top])\n\
+          \                    scale([1,upper ? -1 : 1,-1])\n                    \
+          \    linear_extrude(roof)\n                            translate([-side-lap_gap-skirt,-lap-end_gap])\n\
+          \                                square([width+2*(lap_gap+skirt),lap+end_gap+skirt]);\n\
+          \                for(s=[-1,1]) scale([s,1,1])\n                    translate([side+lap_gap,-skirt+(upper\
+          \ ? rise_arm : -rise_arm-lap-end_gap+skirt),skirt_edge])\n             \
+          \           cube([skirt,lap+end_gap+skirt,cover_top-skirt_edge]);\n    \
+          \        }\n        }\n    }\n    module run() {\n        // Extrude each\
+          \ U as one outline so the flat wall and barb share vertices.\n        //\
+          \ Assembly view uses the nominal seated contour. Print geometry uses the\
+          \ free contour.\n        // Closed corner walls carry the nominal seated\
+          \ profile; the lid flexes over them.\n        seated = flush_lid && (!run_style\
+          \ || (!is_undef($trunking_seated) && $trunking_seated));\n        function\
+          \ face(drop) = finger_root + (finger_height-drop)*(seated ? seated_slope\
+          \ : free_slope);\n        root = flush_lid ? [[side,0],[side,floor_t],[finger_root,sill]]\
           \ : [[side,0],[side,sill]];\n        inside = [[finger_root-wall,sill],[side-wall,floor_t]];\n\
           \        undercut = deep_snap ? catch_depth : 2.35;\n        crest = deep_snap\
           \ ? undercut-barb : 1.85;\n        assert(!deep_snap || ((wide_snap || crest\
@@ -584,11 +622,12 @@ thing:
           \        // Nominal cantilever displacement from the fixed floor, normalized\
           \ at the crest.\n        // The upper lead-in translates with the crest\
           \ as the shaft bends.\n        function travel(drop, stroke) = let(t=min(1,(depth-drop-floor_t)/(depth-crest_drop-floor_t)))\n\
-          \            stroke*t*t*(3-t)/2;\n        seated_stroke = wide_snap ? barb-snap_overlap\
-          \ : 0;\n        stroke = !wide_snap ? 0 : !is_undef($trunking_snap_stroke)\
-          \ ? $trunking_snap_stroke : seated ? seated_stroke : 0;\n        function\
-          \ free_point(x,drop) = [x-travel(drop,stroke),depth-drop];\n        function\
-          \ fitted_point(x,drop) = free_point(x+travel(drop,seated_stroke),drop);\n\
+          \            stroke*t*t*(3-t)/2;\n        // The base-down tooth prints\
+          \ in its seated position, with a 45 degree underside.\n        seated_stroke\
+          \ = wide_snap && !base_down ? barb-snap_overlap : 0;\n        stroke = !wide_snap\
+          \ ? 0 : !is_undef($trunking_snap_stroke) ? $trunking_snap_stroke : seated\
+          \ ? seated_stroke : 0;\n        function free_point(x,drop) = [x-travel(drop,stroke),depth-drop];\n\
+          \        function fitted_point(x,drop) = free_point(x+travel(drop,seated_stroke),drop);\n\
           \        // The seated shaft ends at the ridge nose; its free position includes\
           \ the preload.\n        neck_height = depth-undercut-rib_height;\n     \
           \   neck_x = wide_snap ? throat+travel(undercut+rib_height,seated_stroke)\
@@ -597,13 +636,18 @@ thing:
           \ contour on both sides of every open slot.\n        function shaft_x(z)\
           \ = side+(neck_x-side)*(z-floor_t)/(neck_height-floor_t);\n        function\
           \ shaft_segment(z0,z1) = stroke==0 ? [[shaft_x(z1),z1]] :\n            [for(i=[1:4])\
-          \ let(z=z0+(z1-z0)*i/4) free_point(shaft_x(z),depth-z)];\n        lower\
-          \ = wide_snap ? concat([[side,floor_t]],shaft_segment(floor_t,sill)) : [];\n\
-          \        whole_wall = !wide_snap ? [] : stroke==0 ? [[side,floor_t],[neck_x,neck_height]]\
-          \ :\n            concat(lower,shaft_segment(sill,neck_height));\n      \
-          \  // Both seated endpoints come from the cap's 45-degree locking face.\n\
-          \        // In the free part the rim starts inside the throat so the ridge\
-          \ first contacts the ramp.\n        tooth_outer = wide_snap ? concat(whole_wall,\
+          \ let(z=z0+(z1-z0)*i/4) free_point(shaft_x(z),depth-z)];\n        // The\
+          \ flat print has a plumb shaft and a short bevel only at the latch.\n  \
+          \      shoulder = base_down ? neck_height-wall_inset : undef;\n        assert(!base_down\
+          \ || (wide_snap && shoulder>sill && slot_angle==0));\n        lower = base_down\
+          \ ? [[side,floor_t],[side,sill]] :\n                wide_snap ? concat([[side,floor_t]],shaft_segment(floor_t,sill))\
+          \ : [];\n        whole_wall = !wide_snap ? [] : base_down ?\n          \
+          \  [[side,floor_t],free_point(side,depth-shoulder),free_point(throat,depth-neck_height)]\
+          \ :\n            stroke==0 ? [[side,floor_t],[neck_x,neck_height]] :\n \
+          \           concat(lower,shaft_segment(sill,neck_height));\n        // Both\
+          \ seated endpoints come from the cap's 45-degree locking face.\n       \
+          \ // In the free part the rim starts inside the throat so the ridge first\
+          \ contacts the ramp.\n        tooth_outer = wide_snap ? concat(whole_wall,\
           \ [fitted_point(throat,tip_drop),\n                    fitted_point(inner_lid,crest_drop),\
           \ free_point(throat-hook_gap,0)]) : [];\n        // Offset normal to each\
           \ face, meeting adjacent offsets at their miter.\n        // Intersect the\
@@ -646,8 +690,9 @@ thing:
           \                }\n                for(y=[0,length]) translate([-adapter_half[0],y-adapter_half[1],0])\n\
           \                    cube([2*adapter_half[0],2*adapter_half[1],adapter_top]);\n\
           \            }\n        }\n        assert(solid_span == 0 || (solid_span\
-          \ > setback && slot_angle >= 45 && slot_angle < 90));\n        if (!run_style\
-          \ && wide_snap)\n            fitting_base(tooth_outer,[for(i=[0:len(tooth_outer)-1])\
+          \ > setback && (base_down || slot_angle >= 45) && slot_angle < 90));\n \
+          \       if (piece==\"rise\") rise_base(channel(finger));\n        else if\
+          \ (!run_style && wide_snap)\n            fitting_base(tooth_outer,[for(i=[0:len(tooth_outer)-1])\
           \ inside_point(tooth_outer,i)]);\n        else difference() {\n        \
           \    union() {\n                along_run(channel(finger),0,wide_snap ?\
           \ length : length-gap);\n                if (wide_snap && sill_extra>0)\
@@ -656,11 +701,10 @@ thing:
           \ run_ends() pad();\n                } else if (puzzle_joint) {\n      \
           \              translate([key_x,0,0]) pad();\n                    translate([key_x,length,0])\
           \ mirror([0,1,0]) pad();\n                    translate([key_x,length,0])\
-          \ key();\n                }\n                for (y=fixings) translate([0,y,0])\
-          \ fixing_boss();\n            }\n            if (paired_sockets) run_ends()\
-          \ socket();\n            else if (puzzle_joint) translate([key_x,0,0]) socket();\n\
-          \            // Cut the final opening square through the continuous tapered\
-          \ walls.\n            if (wide_snap) translate([-side-barb-eps,length-gap,sill])\n\
+          \ key();\n                }\n            }\n            if (paired_sockets)\
+          \ run_ends() socket();\n            else if (puzzle_joint) translate([key_x,0,0])\
+          \ socket();\n            // Cut the final opening square through the continuous\
+          \ tapered walls.\n            if (wide_snap) translate([-side-barb-eps,length-gap,sill])\n\
           \                cube([width+2*(barb+eps),gap+eps,finger_height+eps]);\n\
           \            if (solid_span > 0 && solid_span + 2*gap < length)\n      \
           \          for (start=[solid_span:pitch:length-2*gap-eps])\n           \
@@ -781,13 +825,15 @@ thing:
           \ else junction();\n    if (piece==\"junction_lid\") color(\"#c4d1d1\")\
           \ if(wide_snap) mirror([1,0,0]) fitting_cover(); else junction_lid();\n\
           \    if (piece==\"run\") color(\"#447f88\") run();\n    if (piece==\"run_lid\"\
-          ) color(\"#c4d1d1\") run_lid();\n    if (piece==\"end\") color(\"#447f88\"\
-          ) if(integral_end) terminal(); else if(wide_snap) run(); else end_base();\n\
-          \    if (piece==\"end_lid\") color(\"#c4d1d1\") if(wide_snap) fitting_cover();\
-          \ else end_lid();\n    if (piece==\"key\") color(\"#d08b43\") key();\n}\n\
-          \n// Closed horizontal contours, stacked at each change of the wall profile.\n\
-          // Each station gives XY, its outward unit normal and its port extension\
-          \ vector.\nmodule trunking_loft(stations, profile, reach=0) {\n    n = len(stations);\n\
+          ) color(\"#c4d1d1\") run_lid();\n    if (piece==\"rise\") color(\"#447f88\"\
+          ) run();\n    if (piece==\"rise_lid\") color(\"#c4d1d1\") rise_cover();\n\
+          \    if (piece==\"end\") color(\"#447f88\") if(integral_end) terminal();\
+          \ else if(wide_snap) run(); else end_base();\n    if (piece==\"end_lid\"\
+          ) color(\"#c4d1d1\") if(wide_snap) fitting_cover(); else end_lid();\n  \
+          \  if (piece==\"key\") color(\"#d08b43\") key();\n}\n\n// Closed horizontal\
+          \ contours, stacked at each change of the wall profile.\n// Each station\
+          \ gives XY, its outward unit normal and its port extension vector.\nmodule\
+          \ trunking_loft(stations, profile, reach=0) {\n    n = len(stations);\n\
           \    last = len(profile) - 1;\n    points = [for (row = profile, s = stations)\n\
           \        let(rear = len(row) > 2 && s[4] == 0 && s[5] == 0 ? row[2] : 0,\n\
           \            side = len(row) > 3 ? row[3]*sign(s[0]) : 0)\n        [s[0]\
@@ -897,10 +943,6 @@ thing:
       end_gap: 0.2
       end_length: 12.861655331016406
       end_notch: 3.0
-      fixing_top: 5.3
-      fixings:
-      - 22.5
-      - 52.5
       flare: 0.0
       floor_t: 1.6
       gap: 15.0
@@ -909,15 +951,16 @@ thing:
       interlock_depth: 5.0
       key_bump: 0.26
       key_gap: 0.18
-      key_head: 2.1
-      key_neck: 1.3
-      key_t: 1.6
+      key_head: 2.35
+      key_neck: 1.65
+      key_t: 2.4
       key_x: 5.165
       lap: 3.0
       lap_gap: 0.3
       length: 75.0
       lid_depth: 7.5
-      lifter: 3.6
+      lobe_length: 3.8
+      neck_reach: 2.0
       paired_sockets: true
       piece: end
       preload: 1.5
@@ -937,20 +980,21 @@ thing:
     - 0
     shape: raw_scad
     source: "// Assembly axes: X across the run, Y along it, Z up from the mounting\
-      \ surface.\nmodule trunking_upright(piece, width, length, depth, fixings, lifter,\
-      \ gap, sill, wall, floor_t, roof, skirt,\n                        lid_depth,\
-      \ barb, hook_gap, flare, preload, end_gap, end_length, radius, lap, lap_gap,\n\
-      \                        key_neck, key_head, key_t, key_gap, key_bump, key_x,\
-      \ end_notch, end_clearance,\n                        stations=[], ports=[],\
-      \ fixing_top=5.3, puzzle_joint=true, run_hook_start=1.9,\n                 \
-      \       paired_sockets=false, compact_key=false, solid_span=0, slot_angle=45,\n\
-      \                        interlock_depth=undef, wall_inset=undef, catch_edge_inset=undef,\n\
-      \                        sill_extra=0, sill_overlap=5, adapter_half=[0,0], adapter_top=0,\n\
-      \                        integral_end=false, end_deck=3.25, screw_inset=5, driver_diameter=7.8,\n\
-      \                        relief_width=0, relief_inset=12) {\n    eps = 0.02;\n\
-      \    side = width/2;\n    run_style = piece==\"run\" || piece==\"run_lid\";\n\
-      \    finger_height = depth-sill;\n    free_slope = flare/finger_height;\n  \
-      \  // At the retaining crest, the compressed finger, barb, running clearance\
+      \ surface.\nmodule trunking_upright(piece, width, length, depth, gap, sill,\
+      \ wall, floor_t, roof, skirt,\n                        lid_depth, barb, hook_gap,\
+      \ flare, preload, end_gap, end_length, radius, lap, lap_gap,\n             \
+      \           key_neck, key_head, key_t, key_gap, key_bump, key_x, end_notch,\
+      \ end_clearance,\n                        stations=[], ports=[], puzzle_joint=true,\
+      \ run_hook_start=1.9,\n                        neck_reach=1.2, lobe_length=1.4,\n\
+      \                        paired_sockets=false, compact_key=false, solid_span=0,\
+      \ slot_angle=45,\n                        interlock_depth=undef, wall_inset=undef,\
+      \ catch_edge_inset=undef,\n                        sill_extra=0, sill_overlap=5,\
+      \ adapter_half=[0,0], adapter_top=0,\n                        integral_end=false,\
+      \ end_deck=3.25, screw_inset=5, driver_diameter=7.8,\n                     \
+      \   relief_width=0, relief_inset=12, rise_corner=0, rise_arm=15, base_down=false)\
+      \ {\n    eps = 0.02;\n    side = width/2;\n    run_style = piece==\"run\" ||\
+      \ piece==\"run_lid\";\n    finger_height = depth-sill;\n    free_slope = flare/finger_height;\n\
+      \    // At the retaining crest, the compressed finger, barb, running clearance\
       \ and lid skirt\n    // fit exactly inside the base footprint. Both outside\
       \ lid faces are flat.\n    flush_lid = paired_sockets && piece!=\"key\";\n \
       \   wide_snap = flush_lid && !is_undef(interlock_depth) && !is_undef(wall_inset);\n\
@@ -975,19 +1019,21 @@ thing:
       \    tip = wide_snap ? throat : finger_root + (finger_height-tip_drop)*fit_slope\
       \ + nose_gap;\n    lead_drop = wide_snap ? lid_depth-roof-tip_drop-0.2 : 0.39*(inner_lid-tip);\n\
       \    pad_top = key_t + 0.15;\n    neck = key_neck/2;\n    head = key_head/2;\n\
-      \    head_start = 1.2 + head - neck;\n    head_end = head_start + 1.4;\n   \
-      \ nose = head_end + head;\n    pad_length = nose + key_gap + 1.1 + pad_top -\
-      \ floor_t;\n    slit = compact_key ? 0.4 : 0.9;\n    detent_clearance = compact_key\
-      \ ? 0.06 : 0.14;\n    cover_top = depth + 2*roof + lap_gap;\n    cover_outer\
-      \ = side + (finger_height-1.85)*seated_slope + barb + hook_gap + 2*skirt + lap_gap;\n\
-      \    assert(length > gap && depth > sill && sill > floor_t);\n    assert(!edge_catch\
-      \ || (catch_edge_inset >= 0 && ramp_start > 0));\n    assert(!puzzle_joint ||\
-      \ width > key_head + 2*wall + 4);\n    assert(piece==\"key\" || ((flush_lid\
-      \ || (flare >= preload && preload > 0)) && free_slope < 1));\n    assert(piece==\"\
-      key\" || (barb > hook_gap && lead_drop > 0 && tip_drop + 0.2 + lead_drop <=\
-      \ lid_depth-roof+eps));\n    assert(key_bump > key_gap && key_neck > slit &&\
-      \ (compact_key || (key_t >= 2 && key_neck > 2)));\n    assert(key_head > key_neck\
-      \ && (compact_key || floor_t < pad_top) && lifter > floor_t);\n    assert(end_clearance\
+      \    head_start = neck_reach + head - neck;\n    head_end = head_start + lobe_length;\n\
+      \    nose = head_end + head;\n    pad_length = nose + key_gap + 1.1 + pad_top\
+      \ - floor_t;\n    slit = compact_key ? min(0.6,key_neck/4) : 0.9;\n    // Keep\
+      \ the centre solid and put the detents near the flexible ends.\n    slit_start\
+      \ = neck_reach - 0.5;\n    detent_start = max(head_start,head_end-1.4);\n  \
+      \  detent_clearance = compact_key ? 0.06 : 0.14;\n    cover_top = depth + 2*roof\
+      \ + lap_gap;\n    cover_outer = side + (finger_height-1.85)*seated_slope + barb\
+      \ + hook_gap + 2*skirt + lap_gap;\n    assert(length > gap && depth > sill &&\
+      \ sill > floor_t);\n    assert(!edge_catch || (catch_edge_inset >= 0 && ramp_start\
+      \ > 0));\n    assert(!puzzle_joint || width > key_head + 2*wall + 4);\n    assert(piece==\"\
+      key\" || ((flush_lid || (flare >= preload && preload > 0)) && free_slope < 1));\n\
+      \    assert(piece==\"key\" || (barb > hook_gap && lead_drop > 0 && tip_drop\
+      \ + 0.2 + lead_drop <= lid_depth-roof+eps));\n    assert(key_bump > key_gap\
+      \ && key_neck > slit && (compact_key || (key_t >= 2 && key_neck > 2)));\n  \
+      \  assert(key_head > key_neck && (compact_key || floor_t < pad_top));\n    assert(end_clearance\
       \ > 0 && end_clearance < barb && end_notch > 2*end_clearance);\n    assert(2*pad_length\
       \ < length && (integral_end || pad_length < end_length-wall) && radius < end_length);\n\
       \n    // An X/Z profile extruded from y0 to y1.\n    module along_run(points,\
@@ -1017,35 +1063,63 @@ thing:
       \  along_run([[inner_lid+eps,z+ramp_start-eps], [tip,z+tip_drop],\n        \
       \           [tip,z+tip_drop+rib_height],\n                   [inner_lid+eps,z+tip_drop+rib_height+(edge_catch\
       \ ? 0 : lead_drop)]],y0,y1);\n    }\n\n    module puzzle_plan(clearance=0) {\n\
-      \        points = [[neck,0],[neck,1.2],[head,head_start],[head,head_end],[0,nose],\n\
-      \                  [-head,head_end],[-head,head_start],[-neck,1.2],[-neck,0],\n\
-      \                  [-neck,-1.2],[-head,-head_start],[-head,-head_end],[0,-nose],\n\
-      \                  [head,-head_end],[head,-head_start],[neck,-1.2]];\n     \
-      \   offset(delta=clearance) polygon(points);\n    }\n    module key() {\n  \
-      \      difference() {\n            union() {\n                linear_extrude(key_t)\
+      \        points = [[neck,0],[neck,neck_reach],[head,head_start],[head,head_end],[0,nose],\n\
+      \                  [-head,head_end],[-head,head_start],[-neck,neck_reach],[-neck,0],\n\
+      \                  [-neck,-neck_reach],[-head,-head_start],[-head,-head_end],[0,-nose],\n\
+      \                  [head,-head_end],[head,-head_start],[neck,-neck_reach]];\n\
+      \        offset(delta=clearance) polygon(points);\n    }\n    module key() {\n\
+      \        difference() {\n            union() {\n                linear_extrude(key_t)\
       \ puzzle_plan();\n                for (sx=[-1,1], sy=[-1,1]) scale([sx,sy,1])\n\
       \                    along_run([[head-eps,0.3],[head+key_bump,compact_key ?\
       \ 0.7 : 0.95],\n                               [head+key_bump,compact_key ?\
       \ 0.9 : 1.2],[head-eps,compact_key ? 1.3 : 1.7]],\n                        \
-      \      head_start+0.15,head_end-0.15);\n            }\n            // Separate\
+      \      detent_start+0.15,head_end-0.15);\n            }\n            // Separate\
       \ spring fingers on both lobes compress as the key enters.\n            for\
-      \ (s=[-1,1]) scale([1,s,1]) translate([-slit/2,0.7,-eps])\n                cube([slit,nose+1,key_t+2*eps]);\n\
-      \        }\n    }\n    module pad() {\n        across_run([[0,floor_t-eps],[pad_length,floor_t-eps],\n\
-      \                    [pad_length-(pad_top-floor_t),pad_top],[0,pad_top]],key_head+2*(key_gap+1.4));\n\
+      \ (s=[-1,1]) scale([1,s,1]) translate([-slit/2,slit_start,-eps])\n         \
+      \       cube([slit,nose+1,key_t+2*eps]);\n        }\n    }\n    module pad()\
+      \ {\n        across_run([[0,floor_t-eps],[pad_length,floor_t-eps],\n       \
+      \             [pad_length-(pad_top-floor_t),pad_top],[0,pad_top]],key_head+2*(key_gap+1.4));\n\
       \    }\n    module socket() {\n        translate([0,0,-eps]) linear_extrude(pad_top+2*eps)\
       \ puzzle_plan(key_gap);\n        for (sx=[-1,1],sy=[-1,1]) scale([sx,sy,1])\n\
-      \            translate([head-eps,head_start,0.25])\n                cube([key_bump+detent_clearance,head_end-head_start,compact_key\
+      \            translate([head-eps,detent_start,0.25])\n                cube([key_bump+detent_clearance,head_end-detent_start,compact_key\
       \ ? 1.1 : 1.55]);\n    }\n    module run_ends() {\n        for (end=[0,1], x=[-key_x,key_x])\n\
       \            translate([x,end*length,0]) scale([1,end==0 ? 1 : -1,1]) children();\n\
-      \    }\n    module fixing_boss() {\n        root = fixing_top+0.1+lifter-floor_t;\n\
-      \        across_run([[-root,floor_t-eps],[-fixing_top,lifter],[fixing_top,lifter],[root,floor_t-eps]],10.4);\n\
-      \    }\n    module run() {\n        // Extrude each U as one outline so the\
-      \ flat wall and barb share vertices.\n        // Assembly view uses the nominal\
-      \ seated contour. Print geometry uses the free contour.\n        // Closed corner\
-      \ walls carry the nominal seated profile; the lid flexes over them.\n      \
-      \  seated = flush_lid && (!run_style || (!is_undef($trunking_seated) && $trunking_seated));\n\
-      \        function face(drop) = finger_root + (finger_height-drop)*(seated ?\
-      \ seated_slope : free_slope);\n        root = flush_lid ? [[side,0],[side,floor_t],[finger_root,sill]]\
+      \    }\n    module rise_port(upper) {\n        if (upper) translate([0,rise_corner,rise_corner])\
+      \ rotate([90,0,0]) children();\n        else children();\n    }\n    // The\
+      \ two legs share the 45-degree joint plane. A small overlap fuses the miter.\n\
+      \    module rise_leg(profile, upper) {\n        rise_port(upper) scale([1,upper\
+      \ ? -1 : 1,1]) intersection() {\n            along_run(profile,-rise_arm,rise_corner+2*eps);\n\
+      \            across_run([[-rise_arm-eps,-eps],[rise_corner,-eps],[rise_corner,eps],\n\
+      \                        [rise_corner-cover_top,cover_top+eps],[-rise_arm-eps,cover_top+eps]],width+2*eps);\n\
+      \        }\n    }\n    module rise_base(profile) {\n        difference() {\n\
+      \            union() {\n                for(upper=[false,true]) rise_leg(profile,upper);\n\
+      \                if (!compact_key) for(upper=[false,true],s=[-1,1]) rise_port(upper)\n\
+      \                    translate([s*key_x,upper ? rise_arm : -rise_arm,0])\n \
+      \                       scale([1,upper ? -1 : 1,1]) pad();\n            }\n\
+      \            for(upper=[false,true],s=[-1,1]) rise_port(upper)\n           \
+      \     translate([s*key_x,upper ? rise_arm : -rise_arm,0]) socket();\n      \
+      \  }\n    }\n    module rise_cover() {\n        skirt_edge=depth+roof-lid_depth;\n\
+      \        // The corner skirt clears the crest. Retaining teeth sit at the two\
+      \ straight ports.\n        section=[[-side,skirt_edge],[-side,cover_top],[side,cover_top],[side,skirt_edge],\n\
+      \                 [inner_lid,skirt_edge],[inner_lid,depth],[-inner_lid,depth],[-inner_lid,skirt_edge]];\n\
+      \        for(upper=[false,true]) {\n            rise_leg(section,upper);\n \
+      \           rise_port(upper) {\n                for(s=[-1,1]) scale([s,1,1])\
+      \ {\n                    translate([0,0,depth]) mirror([0,0,1])\n          \
+      \              hook(upper ? 1.5 : -rise_arm, upper ? rise_arm : -1.5,-roof);\n\
+      \                }\n                translate([0,upper ? rise_arm : -rise_arm,cover_top])\n\
+      \                    scale([1,upper ? -1 : 1,-1])\n                        linear_extrude(roof)\n\
+      \                            translate([-side-lap_gap-skirt,-lap-end_gap])\n\
+      \                                square([width+2*(lap_gap+skirt),lap+end_gap+skirt]);\n\
+      \                for(s=[-1,1]) scale([s,1,1])\n                    translate([side+lap_gap,-skirt+(upper\
+      \ ? rise_arm : -rise_arm-lap-end_gap+skirt),skirt_edge])\n                 \
+      \       cube([skirt,lap+end_gap+skirt,cover_top-skirt_edge]);\n            }\n\
+      \        }\n    }\n    module run() {\n        // Extrude each U as one outline\
+      \ so the flat wall and barb share vertices.\n        // Assembly view uses the\
+      \ nominal seated contour. Print geometry uses the free contour.\n        //\
+      \ Closed corner walls carry the nominal seated profile; the lid flexes over\
+      \ them.\n        seated = flush_lid && (!run_style || (!is_undef($trunking_seated)\
+      \ && $trunking_seated));\n        function face(drop) = finger_root + (finger_height-drop)*(seated\
+      \ ? seated_slope : free_slope);\n        root = flush_lid ? [[side,0],[side,floor_t],[finger_root,sill]]\
       \ : [[side,0],[side,sill]];\n        inside = [[finger_root-wall,sill],[side-wall,floor_t]];\n\
       \        undercut = deep_snap ? catch_depth : 2.35;\n        crest = deep_snap\
       \ ? undercut-barb : 1.85;\n        assert(!deep_snap || ((wide_snap || crest\
@@ -1057,24 +1131,30 @@ thing:
       \ cantilever displacement from the fixed floor, normalized at the crest.\n \
       \       // The upper lead-in translates with the crest as the shaft bends.\n\
       \        function travel(drop, stroke) = let(t=min(1,(depth-drop-floor_t)/(depth-crest_drop-floor_t)))\n\
-      \            stroke*t*t*(3-t)/2;\n        seated_stroke = wide_snap ? barb-snap_overlap\
-      \ : 0;\n        stroke = !wide_snap ? 0 : !is_undef($trunking_snap_stroke) ?\
-      \ $trunking_snap_stroke : seated ? seated_stroke : 0;\n        function free_point(x,drop)\
-      \ = [x-travel(drop,stroke),depth-drop];\n        function fitted_point(x,drop)\
-      \ = free_point(x+travel(drop,seated_stroke),drop);\n        // The seated shaft\
-      \ ends at the ridge nose; its free position includes the preload.\n        neck_height\
-      \ = depth-undercut-rib_height;\n        neck_x = wide_snap ? throat+travel(undercut+rib_height,seated_stroke)\
-      \ : 0;\n        // In the free part this is one straight face from the floor\
-      \ to the retaining neck.\n        // Include the sill station in the flexed\
-      \ contour on both sides of every open slot.\n        function shaft_x(z) = side+(neck_x-side)*(z-floor_t)/(neck_height-floor_t);\n\
+      \            stroke*t*t*(3-t)/2;\n        // The base-down tooth prints in its\
+      \ seated position, with a 45 degree underside.\n        seated_stroke = wide_snap\
+      \ && !base_down ? barb-snap_overlap : 0;\n        stroke = !wide_snap ? 0 :\
+      \ !is_undef($trunking_snap_stroke) ? $trunking_snap_stroke : seated ? seated_stroke\
+      \ : 0;\n        function free_point(x,drop) = [x-travel(drop,stroke),depth-drop];\n\
+      \        function fitted_point(x,drop) = free_point(x+travel(drop,seated_stroke),drop);\n\
+      \        // The seated shaft ends at the ridge nose; its free position includes\
+      \ the preload.\n        neck_height = depth-undercut-rib_height;\n        neck_x\
+      \ = wide_snap ? throat+travel(undercut+rib_height,seated_stroke) : 0;\n    \
+      \    // In the free part this is one straight face from the floor to the retaining\
+      \ neck.\n        // Include the sill station in the flexed contour on both sides\
+      \ of every open slot.\n        function shaft_x(z) = side+(neck_x-side)*(z-floor_t)/(neck_height-floor_t);\n\
       \        function shaft_segment(z0,z1) = stroke==0 ? [[shaft_x(z1),z1]] :\n\
       \            [for(i=[1:4]) let(z=z0+(z1-z0)*i/4) free_point(shaft_x(z),depth-z)];\n\
-      \        lower = wide_snap ? concat([[side,floor_t]],shaft_segment(floor_t,sill))\
-      \ : [];\n        whole_wall = !wide_snap ? [] : stroke==0 ? [[side,floor_t],[neck_x,neck_height]]\
-      \ :\n            concat(lower,shaft_segment(sill,neck_height));\n        //\
-      \ Both seated endpoints come from the cap's 45-degree locking face.\n      \
-      \  // In the free part the rim starts inside the throat so the ridge first contacts\
-      \ the ramp.\n        tooth_outer = wide_snap ? concat(whole_wall, [fitted_point(throat,tip_drop),\n\
+      \        // The flat print has a plumb shaft and a short bevel only at the latch.\n\
+      \        shoulder = base_down ? neck_height-wall_inset : undef;\n        assert(!base_down\
+      \ || (wide_snap && shoulder>sill && slot_angle==0));\n        lower = base_down\
+      \ ? [[side,floor_t],[side,sill]] :\n                wide_snap ? concat([[side,floor_t]],shaft_segment(floor_t,sill))\
+      \ : [];\n        whole_wall = !wide_snap ? [] : base_down ?\n            [[side,floor_t],free_point(side,depth-shoulder),free_point(throat,depth-neck_height)]\
+      \ :\n            stroke==0 ? [[side,floor_t],[neck_x,neck_height]] :\n     \
+      \       concat(lower,shaft_segment(sill,neck_height));\n        // Both seated\
+      \ endpoints come from the cap's 45-degree locking face.\n        // In the free\
+      \ part the rim starts inside the throat so the ridge first contacts the ramp.\n\
+      \        tooth_outer = wide_snap ? concat(whole_wall, [fitted_point(throat,tip_drop),\n\
       \                    fitted_point(inner_lid,crest_drop), free_point(throat-hook_gap,0)])\
       \ : [];\n        // Offset normal to each face, meeting adjacent offsets at\
       \ their miter.\n        // Intersect the two end offsets with the horizontal\
@@ -1116,7 +1196,8 @@ thing:
       \           }\n                for(y=[0,length]) translate([-adapter_half[0],y-adapter_half[1],0])\n\
       \                    cube([2*adapter_half[0],2*adapter_half[1],adapter_top]);\n\
       \            }\n        }\n        assert(solid_span == 0 || (solid_span > setback\
-      \ && slot_angle >= 45 && slot_angle < 90));\n        if (!run_style && wide_snap)\n\
+      \ && (base_down || slot_angle >= 45) && slot_angle < 90));\n        if (piece==\"\
+      rise\") rise_base(channel(finger));\n        else if (!run_style && wide_snap)\n\
       \            fitting_base(tooth_outer,[for(i=[0:len(tooth_outer)-1]) inside_point(tooth_outer,i)]);\n\
       \        else difference() {\n            union() {\n                along_run(channel(finger),0,wide_snap\
       \ ? length : length-gap);\n                if (wide_snap && sill_extra>0) sill_reinforcement();\n\
@@ -1125,14 +1206,13 @@ thing:
       \ run_ends() pad();\n                } else if (puzzle_joint) {\n          \
       \          translate([key_x,0,0]) pad();\n                    translate([key_x,length,0])\
       \ mirror([0,1,0]) pad();\n                    translate([key_x,length,0]) key();\n\
-      \                }\n                for (y=fixings) translate([0,y,0]) fixing_boss();\n\
-      \            }\n            if (paired_sockets) run_ends() socket();\n     \
-      \       else if (puzzle_joint) translate([key_x,0,0]) socket();\n          \
-      \  // Cut the final opening square through the continuous tapered walls.\n \
-      \           if (wide_snap) translate([-side-barb-eps,length-gap,sill])\n   \
-      \             cube([width+2*(barb+eps),gap+eps,finger_height+eps]);\n      \
-      \      if (solid_span > 0 && solid_span + 2*gap < length)\n                for\
-      \ (start=[solid_span:pitch:length-2*gap-eps])\n                    across_run([[start-setback,sill],[start+gap-setback,sill],\n\
+      \                }\n            }\n            if (paired_sockets) run_ends()\
+      \ socket();\n            else if (puzzle_joint) translate([key_x,0,0]) socket();\n\
+      \            // Cut the final opening square through the continuous tapered\
+      \ walls.\n            if (wide_snap) translate([-side-barb-eps,length-gap,sill])\n\
+      \                cube([width+2*(barb+eps),gap+eps,finger_height+eps]);\n   \
+      \         if (solid_span > 0 && solid_span + 2*gap < length)\n             \
+      \   for (start=[solid_span:pitch:length-2*gap-eps])\n                    across_run([[start-setback,sill],[start+gap-setback,sill],\n\
       \                                [start+gap+eps*tan(slot_angle),depth+eps],\n\
       \                                [start+eps*tan(slot_angle),depth+eps]], width+2*(flare+barb+wall));\n\
       \        }\n    }\n    module run_lid() {\n        a = -length/2+end_gap;\n\
@@ -1244,21 +1324,22 @@ thing:
       \ junction();\n    if (piece==\"junction_lid\") color(\"#c4d1d1\") if(wide_snap)\
       \ mirror([1,0,0]) fitting_cover(); else junction_lid();\n    if (piece==\"run\"\
       ) color(\"#447f88\") run();\n    if (piece==\"run_lid\") color(\"#c4d1d1\")\
-      \ run_lid();\n    if (piece==\"end\") color(\"#447f88\") if(integral_end) terminal();\
-      \ else if(wide_snap) run(); else end_base();\n    if (piece==\"end_lid\") color(\"\
-      #c4d1d1\") if(wide_snap) fitting_cover(); else end_lid();\n    if (piece==\"\
-      key\") color(\"#d08b43\") key();\n}\n\n// Closed horizontal contours, stacked\
-      \ at each change of the wall profile.\n// Each station gives XY, its outward\
-      \ unit normal and its port extension vector.\nmodule trunking_loft(stations,\
-      \ profile, reach=0) {\n    n = len(stations);\n    last = len(profile) - 1;\n\
-      \    points = [for (row = profile, s = stations)\n        let(rear = len(row)\
-      \ > 2 && s[4] == 0 && s[5] == 0 ? row[2] : 0,\n            side = len(row) >\
-      \ 3 ? row[3]*sign(s[0]) : 0)\n        [s[0] + row[0]*s[2] + reach*s[4] + side,\
-      \ s[1] + row[0]*s[3] + reach*s[5] + rear, row[1]]];\n    faces = concat(\n \
-      \       [[for (i = [0:n-1]) i]],\n        [for (k = [0:last-1], i = [0:n-1])\n\
-      \            let(a=k*n+i, b=k*n+(i+1)%n) [a, a+n, b+n, b]],\n        [[for (i\
-      \ = [n-1:-1:0]) last*n+i]]\n    );\n    polyhedron(points, faces, convexity=24);\n\
-      }\n"
+      \ run_lid();\n    if (piece==\"rise\") color(\"#447f88\") run();\n    if (piece==\"\
+      rise_lid\") color(\"#c4d1d1\") rise_cover();\n    if (piece==\"end\") color(\"\
+      #447f88\") if(integral_end) terminal(); else if(wide_snap) run(); else end_base();\n\
+      \    if (piece==\"end_lid\") color(\"#c4d1d1\") if(wide_snap) fitting_cover();\
+      \ else end_lid();\n    if (piece==\"key\") color(\"#d08b43\") key();\n}\n\n\
+      // Closed horizontal contours, stacked at each change of the wall profile.\n\
+      // Each station gives XY, its outward unit normal and its port extension vector.\n\
+      module trunking_loft(stations, profile, reach=0) {\n    n = len(stations);\n\
+      \    last = len(profile) - 1;\n    points = [for (row = profile, s = stations)\n\
+      \        let(rear = len(row) > 2 && s[4] == 0 && s[5] == 0 ? row[2] : 0,\n \
+      \           side = len(row) > 3 ? row[3]*sign(s[0]) : 0)\n        [s[0] + row[0]*s[2]\
+      \ + reach*s[4] + side, s[1] + row[0]*s[3] + reach*s[5] + rear, row[1]]];\n \
+      \   faces = concat(\n        [[for (i = [0:n-1]) i]],\n        [for (k = [0:last-1],\
+      \ i = [0:n-1])\n            let(a=k*n+i, b=k*n+(i+1)%n) [a, a+n, b+n, b]],\n\
+      \        [[for (i = [n-1:-1:0]) last*n+i]]\n    );\n    polyhedron(points, faces,\
+      \ convexity=24);\n}\n"
     type: positive
   - depth: 2.45
     pos:
@@ -1284,13 +1365,15 @@ thing:
   components_string:
   - 'raw_scad_shape_positive_type_trunking_upright_module_//assemblyaxes:xacrosstherun_yalongit_zupfromthemountingsurface.
 
-    moduletrunking_upright(piece_width_length_depth_fixings_lifter_gap_sill_wall_floor_t_roof_skirt_
+    moduletrunking_upright(piece_width_length_depth_gap_sill_wall_floor_t_roof_skirt_
 
     lid_depth_barb_hook_gap_flare_preload_end_gap_end_length_radius_lap_lap_gap_
 
     key_neck_key_head_key_t_key_gap_key_bump_key_x_end_notch_end_clearance_
 
-    stations=_ports=_fixing_top=5.3_puzzle_joint=true_run_hook_start=1.9_
+    stations=_ports=_puzzle_joint=true_run_hook_start=1.9_
+
+    neck_reach=1.2_lobe_length=1.4_
 
     paired_sockets=false_compact_key=false_solid_span=0_slot_angle=45_
 
@@ -1300,7 +1383,7 @@ thing:
 
     integral_end=false_end_deck=3.25_screw_inset=5_driver_diameter=7.8_
 
-    relief_width=0_relief_inset=12){
+    relief_width=0_relief_inset=12_rise_corner=0_rise_arm=15_base_down=false){
 
     eps=0.02;
 
@@ -1370,15 +1453,21 @@ thing:
 
     head=key_head/2;
 
-    head_start=1.2+head-neck;
+    head_start=neck_reach+head-neck;
 
-    head_end=head_start+1.4;
+    head_end=head_start+lobe_length;
 
     nose=head_end+head;
 
     pad_length=nose+key_gap+1.1+pad_top-floor_t;
 
-    slit=compact_key?0.4:0.9;
+    slit=compact_key?min(0.6_key_neck/4):0.9;
+
+    //keepthecentresolidandputthedetentsneartheflexibleends.
+
+    slit_start=neck_reach-0.5;
+
+    detent_start=max(head_start_head_end-1.4);
 
     detent_clearance=compact_key?0.06:0.14;
 
@@ -1398,7 +1487,7 @@ thing:
 
     assert(key_bump>key_gap&&key_neck>slit&&(compact_key||(key_t>=2&&key_neck>2)));
 
-    assert(key_head>key_neck&&(compact_key||floor_t<pad_top)&&lifter>floor_t);
+    assert(key_head>key_neck&&(compact_key||floor_t<pad_top));
 
     assert(end_clearance>0&&end_clearance<barb&&end_notch>2*end_clearance);
 
@@ -1481,13 +1570,13 @@ thing:
 
     modulepuzzle_plan(clearance=0){
 
-    points=neck_0_neck_1.2_head_head_start_head_head_end_0_nose_
+    points=neck_0_neck_neck_reach_head_head_start_head_head_end_0_nose_
 
-    -head_head_end_-head_head_start_-neck_1.2_-neck_0_
+    -head_head_end_-head_head_start_-neck_neck_reach_-neck_0_
 
-    -neck_-1.2_-head_-head_start_-head_-head_end_0_-nose_
+    -neck_-neck_reach_-head_-head_start_-head_-head_end_0_-nose_
 
-    head_-head_end_head_-head_start_neck_-1.2;
+    head_-head_end_head_-head_start_neck_-neck_reach;
 
     offset(delta=clearance)polygon(points);
 
@@ -1507,13 +1596,13 @@ thing:
 
     head+key_bump_compact_key?0.9:1.2_head-eps_compact_key?1.3:1.7_
 
-    head_start+0.15_head_end-0.15);
+    detent_start+0.15_head_end-0.15);
 
     }
 
     //separatespringfingersonbothlobescompressasthekeyenters.
 
-    for(s=-1_1)scale(1_s_1)translate(-slit/2_0.7_-eps)
+    for(s=-1_1)scale(1_s_1)translate(-slit/2_slit_start_-eps)
 
     cube(slit_nose+1_key_t+2*eps);
 
@@ -1535,9 +1624,9 @@ thing:
 
     for(sx=-1_1_sy=-1_1)scale(sx_sy_1)
 
-    translate(head-eps_head_start_0.25)
+    translate(head-eps_detent_start_0.25)
 
-    cube(key_bump+detent_clearance_head_end-head_start_compact_key?1.1:1.55);
+    cube(key_bump+detent_clearance_head_end-detent_start_compact_key?1.1:1.55);
 
     }
 
@@ -1549,11 +1638,97 @@ thing:
 
     }
 
-    modulefixing_boss(){
+    modulerise_port(upper){
 
-    root=fixing_top+0.1+lifter-floor_t;
+    if(upper)translate(0_rise_corner_rise_corner)rotate(90_0_0)children();
 
-    across_run(-root_floor_t-eps_-fixing_top_lifter_fixing_top_lifter_root_floor_t-eps_10.4);
+    elsechildren();
+
+    }
+
+    //thetwolegssharethe45-degreejointplane.asmalloverlapfusesthemiter.
+
+    modulerise_leg(profile_upper){
+
+    rise_port(upper)scale(1_upper?-1:1_1)intersection(){
+
+    along_run(profile_-rise_arm_rise_corner+2*eps);
+
+    across_run(-rise_arm-eps_-eps_rise_corner_-eps_rise_corner_eps_
+
+    rise_corner-cover_top_cover_top+eps_-rise_arm-eps_cover_top+eps_width+2*eps);
+
+    }
+
+    }
+
+    modulerise_base(profile){
+
+    difference(){
+
+    union(){
+
+    for(upper=false_true)rise_leg(profile_upper);
+
+    if(!compact_key)for(upper=false_true_s=-1_1)rise_port(upper)
+
+    translate(s*key_x_upper?rise_arm:-rise_arm_0)
+
+    scale(1_upper?-1:1_1)pad();
+
+    }
+
+    for(upper=false_true_s=-1_1)rise_port(upper)
+
+    translate(s*key_x_upper?rise_arm:-rise_arm_0)socket();
+
+    }
+
+    }
+
+    modulerise_cover(){
+
+    skirt_edge=depth+roof-lid_depth;
+
+    //thecornerskirtclearsthecrest.retainingteethsitatthetwostraightports.
+
+    section=-side_skirt_edge_-side_cover_top_side_cover_top_side_skirt_edge_
+
+    inner_lid_skirt_edge_inner_lid_depth_-inner_lid_depth_-inner_lid_skirt_edge;
+
+    for(upper=false_true){
+
+    rise_leg(section_upper);
+
+    rise_port(upper){
+
+    for(s=-1_1)scale(s_1_1){
+
+    translate(0_0_depth)mirror(0_0_1)
+
+    hook(upper?1.5:-rise_arm_upper?rise_arm:-1.5_-roof);
+
+    }
+
+    translate(0_upper?rise_arm:-rise_arm_cover_top)
+
+    scale(1_upper?-1:1_-1)
+
+    linear_extrude(roof)
+
+    translate(-side-lap_gap-skirt_-lap-end_gap)
+
+    square(width+2*(lap_gap+skirt)_lap+end_gap+skirt);
+
+    for(s=-1_1)scale(s_1_1)
+
+    translate(side+lap_gap_-skirt+(upper?rise_arm:-rise_arm-lap-end_gap+skirt)_skirt_edge)
+
+    cube(skirt_lap+end_gap+skirt_cover_top-skirt_edge);
+
+    }
+
+    }
 
     }
 
@@ -1595,7 +1770,9 @@ thing:
 
     stroke*t*t*(3-t)/2;
 
-    seated_stroke=wide_snap?barb-snap_overlap:0;
+    //thebase-downtoothprintsinitsseatedposition_witha45degreeunderside.
+
+    seated_stroke=wide_snap&&!base_down?barb-snap_overlap:0;
 
     stroke=!wide_snap?0:!is_undef($trunking_snap_stroke)?$trunking_snap_stroke:seated?seated_stroke:0;
 
@@ -1619,9 +1796,21 @@ thing:
 
     for(i=1:4)let(z=z0+(z1-z0)*i/4)free_point(shaft_x(z)_depth-z);
 
-    lower=wide_snap?concat(side_floor_t_shaft_segment(floor_t_sill)):;
+    //theflatprinthasaplumbshaftandashortbevelonlyatthelatch.
 
-    whole_wall=!wide_snap?:stroke==0?side_floor_t_neck_x_neck_height:
+    shoulder=base_down?neck_height-wall_inset:undef;
+
+    assert(!base_down||(wide_snap&&shoulder>sill&&slot_angle==0));
+
+    lower=base_down?side_floor_t_side_sill:
+
+    wide_snap?concat(side_floor_t_shaft_segment(floor_t_sill)):;
+
+    whole_wall=!wide_snap?:base_down?
+
+    side_floor_t_free_point(side_depth-shoulder)_free_point(throat_depth-neck_height):
+
+    stroke==0?side_floor_t_neck_x_neck_height:
 
     concat(lower_shaft_segment(sill_neck_height));
 
@@ -1739,9 +1928,11 @@ thing:
 
     }
 
-    assert(solid_span==0||(solid_span>setback&&slot_angle>=45&&slot_angle<90));
+    assert(solid_span==0||(solid_span>setback&&(base_down||slot_angle>=45)&&slot_angle<90));
 
-    if(!run_style&&wide_snap)
+    if(piece=="rise")rise_base(channel(finger));
+
+    elseif(!run_style&&wide_snap)
 
     fitting_base(tooth_outer_for(i=0:len(tooth_outer)-1)inside_point(tooth_outer_i));
 
@@ -1768,8 +1959,6 @@ thing:
     translate(key_x_length_0)key();
 
     }
-
-    for(y=fixings)translate(0_y_0)fixing_boss();
 
     }
 
@@ -2151,6 +2340,10 @@ thing:
 
     if(piece=="run_lid")color("#c4d1d1")run_lid();
 
+    if(piece=="rise")color("#447f88")run();
+
+    if(piece=="rise_lid")color("#c4d1d1")rise_cover();
+
     if(piece=="end")color("#447f88")if(integral_end)terminal();elseif(wide_snap)run();elseend_base();
 
     if(piece=="end_lid")color("#c4d1d1")if(wide_snap)fitting_cover();elseend_lid();
@@ -2194,7 +2387,7 @@ thing:
 
     }
 
-    _source_{''piece'':''end''_''width'':15.0_''length'':75.0_''depth'':27_''fixings'':22.5_52.5_''lifter'':3.6_''fixing_top'':5.3_''puzzle_joint'':true_''run_hook_start'':1.9_''gap'':15.0_''sill'':7.5_''wall'':0.82_''floor_t'':1.6_''roof'':1.6_''skirt'':0.82_''lid_depth'':7.5_''barb'':3.0_''hook_gap'':0.2_''flare'':0.0_''preload'':1.5_''end_gap'':0.2_''end_length'':12.861655331016406_''radius'':7_''lap'':3.0_''lap_gap'':0.3_''key_neck'':1.3_''key_head'':2.1_''key_t'':1.6_''key_gap'':0.18_''key_bump'':0.26_''key_x'':5.165_''end_notch'':3.0_''paired_sockets'':true_''compact_key'':true_''end_clearance'':0.5_''integral_end'':true_''adapter_half'':4.95_10.15_''end_deck'':3.25_''screw_inset'':5.0_''driver_diameter'':7.8_''interlock_depth'':5.0_''wall_inset'':3.0_''catch_edge_inset'':0.0}_module_kwargs'
+    _source_{''piece'':''end''_''width'':15.0_''length'':75.0_''depth'':27_''puzzle_joint'':true_''run_hook_start'':1.9_''gap'':15.0_''sill'':7.5_''wall'':0.82_''floor_t'':1.6_''roof'':1.6_''skirt'':0.82_''lid_depth'':7.5_''barb'':3.0_''hook_gap'':0.2_''flare'':0.0_''preload'':1.5_''end_gap'':0.2_''end_length'':12.861655331016406_''radius'':7_''lap'':3.0_''lap_gap'':0.3_''key_neck'':1.65_''key_head'':2.35_''key_t'':2.4_''key_gap'':0.18_''neck_reach'':2.0_''lobe_length'':3.8_''key_bump'':0.26_''key_x'':5.165_''end_notch'':3.0_''paired_sockets'':true_''compact_key'':true_''end_clearance'':0.5_''integral_end'':true_''adapter_half'':4.95_10.15_''end_deck'':3.25_''screw_inset'':5.0_''driver_diameter'':7.8_''interlock_depth'':5.0_''wall_inset'':3.0_''catch_edge_inset'':0.0}_module_kwargs'
   - oobb_nut_shape_negative_type_m3_radius_name_2.45_depth_0.0_5.0_0_pos_bottom_zz_0_0_90_rot
   - oobb_hole_shape_negative_type_m3_radius_name_3.25_depth_0.0_5.0_0_pos
   depth: 27
@@ -2213,9 +2406,11 @@ thing:
   joint_boss_height_mm: 5.0
   key_clearance_mm: 0.18
   key_detent_mm: 0.26
-  key_head_width_mm: 2.1
-  key_neck_width_mm: 1.3
-  key_thickness_mm: 1.6
+  key_head_width_mm: 2.35
+  key_lobe_length_mm: 3.8
+  key_neck_reach_mm: 2.0
+  key_neck_width_mm: 1.65
+  key_thickness_mm: 2.4
   kwargs:
     cap_catch_edge_inset_mm: 0.0
     cap_interlock_depth_mm: 5.0
@@ -2223,15 +2418,17 @@ thing:
     depth: 27
     driver_access_diameter_mm: 7.8
     end_nut_depth_mm: 2.45
-    filter: wire_trunking_upright
+    filter: ''
     finger_flare_mm: 0.0
     integral_end_roof: true
     joint_boss_height_mm: 5.0
     key_clearance_mm: 0.18
     key_detent_mm: 0.26
-    key_head_width_mm: 2.1
-    key_neck_width_mm: 1.3
-    key_thickness_mm: 1.6
+    key_head_width_mm: 2.35
+    key_lobe_length_mm: 3.8
+    key_neck_reach_mm: 2.0
+    key_neck_width_mm: 1.65
+    key_thickness_mm: 2.4
     link_skirt_depth_mm: 1.75
     modes:
     - 3dpr
@@ -2258,7 +2455,6 @@ thing:
     taxonomy_5: 1_width
     taxonomy_6: 27_mm_depth
     trunking_kind: upright_end
-    typ: all
     wall_inset_mm: 3.0
     wall_mm: 0.82
     width: 1
@@ -2297,9 +2493,11 @@ thing:
     joint_boss_height_mm: 5.0
     key_clearance_mm: 0.18
     key_detent_mm: 0.26
-    key_head_width_mm: 2.1
-    key_neck_width_mm: 1.3
-    key_thickness_mm: 1.6
+    key_head_width_mm: 2.35
+    key_lobe_length_mm: 3.8
+    key_neck_reach_mm: 2.0
+    key_neck_width_mm: 1.65
+    key_thickness_mm: 2.4
     link_skirt_depth_mm: 1.75
     oobb_type: trunking_upright_end
     paired_floor_sockets: true
@@ -2346,9 +2544,11 @@ thing:
         joint_boss_height_mm: 5.0
         key_clearance_mm: 0.18
         key_detent_mm: 0.26
-        key_head_width_mm: 2.1
-        key_neck_width_mm: 1.3
-        key_thickness_mm: 1.6
+        key_head_width_mm: 2.35
+        key_lobe_length_mm: 3.8
+        key_neck_reach_mm: 2.0
+        key_neck_width_mm: 1.65
+        key_thickness_mm: 2.4
         link_skirt_depth_mm: 1.75
         name: oobb_part_wire_trunking_upright_end_plate_1_width_27_mm_depth
         name_proper: Oobb Part Wire Trunking Upright End Plate 1 Width 27 Mm Depth
@@ -2366,9 +2566,11 @@ thing:
           joint_boss_height_mm: 5.0
           key_clearance_mm: 0.18
           key_detent_mm: 0.26
-          key_head_width_mm: 2.1
-          key_neck_width_mm: 1.3
-          key_thickness_mm: 1.6
+          key_head_width_mm: 2.35
+          key_lobe_length_mm: 3.8
+          key_neck_reach_mm: 2.0
+          key_neck_width_mm: 1.65
+          key_thickness_mm: 2.4
           link_skirt_depth_mm: 1.75
           oobb_type: trunking_upright_end
           paired_floor_sockets: true

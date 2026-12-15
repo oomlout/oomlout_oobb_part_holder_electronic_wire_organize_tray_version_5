@@ -4,7 +4,7 @@ AI-generated images and instructions. Errors possible.
 
 ## Summary
 
-A square 90° corner that takes a horizontal run up onto a vertical face.
+A square 90° corner that takes a horizontal run up onto a vertical face. Use the 2.4 mm thick keys supplied for the 22.5 mm channel. They require the enlarged sockets.
 
 ![Production geometry, angled and top views](./studio.png)
 
@@ -26,9 +26,11 @@ finger_flare_mm: 0.0
 joint_boss_height_mm: 5.0
 key_clearance_mm: 0.18
 key_detent_mm: 0.26
-key_head_width_mm: 2.1
-key_neck_width_mm: 1.3
-key_thickness_mm: 1.6
+key_head_width_mm: 5.0
+key_lobe_length_mm: 2.2
+key_neck_reach_mm: 2.0
+key_neck_width_mm: 3.0
+key_thickness_mm: 2.4
 link_skirt_depth_mm: 1.75
 oobb_details:
   cap_catch_edge_inset_mm: 0.0
@@ -39,9 +41,11 @@ oobb_details:
   joint_boss_height_mm: 5.0
   key_clearance_mm: 0.18
   key_detent_mm: 0.26
-  key_head_width_mm: 2.1
-  key_neck_width_mm: 1.3
-  key_thickness_mm: 1.6
+  key_head_width_mm: 5.0
+  key_lobe_length_mm: 2.2
+  key_neck_reach_mm: 2.0
+  key_neck_width_mm: 3.0
+  key_thickness_mm: 2.4
   link_skirt_depth_mm: 1.75
   oobb_type: trunking_upright_rise
   paired_floor_sockets: true
@@ -122,4 +126,4 @@ Bambu Lab P1S · 0.4 mm nozzle · PLA
 
 ## Assembly
 
-Butt the floors together and press a loose puzzle key into each side of the seam. Insert an M3 nut from below into each facing pad, seat the adapter skirt down and tighten the two countersunk screws from above. Lay in the wires and press on the lid.
+Butt the floors together and press the two keys in from below, one on each side of the seam. Insert an M3 nut from below into each facing pad, seat the adapter skirt down and tighten the two countersunk screws from above. Lay in the wires and press on the lid.

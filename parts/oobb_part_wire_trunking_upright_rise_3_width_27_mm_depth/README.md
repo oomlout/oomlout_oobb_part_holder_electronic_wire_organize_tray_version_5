@@ -110,4 +110,4 @@ Bambu Lab P1S · 0.4 mm nozzle · PLA
 
 ## Assembly
 
-Butt the floors together and press a loose puzzle key into each side of the seam. Insert an M3 nut from below into each facing pad, seat the adapter skirt down and tighten the two countersunk screws from above. Lay in the wires and press on the lid.
+Butt the floors together and press the two keys in from below, one on each side of the seam. Insert an M3 nut from below into each facing pad, seat the adapter skirt down and tighten the two countersunk screws from above. Lay in the wires and press on the lid.

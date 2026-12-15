@@ -326,6 +326,8 @@ class PublishedTrunkingTests(unittest.TestCase):
                 self.assertEqual(len(bodies), 4 if record.get("integral_end_roof") else 5)
                 self.assertTrue(all(mesh.is_volume for mesh in bodies))
                 np.testing.assert_allclose([mesh.bounds[0,2] for mesh in bodies], 0, atol=0.001)
+                if record["trunking_kind"] in ("upright_bend", "upright_tee", "upright_cross"):
+                    self.check_mounting_holes(trimesh.load_mesh(folder / "3dpr_base.stl"), [0])
                 if record["trunking_kind"] not in RUN_KINDS:
                     continue
                 depth = record["depth"]
@@ -336,13 +338,9 @@ class PublishedTrunkingTests(unittest.TestCase):
                     base = rotated(translated(base, [0,-depth/2,0]), -pi/2, [1,0,0])
                 else:
                     base = translated(base,[0,length/2,0])
-                # A coplanar cutter can leave an invisible membrane at the top of a boss.
-                axes = [[0,y+length/2,-1] for y in fixing_centres(length)]
-                self.assertFalse(base.ray.intersects_any(axes, [[0,0,1]]*len(axes)).any())
+                self.check_mounting_holes(base, [y+length/2 for y in fixing_centres(length)])
                 lid = trimesh.load_mesh(folder / "3dpr_cap.stl")
                 np.testing.assert_allclose(lid.extents, [15*record["width"],length-0.4,record["straight_cap_depth_mm"]], atol=0.001)
-                if length == 75:
-                    self.check_mounting_holes(base)
 
     def test_low_sill_has_two_extra_lines_at_the_feet_of_the_slots(self):
         from working_3mf import ROOT, designs
@@ -370,15 +368,37 @@ class PublishedTrunkingTests(unittest.TestCase):
                         self.assertAlmostEqual(wall_width(y),thick,places=3)
                     self.assertAlmostEqual(wall_width(foot-6),ordinary,places=3)
 
-    def check_mounting_holes(self, base):
-        # Measure the whole perimeter at the shank and near the top of the cone.
-        for z, radius in ((0.8, 1.8), (3.3, 3.6 - 0.3*1.8/1.9)):
+    def check_mounting_holes(self, base, stations):
+        # OOBB M6 print clearance is 6.5 mm throughout the 1.6 mm floor.
+        axes = [[0,y,-1] for y in stations]
+        self.assertFalse(base.ray.intersects_any(axes, [[0,0,1]]*len(axes)).any())
+        for z in (0.05, 1.55):
             section = base.section(plane_normal=[0, 0, 1], plane_origin=[0, 0, z])
-            for y in (22.5, 52.5):
-                rings = [ring[:, :2] for ring in section.discrete if np.max(np.abs(ring[:, 1]-y)) < 4]
+            for y in stations:
+                rings = [ring[:, :2] for ring in section.discrete if np.max(np.abs(ring[:, :2]-[0,y])) < 4]
                 self.assertEqual(len(rings), 1)
                 radii = np.linalg.norm(rings[0] - [0, y], axis=1)
-                np.testing.assert_allclose(radii, radius, atol=0.009)
+                np.testing.assert_allclose(radii, 3.25, atol=0.009)
+        # Solid immediately outside the hole, flush with the rest of the floor.
+        for y in stations:
+            self.assertEqual(base.contains([[3.9,y,1.55],[3.9,y,1.65]]).tolist(), [True,False])
+
+    def test_small_keys_use_the_available_floor_space(self):
+        from working_3mf import ROOT, designs
+
+        for record, identity, _ in designs():
+            if not record.get("compact_floor_keys"):
+                continue
+            with self.subTest(part=identity):
+                key = trimesh.load_mesh(ROOT/"parts"/identity/"3dpr_link.stl")
+                self.assertTrue(key.is_volume)
+                self.assertGreater(key.extents[1], 14)
+                self.assertAlmostEqual(key.extents[2], 2.4, places=3)
+                mid = key.section([0,1,0],[0,0,0]).discrete
+                self.assertEqual(len(mid), 1)
+                width = record["width"]
+                self.assertAlmostEqual(np.ptp(mid[0][:,0]), 1.65 if width==1 else 3, places=3)
+                self.assertAlmostEqual(key.extents[0], 2.87 if width==1 else 5.52, places=3)
 
 
     def test_fitting_latches_hardware_and_overlapping_lids(self):

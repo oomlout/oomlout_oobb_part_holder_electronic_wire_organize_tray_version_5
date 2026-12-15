@@ -57,9 +57,23 @@ Choose a width and depth before choosing a length. Each family includes a matchi
 
 | Family | Base width | Open rim height | Joint between sections |
 | --- | --- | --- | --- |
-| [1 OOBB unit]({navigation}/1_width/) | 15 mm | 21 or 27 mm | Two compact floor keys and an M3 screw joiner |
-| [1.5 OOBB units]({navigation}/1_5_width/) | 22.5 mm | 27 mm | Two compact floor keys and an M3 screw joiner |
+| [1 OOBB unit]({navigation}/1_width/) | 15 mm | 21 or 27 mm | Two 15 mm family keys and an M3 screw joiner |
+| [1.5 OOBB units]({navigation}/1_5_width/) | 22.5 mm | 27 mm | Two 22.5 mm family keys and an M3 screw joiner |
 | [3 OOBB units]({navigation}/3_width/) | 45 mm | 27 mm | Two floor keys and an M3 screw joiner |
+
+### Mounting and joining
+
+Straight runs, sideways bends, tees and crosses have plain M6 mounting holes through the flat 1.6 mm floor. The printed diameter is 6.5 mm. The screw head sits above the floor. The centre pads at the seams still take M3 nuts for the screw joiner.
+
+On 15 mm runs, check the head and driver clearance before assembly. The snap lips narrow the top opening. Feed the screw head through a side slot or an open end before joining sections if it cannot pass between the lips.
+
+Use the two keys supplied with the matching width. The 15 mm and 22.5 mm families now have longer, thicker keys and matching sockets. They install from below and sit flush with the mounting surface. Earlier narrow sockets will not accept these keys. Use the M3 joiner when connecting to an older section.
+
+| Channel width | Key length | Maximum width including detents | Thickness |
+| --- | --- | --- | --- |
+| 15 mm | 14.24 mm | 2.87 mm | 2.4 mm |
+| 22.5 mm | 14.8 mm | 5.52 mm | 2.4 mm |
+| 45 mm | 18.3 mm | 9.7 mm | 2.2 mm |
 
 ### Base-down straight runs
 
@@ -109,9 +123,10 @@ Each individual design folder also contains its single-plate 3MF and separate ST
 
 ## Assembly
 
-1. Butt the floors together and press two loose puzzle keys into the sockets, one on each side of the seam. Print one pair of keys per seam in the matching width.
+1. Butt the floors together and press two loose puzzle keys into the sockets from below, one on each side of the seam. Print one pair of keys per seam in the matching width.
 2. For a screwed seam, insert an M3 nut from below into each centreline pad before mounting the bases. Seat the screw joiner skirt down over the pads and tighten two countersunk M3 screws from above.
-3. Lay in the wires. Snap the straight lids on first, then snap the junction lids over them. At a terminal, slide the adapter into the end cap before joining it to the run, install the keys from below and tighten the end screw through the access hole in the roof. Slip the straight lid under the end lip.
+3. At a terminal, slide the adapter into the end cap before joining it to the run, install the keys from below and tighten the end screw through the access hole in the roof.
+4. Mount the bases through the M6 clearance holes and lay in the wires. Slip the straight lid under any end lip and press it down. Snap the junction lids over the straight lids.
 
 The published checks cover digital fit and slicing. Physical snap force depends on filament and printer tolerances.
 

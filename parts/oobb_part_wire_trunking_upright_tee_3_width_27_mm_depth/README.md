@@ -4,7 +4,7 @@ AI-generated images and instructions. Errors possible.
 
 ## Summary
 
-A three-port fitting that branches a cable route to either side. Two 1.2 mm rounded relief cuts per port free the straight latch tabs from the corner skirts.
+A three-port fitting that branches a cable route to either side. Two 1.2 mm rounded relief cuts per port free the straight latch tabs from the corner skirts. A plain 6.5 mm M6 clearance hole passes through the centre of the flat 1.6 mm floor.
 
 ![Production geometry, angled and top views](./studio.png)
 
@@ -24,6 +24,7 @@ depth: 27
 finger_flare_mm: 0.0
 joint_boss_height_mm: 5.0
 link_skirt_depth_mm: 1.75
+mounting_hole_size: m6
 oobb_details:
   cap_catch_edge_inset_mm: 0.0
   cap_interlock_depth_mm: 5.0
@@ -31,6 +32,7 @@ oobb_details:
   finger_flare_mm: 0.0
   joint_boss_height_mm: 5.0
   link_skirt_depth_mm: 1.75
+  mounting_hole_size: m6
   oobb_type: trunking_upright_junction
   paired_floor_sockets: true
   puzzle_joint: true
@@ -110,4 +112,4 @@ Bambu Lab P1S · 0.4 mm nozzle · PLA
 
 ## Assembly
 
-Butt the floors together and press a loose puzzle key into each side of the seam. Insert an M3 nut from below into each facing pad, seat the adapter skirt down and tighten the two countersunk screws from above. Lay in the wires and press on the lid.
+Butt the floors together and press the two keys in from below, one on each side of the seam. Insert an M3 nut from below into each facing pad, seat the adapter skirt down and tighten the two countersunk screws from above. Fasten the base through the M6 floor mounting hole. Lay in the wires and press on the lid.

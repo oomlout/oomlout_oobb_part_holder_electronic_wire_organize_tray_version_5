@@ -48,7 +48,7 @@ kwargs:
   depth: 27
   driver_access_diameter_mm: 7.8
   end_nut_depth_mm: 2.45
-  filter: wire_trunking_upright
+  filter: ''
   finger_flare_mm: 0.0
   integral_end_roof: true
   joint_boss_height_mm: 5.0
@@ -77,7 +77,6 @@ kwargs:
   taxonomy_5: 3_width
   taxonomy_6: 27_mm_depth
   trunking_kind: upright_end
-  typ: all
   wall_inset_mm: 3.0
   wall_mm: 0.82
   width: 3

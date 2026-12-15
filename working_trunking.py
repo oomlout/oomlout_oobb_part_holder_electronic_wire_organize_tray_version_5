@@ -139,10 +139,12 @@ def joint_pad(thing, port, d, *, add_pad=True, frame=None):
         components[first:] = [turned(shape) for shape in components[first:]]
 
 
-def mounting_lifter(thing, x, y, d):
+def mounting_hole(thing, x, y, **kwargs):
+    """Cut the floor only. Seam hardware uses separate M3 pads and joiners."""
     import oobb
 
-    oobb.append_full(
-        thing, type="positive", shape="cylinder", r=d.lifter_radius, h=d.lifter_height, pos=[x, y, 0]
-    )
-    countersink(thing, [x, y, d.lifter_height], depth=d.lifter_height)
+    size = kwargs.get("mounting_hole_size", "m6")
+    floor = kwargs.get("floor_mm", 1.6)
+    extra = kwargs.get("fixing_cut_extra_mm", 0.02)
+    oobb.append_full(thing, type="negative", shape="oobb_hole", radius_name=size,
+                     depth=floor+2*extra, pos=[x, y, -extra])

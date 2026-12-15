@@ -43,9 +43,11 @@ id_oobb: oobb_part_wire_trunking_base_down_1_width_16_height_27_mm_depth_2_pitch
 joint_boss_height_mm: 5.0
 key_clearance_mm: 0.18
 key_detent_mm: 0.26
-key_head_width_mm: 2.1
-key_neck_width_mm: 1.3
-key_thickness_mm: 1.6
+key_head_width_mm: 2.35
+key_lobe_length_mm: 3.8
+key_neck_reach_mm: 2.0
+key_neck_width_mm: 1.65
+key_thickness_mm: 2.4
 kwargs:
   cap_catch_edge_inset_mm: 0.0
   cap_interlock_depth_mm: 5.0
@@ -57,12 +59,15 @@ kwargs:
   joint_boss_height_mm: 5.0
   key_clearance_mm: 0.18
   key_detent_mm: 0.26
-  key_head_width_mm: 2.1
-  key_neck_width_mm: 1.3
-  key_thickness_mm: 1.6
+  key_head_width_mm: 2.35
+  key_lobe_length_mm: 3.8
+  key_neck_reach_mm: 2.0
+  key_neck_width_mm: 1.65
+  key_thickness_mm: 2.4
   link_skirt_depth_mm: 1.75
   modes:
   - 3dpr
+  mounting_hole_size: m6
   navigation: false
   oomp_mode: project
   oomp_run: true
@@ -94,7 +99,6 @@ kwargs:
   taxonomy_6: 27_mm_depth
   taxonomy_7: 2_pitch
   trunking_kind: base_down_run
-  typ: all
   wall_inset_mm: 3.0
   wall_mm: 1.23
   width: 1
@@ -111,6 +115,7 @@ md5_6: 606b42
 md5_6_alpha: 3rfpe
 md5_6_alpha_upper: 3RFPE
 md5_6_upper: 606B42
+mounting_hole_size: m6
 name: Oobb Part Wire Trunking Base Down 1 Width 16 Height 27 Mm Depth 2 Pitch
 name_no_class: Oobb Part Wire Trunking Base Down 1 Width 16 Height 27 Mm Depth 2 Pitch
 name_no_size: Oobb Part Wire Trunking Base Down 1 Width 16 Height 27 Mm Depth 2 Pitch
@@ -128,10 +133,13 @@ oobb_details:
   joint_boss_height_mm: 5.0
   key_clearance_mm: 0.18
   key_detent_mm: 0.26
-  key_head_width_mm: 2.1
-  key_neck_width_mm: 1.3
-  key_thickness_mm: 1.6
+  key_head_width_mm: 2.35
+  key_lobe_length_mm: 3.8
+  key_neck_reach_mm: 2.0
+  key_neck_width_mm: 1.65
+  key_thickness_mm: 2.4
   link_skirt_depth_mm: 1.75
+  mounting_hole_size: m6
   oobb_type: trunking_base_down
   paired_floor_sockets: true
   puzzle_joint: true
@@ -184,10 +192,13 @@ oomlout_ai_roboclick_1:
       joint_boss_height_mm: 5.0
       key_clearance_mm: 0.18
       key_detent_mm: 0.26
-      key_head_width_mm: 2.1
-      key_neck_width_mm: 1.3
-      key_thickness_mm: 1.6
+      key_head_width_mm: 2.35
+      key_lobe_length_mm: 3.8
+      key_neck_reach_mm: 2.0
+      key_neck_width_mm: 1.65
+      key_thickness_mm: 2.4
       link_skirt_depth_mm: 1.75
+      mounting_hole_size: m6
       name: oobb_part_wire_trunking_base_down_1_width_16_height_27_mm_depth_2_pitch
       name_proper: Oobb Part Wire Trunking Base Down 1 Width 16 Height 27 Mm Depth
         2 Pitch
@@ -205,10 +216,13 @@ oomlout_ai_roboclick_1:
         joint_boss_height_mm: 5.0
         key_clearance_mm: 0.18
         key_detent_mm: 0.26
-        key_head_width_mm: 2.1
-        key_neck_width_mm: 1.3
-        key_thickness_mm: 1.6
+        key_head_width_mm: 2.35
+        key_lobe_length_mm: 3.8
+        key_neck_reach_mm: 2.0
+        key_neck_width_mm: 1.65
+        key_thickness_mm: 2.4
         link_skirt_depth_mm: 1.75
+        mounting_hole_size: m6
         oobb_type: trunking_base_down
         paired_floor_sockets: true
         puzzle_joint: true
@@ -466,14 +480,6 @@ thing:
           end_gap: 0.2
           end_length: 15.0
           end_notch: 3.0
-          fixing_top: 5.3
-          fixings:
-          - 22.5
-          - 67.5
-          - 112.5
-          - 157.5
-          - 202.5
-          - 217.5
           flare: 0.0
           floor_t: 1.6
           gap: 15.0
@@ -481,15 +487,16 @@ thing:
           interlock_depth: 5.0
           key_bump: 0.26
           key_gap: 0.18
-          key_head: 2.1
-          key_neck: 1.3
-          key_t: 1.6
+          key_head: 2.35
+          key_neck: 1.65
+          key_t: 2.4
           key_x: 5.165
           lap: 3.0
           lap_gap: 0.3
           length: 240.0
           lid_depth: 7.5
-          lifter: 3.6
+          lobe_length: 3.8
+          neck_reach: 2.0
           paired_sockets: true
           piece: run
           preload: 1.5
@@ -512,75 +519,78 @@ thing:
         - 0
         shape: raw_scad
         source: "// Assembly axes: X across the run, Y along it, Z up from the mounting\
-          \ surface.\nmodule trunking_upright(piece, width, length, depth, fixings,\
-          \ lifter, gap, sill, wall, floor_t, roof, skirt,\n                     \
-          \   lid_depth, barb, hook_gap, flare, preload, end_gap, end_length, radius,\
-          \ lap, lap_gap,\n                        key_neck, key_head, key_t, key_gap,\
-          \ key_bump, key_x, end_notch, end_clearance,\n                        stations=[],\
-          \ ports=[], fixing_top=5.3, puzzle_joint=true, run_hook_start=1.9,\n   \
-          \                     paired_sockets=false, compact_key=false, solid_span=0,\
-          \ slot_angle=45,\n                        interlock_depth=undef, wall_inset=undef,\
-          \ catch_edge_inset=undef,\n                        sill_extra=0, sill_overlap=5,\
-          \ adapter_half=[0,0], adapter_top=0,\n                        integral_end=false,\
-          \ end_deck=3.25, screw_inset=5, driver_diameter=7.8,\n                 \
-          \       relief_width=0, relief_inset=12, rise_corner=0, rise_arm=15, base_down=false)\
-          \ {\n    eps = 0.02;\n    side = width/2;\n    run_style = piece==\"run\"\
-          \ || piece==\"run_lid\";\n    finger_height = depth-sill;\n    free_slope\
-          \ = flare/finger_height;\n    // At the retaining crest, the compressed\
-          \ finger, barb, running clearance and lid skirt\n    // fit exactly inside\
-          \ the base footprint. Both outside lid faces are flat.\n    flush_lid =\
-          \ paired_sockets && piece!=\"key\";\n    wide_snap = flush_lid && !is_undef(interlock_depth)\
-          \ && !is_undef(wall_inset);\n    edge_catch = wide_snap && !is_undef(catch_edge_inset);\n\
-          \    // Draw the solid sill gently inboard above the floor. A vertical seated\
-          \ finger then\n    // needs exactly the free splay in travel, even with\
-          \ a skirt and barb inside the footprint.\n    finger_root = flush_lid ?\
-          \ side-skirt-hook_gap-(wide_snap ? wall : barb) : side;\n    seated_slope\
-          \ = flush_lid ? 0 : (flare-preload)/finger_height;\n    fit_slope = run_style\
-          \ ? seated_slope : 0;\n    nose_gap = flush_lid ? hook_gap/2 : (run_style\
-          \ ? 0 : end_clearance);\n    inner_lid = flush_lid ? side-skirt : side +\
-          \ (finger_height-1.85)*fit_slope + barb + (run_style ? hook_gap : end_clearance);\n\
-          \    outer_lid = inner_lid + skirt;\n    // Intersect the 45 degree lid\
-          \ ramp with the wall at its fitted inclination.\n    deep_snap = flush_lid\
-          \ && !is_undef(interlock_depth);\n    // The lower edge of the rib is located\
-          \ from the open skirt edge.\n    throat = wide_snap ? side-wall_inset :\
-          \ undef;\n    rib_height = edge_catch ? 0.6 : 0.2;\n    catch_depth = edge_catch\
-          \ ? lid_depth-roof-catch_edge_inset-rib_height : interlock_depth;\n    snap_overlap\
-          \ = wide_snap ? inner_lid-throat : 0;\n    ramp_start = wide_snap ? catch_depth-(inner_lid-throat)\
-          \ :\n                 deep_snap ? interlock_depth-(inner_lid-finger_root-nose_gap)\
+          \ surface.\nmodule trunking_upright(piece, width, length, depth, gap, sill,\
+          \ wall, floor_t, roof, skirt,\n                        lid_depth, barb,\
+          \ hook_gap, flare, preload, end_gap, end_length, radius, lap, lap_gap,\n\
+          \                        key_neck, key_head, key_t, key_gap, key_bump, key_x,\
+          \ end_notch, end_clearance,\n                        stations=[], ports=[],\
+          \ puzzle_joint=true, run_hook_start=1.9,\n                        neck_reach=1.2,\
+          \ lobe_length=1.4,\n                        paired_sockets=false, compact_key=false,\
+          \ solid_span=0, slot_angle=45,\n                        interlock_depth=undef,\
+          \ wall_inset=undef, catch_edge_inset=undef,\n                        sill_extra=0,\
+          \ sill_overlap=5, adapter_half=[0,0], adapter_top=0,\n                 \
+          \       integral_end=false, end_deck=3.25, screw_inset=5, driver_diameter=7.8,\n\
+          \                        relief_width=0, relief_inset=12, rise_corner=0,\
+          \ rise_arm=15, base_down=false) {\n    eps = 0.02;\n    side = width/2;\n\
+          \    run_style = piece==\"run\" || piece==\"run_lid\";\n    finger_height\
+          \ = depth-sill;\n    free_slope = flare/finger_height;\n    // At the retaining\
+          \ crest, the compressed finger, barb, running clearance and lid skirt\n\
+          \    // fit exactly inside the base footprint. Both outside lid faces are\
+          \ flat.\n    flush_lid = paired_sockets && piece!=\"key\";\n    wide_snap\
+          \ = flush_lid && !is_undef(interlock_depth) && !is_undef(wall_inset);\n\
+          \    edge_catch = wide_snap && !is_undef(catch_edge_inset);\n    // Draw\
+          \ the solid sill gently inboard above the floor. A vertical seated finger\
+          \ then\n    // needs exactly the free splay in travel, even with a skirt\
+          \ and barb inside the footprint.\n    finger_root = flush_lid ? side-skirt-hook_gap-(wide_snap\
+          \ ? wall : barb) : side;\n    seated_slope = flush_lid ? 0 : (flare-preload)/finger_height;\n\
+          \    fit_slope = run_style ? seated_slope : 0;\n    nose_gap = flush_lid\
+          \ ? hook_gap/2 : (run_style ? 0 : end_clearance);\n    inner_lid = flush_lid\
+          \ ? side-skirt : side + (finger_height-1.85)*fit_slope + barb + (run_style\
+          \ ? hook_gap : end_clearance);\n    outer_lid = inner_lid + skirt;\n   \
+          \ // Intersect the 45 degree lid ramp with the wall at its fitted inclination.\n\
+          \    deep_snap = flush_lid && !is_undef(interlock_depth);\n    // The lower\
+          \ edge of the rib is located from the open skirt edge.\n    throat = wide_snap\
+          \ ? side-wall_inset : undef;\n    rib_height = edge_catch ? 0.6 : 0.2;\n\
+          \    catch_depth = edge_catch ? lid_depth-roof-catch_edge_inset-rib_height\
+          \ : interlock_depth;\n    snap_overlap = wide_snap ? inner_lid-throat :\
+          \ 0;\n    ramp_start = wide_snap ? catch_depth-(inner_lid-throat) :\n  \
+          \               deep_snap ? interlock_depth-(inner_lid-finger_root-nose_gap)\
           \ : (run_style ? run_hook_start : 1.5);\n    tip_drop = wide_snap ? catch_depth\
           \ :\n               (ramp_start + inner_lid - finger_root - nose_gap - finger_height*fit_slope)/(1-fit_slope);\n\
           \    tip = wide_snap ? throat : finger_root + (finger_height-tip_drop)*fit_slope\
           \ + nose_gap;\n    lead_drop = wide_snap ? lid_depth-roof-tip_drop-0.2 :\
           \ 0.39*(inner_lid-tip);\n    pad_top = key_t + 0.15;\n    neck = key_neck/2;\n\
-          \    head = key_head/2;\n    head_start = 1.2 + head - neck;\n    head_end\
-          \ = head_start + 1.4;\n    nose = head_end + head;\n    pad_length = nose\
-          \ + key_gap + 1.1 + pad_top - floor_t;\n    slit = compact_key ? 0.4 : 0.9;\n\
-          \    detent_clearance = compact_key ? 0.06 : 0.14;\n    cover_top = depth\
-          \ + 2*roof + lap_gap;\n    cover_outer = side + (finger_height-1.85)*seated_slope\
-          \ + barb + hook_gap + 2*skirt + lap_gap;\n    assert(length > gap && depth\
-          \ > sill && sill > floor_t);\n    assert(!edge_catch || (catch_edge_inset\
-          \ >= 0 && ramp_start > 0));\n    assert(!puzzle_joint || width > key_head\
-          \ + 2*wall + 4);\n    assert(piece==\"key\" || ((flush_lid || (flare >=\
-          \ preload && preload > 0)) && free_slope < 1));\n    assert(piece==\"key\"\
-          \ || (barb > hook_gap && lead_drop > 0 && tip_drop + 0.2 + lead_drop <=\
-          \ lid_depth-roof+eps));\n    assert(key_bump > key_gap && key_neck > slit\
-          \ && (compact_key || (key_t >= 2 && key_neck > 2)));\n    assert(key_head\
-          \ > key_neck && (compact_key || floor_t < pad_top) && lifter > floor_t);\n\
-          \    assert(end_clearance > 0 && end_clearance < barb && end_notch > 2*end_clearance);\n\
-          \    assert(2*pad_length < length && (integral_end || pad_length < end_length-wall)\
-          \ && radius < end_length);\n\n    // An X/Z profile extruded from y0 to\
-          \ y1.\n    module along_run(points, y0, y1) {\n        translate([0,y1,0])\
-          \ rotate([90,0,0]) linear_extrude(y1-y0) polygon(points);\n    }\n    //\
-          \ A Y/Z section extruded across X. Its sloping ends support the upright\
-          \ print.\n    module across_run(points, span) {\n        translate([-span/2,0,0])\
-          \ rotate([90,0,90]) linear_extrude(span) polygon(points);\n    }\n    //\
-          \ Parallel contours share corner centres, so the snap faces stay matched\
-          \ around the back.\n    function end_contour(back, offset, front, mouth_extra=0,\
-          \ plain_front=undef) =\n        let(rad=radius+offset, outer=side+offset,\n\
-          \            mouth=(is_undef(plain_front) ? outer : side+plain_front)+mouth_extra,\n\
-          \            right=concat([[mouth,front]], mouth_extra>0 && front<0 ? [[mouth,0]]\
-          \ : [],\n                         is_undef(plain_front) ? [] :\n       \
-          \                      [[mouth-mouth_extra*end_notch/(back-radius),end_notch]],\n\
+          \    head = key_head/2;\n    head_start = neck_reach + head - neck;\n  \
+          \  head_end = head_start + lobe_length;\n    nose = head_end + head;\n \
+          \   pad_length = nose + key_gap + 1.1 + pad_top - floor_t;\n    slit = compact_key\
+          \ ? min(0.6,key_neck/4) : 0.9;\n    // Keep the centre solid and put the\
+          \ detents near the flexible ends.\n    slit_start = neck_reach - 0.5;\n\
+          \    detent_start = max(head_start,head_end-1.4);\n    detent_clearance\
+          \ = compact_key ? 0.06 : 0.14;\n    cover_top = depth + 2*roof + lap_gap;\n\
+          \    cover_outer = side + (finger_height-1.85)*seated_slope + barb + hook_gap\
+          \ + 2*skirt + lap_gap;\n    assert(length > gap && depth > sill && sill\
+          \ > floor_t);\n    assert(!edge_catch || (catch_edge_inset >= 0 && ramp_start\
+          \ > 0));\n    assert(!puzzle_joint || width > key_head + 2*wall + 4);\n\
+          \    assert(piece==\"key\" || ((flush_lid || (flare >= preload && preload\
+          \ > 0)) && free_slope < 1));\n    assert(piece==\"key\" || (barb > hook_gap\
+          \ && lead_drop > 0 && tip_drop + 0.2 + lead_drop <= lid_depth-roof+eps));\n\
+          \    assert(key_bump > key_gap && key_neck > slit && (compact_key || (key_t\
+          \ >= 2 && key_neck > 2)));\n    assert(key_head > key_neck && (compact_key\
+          \ || floor_t < pad_top));\n    assert(end_clearance > 0 && end_clearance\
+          \ < barb && end_notch > 2*end_clearance);\n    assert(2*pad_length < length\
+          \ && (integral_end || pad_length < end_length-wall) && radius < end_length);\n\
+          \n    // An X/Z profile extruded from y0 to y1.\n    module along_run(points,\
+          \ y0, y1) {\n        translate([0,y1,0]) rotate([90,0,0]) linear_extrude(y1-y0)\
+          \ polygon(points);\n    }\n    // A Y/Z section extruded across X. Its sloping\
+          \ ends support the upright print.\n    module across_run(points, span) {\n\
+          \        translate([-span/2,0,0]) rotate([90,0,90]) linear_extrude(span)\
+          \ polygon(points);\n    }\n    // Parallel contours share corner centres,\
+          \ so the snap faces stay matched around the back.\n    function end_contour(back,\
+          \ offset, front, mouth_extra=0, plain_front=undef) =\n        let(rad=radius+offset,\
+          \ outer=side+offset,\n            mouth=(is_undef(plain_front) ? outer :\
+          \ side+plain_front)+mouth_extra,\n            right=concat([[mouth,front]],\
+          \ mouth_extra>0 && front<0 ? [[mouth,0]] : [],\n                       \
+          \  is_undef(plain_front) ? [] :\n                             [[mouth-mouth_extra*end_notch/(back-radius),end_notch]],\n\
           \                         [for (i=[0:16]) [side-radius+rad*cos(i*90/16),\
           \ back-radius+rad*sin(i*90/16)]]))\n        concat(right,[for (i=[len(right)-1:-1:0])\
           \ [-right[i][0],right[i][1]]]);\n\n    // Each row gives a height, the rear\
@@ -597,35 +607,34 @@ thing:
           \        along_run([[inner_lid+eps,z+ramp_start-eps], [tip,z+tip_drop],\n\
           \                   [tip,z+tip_drop+rib_height],\n                   [inner_lid+eps,z+tip_drop+rib_height+(edge_catch\
           \ ? 0 : lead_drop)]],y0,y1);\n    }\n\n    module puzzle_plan(clearance=0)\
-          \ {\n        points = [[neck,0],[neck,1.2],[head,head_start],[head,head_end],[0,nose],\n\
-          \                  [-head,head_end],[-head,head_start],[-neck,1.2],[-neck,0],\n\
-          \                  [-neck,-1.2],[-head,-head_start],[-head,-head_end],[0,-nose],\n\
-          \                  [head,-head_end],[head,-head_start],[neck,-1.2]];\n \
-          \       offset(delta=clearance) polygon(points);\n    }\n    module key()\
+          \ {\n        points = [[neck,0],[neck,neck_reach],[head,head_start],[head,head_end],[0,nose],\n\
+          \                  [-head,head_end],[-head,head_start],[-neck,neck_reach],[-neck,0],\n\
+          \                  [-neck,-neck_reach],[-head,-head_start],[-head,-head_end],[0,-nose],\n\
+          \                  [head,-head_end],[head,-head_start],[neck,-neck_reach]];\n\
+          \        offset(delta=clearance) polygon(points);\n    }\n    module key()\
           \ {\n        difference() {\n            union() {\n                linear_extrude(key_t)\
           \ puzzle_plan();\n                for (sx=[-1,1], sy=[-1,1]) scale([sx,sy,1])\n\
           \                    along_run([[head-eps,0.3],[head+key_bump,compact_key\
           \ ? 0.7 : 0.95],\n                               [head+key_bump,compact_key\
           \ ? 0.9 : 1.2],[head-eps,compact_key ? 1.3 : 1.7]],\n                  \
-          \            head_start+0.15,head_end-0.15);\n            }\n          \
-          \  // Separate spring fingers on both lobes compress as the key enters.\n\
-          \            for (s=[-1,1]) scale([1,s,1]) translate([-slit/2,0.7,-eps])\n\
+          \            detent_start+0.15,head_end-0.15);\n            }\n        \
+          \    // Separate spring fingers on both lobes compress as the key enters.\n\
+          \            for (s=[-1,1]) scale([1,s,1]) translate([-slit/2,slit_start,-eps])\n\
           \                cube([slit,nose+1,key_t+2*eps]);\n        }\n    }\n  \
           \  module pad() {\n        across_run([[0,floor_t-eps],[pad_length,floor_t-eps],\n\
           \                    [pad_length-(pad_top-floor_t),pad_top],[0,pad_top]],key_head+2*(key_gap+1.4));\n\
           \    }\n    module socket() {\n        translate([0,0,-eps]) linear_extrude(pad_top+2*eps)\
           \ puzzle_plan(key_gap);\n        for (sx=[-1,1],sy=[-1,1]) scale([sx,sy,1])\n\
-          \            translate([head-eps,head_start,0.25])\n                cube([key_bump+detent_clearance,head_end-head_start,compact_key\
+          \            translate([head-eps,detent_start,0.25])\n                cube([key_bump+detent_clearance,head_end-detent_start,compact_key\
           \ ? 1.1 : 1.55]);\n    }\n    module run_ends() {\n        for (end=[0,1],\
           \ x=[-key_x,key_x])\n            translate([x,end*length,0]) scale([1,end==0\
-          \ ? 1 : -1,1]) children();\n    }\n    module fixing_boss() {\n        root\
-          \ = fixing_top+0.1+lifter-floor_t;\n        across_run([[-root,floor_t-eps],[-fixing_top,lifter],[fixing_top,lifter],[root,floor_t-eps]],10.4);\n\
-          \    }\n    module rise_port(upper) {\n        if (upper) translate([0,rise_corner,rise_corner])\
-          \ rotate([90,0,0]) children();\n        else children();\n    }\n    //\
-          \ The two legs share the 45-degree joint plane. A small overlap fuses the\
-          \ miter.\n    module rise_leg(profile, upper) {\n        rise_port(upper)\
-          \ scale([1,upper ? -1 : 1,1]) intersection() {\n            along_run(profile,-rise_arm,rise_corner+2*eps);\n\
-          \            across_run([[-rise_arm-eps,-eps],[rise_corner,-eps],[rise_corner,eps],\n\
+          \ ? 1 : -1,1]) children();\n    }\n    module rise_port(upper) {\n     \
+          \   if (upper) translate([0,rise_corner,rise_corner]) rotate([90,0,0]) children();\n\
+          \        else children();\n    }\n    // The two legs share the 45-degree\
+          \ joint plane. A small overlap fuses the miter.\n    module rise_leg(profile,\
+          \ upper) {\n        rise_port(upper) scale([1,upper ? -1 : 1,1]) intersection()\
+          \ {\n            along_run(profile,-rise_arm,rise_corner+2*eps);\n     \
+          \       across_run([[-rise_arm-eps,-eps],[rise_corner,-eps],[rise_corner,eps],\n\
           \                        [rise_corner-cover_top,cover_top+eps],[-rise_arm-eps,cover_top+eps]],width+2*eps);\n\
           \        }\n    }\n    module rise_base(profile) {\n        difference()\
           \ {\n            union() {\n                for(upper=[false,true]) rise_leg(profile,upper);\n\
@@ -747,11 +756,10 @@ thing:
           \ run_ends() pad();\n                } else if (puzzle_joint) {\n      \
           \              translate([key_x,0,0]) pad();\n                    translate([key_x,length,0])\
           \ mirror([0,1,0]) pad();\n                    translate([key_x,length,0])\
-          \ key();\n                }\n                for (y=fixings) translate([0,y,0])\
-          \ fixing_boss();\n            }\n            if (paired_sockets) run_ends()\
-          \ socket();\n            else if (puzzle_joint) translate([key_x,0,0]) socket();\n\
-          \            // Cut the final opening square through the continuous tapered\
-          \ walls.\n            if (wide_snap) translate([-side-barb-eps,length-gap,sill])\n\
+          \ key();\n                }\n            }\n            if (paired_sockets)\
+          \ run_ends() socket();\n            else if (puzzle_joint) translate([key_x,0,0])\
+          \ socket();\n            // Cut the final opening square through the continuous\
+          \ tapered walls.\n            if (wide_snap) translate([-side-barb-eps,length-gap,sill])\n\
           \                cube([width+2*(barb+eps),gap+eps,finger_height+eps]);\n\
           \            if (solid_span > 0 && solid_span + 2*gap < length)\n      \
           \          for (start=[solid_span:pitch:length-2*gap-eps])\n           \
@@ -1058,846 +1066,186 @@ thing:
         r: 1.5
         shape: cylinder
         type: negative
-    - - objects:
-        - - depth: 3.602
-            h: 1.7
-            inclusion: laser
-            pos:
-            - 0
-            - 0
-            - -1.7
-            r1: 1.5
-            r2: 2.4
-            shape: cylinder
-            type: positive
-        - - depth: 3.602
-            h: 3.602
-            inclusion: laser
-            pos:
-            - 0
-            - 0
-            - -3.602
-            r: 1.5
-            radius: 1.5
-            shape: cylinder
-            type: positive
-          - depth: 3.602
-            h: 3.602
-            inclusion: 3dpr
-            pos:
-            - 0
-            - 0
-            - -3.602
-            r: 1.5
-            shape: cylinder
-            type: positive
-          - depth: 3.602
-            h: 3.602
-            inclusion: 'true'
-            pos:
-            - 0
-            - 0
-            - -3.602
-            r: 1.5
-            radius: 1.5
-            shape: cylinder
-            type: positive
-        - - depth: 3.602
-            h: 1.9
-            inclusion: 3dpr
-            pos:
-            - 0
-            - 0
-            - -1.9
-            r1: 1.8
-            r2: 3.6
-            shape: cylinder
-            type: positive
-        - - depth: 3.602
-            h: 3.602
-            inclusion: laser
-            pos:
-            - 0
-            - 0
-            - -3.602
-            r: 1.8
-            radius: 1.8
-            shape: cylinder
-            type: positive
-          - depth: 3.602
-            h: 3.602
-            inclusion: 3dpr
-            pos:
-            - 0
-            - 0
-            - -3.602
-            r: 1.8
-            shape: cylinder
-            type: positive
-          - depth: 3.602
-            h: 3.602
-            inclusion: 'true'
-            pos:
-            - 0
-            - 0
-            - -3.602
-            r: 1.8
-            radius: 1.8
-            shape: cylinder
-            type: positive
-        - - depth: 3.602
-            h: 1.7
-            inclusion: 'true'
-            pos:
-            - 0
-            - 0
-            - -1.7
-            r1: 1.5
-            r2: 2.9
-            shape: cylinder
-            type: positive
-        - - depth: 3.602
-            h: 3.602
-            inclusion: laser
-            pos:
-            - 0
-            - 0
-            - -3.602
-            r: 1.5
-            radius: 1.5
-            shape: cylinder
-            type: positive
-          - depth: 3.602
-            h: 3.602
-            inclusion: 3dpr
-            pos:
-            - 0
-            - 0
-            - -3.602
-            r: 1.5
-            shape: cylinder
-            type: positive
-          - depth: 3.602
-            h: 3.602
-            inclusion: 'true'
-            pos:
-            - 0
-            - 0
-            - -3.602
-            r: 1.5
-            radius: 1.5
-            shape: cylinder
-            type: positive
+    - - depth: 1.6400000000000001
+        h: 1.6400000000000001
+        inclusion: laser
         pos:
         - 0
         - 22.5
-        - 3.601
-        rot:
+        - -0.02
+        r: 3.0
+        shape: cylinder
+        type: negative
+      - depth: 1.6400000000000001
+        h: 1.6400000000000001
+        inclusion: 3dpr
+        pos:
         - 0
+        - 22.5
+        - -0.02
+        r: 3.25
+        shape: cylinder
+        type: negative
+      - depth: 1.6400000000000001
+        h: 1.6400000000000001
+        inclusion: 'true'
+        pos:
         - 0
-        - 0
-        type: rotation
-        typetype: negative
-    - - objects:
-        - - depth: 3.602
-            h: 1.7
-            inclusion: laser
-            pos:
-            - 0
-            - 0
-            - -1.7
-            r1: 1.5
-            r2: 2.4
-            shape: cylinder
-            type: positive
-        - - depth: 3.602
-            h: 3.602
-            inclusion: laser
-            pos:
-            - 0
-            - 0
-            - -3.602
-            r: 1.5
-            radius: 1.5
-            shape: cylinder
-            type: positive
-          - depth: 3.602
-            h: 3.602
-            inclusion: 3dpr
-            pos:
-            - 0
-            - 0
-            - -3.602
-            r: 1.5
-            shape: cylinder
-            type: positive
-          - depth: 3.602
-            h: 3.602
-            inclusion: 'true'
-            pos:
-            - 0
-            - 0
-            - -3.602
-            r: 1.5
-            radius: 1.5
-            shape: cylinder
-            type: positive
-        - - depth: 3.602
-            h: 1.9
-            inclusion: 3dpr
-            pos:
-            - 0
-            - 0
-            - -1.9
-            r1: 1.8
-            r2: 3.6
-            shape: cylinder
-            type: positive
-        - - depth: 3.602
-            h: 3.602
-            inclusion: laser
-            pos:
-            - 0
-            - 0
-            - -3.602
-            r: 1.8
-            radius: 1.8
-            shape: cylinder
-            type: positive
-          - depth: 3.602
-            h: 3.602
-            inclusion: 3dpr
-            pos:
-            - 0
-            - 0
-            - -3.602
-            r: 1.8
-            shape: cylinder
-            type: positive
-          - depth: 3.602
-            h: 3.602
-            inclusion: 'true'
-            pos:
-            - 0
-            - 0
-            - -3.602
-            r: 1.8
-            radius: 1.8
-            shape: cylinder
-            type: positive
-        - - depth: 3.602
-            h: 1.7
-            inclusion: 'true'
-            pos:
-            - 0
-            - 0
-            - -1.7
-            r1: 1.5
-            r2: 2.9
-            shape: cylinder
-            type: positive
-        - - depth: 3.602
-            h: 3.602
-            inclusion: laser
-            pos:
-            - 0
-            - 0
-            - -3.602
-            r: 1.5
-            radius: 1.5
-            shape: cylinder
-            type: positive
-          - depth: 3.602
-            h: 3.602
-            inclusion: 3dpr
-            pos:
-            - 0
-            - 0
-            - -3.602
-            r: 1.5
-            shape: cylinder
-            type: positive
-          - depth: 3.602
-            h: 3.602
-            inclusion: 'true'
-            pos:
-            - 0
-            - 0
-            - -3.602
-            r: 1.5
-            radius: 1.5
-            shape: cylinder
-            type: positive
+        - 22.5
+        - -0.02
+        r: 3.0
+        shape: cylinder
+        type: negative
+    - - depth: 1.6400000000000001
+        h: 1.6400000000000001
+        inclusion: laser
         pos:
         - 0
         - 67.5
-        - 3.601
-        rot:
+        - -0.02
+        r: 3.0
+        shape: cylinder
+        type: negative
+      - depth: 1.6400000000000001
+        h: 1.6400000000000001
+        inclusion: 3dpr
+        pos:
         - 0
+        - 67.5
+        - -0.02
+        r: 3.25
+        shape: cylinder
+        type: negative
+      - depth: 1.6400000000000001
+        h: 1.6400000000000001
+        inclusion: 'true'
+        pos:
         - 0
-        - 0
-        type: rotation
-        typetype: negative
-    - - objects:
-        - - depth: 3.602
-            h: 1.7
-            inclusion: laser
-            pos:
-            - 0
-            - 0
-            - -1.7
-            r1: 1.5
-            r2: 2.4
-            shape: cylinder
-            type: positive
-        - - depth: 3.602
-            h: 3.602
-            inclusion: laser
-            pos:
-            - 0
-            - 0
-            - -3.602
-            r: 1.5
-            radius: 1.5
-            shape: cylinder
-            type: positive
-          - depth: 3.602
-            h: 3.602
-            inclusion: 3dpr
-            pos:
-            - 0
-            - 0
-            - -3.602
-            r: 1.5
-            shape: cylinder
-            type: positive
-          - depth: 3.602
-            h: 3.602
-            inclusion: 'true'
-            pos:
-            - 0
-            - 0
-            - -3.602
-            r: 1.5
-            radius: 1.5
-            shape: cylinder
-            type: positive
-        - - depth: 3.602
-            h: 1.9
-            inclusion: 3dpr
-            pos:
-            - 0
-            - 0
-            - -1.9
-            r1: 1.8
-            r2: 3.6
-            shape: cylinder
-            type: positive
-        - - depth: 3.602
-            h: 3.602
-            inclusion: laser
-            pos:
-            - 0
-            - 0
-            - -3.602
-            r: 1.8
-            radius: 1.8
-            shape: cylinder
-            type: positive
-          - depth: 3.602
-            h: 3.602
-            inclusion: 3dpr
-            pos:
-            - 0
-            - 0
-            - -3.602
-            r: 1.8
-            shape: cylinder
-            type: positive
-          - depth: 3.602
-            h: 3.602
-            inclusion: 'true'
-            pos:
-            - 0
-            - 0
-            - -3.602
-            r: 1.8
-            radius: 1.8
-            shape: cylinder
-            type: positive
-        - - depth: 3.602
-            h: 1.7
-            inclusion: 'true'
-            pos:
-            - 0
-            - 0
-            - -1.7
-            r1: 1.5
-            r2: 2.9
-            shape: cylinder
-            type: positive
-        - - depth: 3.602
-            h: 3.602
-            inclusion: laser
-            pos:
-            - 0
-            - 0
-            - -3.602
-            r: 1.5
-            radius: 1.5
-            shape: cylinder
-            type: positive
-          - depth: 3.602
-            h: 3.602
-            inclusion: 3dpr
-            pos:
-            - 0
-            - 0
-            - -3.602
-            r: 1.5
-            shape: cylinder
-            type: positive
-          - depth: 3.602
-            h: 3.602
-            inclusion: 'true'
-            pos:
-            - 0
-            - 0
-            - -3.602
-            r: 1.5
-            radius: 1.5
-            shape: cylinder
-            type: positive
+        - 67.5
+        - -0.02
+        r: 3.0
+        shape: cylinder
+        type: negative
+    - - depth: 1.6400000000000001
+        h: 1.6400000000000001
+        inclusion: laser
         pos:
         - 0
         - 112.5
-        - 3.601
-        rot:
+        - -0.02
+        r: 3.0
+        shape: cylinder
+        type: negative
+      - depth: 1.6400000000000001
+        h: 1.6400000000000001
+        inclusion: 3dpr
+        pos:
         - 0
+        - 112.5
+        - -0.02
+        r: 3.25
+        shape: cylinder
+        type: negative
+      - depth: 1.6400000000000001
+        h: 1.6400000000000001
+        inclusion: 'true'
+        pos:
         - 0
-        - 0
-        type: rotation
-        typetype: negative
-    - - objects:
-        - - depth: 3.602
-            h: 1.7
-            inclusion: laser
-            pos:
-            - 0
-            - 0
-            - -1.7
-            r1: 1.5
-            r2: 2.4
-            shape: cylinder
-            type: positive
-        - - depth: 3.602
-            h: 3.602
-            inclusion: laser
-            pos:
-            - 0
-            - 0
-            - -3.602
-            r: 1.5
-            radius: 1.5
-            shape: cylinder
-            type: positive
-          - depth: 3.602
-            h: 3.602
-            inclusion: 3dpr
-            pos:
-            - 0
-            - 0
-            - -3.602
-            r: 1.5
-            shape: cylinder
-            type: positive
-          - depth: 3.602
-            h: 3.602
-            inclusion: 'true'
-            pos:
-            - 0
-            - 0
-            - -3.602
-            r: 1.5
-            radius: 1.5
-            shape: cylinder
-            type: positive
-        - - depth: 3.602
-            h: 1.9
-            inclusion: 3dpr
-            pos:
-            - 0
-            - 0
-            - -1.9
-            r1: 1.8
-            r2: 3.6
-            shape: cylinder
-            type: positive
-        - - depth: 3.602
-            h: 3.602
-            inclusion: laser
-            pos:
-            - 0
-            - 0
-            - -3.602
-            r: 1.8
-            radius: 1.8
-            shape: cylinder
-            type: positive
-          - depth: 3.602
-            h: 3.602
-            inclusion: 3dpr
-            pos:
-            - 0
-            - 0
-            - -3.602
-            r: 1.8
-            shape: cylinder
-            type: positive
-          - depth: 3.602
-            h: 3.602
-            inclusion: 'true'
-            pos:
-            - 0
-            - 0
-            - -3.602
-            r: 1.8
-            radius: 1.8
-            shape: cylinder
-            type: positive
-        - - depth: 3.602
-            h: 1.7
-            inclusion: 'true'
-            pos:
-            - 0
-            - 0
-            - -1.7
-            r1: 1.5
-            r2: 2.9
-            shape: cylinder
-            type: positive
-        - - depth: 3.602
-            h: 3.602
-            inclusion: laser
-            pos:
-            - 0
-            - 0
-            - -3.602
-            r: 1.5
-            radius: 1.5
-            shape: cylinder
-            type: positive
-          - depth: 3.602
-            h: 3.602
-            inclusion: 3dpr
-            pos:
-            - 0
-            - 0
-            - -3.602
-            r: 1.5
-            shape: cylinder
-            type: positive
-          - depth: 3.602
-            h: 3.602
-            inclusion: 'true'
-            pos:
-            - 0
-            - 0
-            - -3.602
-            r: 1.5
-            radius: 1.5
-            shape: cylinder
-            type: positive
+        - 112.5
+        - -0.02
+        r: 3.0
+        shape: cylinder
+        type: negative
+    - - depth: 1.6400000000000001
+        h: 1.6400000000000001
+        inclusion: laser
         pos:
         - 0
         - 157.5
-        - 3.601
-        rot:
+        - -0.02
+        r: 3.0
+        shape: cylinder
+        type: negative
+      - depth: 1.6400000000000001
+        h: 1.6400000000000001
+        inclusion: 3dpr
+        pos:
         - 0
+        - 157.5
+        - -0.02
+        r: 3.25
+        shape: cylinder
+        type: negative
+      - depth: 1.6400000000000001
+        h: 1.6400000000000001
+        inclusion: 'true'
+        pos:
         - 0
-        - 0
-        type: rotation
-        typetype: negative
-    - - objects:
-        - - depth: 3.602
-            h: 1.7
-            inclusion: laser
-            pos:
-            - 0
-            - 0
-            - -1.7
-            r1: 1.5
-            r2: 2.4
-            shape: cylinder
-            type: positive
-        - - depth: 3.602
-            h: 3.602
-            inclusion: laser
-            pos:
-            - 0
-            - 0
-            - -3.602
-            r: 1.5
-            radius: 1.5
-            shape: cylinder
-            type: positive
-          - depth: 3.602
-            h: 3.602
-            inclusion: 3dpr
-            pos:
-            - 0
-            - 0
-            - -3.602
-            r: 1.5
-            shape: cylinder
-            type: positive
-          - depth: 3.602
-            h: 3.602
-            inclusion: 'true'
-            pos:
-            - 0
-            - 0
-            - -3.602
-            r: 1.5
-            radius: 1.5
-            shape: cylinder
-            type: positive
-        - - depth: 3.602
-            h: 1.9
-            inclusion: 3dpr
-            pos:
-            - 0
-            - 0
-            - -1.9
-            r1: 1.8
-            r2: 3.6
-            shape: cylinder
-            type: positive
-        - - depth: 3.602
-            h: 3.602
-            inclusion: laser
-            pos:
-            - 0
-            - 0
-            - -3.602
-            r: 1.8
-            radius: 1.8
-            shape: cylinder
-            type: positive
-          - depth: 3.602
-            h: 3.602
-            inclusion: 3dpr
-            pos:
-            - 0
-            - 0
-            - -3.602
-            r: 1.8
-            shape: cylinder
-            type: positive
-          - depth: 3.602
-            h: 3.602
-            inclusion: 'true'
-            pos:
-            - 0
-            - 0
-            - -3.602
-            r: 1.8
-            radius: 1.8
-            shape: cylinder
-            type: positive
-        - - depth: 3.602
-            h: 1.7
-            inclusion: 'true'
-            pos:
-            - 0
-            - 0
-            - -1.7
-            r1: 1.5
-            r2: 2.9
-            shape: cylinder
-            type: positive
-        - - depth: 3.602
-            h: 3.602
-            inclusion: laser
-            pos:
-            - 0
-            - 0
-            - -3.602
-            r: 1.5
-            radius: 1.5
-            shape: cylinder
-            type: positive
-          - depth: 3.602
-            h: 3.602
-            inclusion: 3dpr
-            pos:
-            - 0
-            - 0
-            - -3.602
-            r: 1.5
-            shape: cylinder
-            type: positive
-          - depth: 3.602
-            h: 3.602
-            inclusion: 'true'
-            pos:
-            - 0
-            - 0
-            - -3.602
-            r: 1.5
-            radius: 1.5
-            shape: cylinder
-            type: positive
+        - 157.5
+        - -0.02
+        r: 3.0
+        shape: cylinder
+        type: negative
+    - - depth: 1.6400000000000001
+        h: 1.6400000000000001
+        inclusion: laser
         pos:
         - 0
         - 202.5
-        - 3.601
-        rot:
+        - -0.02
+        r: 3.0
+        shape: cylinder
+        type: negative
+      - depth: 1.6400000000000001
+        h: 1.6400000000000001
+        inclusion: 3dpr
+        pos:
         - 0
+        - 202.5
+        - -0.02
+        r: 3.25
+        shape: cylinder
+        type: negative
+      - depth: 1.6400000000000001
+        h: 1.6400000000000001
+        inclusion: 'true'
+        pos:
         - 0
-        - 0
-        type: rotation
-        typetype: negative
-    - - objects:
-        - - depth: 3.602
-            h: 1.7
-            inclusion: laser
-            pos:
-            - 0
-            - 0
-            - -1.7
-            r1: 1.5
-            r2: 2.4
-            shape: cylinder
-            type: positive
-        - - depth: 3.602
-            h: 3.602
-            inclusion: laser
-            pos:
-            - 0
-            - 0
-            - -3.602
-            r: 1.5
-            radius: 1.5
-            shape: cylinder
-            type: positive
-          - depth: 3.602
-            h: 3.602
-            inclusion: 3dpr
-            pos:
-            - 0
-            - 0
-            - -3.602
-            r: 1.5
-            shape: cylinder
-            type: positive
-          - depth: 3.602
-            h: 3.602
-            inclusion: 'true'
-            pos:
-            - 0
-            - 0
-            - -3.602
-            r: 1.5
-            radius: 1.5
-            shape: cylinder
-            type: positive
-        - - depth: 3.602
-            h: 1.9
-            inclusion: 3dpr
-            pos:
-            - 0
-            - 0
-            - -1.9
-            r1: 1.8
-            r2: 3.6
-            shape: cylinder
-            type: positive
-        - - depth: 3.602
-            h: 3.602
-            inclusion: laser
-            pos:
-            - 0
-            - 0
-            - -3.602
-            r: 1.8
-            radius: 1.8
-            shape: cylinder
-            type: positive
-          - depth: 3.602
-            h: 3.602
-            inclusion: 3dpr
-            pos:
-            - 0
-            - 0
-            - -3.602
-            r: 1.8
-            shape: cylinder
-            type: positive
-          - depth: 3.602
-            h: 3.602
-            inclusion: 'true'
-            pos:
-            - 0
-            - 0
-            - -3.602
-            r: 1.8
-            radius: 1.8
-            shape: cylinder
-            type: positive
-        - - depth: 3.602
-            h: 1.7
-            inclusion: 'true'
-            pos:
-            - 0
-            - 0
-            - -1.7
-            r1: 1.5
-            r2: 2.9
-            shape: cylinder
-            type: positive
-        - - depth: 3.602
-            h: 3.602
-            inclusion: laser
-            pos:
-            - 0
-            - 0
-            - -3.602
-            r: 1.5
-            radius: 1.5
-            shape: cylinder
-            type: positive
-          - depth: 3.602
-            h: 3.602
-            inclusion: 3dpr
-            pos:
-            - 0
-            - 0
-            - -3.602
-            r: 1.5
-            shape: cylinder
-            type: positive
-          - depth: 3.602
-            h: 3.602
-            inclusion: 'true'
-            pos:
-            - 0
-            - 0
-            - -3.602
-            r: 1.5
-            radius: 1.5
-            shape: cylinder
-            type: positive
+        - 202.5
+        - -0.02
+        r: 3.0
+        shape: cylinder
+        type: negative
+    - - depth: 1.6400000000000001
+        h: 1.6400000000000001
+        inclusion: laser
         pos:
         - 0
         - 217.5
-        - 3.601
-        rot:
+        - -0.02
+        r: 3.0
+        shape: cylinder
+        type: negative
+      - depth: 1.6400000000000001
+        h: 1.6400000000000001
+        inclusion: 3dpr
+        pos:
         - 0
+        - 217.5
+        - -0.02
+        r: 3.25
+        shape: cylinder
+        type: negative
+      - depth: 1.6400000000000001
+        h: 1.6400000000000001
+        inclusion: 'true'
+        pos:
         - 0
-        - 0
-        type: rotation
-        typetype: negative
+        - 217.5
+        - -0.02
+        r: 3.0
+        shape: cylinder
+        type: negative
     pos:
     - 0
     - -120.0
@@ -1924,14 +1272,6 @@ thing:
       end_gap: 0.2
       end_length: 15.0
       end_notch: 3.0
-      fixing_top: 5.3
-      fixings:
-      - 22.5
-      - 67.5
-      - 112.5
-      - 157.5
-      - 202.5
-      - 217.5
       flare: 0.0
       floor_t: 1.6
       gap: 15.0
@@ -1939,15 +1279,16 @@ thing:
       interlock_depth: 5.0
       key_bump: 0.26
       key_gap: 0.18
-      key_head: 2.1
-      key_neck: 1.3
-      key_t: 1.6
+      key_head: 2.35
+      key_neck: 1.65
+      key_t: 2.4
       key_x: 5.165
       lap: 3.0
       lap_gap: 0.3
       length: 240.0
       lid_depth: 7.5
-      lifter: 3.6
+      lobe_length: 3.8
+      neck_reach: 2.0
       paired_sockets: true
       piece: run
       preload: 1.5
@@ -1970,27 +1311,28 @@ thing:
     - 0
     shape: raw_scad
     source: "// Assembly axes: X across the run, Y along it, Z up from the mounting\
-      \ surface.\nmodule trunking_upright(piece, width, length, depth, fixings, lifter,\
-      \ gap, sill, wall, floor_t, roof, skirt,\n                        lid_depth,\
-      \ barb, hook_gap, flare, preload, end_gap, end_length, radius, lap, lap_gap,\n\
-      \                        key_neck, key_head, key_t, key_gap, key_bump, key_x,\
-      \ end_notch, end_clearance,\n                        stations=[], ports=[],\
-      \ fixing_top=5.3, puzzle_joint=true, run_hook_start=1.9,\n                 \
-      \       paired_sockets=false, compact_key=false, solid_span=0, slot_angle=45,\n\
-      \                        interlock_depth=undef, wall_inset=undef, catch_edge_inset=undef,\n\
-      \                        sill_extra=0, sill_overlap=5, adapter_half=[0,0], adapter_top=0,\n\
-      \                        integral_end=false, end_deck=3.25, screw_inset=5, driver_diameter=7.8,\n\
-      \                        relief_width=0, relief_inset=12, rise_corner=0, rise_arm=15,\
-      \ base_down=false) {\n    eps = 0.02;\n    side = width/2;\n    run_style =\
-      \ piece==\"run\" || piece==\"run_lid\";\n    finger_height = depth-sill;\n \
-      \   free_slope = flare/finger_height;\n    // At the retaining crest, the compressed\
-      \ finger, barb, running clearance and lid skirt\n    // fit exactly inside the\
-      \ base footprint. Both outside lid faces are flat.\n    flush_lid = paired_sockets\
-      \ && piece!=\"key\";\n    wide_snap = flush_lid && !is_undef(interlock_depth)\
-      \ && !is_undef(wall_inset);\n    edge_catch = wide_snap && !is_undef(catch_edge_inset);\n\
-      \    // Draw the solid sill gently inboard above the floor. A vertical seated\
-      \ finger then\n    // needs exactly the free splay in travel, even with a skirt\
-      \ and barb inside the footprint.\n    finger_root = flush_lid ? side-skirt-hook_gap-(wide_snap\
+      \ surface.\nmodule trunking_upright(piece, width, length, depth, gap, sill,\
+      \ wall, floor_t, roof, skirt,\n                        lid_depth, barb, hook_gap,\
+      \ flare, preload, end_gap, end_length, radius, lap, lap_gap,\n             \
+      \           key_neck, key_head, key_t, key_gap, key_bump, key_x, end_notch,\
+      \ end_clearance,\n                        stations=[], ports=[], puzzle_joint=true,\
+      \ run_hook_start=1.9,\n                        neck_reach=1.2, lobe_length=1.4,\n\
+      \                        paired_sockets=false, compact_key=false, solid_span=0,\
+      \ slot_angle=45,\n                        interlock_depth=undef, wall_inset=undef,\
+      \ catch_edge_inset=undef,\n                        sill_extra=0, sill_overlap=5,\
+      \ adapter_half=[0,0], adapter_top=0,\n                        integral_end=false,\
+      \ end_deck=3.25, screw_inset=5, driver_diameter=7.8,\n                     \
+      \   relief_width=0, relief_inset=12, rise_corner=0, rise_arm=15, base_down=false)\
+      \ {\n    eps = 0.02;\n    side = width/2;\n    run_style = piece==\"run\" ||\
+      \ piece==\"run_lid\";\n    finger_height = depth-sill;\n    free_slope = flare/finger_height;\n\
+      \    // At the retaining crest, the compressed finger, barb, running clearance\
+      \ and lid skirt\n    // fit exactly inside the base footprint. Both outside\
+      \ lid faces are flat.\n    flush_lid = paired_sockets && piece!=\"key\";\n \
+      \   wide_snap = flush_lid && !is_undef(interlock_depth) && !is_undef(wall_inset);\n\
+      \    edge_catch = wide_snap && !is_undef(catch_edge_inset);\n    // Draw the\
+      \ solid sill gently inboard above the floor. A vertical seated finger then\n\
+      \    // needs exactly the free splay in travel, even with a skirt and barb inside\
+      \ the footprint.\n    finger_root = flush_lid ? side-skirt-hook_gap-(wide_snap\
       \ ? wall : barb) : side;\n    seated_slope = flush_lid ? 0 : (flare-preload)/finger_height;\n\
       \    fit_slope = run_style ? seated_slope : 0;\n    nose_gap = flush_lid ? hook_gap/2\
       \ : (run_style ? 0 : end_clearance);\n    inner_lid = flush_lid ? side-skirt\
@@ -2008,19 +1350,21 @@ thing:
       \    tip = wide_snap ? throat : finger_root + (finger_height-tip_drop)*fit_slope\
       \ + nose_gap;\n    lead_drop = wide_snap ? lid_depth-roof-tip_drop-0.2 : 0.39*(inner_lid-tip);\n\
       \    pad_top = key_t + 0.15;\n    neck = key_neck/2;\n    head = key_head/2;\n\
-      \    head_start = 1.2 + head - neck;\n    head_end = head_start + 1.4;\n   \
-      \ nose = head_end + head;\n    pad_length = nose + key_gap + 1.1 + pad_top -\
-      \ floor_t;\n    slit = compact_key ? 0.4 : 0.9;\n    detent_clearance = compact_key\
-      \ ? 0.06 : 0.14;\n    cover_top = depth + 2*roof + lap_gap;\n    cover_outer\
-      \ = side + (finger_height-1.85)*seated_slope + barb + hook_gap + 2*skirt + lap_gap;\n\
-      \    assert(length > gap && depth > sill && sill > floor_t);\n    assert(!edge_catch\
-      \ || (catch_edge_inset >= 0 && ramp_start > 0));\n    assert(!puzzle_joint ||\
-      \ width > key_head + 2*wall + 4);\n    assert(piece==\"key\" || ((flush_lid\
-      \ || (flare >= preload && preload > 0)) && free_slope < 1));\n    assert(piece==\"\
-      key\" || (barb > hook_gap && lead_drop > 0 && tip_drop + 0.2 + lead_drop <=\
-      \ lid_depth-roof+eps));\n    assert(key_bump > key_gap && key_neck > slit &&\
-      \ (compact_key || (key_t >= 2 && key_neck > 2)));\n    assert(key_head > key_neck\
-      \ && (compact_key || floor_t < pad_top) && lifter > floor_t);\n    assert(end_clearance\
+      \    head_start = neck_reach + head - neck;\n    head_end = head_start + lobe_length;\n\
+      \    nose = head_end + head;\n    pad_length = nose + key_gap + 1.1 + pad_top\
+      \ - floor_t;\n    slit = compact_key ? min(0.6,key_neck/4) : 0.9;\n    // Keep\
+      \ the centre solid and put the detents near the flexible ends.\n    slit_start\
+      \ = neck_reach - 0.5;\n    detent_start = max(head_start,head_end-1.4);\n  \
+      \  detent_clearance = compact_key ? 0.06 : 0.14;\n    cover_top = depth + 2*roof\
+      \ + lap_gap;\n    cover_outer = side + (finger_height-1.85)*seated_slope + barb\
+      \ + hook_gap + 2*skirt + lap_gap;\n    assert(length > gap && depth > sill &&\
+      \ sill > floor_t);\n    assert(!edge_catch || (catch_edge_inset >= 0 && ramp_start\
+      \ > 0));\n    assert(!puzzle_joint || width > key_head + 2*wall + 4);\n    assert(piece==\"\
+      key\" || ((flush_lid || (flare >= preload && preload > 0)) && free_slope < 1));\n\
+      \    assert(piece==\"key\" || (barb > hook_gap && lead_drop > 0 && tip_drop\
+      \ + 0.2 + lead_drop <= lid_depth-roof+eps));\n    assert(key_bump > key_gap\
+      \ && key_neck > slit && (compact_key || (key_t >= 2 && key_neck > 2)));\n  \
+      \  assert(key_head > key_neck && (compact_key || floor_t < pad_top));\n    assert(end_clearance\
       \ > 0 && end_clearance < barb && end_notch > 2*end_clearance);\n    assert(2*pad_length\
       \ < length && (integral_end || pad_length < end_length-wall) && radius < end_length);\n\
       \n    // An X/Z profile extruded from y0 to y1.\n    module along_run(points,\
@@ -2050,28 +1394,27 @@ thing:
       \  along_run([[inner_lid+eps,z+ramp_start-eps], [tip,z+tip_drop],\n        \
       \           [tip,z+tip_drop+rib_height],\n                   [inner_lid+eps,z+tip_drop+rib_height+(edge_catch\
       \ ? 0 : lead_drop)]],y0,y1);\n    }\n\n    module puzzle_plan(clearance=0) {\n\
-      \        points = [[neck,0],[neck,1.2],[head,head_start],[head,head_end],[0,nose],\n\
-      \                  [-head,head_end],[-head,head_start],[-neck,1.2],[-neck,0],\n\
-      \                  [-neck,-1.2],[-head,-head_start],[-head,-head_end],[0,-nose],\n\
-      \                  [head,-head_end],[head,-head_start],[neck,-1.2]];\n     \
-      \   offset(delta=clearance) polygon(points);\n    }\n    module key() {\n  \
-      \      difference() {\n            union() {\n                linear_extrude(key_t)\
+      \        points = [[neck,0],[neck,neck_reach],[head,head_start],[head,head_end],[0,nose],\n\
+      \                  [-head,head_end],[-head,head_start],[-neck,neck_reach],[-neck,0],\n\
+      \                  [-neck,-neck_reach],[-head,-head_start],[-head,-head_end],[0,-nose],\n\
+      \                  [head,-head_end],[head,-head_start],[neck,-neck_reach]];\n\
+      \        offset(delta=clearance) polygon(points);\n    }\n    module key() {\n\
+      \        difference() {\n            union() {\n                linear_extrude(key_t)\
       \ puzzle_plan();\n                for (sx=[-1,1], sy=[-1,1]) scale([sx,sy,1])\n\
       \                    along_run([[head-eps,0.3],[head+key_bump,compact_key ?\
       \ 0.7 : 0.95],\n                               [head+key_bump,compact_key ?\
       \ 0.9 : 1.2],[head-eps,compact_key ? 1.3 : 1.7]],\n                        \
-      \      head_start+0.15,head_end-0.15);\n            }\n            // Separate\
+      \      detent_start+0.15,head_end-0.15);\n            }\n            // Separate\
       \ spring fingers on both lobes compress as the key enters.\n            for\
-      \ (s=[-1,1]) scale([1,s,1]) translate([-slit/2,0.7,-eps])\n                cube([slit,nose+1,key_t+2*eps]);\n\
-      \        }\n    }\n    module pad() {\n        across_run([[0,floor_t-eps],[pad_length,floor_t-eps],\n\
-      \                    [pad_length-(pad_top-floor_t),pad_top],[0,pad_top]],key_head+2*(key_gap+1.4));\n\
+      \ (s=[-1,1]) scale([1,s,1]) translate([-slit/2,slit_start,-eps])\n         \
+      \       cube([slit,nose+1,key_t+2*eps]);\n        }\n    }\n    module pad()\
+      \ {\n        across_run([[0,floor_t-eps],[pad_length,floor_t-eps],\n       \
+      \             [pad_length-(pad_top-floor_t),pad_top],[0,pad_top]],key_head+2*(key_gap+1.4));\n\
       \    }\n    module socket() {\n        translate([0,0,-eps]) linear_extrude(pad_top+2*eps)\
       \ puzzle_plan(key_gap);\n        for (sx=[-1,1],sy=[-1,1]) scale([sx,sy,1])\n\
-      \            translate([head-eps,head_start,0.25])\n                cube([key_bump+detent_clearance,head_end-head_start,compact_key\
+      \            translate([head-eps,detent_start,0.25])\n                cube([key_bump+detent_clearance,head_end-detent_start,compact_key\
       \ ? 1.1 : 1.55]);\n    }\n    module run_ends() {\n        for (end=[0,1], x=[-key_x,key_x])\n\
       \            translate([x,end*length,0]) scale([1,end==0 ? 1 : -1,1]) children();\n\
-      \    }\n    module fixing_boss() {\n        root = fixing_top+0.1+lifter-floor_t;\n\
-      \        across_run([[-root,floor_t-eps],[-fixing_top,lifter],[fixing_top,lifter],[root,floor_t-eps]],10.4);\n\
       \    }\n    module rise_port(upper) {\n        if (upper) translate([0,rise_corner,rise_corner])\
       \ rotate([90,0,0]) children();\n        else children();\n    }\n    // The\
       \ two legs share the 45-degree joint plane. A small overlap fuses the miter.\n\
@@ -2194,14 +1537,13 @@ thing:
       \ run_ends() pad();\n                } else if (puzzle_joint) {\n          \
       \          translate([key_x,0,0]) pad();\n                    translate([key_x,length,0])\
       \ mirror([0,1,0]) pad();\n                    translate([key_x,length,0]) key();\n\
-      \                }\n                for (y=fixings) translate([0,y,0]) fixing_boss();\n\
-      \            }\n            if (paired_sockets) run_ends() socket();\n     \
-      \       else if (puzzle_joint) translate([key_x,0,0]) socket();\n          \
-      \  // Cut the final opening square through the continuous tapered walls.\n \
-      \           if (wide_snap) translate([-side-barb-eps,length-gap,sill])\n   \
-      \             cube([width+2*(barb+eps),gap+eps,finger_height+eps]);\n      \
-      \      if (solid_span > 0 && solid_span + 2*gap < length)\n                for\
-      \ (start=[solid_span:pitch:length-2*gap-eps])\n                    across_run([[start-setback,sill],[start+gap-setback,sill],\n\
+      \                }\n            }\n            if (paired_sockets) run_ends()\
+      \ socket();\n            else if (puzzle_joint) translate([key_x,0,0]) socket();\n\
+      \            // Cut the final opening square through the continuous tapered\
+      \ walls.\n            if (wide_snap) translate([-side-barb-eps,length-gap,sill])\n\
+      \                cube([width+2*(barb+eps),gap+eps,finger_height+eps]);\n   \
+      \         if (solid_span > 0 && solid_span + 2*gap < length)\n             \
+      \   for (start=[solid_span:pitch:length-2*gap-eps])\n                    across_run([[start-setback,sill],[start+gap-setback,sill],\n\
       \                                [start+gap+eps*tan(slot_angle),depth+eps],\n\
       \                                [start+eps*tan(slot_angle),depth+eps]], width+2*(flare+barb+wall));\n\
       \        }\n    }\n    module run_lid() {\n        a = -length/2+end_gap;\n\
@@ -2392,88 +1734,66 @@ thing:
     radius_name: m3
     shape: oobb_hole
     type: negative
-  - depth: 3.602
-    hole: true
-    nut_include: false
-    overhang: false
+  - depth: 1.6400000000000001
     pos:
     - 0
     - 22.5
-    - 3.601
-    radius_name: m3
-    shape: oobb_screw_countersunk
+    - -0.02
+    radius_name: m6
+    shape: oobb_hole
     type: negative
-    zz: top
-  - depth: 3.602
-    hole: true
-    nut_include: false
-    overhang: false
+  - depth: 1.6400000000000001
     pos:
     - 0
     - 67.5
-    - 3.601
-    radius_name: m3
-    shape: oobb_screw_countersunk
+    - -0.02
+    radius_name: m6
+    shape: oobb_hole
     type: negative
-    zz: top
-  - depth: 3.602
-    hole: true
-    nut_include: false
-    overhang: false
+  - depth: 1.6400000000000001
     pos:
     - 0
     - 112.5
-    - 3.601
-    radius_name: m3
-    shape: oobb_screw_countersunk
+    - -0.02
+    radius_name: m6
+    shape: oobb_hole
     type: negative
-    zz: top
-  - depth: 3.602
-    hole: true
-    nut_include: false
-    overhang: false
+  - depth: 1.6400000000000001
     pos:
     - 0
     - 157.5
-    - 3.601
-    radius_name: m3
-    shape: oobb_screw_countersunk
+    - -0.02
+    radius_name: m6
+    shape: oobb_hole
     type: negative
-    zz: top
-  - depth: 3.602
-    hole: true
-    nut_include: false
-    overhang: false
+  - depth: 1.6400000000000001
     pos:
     - 0
     - 202.5
-    - 3.601
-    radius_name: m3
-    shape: oobb_screw_countersunk
+    - -0.02
+    radius_name: m6
+    shape: oobb_hole
     type: negative
-    zz: top
-  - depth: 3.602
-    hole: true
-    nut_include: false
-    overhang: false
+  - depth: 1.6400000000000001
     pos:
     - 0
     - 217.5
-    - 3.601
-    radius_name: m3
-    shape: oobb_screw_countersunk
+    - -0.02
+    radius_name: m6
+    shape: oobb_hole
     type: negative
-    zz: top
   components_string:
   - 'raw_scad_shape_positive_type_trunking_upright_module_//assemblyaxes:xacrosstherun_yalongit_zupfromthemountingsurface.
 
-    moduletrunking_upright(piece_width_length_depth_fixings_lifter_gap_sill_wall_floor_t_roof_skirt_
+    moduletrunking_upright(piece_width_length_depth_gap_sill_wall_floor_t_roof_skirt_
 
     lid_depth_barb_hook_gap_flare_preload_end_gap_end_length_radius_lap_lap_gap_
 
     key_neck_key_head_key_t_key_gap_key_bump_key_x_end_notch_end_clearance_
 
-    stations=_ports=_fixing_top=5.3_puzzle_joint=true_run_hook_start=1.9_
+    stations=_ports=_puzzle_joint=true_run_hook_start=1.9_
+
+    neck_reach=1.2_lobe_length=1.4_
 
     paired_sockets=false_compact_key=false_solid_span=0_slot_angle=45_
 
@@ -2553,15 +1873,21 @@ thing:
 
     head=key_head/2;
 
-    head_start=1.2+head-neck;
+    head_start=neck_reach+head-neck;
 
-    head_end=head_start+1.4;
+    head_end=head_start+lobe_length;
 
     nose=head_end+head;
 
     pad_length=nose+key_gap+1.1+pad_top-floor_t;
 
-    slit=compact_key?0.4:0.9;
+    slit=compact_key?min(0.6_key_neck/4):0.9;
+
+    //keepthecentresolidandputthedetentsneartheflexibleends.
+
+    slit_start=neck_reach-0.5;
+
+    detent_start=max(head_start_head_end-1.4);
 
     detent_clearance=compact_key?0.06:0.14;
 
@@ -2581,7 +1907,7 @@ thing:
 
     assert(key_bump>key_gap&&key_neck>slit&&(compact_key||(key_t>=2&&key_neck>2)));
 
-    assert(key_head>key_neck&&(compact_key||floor_t<pad_top)&&lifter>floor_t);
+    assert(key_head>key_neck&&(compact_key||floor_t<pad_top));
 
     assert(end_clearance>0&&end_clearance<barb&&end_notch>2*end_clearance);
 
@@ -2664,13 +1990,13 @@ thing:
 
     modulepuzzle_plan(clearance=0){
 
-    points=neck_0_neck_1.2_head_head_start_head_head_end_0_nose_
+    points=neck_0_neck_neck_reach_head_head_start_head_head_end_0_nose_
 
-    -head_head_end_-head_head_start_-neck_1.2_-neck_0_
+    -head_head_end_-head_head_start_-neck_neck_reach_-neck_0_
 
-    -neck_-1.2_-head_-head_start_-head_-head_end_0_-nose_
+    -neck_-neck_reach_-head_-head_start_-head_-head_end_0_-nose_
 
-    head_-head_end_head_-head_start_neck_-1.2;
+    head_-head_end_head_-head_start_neck_-neck_reach;
 
     offset(delta=clearance)polygon(points);
 
@@ -2690,13 +2016,13 @@ thing:
 
     head+key_bump_compact_key?0.9:1.2_head-eps_compact_key?1.3:1.7_
 
-    head_start+0.15_head_end-0.15);
+    detent_start+0.15_head_end-0.15);
 
     }
 
     //separatespringfingersonbothlobescompressasthekeyenters.
 
-    for(s=-1_1)scale(1_s_1)translate(-slit/2_0.7_-eps)
+    for(s=-1_1)scale(1_s_1)translate(-slit/2_slit_start_-eps)
 
     cube(slit_nose+1_key_t+2*eps);
 
@@ -2718,9 +2044,9 @@ thing:
 
     for(sx=-1_1_sy=-1_1)scale(sx_sy_1)
 
-    translate(head-eps_head_start_0.25)
+    translate(head-eps_detent_start_0.25)
 
-    cube(key_bump+detent_clearance_head_end-head_start_compact_key?1.1:1.55);
+    cube(key_bump+detent_clearance_head_end-detent_start_compact_key?1.1:1.55);
 
     }
 
@@ -2729,14 +2055,6 @@ thing:
     for(end=0_1_x=-key_x_key_x)
 
     translate(x_end*length_0)scale(1_end==0?1:-1_1)children();
-
-    }
-
-    modulefixing_boss(){
-
-    root=fixing_top+0.1+lifter-floor_t;
-
-    across_run(-root_floor_t-eps_-fixing_top_lifter_fixing_top_lifter_root_floor_t-eps_10.4);
 
     }
 
@@ -3061,8 +2379,6 @@ thing:
     translate(key_x_length_0)key();
 
     }
-
-    for(y=fixings)translate(0_y_0)fixing_boss();
 
     }
 
@@ -3491,22 +2807,21 @@ thing:
 
     }
 
-    _source_{''piece'':''run''_''width'':15.0_''length'':240.0_''depth'':27_''fixings'':22.5_67.5_112.5_157.5_202.5_217.5_''lifter'':3.6_''fixing_top'':5.3_''puzzle_joint'':true_''run_hook_start'':1.9_''gap'':15.0_''sill'':7.5_''wall'':1.23_''floor_t'':1.6_''roof'':1.6_''skirt'':0.82_''lid_depth'':7.5_''barb'':3.0_''hook_gap'':0.2_''flare'':0.0_''preload'':1.5_''end_gap'':0.2_''end_length'':15.0_''radius'':7_''lap'':3.0_''lap_gap'':0.3_''key_neck'':1.3_''key_head'':2.1_''key_t'':1.6_''key_gap'':0.18_''key_bump'':0.26_''key_x'':5.165_''end_notch'':3.0_''paired_sockets'':true_''compact_key'':true_''end_clearance'':0.5_''base_down'':true_''solid_span'':15.0_''slot_angle'':0_''sill_extra'':0.82_''sill_overlap'':5.0_''adapter_half'':4.95_10.15_''adapter_top'':7.25_''interlock_depth'':5.0_''wall_inset'':3.0_''catch_edge_inset'':0.0}_module_kwargs'
+    _source_{''piece'':''run''_''width'':15.0_''length'':240.0_''depth'':27_''puzzle_joint'':true_''run_hook_start'':1.9_''gap'':15.0_''sill'':7.5_''wall'':1.23_''floor_t'':1.6_''roof'':1.6_''skirt'':0.82_''lid_depth'':7.5_''barb'':3.0_''hook_gap'':0.2_''flare'':0.0_''preload'':1.5_''end_gap'':0.2_''end_length'':15.0_''radius'':7_''lap'':3.0_''lap_gap'':0.3_''key_neck'':1.65_''key_head'':2.35_''key_t'':2.4_''key_gap'':0.18_''neck_reach'':2.0_''lobe_length'':3.8_''key_bump'':0.26_''key_x'':5.165_''end_notch'':3.0_''paired_sockets'':true_''compact_key'':true_''end_clearance'':0.5_''base_down'':true_''solid_span'':15.0_''slot_angle'':0_''sill_extra'':0.82_''sill_overlap'':5.0_''adapter_half'':4.95_10.15_''adapter_top'':7.25_''interlock_depth'':5.0_''wall_inset'':3.0_''catch_edge_inset'':0.0}_module_kwargs'
   - oobb_cube_center_shape_positive_type_0.0_4.425_0_pos_7.300000000000001_8.85_5.0_size
   - oobb_nut_shape_negative_type_m3_radius_name_3.0_depth_0.0_5.0_0_pos_bottom_zz_0_0_90_rot
   - oobb_hole_shape_negative_type_m3_radius_name_5.0_depth_0.0_5.0_0_pos
   - oobb_cube_center_shape_positive_type_0.0_235.575_0_pos_7.300000000000001_8.85_5.0_size
   - oobb_nut_shape_negative_type_m3_radius_name_3.0_depth_0.0_235.0_0_pos_bottom_zz_0_0_90_rot
   - oobb_hole_shape_negative_type_m3_radius_name_5.0_depth_0.0_235.0_0_pos
-  - oobb_screw_countersunk_shape_negative_type_m3_radius_name_3.602_depth_0_22.5_3.601_pos_top_zz_true_hole_false_nut_include_false_overhang
-  - oobb_screw_countersunk_shape_negative_type_m3_radius_name_3.602_depth_0_67.5_3.601_pos_top_zz_true_hole_false_nut_include_false_overhang
-  - oobb_screw_countersunk_shape_negative_type_m3_radius_name_3.602_depth_0_112.5_3.601_pos_top_zz_true_hole_false_nut_include_false_overhang
-  - oobb_screw_countersunk_shape_negative_type_m3_radius_name_3.602_depth_0_157.5_3.601_pos_top_zz_true_hole_false_nut_include_false_overhang
-  - oobb_screw_countersunk_shape_negative_type_m3_radius_name_3.602_depth_0_202.5_3.601_pos_top_zz_true_hole_false_nut_include_false_overhang
-  - oobb_screw_countersunk_shape_negative_type_m3_radius_name_3.602_depth_0_217.5_3.601_pos_top_zz_true_hole_false_nut_include_false_overhang
+  - oobb_hole_shape_negative_type_m6_radius_name_1.6400000000000001_depth_0_22.5_-0.02_pos
+  - oobb_hole_shape_negative_type_m6_radius_name_1.6400000000000001_depth_0_67.5_-0.02_pos
+  - oobb_hole_shape_negative_type_m6_radius_name_1.6400000000000001_depth_0_112.5_-0.02_pos
+  - oobb_hole_shape_negative_type_m6_radius_name_1.6400000000000001_depth_0_157.5_-0.02_pos
+  - oobb_hole_shape_negative_type_m6_radius_name_1.6400000000000001_depth_0_202.5_-0.02_pos
+  - oobb_hole_shape_negative_type_m6_radius_name_1.6400000000000001_depth_0_217.5_-0.02_pos
   depth: 27
-  description: C:\gh\oomlout oobb part holder electronic wire organize tray version
-    5 trunking base down 1x16x0
+  description: default trunking base down 1x16x0
   description_extra: 27_depth
   description_main: 1_width_16_height
   directory: parts/oobb_part_wire_trunking_base_down_1_width_16_height_27_mm_depth_2_pitch
@@ -3517,13 +2832,14 @@ thing:
   id_no_class: oobb_part_wire_trunking_base_down_1_width_16_height_27_mm_depth_2_pitch
   id_no_size: oobb_part_wire_trunking_base_down_1_width_16_height_27_mm_depth_2_pitch
   id_no_type: oobb_part_wire_trunking_base_down_1_width_16_height_27_mm_depth_2_pitch
-  id_oobb: oobb_part_wire_trunking_base_down_1_width_16_height_27_mm_depth_2_pitch
   joint_boss_height_mm: 5.0
   key_clearance_mm: 0.18
   key_detent_mm: 0.26
-  key_head_width_mm: 2.1
-  key_neck_width_mm: 1.3
-  key_thickness_mm: 1.6
+  key_head_width_mm: 2.35
+  key_lobe_length_mm: 3.8
+  key_neck_reach_mm: 2.0
+  key_neck_width_mm: 1.65
+  key_thickness_mm: 2.4
   kwargs:
     cap_catch_edge_inset_mm: 0.0
     cap_interlock_depth_mm: 5.0
@@ -3535,12 +2851,15 @@ thing:
     joint_boss_height_mm: 5.0
     key_clearance_mm: 0.18
     key_detent_mm: 0.26
-    key_head_width_mm: 2.1
-    key_neck_width_mm: 1.3
-    key_thickness_mm: 1.6
+    key_head_width_mm: 2.35
+    key_lobe_length_mm: 3.8
+    key_neck_reach_mm: 2.0
+    key_neck_width_mm: 1.65
+    key_thickness_mm: 2.4
     link_skirt_depth_mm: 1.75
     modes:
     - 3dpr
+    mounting_hole_size: m6
     navigation: false
     oomp_mode: project
     oomp_run: true
@@ -3573,7 +2892,6 @@ thing:
     taxonomy_6: 27_mm_depth
     taxonomy_7: 2_pitch
     trunking_kind: base_down_run
-    typ: all
     wall_inset_mm: 3.0
     wall_mm: 1.23
     width: 1
@@ -3591,6 +2909,7 @@ thing:
   md5_6_alpha: 3rfpe
   md5_6_alpha_upper: 3RFPE
   md5_6_upper: 606B42
+  mounting_hole_size: m6
   name: Oobb Part Wire Trunking Base Down 1 Width 16 Height 27 Mm Depth 2 Pitch
   name_no_class: Oobb Part Wire Trunking Base Down 1 Width 16 Height 27 Mm Depth 2
     Pitch
@@ -3599,10 +2918,9 @@ thing:
   name_no_type: Oobb Part Wire Trunking Base Down 1 Width 16 Height 27 Mm Depth 2
     Pitch
   name_proper: Oobb Part Wire Trunking Base Down 1 Width 16 Height 27 Mm Depth 2 Pitch
-  name_short: C:\Gh\Oomlout Holder Electronic Wire
+  name_short: Default Trunking Base Down 1x16x27 Depth
   name_space: oobb part wire trunking base down 1 width 16 height 27 mm depth 2 pitch
-  name_text: Oobb Part C:\Gh\Oomlout Oobb Part Holder Electronic Wire Organize Tray
-    Version 5 Trunking Base Down 1 Width 16 Height 27 Depth
+  name_text: Oobb Part Default Trunking Base Down 1 Width 16 Height 27 Depth
   name_upper: OOBB PART WIRE TRUNKING BASE DOWN 1 WIDTH 16 HEIGHT 27 MM DEPTH 2 PITCH
   oobb_details:
     cap_catch_edge_inset_mm: 0.0
@@ -3614,10 +2932,13 @@ thing:
     joint_boss_height_mm: 5.0
     key_clearance_mm: 0.18
     key_detent_mm: 0.26
-    key_head_width_mm: 2.1
-    key_neck_width_mm: 1.3
-    key_thickness_mm: 1.6
+    key_head_width_mm: 2.35
+    key_lobe_length_mm: 3.8
+    key_neck_reach_mm: 2.0
+    key_neck_width_mm: 1.65
+    key_thickness_mm: 2.4
     link_skirt_depth_mm: 1.75
+    mounting_hole_size: m6
     oobb_type: trunking_base_down
     paired_floor_sockets: true
     puzzle_joint: true
@@ -3670,10 +2991,13 @@ thing:
         joint_boss_height_mm: 5.0
         key_clearance_mm: 0.18
         key_detent_mm: 0.26
-        key_head_width_mm: 2.1
-        key_neck_width_mm: 1.3
-        key_thickness_mm: 1.6
+        key_head_width_mm: 2.35
+        key_lobe_length_mm: 3.8
+        key_neck_reach_mm: 2.0
+        key_neck_width_mm: 1.65
+        key_thickness_mm: 2.4
         link_skirt_depth_mm: 1.75
+        mounting_hole_size: m6
         name: oobb_part_wire_trunking_base_down_1_width_16_height_27_mm_depth_2_pitch
         name_proper: Oobb Part Wire Trunking Base Down 1 Width 16 Height 27 Mm Depth
           2 Pitch
@@ -3691,10 +3015,13 @@ thing:
           joint_boss_height_mm: 5.0
           key_clearance_mm: 0.18
           key_detent_mm: 0.26
-          key_head_width_mm: 2.1
-          key_neck_width_mm: 1.3
-          key_thickness_mm: 1.6
+          key_head_width_mm: 2.35
+          key_lobe_length_mm: 3.8
+          key_neck_reach_mm: 2.0
+          key_neck_width_mm: 1.65
+          key_thickness_mm: 2.4
           link_skirt_depth_mm: 1.75
+          mounting_hole_size: m6
           oobb_type: trunking_base_down
           paired_floor_sockets: true
           puzzle_joint: true
@@ -3773,7 +3100,6 @@ thing:
   oomp_key: oomp_oobb_part_wire_trunking_base_down_1_width_16_height_27_mm_depth_2_pitch
   paired_floor_sockets: true
   part_number: ''
-  project_name: C:\gh\oomlout_oobb_part_holder_electronic_wire_organize_tray_version_5
   puzzle_joint: true
   rim_barb_mm: 3.0
   scad_companions: *id007
@@ -3782,7 +3108,7 @@ thing:
   sill_extra_lines: 2
   sill_line_width_mm: 0.41
   sill_overlap_mm: 5.0
-  size: C:\gh\oomlout_oobb_part_holder_electronic_wire_organize_tray_version_5_trunking_base_down
+  size: default_trunking_base_down
   skirt_wall_mm: 0.82
   slot_angle_deg: 0
   slot_pitch_units: 2

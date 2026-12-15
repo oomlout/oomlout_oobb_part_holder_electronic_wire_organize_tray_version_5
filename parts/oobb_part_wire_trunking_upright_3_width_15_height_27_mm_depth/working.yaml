@@ -51,6 +51,7 @@ kwargs:
   link_skirt_depth_mm: 1.75
   modes:
   - 3dpr
+  mounting_hole_size: m6
   navigation: false
   oomp_mode: project
   oomp_run: true
@@ -79,7 +80,6 @@ kwargs:
   taxonomy_5: 15_height
   taxonomy_6: 27_mm_depth
   trunking_kind: upright_run
-  typ: all
   wall_inset_mm: 3.0
   wall_mm: 0.82
   width: 3
@@ -96,6 +96,7 @@ md5_6: e83eb9
 md5_6_alpha: '92855'
 md5_6_alpha_upper: '92855'
 md5_6_upper: E83EB9
+mounting_hole_size: m6
 name: Oobb Part Wire Trunking Upright 3 Width 15 Height 27 Mm Depth
 name_no_class: Oobb Part Wire Trunking Upright 3 Width 15 Height 27 Mm Depth
 name_no_size: Oobb Part Wire Trunking Upright 3 Width 15 Height 27 Mm Depth
@@ -111,6 +112,7 @@ oobb_details:
   height: 15
   joint_boss_height_mm: 5.0
   link_skirt_depth_mm: 1.75
+  mounting_hole_size: m6
   oobb_type: trunking_upright
   paired_floor_sockets: true
   puzzle_joint: true
@@ -158,6 +160,7 @@ oomlout_ai_roboclick_1:
       height: 15
       joint_boss_height_mm: 5.0
       link_skirt_depth_mm: 1.75
+      mounting_hole_size: m6
       name: oobb_part_wire_trunking_upright_3_width_15_height_27_mm_depth
       name_proper: Oobb Part Wire Trunking Upright 3 Width 15 Height 27 Mm Depth
       name_space: oobb part wire trunking upright 3 width 15 height 27 mm depth
@@ -170,6 +173,7 @@ oomlout_ai_roboclick_1:
         height: 15
         joint_boss_height_mm: 5.0
         link_skirt_depth_mm: 1.75
+        mounting_hole_size: m6
         oobb_type: trunking_upright
         paired_floor_sockets: true
         puzzle_joint: true

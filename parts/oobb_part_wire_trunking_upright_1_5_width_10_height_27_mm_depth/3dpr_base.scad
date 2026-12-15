@@ -8,7 +8,7 @@ difference() {
 			rotate(a = [90, 0, 0]) {
 				difference() {
 					union() {
-						trunking_upright(adapter_half = [4.95, 10.15], adapter_top = 7.25, barb = 3.0, catch_edge_inset = 0.0, compact_key = true, depth = 27, end_clearance = 0.5, end_gap = 0.2, end_length = 15.0, end_notch = 3.0, fixing_top = 5.3, fixings = [22.5, 67.5, 112.5, 127.5], flare = 0.0, floor_t = 1.6, gap = 15.0, hook_gap = 0.2, interlock_depth = 5.0, key_bump = 0.26, key_gap = 0.18, key_head = 2.1, key_neck = 1.3, key_t = 1.6, key_x = 7.04, lap = 3.0, lap_gap = 0.3, length = 150.0, lid_depth = 10.5, lifter = 3.6, paired_sockets = true, piece = "run", preload = 1.5, puzzle_joint = true, radius = 7, roof = 1.6, run_hook_start = 1.9, sill = 7.5, sill_extra = 0.82, sill_overlap = 5.0, skirt = 0.82, slot_angle = 45.0, solid_span = 60.0, wall = 0.82, wall_inset = 3.0, width = 22.5);
+						trunking_upright(adapter_half = [4.95, 10.15], adapter_top = 7.25, barb = 3.0, catch_edge_inset = 0.0, compact_key = true, depth = 27, end_clearance = 0.5, end_gap = 0.2, end_length = 15.0, end_notch = 3.0, flare = 0.0, floor_t = 1.6, gap = 15.0, hook_gap = 0.2, interlock_depth = 5.0, key_bump = 0.26, key_gap = 0.18, key_head = 5.0, key_neck = 3.0, key_t = 2.4, key_x = 7.04, lap = 3.0, lap_gap = 0.3, length = 150.0, lid_depth = 10.5, lobe_length = 2.2, neck_reach = 2.0, paired_sockets = true, piece = "run", preload = 1.5, puzzle_joint = true, radius = 7, roof = 1.6, run_hook_start = 1.9, sill = 7.5, sill_extra = 0.82, sill_overlap = 5.0, skirt = 0.82, slot_angle = 45.0, solid_span = 60.0, wall = 0.82, wall_inset = 3.0, width = 22.5);
 						translate(v = [-3.6500000000000004, 0.0, 0]) {
 							cube(size = [7.300000000000001, 8.85, 5.0]);
 						}
@@ -41,95 +41,23 @@ difference() {
 								}
 							}
 						}
-						translate(v = [0, 22.5, 3.601]) {
-							rotate(a = [0, 0, 0]) {
-								difference() {
-									union() {
-										translate(v = [0, 0, -3.602]) {
-											cylinder(h = 3.602, r = 1.5);
-										}
-										translate(v = [0, 0, -1.9]) {
-											cylinder(h = 1.9, r1 = 1.8, r2 = 3.6);
-										}
-										translate(v = [0, 0, -3.602]) {
-											cylinder(h = 3.602, r = 1.8);
-										}
-										translate(v = [0, 0, -3.602]) {
-											cylinder(h = 3.602, r = 1.5);
-										}
-									}
-									union();
-								}
-							}
-						}
-						translate(v = [0, 67.5, 3.601]) {
-							rotate(a = [0, 0, 0]) {
-								difference() {
-									union() {
-										translate(v = [0, 0, -3.602]) {
-											cylinder(h = 3.602, r = 1.5);
-										}
-										translate(v = [0, 0, -1.9]) {
-											cylinder(h = 1.9, r1 = 1.8, r2 = 3.6);
-										}
-										translate(v = [0, 0, -3.602]) {
-											cylinder(h = 3.602, r = 1.8);
-										}
-										translate(v = [0, 0, -3.602]) {
-											cylinder(h = 3.602, r = 1.5);
-										}
-									}
-									union();
-								}
-							}
-						}
-						translate(v = [0, 112.5, 3.601]) {
-							rotate(a = [0, 0, 0]) {
-								difference() {
-									union() {
-										translate(v = [0, 0, -3.602]) {
-											cylinder(h = 3.602, r = 1.5);
-										}
-										translate(v = [0, 0, -1.9]) {
-											cylinder(h = 1.9, r1 = 1.8, r2 = 3.6);
-										}
-										translate(v = [0, 0, -3.602]) {
-											cylinder(h = 3.602, r = 1.8);
-										}
-										translate(v = [0, 0, -3.602]) {
-											cylinder(h = 3.602, r = 1.5);
-										}
-									}
-									union();
-								}
-							}
-						}
-						translate(v = [0, 127.5, 3.601]) {
-							rotate(a = [0, 0, 0]) {
-								difference() {
-									union() {
-										translate(v = [0, 0, -3.602]) {
-											cylinder(h = 3.602, r = 1.5);
-										}
-										translate(v = [0, 0, -1.9]) {
-											cylinder(h = 1.9, r1 = 1.8, r2 = 3.6);
-										}
-										translate(v = [0, 0, -3.602]) {
-											cylinder(h = 3.602, r = 1.8);
-										}
-										translate(v = [0, 0, -3.602]) {
-											cylinder(h = 3.602, r = 1.5);
-										}
-									}
-									union();
-								}
-							}
-						}
 						translate(v = [0.0, 5.0, 0]) {
 							cylinder(h = 5.0, r = 1.8);
 						}
 						translate(v = [0.0, 145.0, 0]) {
 							cylinder(h = 5.0, r = 1.8);
+						}
+						translate(v = [0, 22.5, -0.02]) {
+							cylinder(h = 1.6400000000000001, r = 3.25);
+						}
+						translate(v = [0, 67.5, -0.02]) {
+							cylinder(h = 1.6400000000000001, r = 3.25);
+						}
+						translate(v = [0, 112.5, -0.02]) {
+							cylinder(h = 1.6400000000000001, r = 3.25);
+						}
+						translate(v = [0, 127.5, -0.02]) {
+							cylinder(h = 1.6400000000000001, r = 3.25);
 						}
 					}
 				}

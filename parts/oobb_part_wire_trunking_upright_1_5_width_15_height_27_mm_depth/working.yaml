@@ -43,9 +43,11 @@ id_oobb: oobb_part_wire_trunking_upright_1_5_width_15_height_27_mm_depth
 joint_boss_height_mm: 5.0
 key_clearance_mm: 0.18
 key_detent_mm: 0.26
-key_head_width_mm: 2.1
-key_neck_width_mm: 1.3
-key_thickness_mm: 1.6
+key_head_width_mm: 5.0
+key_lobe_length_mm: 2.2
+key_neck_reach_mm: 2.0
+key_neck_width_mm: 3.0
+key_thickness_mm: 2.4
 kwargs:
   cap_catch_edge_inset_mm: 0.0
   cap_interlock_depth_mm: 5.0
@@ -57,12 +59,15 @@ kwargs:
   joint_boss_height_mm: 5.0
   key_clearance_mm: 0.18
   key_detent_mm: 0.26
-  key_head_width_mm: 2.1
-  key_neck_width_mm: 1.3
-  key_thickness_mm: 1.6
+  key_head_width_mm: 5.0
+  key_lobe_length_mm: 2.2
+  key_neck_reach_mm: 2.0
+  key_neck_width_mm: 3.0
+  key_thickness_mm: 2.4
   link_skirt_depth_mm: 1.75
   modes:
   - 3dpr
+  mounting_hole_size: m6
   navigation: false
   oomp_mode: project
   oomp_run: true
@@ -91,7 +96,6 @@ kwargs:
   taxonomy_5: 15_height
   taxonomy_6: 27_mm_depth
   trunking_kind: upright_run
-  typ: all
   wall_inset_mm: 3.0
   wall_mm: 0.82
   width: 1.5
@@ -108,6 +112,7 @@ md5_6: 74856b
 md5_6_alpha: 4jo8b
 md5_6_alpha_upper: 4JO8B
 md5_6_upper: 74856B
+mounting_hole_size: m6
 name: Oobb Part Wire Trunking Upright 1 5 Width 15 Height 27 Mm Depth
 name_no_class: Oobb Part Wire Trunking Upright 1 5 Width 15 Height 27 Mm Depth
 name_no_size: Oobb Part Wire Trunking Upright 1 5 Width 15 Height 27 Mm Depth
@@ -125,10 +130,13 @@ oobb_details:
   joint_boss_height_mm: 5.0
   key_clearance_mm: 0.18
   key_detent_mm: 0.26
-  key_head_width_mm: 2.1
-  key_neck_width_mm: 1.3
-  key_thickness_mm: 1.6
+  key_head_width_mm: 5.0
+  key_lobe_length_mm: 2.2
+  key_neck_reach_mm: 2.0
+  key_neck_width_mm: 3.0
+  key_thickness_mm: 2.4
   link_skirt_depth_mm: 1.75
+  mounting_hole_size: m6
   oobb_type: trunking_upright
   paired_floor_sockets: true
   puzzle_joint: true
@@ -178,10 +186,13 @@ oomlout_ai_roboclick_1:
       joint_boss_height_mm: 5.0
       key_clearance_mm: 0.18
       key_detent_mm: 0.26
-      key_head_width_mm: 2.1
-      key_neck_width_mm: 1.3
-      key_thickness_mm: 1.6
+      key_head_width_mm: 5.0
+      key_lobe_length_mm: 2.2
+      key_neck_reach_mm: 2.0
+      key_neck_width_mm: 3.0
+      key_thickness_mm: 2.4
       link_skirt_depth_mm: 1.75
+      mounting_hole_size: m6
       name: oobb_part_wire_trunking_upright_1_5_width_15_height_27_mm_depth
       name_proper: Oobb Part Wire Trunking Upright 1 5 Width 15 Height 27 Mm Depth
       name_space: oobb part wire trunking upright 1 5 width 15 height 27 mm depth
@@ -196,10 +207,13 @@ oomlout_ai_roboclick_1:
         joint_boss_height_mm: 5.0
         key_clearance_mm: 0.18
         key_detent_mm: 0.26
-        key_head_width_mm: 2.1
-        key_neck_width_mm: 1.3
-        key_thickness_mm: 1.6
+        key_head_width_mm: 5.0
+        key_lobe_length_mm: 2.2
+        key_neck_reach_mm: 2.0
+        key_neck_width_mm: 3.0
+        key_thickness_mm: 2.4
         link_skirt_depth_mm: 1.75
+        mounting_hole_size: m6
         oobb_type: trunking_upright
         paired_floor_sockets: true
         puzzle_joint: true

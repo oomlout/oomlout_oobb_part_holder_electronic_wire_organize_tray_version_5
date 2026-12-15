@@ -4,7 +4,7 @@ max_plates_per_file: 9
 total_plates: 1
 files:
 - file: working.3mf
-  sha256: a289eb23da7a5bbec7bcbe4b6f985b77aa462a9d19f7b354aa4ef3175f1bc6f4
+  sha256: c4a28895740377f5c95b624dc87ba1eac0d7e9ab61b9f401d153b6118e92d350
   plates:
   - plate: 1
     catalogue_plate: 1
@@ -13,7 +13,7 @@ files:
     source_stls:
     - parts/oobb_part_wire_trunking_upright_1_5_width_5_height_27_mm_depth/3dpr.stl
     source_sha256:
-    - e28ab06c1ce73a1871c480487e07ad6996a98d56242ae03c934db5da925b1a25
+    - ccf9e7e919121eae536c7037a26496085065f9bc63215a773075e3955b3295bd
     objects:
     - name: Base
       filament: 2
@@ -52,7 +52,7 @@ template: source_file/print_profiles/default.3mf
 template_sha256: 2dbe41cec9ed16e34dbe2c74a136f2b2d7bc7ec4a4ba0353d2cfd04c581c8d9e
 slice_validation:
 - file: working.3mf
-  sha256: a289eb23da7a5bbec7bcbe4b6f985b77aa462a9d19f7b354aa4ef3175f1bc6f4
+  sha256: c4a28895740377f5c95b624dc87ba1eac0d7e9ab61b9f401d153b6118e92d350
   slicer: Bambu Studio 02.09.02.65
   plates:
   - plate: 1
@@ -60,5 +60,5 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 1353348
+    gcode_bytes: 1350597
     warnings: ''

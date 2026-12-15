@@ -8,17 +8,18 @@ if (piece == "base" || piece == "both" || piece == "all") trunking_base();
 if (piece == "cap") trunking_cap();
 if (piece == "both" || piece == "all") translate([24.0, 0, 0]) trunking_cap();
 if (piece == "joiner") trunking_joiner();
-if (piece == "all") translate([-17.810000000000002, -7.05, 0]) trunking_joiner();
-if (piece == "all") translate([-17.810000000000002, 7.05, 0]) trunking_joiner();
+if (piece == "all") translate([-17.935000000000002, -10.325, 0]) trunking_joiner();
+if (piece == "all") translate([-17.935000000000002, 10.325, 0]) trunking_joiner();
 if (piece == "screw_joiner") trunking_screw_joiner();
-if (piece == "all") translate([-29.82, 0, 0]) trunking_screw_joiner();
+if (piece == "all") translate([-30.07, 0, 0]) trunking_screw_joiner();
 
 
 // Assembly axes: X across the run, Y along it, Z up from the mounting surface.
-module trunking_upright(piece, width, length, depth, fixings, lifter, gap, sill, wall, floor_t, roof, skirt,
+module trunking_upright(piece, width, length, depth, gap, sill, wall, floor_t, roof, skirt,
                         lid_depth, barb, hook_gap, flare, preload, end_gap, end_length, radius, lap, lap_gap,
                         key_neck, key_head, key_t, key_gap, key_bump, key_x, end_notch, end_clearance,
-                        stations=[], ports=[], fixing_top=5.3, puzzle_joint=true, run_hook_start=1.9,
+                        stations=[], ports=[], puzzle_joint=true, run_hook_start=1.9,
+                        neck_reach=1.2, lobe_length=1.4,
                         paired_sockets=false, compact_key=false, solid_span=0, slot_angle=45,
                         interlock_depth=undef, wall_inset=undef, catch_edge_inset=undef,
                         sill_extra=0, sill_overlap=5, adapter_half=[0,0], adapter_top=0,
@@ -58,11 +59,14 @@ module trunking_upright(piece, width, length, depth, fixings, lifter, gap, sill,
     pad_top = key_t + 0.15;
     neck = key_neck/2;
     head = key_head/2;
-    head_start = 1.2 + head - neck;
-    head_end = head_start + 1.4;
+    head_start = neck_reach + head - neck;
+    head_end = head_start + lobe_length;
     nose = head_end + head;
     pad_length = nose + key_gap + 1.1 + pad_top - floor_t;
-    slit = compact_key ? 0.4 : 0.9;
+    slit = compact_key ? min(0.6,key_neck/4) : 0.9;
+    // Keep the centre solid and put the detents near the flexible ends.
+    slit_start = neck_reach - 0.5;
+    detent_start = max(head_start,head_end-1.4);
     detent_clearance = compact_key ? 0.06 : 0.14;
     cover_top = depth + 2*roof + lap_gap;
     cover_outer = side + (finger_height-1.85)*seated_slope + barb + hook_gap + 2*skirt + lap_gap;
@@ -72,7 +76,7 @@ module trunking_upright(piece, width, length, depth, fixings, lifter, gap, sill,
     assert(piece=="key" || ((flush_lid || (flare >= preload && preload > 0)) && free_slope < 1));
     assert(piece=="key" || (barb > hook_gap && lead_drop > 0 && tip_drop + 0.2 + lead_drop <= lid_depth-roof+eps));
     assert(key_bump > key_gap && key_neck > slit && (compact_key || (key_t >= 2 && key_neck > 2)));
-    assert(key_head > key_neck && (compact_key || floor_t < pad_top) && lifter > floor_t);
+    assert(key_head > key_neck && (compact_key || floor_t < pad_top));
     assert(end_clearance > 0 && end_clearance < barb && end_notch > 2*end_clearance);
     assert(2*pad_length < length && (integral_end || pad_length < end_length-wall) && radius < end_length);
 
@@ -115,10 +119,10 @@ module trunking_upright(piece, width, length, depth, fixings, lifter, gap, sill,
     }
 
     module puzzle_plan(clearance=0) {
-        points = [[neck,0],[neck,1.2],[head,head_start],[head,head_end],[0,nose],
-                  [-head,head_end],[-head,head_start],[-neck,1.2],[-neck,0],
-                  [-neck,-1.2],[-head,-head_start],[-head,-head_end],[0,-nose],
-                  [head,-head_end],[head,-head_start],[neck,-1.2]];
+        points = [[neck,0],[neck,neck_reach],[head,head_start],[head,head_end],[0,nose],
+                  [-head,head_end],[-head,head_start],[-neck,neck_reach],[-neck,0],
+                  [-neck,-neck_reach],[-head,-head_start],[-head,-head_end],[0,-nose],
+                  [head,-head_end],[head,-head_start],[neck,-neck_reach]];
         offset(delta=clearance) polygon(points);
     }
     module key() {
@@ -128,10 +132,10 @@ module trunking_upright(piece, width, length, depth, fixings, lifter, gap, sill,
                 for (sx=[-1,1], sy=[-1,1]) scale([sx,sy,1])
                     along_run([[head-eps,0.3],[head+key_bump,compact_key ? 0.7 : 0.95],
                                [head+key_bump,compact_key ? 0.9 : 1.2],[head-eps,compact_key ? 1.3 : 1.7]],
-                              head_start+0.15,head_end-0.15);
+                              detent_start+0.15,head_end-0.15);
             }
             // Separate spring fingers on both lobes compress as the key enters.
-            for (s=[-1,1]) scale([1,s,1]) translate([-slit/2,0.7,-eps])
+            for (s=[-1,1]) scale([1,s,1]) translate([-slit/2,slit_start,-eps])
                 cube([slit,nose+1,key_t+2*eps]);
         }
     }
@@ -142,16 +146,12 @@ module trunking_upright(piece, width, length, depth, fixings, lifter, gap, sill,
     module socket() {
         translate([0,0,-eps]) linear_extrude(pad_top+2*eps) puzzle_plan(key_gap);
         for (sx=[-1,1],sy=[-1,1]) scale([sx,sy,1])
-            translate([head-eps,head_start,0.25])
-                cube([key_bump+detent_clearance,head_end-head_start,compact_key ? 1.1 : 1.55]);
+            translate([head-eps,detent_start,0.25])
+                cube([key_bump+detent_clearance,head_end-detent_start,compact_key ? 1.1 : 1.55]);
     }
     module run_ends() {
         for (end=[0,1], x=[-key_x,key_x])
             translate([x,end*length,0]) scale([1,end==0 ? 1 : -1,1]) children();
-    }
-    module fixing_boss() {
-        root = fixing_top+0.1+lifter-floor_t;
-        across_run([[-root,floor_t-eps],[-fixing_top,lifter],[fixing_top,lifter],[root,floor_t-eps]],10.4);
     }
     module rise_port(upper) {
         if (upper) translate([0,rise_corner,rise_corner]) rotate([90,0,0]) children();
@@ -314,7 +314,6 @@ module trunking_upright(piece, width, length, depth, fixings, lifter, gap, sill,
                     translate([key_x,length,0]) mirror([0,1,0]) pad();
                     translate([key_x,length,0]) key();
                 }
-                for (y=fixings) translate([0,y,0]) fixing_boss();
             }
             if (paired_sockets) run_ends() socket();
             else if (puzzle_joint) translate([key_x,0,0]) socket();
@@ -541,7 +540,7 @@ difference() {
 			rotate(a = [0, 0, 0]) {
 				difference() {
 					union() {
-						trunking_upright(adapter_half = [4.95, 10.15], adapter_top = 7.25, barb = 3.0, base_down = true, catch_edge_inset = 0.0, compact_key = true, depth = 21, end_clearance = 0.5, end_gap = 0.2, end_length = 15.0, end_notch = 3.0, fixing_top = 5.3, fixings = [22.5, 67.5, 112.5, 157.5], flare = 0.0, floor_t = 1.6, gap = 15.0, hook_gap = 0.2, interlock_depth = 5.0, key_bump = 0.26, key_gap = 0.18, key_head = 2.1, key_neck = 1.3, key_t = 1.6, key_x = 5.165, lap = 3.0, lap_gap = 0.3, length = 180.0, lid_depth = 7.5, lifter = 3.6, paired_sockets = true, piece = "run", preload = 1.5, puzzle_joint = true, radius = 7, roof = 1.6, run_hook_start = 1.8, sill = 7.5, sill_extra = 0.82, sill_overlap = 5.0, skirt = 0.82, slot_angle = 0, solid_span = 15.0, wall = 1.23, wall_inset = 3.0, width = 15.0);
+						trunking_upright(adapter_half = [4.95, 10.15], adapter_top = 7.25, barb = 3.0, base_down = true, catch_edge_inset = 0.0, compact_key = true, depth = 21, end_clearance = 0.5, end_gap = 0.2, end_length = 15.0, end_notch = 3.0, flare = 0.0, floor_t = 1.6, gap = 15.0, hook_gap = 0.2, interlock_depth = 5.0, key_bump = 0.26, key_gap = 0.18, key_head = 2.35, key_neck = 1.65, key_t = 2.4, key_x = 5.165, lap = 3.0, lap_gap = 0.3, length = 180.0, lid_depth = 7.5, lobe_length = 3.8, neck_reach = 2.0, paired_sockets = true, piece = "run", preload = 1.5, puzzle_joint = true, radius = 7, roof = 1.6, run_hook_start = 1.8, sill = 7.5, sill_extra = 0.82, sill_overlap = 5.0, skirt = 0.82, slot_angle = 0, solid_span = 15.0, wall = 1.23, wall_inset = 3.0, width = 15.0);
 						translate(v = [-3.6500000000000004, 0.0, 0]) {
 							cube(size = [7.300000000000001, 8.85, 5.0]);
 						}
@@ -574,95 +573,23 @@ difference() {
 								}
 							}
 						}
-						translate(v = [0, 22.5, 3.601]) {
-							rotate(a = [0, 0, 0]) {
-								difference() {
-									union() {
-										translate(v = [0, 0, -3.602]) {
-											cylinder(h = 3.602, r = 1.5);
-										}
-										translate(v = [0, 0, -1.9]) {
-											cylinder(h = 1.9, r1 = 1.8, r2 = 3.6);
-										}
-										translate(v = [0, 0, -3.602]) {
-											cylinder(h = 3.602, r = 1.8);
-										}
-										translate(v = [0, 0, -3.602]) {
-											cylinder(h = 3.602, r = 1.5);
-										}
-									}
-									union();
-								}
-							}
-						}
-						translate(v = [0, 67.5, 3.601]) {
-							rotate(a = [0, 0, 0]) {
-								difference() {
-									union() {
-										translate(v = [0, 0, -3.602]) {
-											cylinder(h = 3.602, r = 1.5);
-										}
-										translate(v = [0, 0, -1.9]) {
-											cylinder(h = 1.9, r1 = 1.8, r2 = 3.6);
-										}
-										translate(v = [0, 0, -3.602]) {
-											cylinder(h = 3.602, r = 1.8);
-										}
-										translate(v = [0, 0, -3.602]) {
-											cylinder(h = 3.602, r = 1.5);
-										}
-									}
-									union();
-								}
-							}
-						}
-						translate(v = [0, 112.5, 3.601]) {
-							rotate(a = [0, 0, 0]) {
-								difference() {
-									union() {
-										translate(v = [0, 0, -3.602]) {
-											cylinder(h = 3.602, r = 1.5);
-										}
-										translate(v = [0, 0, -1.9]) {
-											cylinder(h = 1.9, r1 = 1.8, r2 = 3.6);
-										}
-										translate(v = [0, 0, -3.602]) {
-											cylinder(h = 3.602, r = 1.8);
-										}
-										translate(v = [0, 0, -3.602]) {
-											cylinder(h = 3.602, r = 1.5);
-										}
-									}
-									union();
-								}
-							}
-						}
-						translate(v = [0, 157.5, 3.601]) {
-							rotate(a = [0, 0, 0]) {
-								difference() {
-									union() {
-										translate(v = [0, 0, -3.602]) {
-											cylinder(h = 3.602, r = 1.5);
-										}
-										translate(v = [0, 0, -1.9]) {
-											cylinder(h = 1.9, r1 = 1.8, r2 = 3.6);
-										}
-										translate(v = [0, 0, -3.602]) {
-											cylinder(h = 3.602, r = 1.8);
-										}
-										translate(v = [0, 0, -3.602]) {
-											cylinder(h = 3.602, r = 1.5);
-										}
-									}
-									union();
-								}
-							}
-						}
 						translate(v = [0.0, 5.0, 0]) {
 							cylinder(h = 5.0, r = 1.8);
 						}
 						translate(v = [0.0, 175.0, 0]) {
 							cylinder(h = 5.0, r = 1.8);
+						}
+						translate(v = [0, 22.5, -0.02]) {
+							cylinder(h = 1.6400000000000001, r = 3.25);
+						}
+						translate(v = [0, 67.5, -0.02]) {
+							cylinder(h = 1.6400000000000001, r = 3.25);
+						}
+						translate(v = [0, 112.5, -0.02]) {
+							cylinder(h = 1.6400000000000001, r = 3.25);
+						}
+						translate(v = [0, 157.5, -0.02]) {
+							cylinder(h = 1.6400000000000001, r = 3.25);
 						}
 					}
 				}
@@ -679,7 +606,7 @@ $fn = 50;
 
 difference() {
 	union() {
-		trunking_upright(barb = 3.0, catch_edge_inset = 0.0, compact_key = true, depth = 21, end_clearance = 0.5, end_gap = 0.2, end_length = 15.0, end_notch = 3.0, fixing_top = 5.3, fixings = [22.5, 67.5, 112.5, 157.5], flare = 0.0, floor_t = 1.6, gap = 15.0, hook_gap = 0.2, interlock_depth = 5.0, key_bump = 0.26, key_gap = 0.18, key_head = 2.1, key_neck = 1.3, key_t = 1.6, key_x = 5.165, lap = 3.0, lap_gap = 0.3, length = 180.0, lid_depth = 7.5, lifter = 3.6, paired_sockets = true, piece = "run_lid", preload = 1.5, puzzle_joint = true, radius = 7, roof = 1.6, run_hook_start = 1.8, sill = 7.5, skirt = 0.82, wall = 1.23, wall_inset = 3.0, width = 15.0);
+		trunking_upright(barb = 3.0, catch_edge_inset = 0.0, compact_key = true, depth = 21, end_clearance = 0.5, end_gap = 0.2, end_length = 15.0, end_notch = 3.0, flare = 0.0, floor_t = 1.6, gap = 15.0, hook_gap = 0.2, interlock_depth = 5.0, key_bump = 0.26, key_gap = 0.18, key_head = 2.35, key_neck = 1.65, key_t = 2.4, key_x = 5.165, lap = 3.0, lap_gap = 0.3, length = 180.0, lid_depth = 7.5, lobe_length = 3.8, neck_reach = 2.0, paired_sockets = true, piece = "run_lid", preload = 1.5, puzzle_joint = true, radius = 7, roof = 1.6, run_hook_start = 1.8, sill = 7.5, skirt = 0.82, wall = 1.23, wall_inset = 3.0, width = 15.0);
 	}
 	union();
 }
@@ -691,7 +618,7 @@ $fn = 50;
 
 difference() {
 	union() {
-		trunking_upright(barb = 3.0, compact_key = true, depth = 21, end_clearance = 0.5, end_gap = 0.2, end_length = 15.0, end_notch = 3.0, fixing_top = 5.3, fixings = [22.5, 67.5, 112.5, 157.5], flare = 0.0, floor_t = 1.6, gap = 15.0, hook_gap = 0.2, key_bump = 0.26, key_gap = 0.18, key_head = 2.1, key_neck = 1.3, key_t = 1.6, key_x = 5.165, lap = 3.0, lap_gap = 0.3, length = 180.0, lid_depth = 7.5, lifter = 3.6, paired_sockets = true, piece = "key", preload = 1.5, puzzle_joint = true, radius = 7, roof = 1.6, run_hook_start = 1.8, sill = 7.5, skirt = 0.82, wall = 1.23, width = 15.0);
+		trunking_upright(barb = 3.0, compact_key = true, depth = 21, end_clearance = 0.5, end_gap = 0.2, end_length = 15.0, end_notch = 3.0, flare = 0.0, floor_t = 1.6, gap = 15.0, hook_gap = 0.2, key_bump = 0.26, key_gap = 0.18, key_head = 2.35, key_neck = 1.65, key_t = 2.4, key_x = 5.165, lap = 3.0, lap_gap = 0.3, length = 180.0, lid_depth = 7.5, lobe_length = 3.8, neck_reach = 2.0, paired_sockets = true, piece = "key", preload = 1.5, puzzle_joint = true, radius = 7, roof = 1.6, run_hook_start = 1.8, sill = 7.5, skirt = 0.82, wall = 1.23, width = 15.0);
 	}
 	union();
 }

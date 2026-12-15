@@ -4,7 +4,7 @@ AI-generated images and instructions. Errors possible.
 
 ## Summary
 
-A straight channel printed with the floor on the bed. The side walls are vertical up to the bevel below the snap tooth. Each side has 8 vertical slots at 30 mm centres. Each repeat has 15 mm of wall and a 15 mm opening. The 1.23 mm walls use three nominal 0.41 mm lines. The two extra wall lines follow the foot of each slot and extend 5 mm into its neighbouring walls.
+A straight channel printed with the floor on the bed. The side walls are vertical up to the bevel below the snap tooth. Each side has 8 vertical slots at 30 mm centres. Each repeat has 15 mm of wall and a 15 mm opening. The 1.23 mm walls use three nominal 0.41 mm lines. The two extra wall lines follow the foot of each slot and extend 5 mm into its neighbouring walls. Plain 6.5 mm M6 clearance holes pass through the flat 1.6 mm floor. Use the 2.4 mm thick keys supplied for the 15 mm channel. They require the enlarged sockets.
 
 ![Production geometry, angled and top views](./studio.png)
 
@@ -12,7 +12,7 @@ A straight channel printed with the floor on the bed. The side walls are vertica
 
 Full OOMP ID `oobb_part_wire_trunking_base_down_1_width_16_height_21_mm_depth_2_pitch`. [Canonical folder](./) · [Browse trunking](../../navigation_oobb/oobb/part/wire_trunking_upright/)
 
-Print the base floor down with supports off. Print the 7.5 mm lid roof down. With the lid fitted, the terminal slot has 7.6 mm of vertical clearance above the sill. The mounting footprint is 15 mm wide at each port and the open rim is 21 mm high.
+Print the base floor down with supports off. Print the 7.5 mm lid roof down. With the lid fitted, the terminal slot has 7.6 mm of vertical clearance above the sill. Check head and driver clearance between the snap lips. Feed the screw head through a side slot or open end before joining sections if needed. The mounting footprint is 15 mm wide at each port and the open rim is 21 mm high.
 
 <details>
 <summary>Populated part definition</summary>
@@ -27,10 +27,13 @@ height: 16
 joint_boss_height_mm: 5.0
 key_clearance_mm: 0.18
 key_detent_mm: 0.26
-key_head_width_mm: 2.1
-key_neck_width_mm: 1.3
-key_thickness_mm: 1.6
+key_head_width_mm: 2.35
+key_lobe_length_mm: 3.8
+key_neck_reach_mm: 2.0
+key_neck_width_mm: 1.65
+key_thickness_mm: 2.4
 link_skirt_depth_mm: 1.75
+mounting_hole_size: m6
 oobb_details:
   cap_catch_edge_inset_mm: 0.0
   cap_interlock_depth_mm: 5.0
@@ -41,10 +44,13 @@ oobb_details:
   joint_boss_height_mm: 5.0
   key_clearance_mm: 0.18
   key_detent_mm: 0.26
-  key_head_width_mm: 2.1
-  key_neck_width_mm: 1.3
-  key_thickness_mm: 1.6
+  key_head_width_mm: 2.35
+  key_lobe_length_mm: 3.8
+  key_neck_reach_mm: 2.0
+  key_neck_width_mm: 1.65
+  key_thickness_mm: 2.4
   link_skirt_depth_mm: 1.75
+  mounting_hole_size: m6
   oobb_type: trunking_base_down
   paired_floor_sockets: true
   puzzle_joint: true
@@ -135,4 +141,4 @@ Bambu Lab P1S · 0.4 mm nozzle · PLA
 
 ## Assembly
 
-Butt the floors together and press a loose puzzle key into each side of the seam. Insert an M3 nut from below into each facing pad, seat the adapter skirt down and tighten the two countersunk screws from above. Lay in the wires and press on the lid.
+Butt the floors together and press the two keys in from below, one on each side of the seam. Insert an M3 nut from below into each facing pad, seat the adapter skirt down and tighten the two countersunk screws from above. Fasten the base through the M6 floor mounting holes. Lay in the wires and press on the lid.

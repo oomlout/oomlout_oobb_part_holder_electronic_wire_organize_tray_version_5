@@ -53,6 +53,8 @@ def upright_part(**kwargs):
     part["oobb_type"] = {"run": "trunking_upright", "end": "trunking_upright_end",
                          "rise": "trunking_upright_rise"}.get(kind, "trunking_upright_junction")
     part["trunking_kind"] = f"upright_{kind}"
+    if kind in ("run", "bend", "tee", "cross"):
+        part.setdefault("mounting_hole_size", "m6")
     if kind == "run":
         part.setdefault("solid_span_mm", 60.0)
         part.setdefault("slot_angle_deg", 45.0)
@@ -85,9 +87,13 @@ def upright_part(**kwargs):
         part.setdefault("link_skirt_depth_mm", 1.75)
         if width in (1, 1.5):
             part.setdefault("compact_floor_keys", True)
-            part.setdefault("key_head_width_mm", 2.1)
-            part.setdefault("key_neck_width_mm", 1.3)
-            part.setdefault("key_thickness_mm", 1.6)
+            # Keep each pair either side of the M3 pad. Gain length along the
+            # seam axis where the 15 mm family has little room to grow sideways.
+            part.setdefault("key_head_width_mm", 2.35 if width == 1 else 5.0)
+            part.setdefault("key_neck_width_mm", 1.65 if width == 1 else 3.0)
+            part.setdefault("key_neck_reach_mm", 2.0)
+            part.setdefault("key_lobe_length_mm", 3.8 if width == 1 else 2.2)
+            part.setdefault("key_thickness_mm", 2.4)
             part.setdefault("key_clearance_mm", 0.18)
             part.setdefault("key_detent_mm", 0.26)
     part.setdefault("puzzle_joint", width != 1 or part.get("paired_floor_sockets", False))

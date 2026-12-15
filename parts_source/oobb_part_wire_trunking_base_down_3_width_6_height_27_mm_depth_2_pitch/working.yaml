@@ -5,6 +5,7 @@ finger_flare_mm: 0.0
 height: 6
 joint_boss_height_mm: 5.0
 link_skirt_depth_mm: 1.75
+mounting_hole_size: m6
 oobb_details:
   cap_catch_edge_inset_mm: 0.0
   cap_interlock_depth_mm: 5.0
@@ -13,6 +14,7 @@ oobb_details:
   height: 6
   joint_boss_height_mm: 5.0
   link_skirt_depth_mm: 1.75
+  mounting_hole_size: m6
   oobb_type: trunking_base_down
   paired_floor_sockets: true
   puzzle_joint: true

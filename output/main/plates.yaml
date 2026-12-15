@@ -4,7 +4,7 @@ max_plates_per_file: 9
 total_plates: 56
 files:
 - file: working.3mf
-  sha256: 725fcb397bf410a01d9561bfe112a5d77ca58a139786ae4806f0ab570f93a69e
+  sha256: 4440e39058e7fc11e0bf3fc7c3b922e887bea49e041099c407e026048455cae0
   plates:
   - plate: 1
     catalogue_plate: 1
@@ -13,7 +13,7 @@ files:
     source_stls:
     - parts/oobb_part_wire_trunking_upright_3_width_5_height_27_mm_depth/3dpr.stl
     source_sha256:
-    - 63e8c896b1c4d369ed17761cb0a77610fe75ba337cc7a2cd2367d27937565104
+    - 18bd3610bcf111eed2e3b327177241c2ce070f5dacfde3587cab06fd2e6edd33
     objects:
     - name: Base
       filament: 2
@@ -36,7 +36,7 @@ files:
     source_stls:
     - parts/oobb_part_wire_trunking_upright_3_width_10_height_27_mm_depth/3dpr.stl
     source_sha256:
-    - 72deaf697b84ce1fb1ed301ddfa38ead39a6b9ad2731164f31701c5ec53aba71
+    - 3b7ca31abfe847d1dfbd6df5663b01b60a15ab58360c62ead9df8e04737f5964
     objects:
     - name: Base
       filament: 2
@@ -59,7 +59,7 @@ files:
     source_stls:
     - parts/oobb_part_wire_trunking_upright_3_width_15_height_27_mm_depth/3dpr.stl
     source_sha256:
-    - 4221dde5ad2dd3a35a541df886c7e432931958615ac60f79ff39cf0c4a8d2993
+    - 4fd07b49c28428c5dfc5570563cfb3593a996314fcbf4a5f007691a99b8661a8
     objects:
     - name: Base
       filament: 2
@@ -82,7 +82,7 @@ files:
     source_stls:
     - parts/oobb_part_wire_trunking_upright_1_width_5_height_21_mm_depth/3dpr.stl
     source_sha256:
-    - 06db6b7186a93524426fdf72d39b47e7efc47cf9cb7e18121b94d53b1922d857
+    - 70eb8b9b97405711b0aae45a223ed4f4a2717715679c8f0d8c1c24ab95e5c19d
     objects:
     - name: Base
       filament: 2
@@ -105,7 +105,7 @@ files:
     source_stls:
     - parts/oobb_part_wire_trunking_upright_1_width_10_height_21_mm_depth/3dpr.stl
     source_sha256:
-    - 614ca3a619ef8c1d2806ef73120ac6038b29fd21cd94ab5cd6320b398ab025a5
+    - a6ead9f22e5fdcae304b25429e05a62e9a44ea4eaa1b5b30dd3775fe1529b3ec
     objects:
     - name: Base
       filament: 2
@@ -128,7 +128,7 @@ files:
     source_stls:
     - parts/oobb_part_wire_trunking_upright_1_width_15_height_21_mm_depth/3dpr.stl
     source_sha256:
-    - c4ce2ac4d3757a6a2b2d880a534870699842eed48bce3a44a3366fd1ddf41097
+    - efedf6551c55b672c4f106ec4c051d16b16f6e40258a413cd5ecb02b7c1126f2
     objects:
     - name: Base
       filament: 2
@@ -151,7 +151,7 @@ files:
     source_stls:
     - parts/oobb_part_wire_trunking_upright_1_width_5_height_27_mm_depth/3dpr.stl
     source_sha256:
-    - 8e2612a6526abe698ff5b67fb2c77b73663c1b2fe85bc1ca53b20d8e7a294d18
+    - 05ab9f1b452215a0c5553cac752b3335cfe75f963220116c5fa41dbdca5efd2f
     objects:
     - name: Base
       filament: 2
@@ -174,7 +174,7 @@ files:
     source_stls:
     - parts/oobb_part_wire_trunking_upright_1_width_10_height_27_mm_depth/3dpr.stl
     source_sha256:
-    - 87eae0a0759c441e4c3bea3bc67dfc4730f5d048ae772e2b775fdb96e930e54b
+    - b3237766cc025cafbb994e4dbfbe524fd4d55af41a6487967bdfb56361592a25
     objects:
     - name: Base
       filament: 2
@@ -197,7 +197,7 @@ files:
     source_stls:
     - parts/oobb_part_wire_trunking_upright_1_width_15_height_27_mm_depth/3dpr.stl
     source_sha256:
-    - 4915792f811e9850bf65d7bd33cb4504977d6c885bf81ba4752649d08cce35b5
+    - 6cf524ba47443cfe55440315df814ca2dc6904bb109250d4b34e0db0747b1caf
     objects:
     - name: Base
       filament: 2
@@ -214,7 +214,7 @@ files:
       keys flat and install one on each side of the seam. Print the screw joiner countersinks
       down.
 - file: working_2.3mf
-  sha256: b0ad78d0c556f0ce6c47f9eae4eecda4b48fb212e00844d0715b4115805b595d
+  sha256: b0fb91bc60e585c72e3242c432f39a7be51abd725ee6eef06bc44f1c7a6b0d72
   plates:
   - plate: 1
     catalogue_plate: 10
@@ -223,7 +223,7 @@ files:
     source_stls:
     - parts/oobb_part_wire_trunking_upright_1_5_width_5_height_27_mm_depth/3dpr.stl
     source_sha256:
-    - e28ab06c1ce73a1871c480487e07ad6996a98d56242ae03c934db5da925b1a25
+    - ccf9e7e919121eae536c7037a26496085065f9bc63215a773075e3955b3295bd
     objects:
     - name: Base
       filament: 2
@@ -246,7 +246,7 @@ files:
     source_stls:
     - parts/oobb_part_wire_trunking_upright_1_5_width_10_height_27_mm_depth/3dpr.stl
     source_sha256:
-    - 4baa6e4dde7802baa555552e8748c2439d2be68013e86c7091e45dd07b243cb0
+    - 230e6e3b082ffb70e1ec8bb5ab74f4712104fe74e3be196d980cadec31338162
     objects:
     - name: Base
       filament: 2
@@ -269,7 +269,7 @@ files:
     source_stls:
     - parts/oobb_part_wire_trunking_upright_1_5_width_15_height_27_mm_depth/3dpr.stl
     source_sha256:
-    - 0f1e0df901c94dcf721e8b0b167c07b6941bd534aa0a498355b05a0273fca966
+    - d66769df6a6097f3f1def46a345a2d1b05c09c584c11a438a1ff36c026edbbee
     objects:
     - name: Base
       filament: 2
@@ -313,7 +313,7 @@ files:
     source_stls:
     - parts/oobb_part_wire_trunking_upright_end_plate_1_width_21_mm_depth/3dpr.stl
     source_sha256:
-    - 29d100ebf72f72682a748fe8e943834e1fac15d95105e5f0d85f0cf11edecd07
+    - f2ee29337896f996d9decbdf062535b5840e0ba10925ccb423f320c899355320
     objects:
     - name: End cap
       filament: 2
@@ -334,7 +334,7 @@ files:
     source_stls:
     - parts/oobb_part_wire_trunking_upright_end_plate_1_width_27_mm_depth/3dpr.stl
     source_sha256:
-    - c1609a0b2d2a5555b610be2badc80a751d1c6ed1e3fb9efcc842091344728f60
+    - eb28ccf2e6efc592222c72a928182b235cee82dacbea96123c5e1a14b0b32f43
     objects:
     - name: End cap
       filament: 2
@@ -355,7 +355,7 @@ files:
     source_stls:
     - parts/oobb_part_wire_trunking_upright_end_plate_1_5_width_27_mm_depth/3dpr.stl
     source_sha256:
-    - 0d842acfa65b097813478eff39ecc4ea9aab00addfb5870752021b8ff23c06d9
+    - bcce02f8248f885453d193f38463b405bea75f5cbda507dd9ca5e6c49b240b2a
     objects:
     - name: End cap
       filament: 2
@@ -376,7 +376,7 @@ files:
     source_stls:
     - parts/oobb_part_wire_trunking_upright_bend_3_width_27_mm_depth/3dpr.stl
     source_sha256:
-    - fa9c7c8ae7ff8afbac4213dea2393e12b60b245647ebc8964898558930b70c5e
+    - 3d7a8e1584109f30f06357e25c48cf73c8bbf6b4ccceb4f3082ce986abdc0d24
     objects:
     - name: Base
       filament: 2
@@ -399,7 +399,7 @@ files:
     source_stls:
     - parts/oobb_part_wire_trunking_upright_bend_1_width_21_mm_depth/3dpr.stl
     source_sha256:
-    - 1391356dcf1b6341db1570ad61903cfb70a8569c9ecd6b7ff99f37662995f147
+    - c7cf67fd90916664819372a58dd727f1b7c0c4334387c7d7e942a05889db3c98
     objects:
     - name: Base
       filament: 2
@@ -416,7 +416,7 @@ files:
       and install one on each side of the seam. Print the screw joiner countersinks
       down.
 - file: working_3.3mf
-  sha256: 2867c891c98f9696a7f4f26d98e978de82c1f46ccf00251e4b40980f3917ce7c
+  sha256: 92c406dd5d77b47e66d2052df2c4f2f3834b5696381449b64a952ae8eefd24a3
   plates:
   - plate: 1
     catalogue_plate: 19
@@ -425,7 +425,7 @@ files:
     source_stls:
     - parts/oobb_part_wire_trunking_upright_bend_1_width_27_mm_depth/3dpr.stl
     source_sha256:
-    - 0dbe5438ad5d2dd86e73174a323b70463e0b03acbe0a58b7d80a6b309f207f7e
+    - a39dfe30dbf44ba0d1cd1d1f4dc32ba60f8d6f175c8d45fffc78cce1b810c9d0
     objects:
     - name: Base
       filament: 2
@@ -448,7 +448,7 @@ files:
     source_stls:
     - parts/oobb_part_wire_trunking_upright_bend_1_5_width_27_mm_depth/3dpr.stl
     source_sha256:
-    - 7ea2359abb8a8c51170ddeb0f7cb7284580c9cf650b09005cd49bc7799afad89
+    - 902fb8f4a76d07391915240092b249119f7fd1d0e3fe3252f16e5024941ad391
     objects:
     - name: Base
       filament: 2
@@ -471,7 +471,7 @@ files:
     source_stls:
     - parts/oobb_part_wire_trunking_upright_tee_3_width_27_mm_depth/3dpr.stl
     source_sha256:
-    - c22eb43c1739d922466c164ae88be3721d4f3320468c4952ae8c80d4263f34d8
+    - 80fff32d9c021ee2b51e522d0a264349b9a05c193246fa5911f6370dac491be4
     objects:
     - name: Base
       filament: 2
@@ -494,7 +494,7 @@ files:
     source_stls:
     - parts/oobb_part_wire_trunking_upright_tee_1_width_21_mm_depth/3dpr.stl
     source_sha256:
-    - df4b2ccea9d7844cc3c2fbdf6fd0eba0e4b202a3e425acc28578afa5fc0fe3a2
+    - a30645869d0359b514bcffd30402d6908a0ff9ad47b7d0af91944a1b07422d22
     objects:
     - name: Base
       filament: 2
@@ -517,7 +517,7 @@ files:
     source_stls:
     - parts/oobb_part_wire_trunking_upright_tee_1_width_27_mm_depth/3dpr.stl
     source_sha256:
-    - 5dde37cf5cb9073847b92110c69753214c39ecff2829ed7060ffb26ae8b4198f
+    - febe49ae1211edaa88cde3eabd122201308547aad763efc7ff769094e4893c38
     objects:
     - name: Base
       filament: 2
@@ -540,7 +540,7 @@ files:
     source_stls:
     - parts/oobb_part_wire_trunking_upright_tee_1_5_width_27_mm_depth/3dpr.stl
     source_sha256:
-    - 57f607ff58adbe2a851fef9e15c7153640e42865a4c069663b49ee97da459d66
+    - 8ade5ab8e67277a3c774cbff36f685e009c4fc0b72b40bd5b264584f5e95bf46
     objects:
     - name: Base
       filament: 2
@@ -563,7 +563,7 @@ files:
     source_stls:
     - parts/oobb_part_wire_trunking_upright_cross_3_width_27_mm_depth/3dpr.stl
     source_sha256:
-    - 6555273c182c5b8a332d8dd491fb97987dce7b028307d518fddb6f079516ee82
+    - 0abbad082982d99ad1f79905bed3f8162f7d25a3e76d8767004357eccd14ae93
     objects:
     - name: Base
       filament: 2
@@ -586,7 +586,7 @@ files:
     source_stls:
     - parts/oobb_part_wire_trunking_upright_cross_1_width_21_mm_depth/3dpr.stl
     source_sha256:
-    - 1e5d041f808dfa39d864ae074f10bd70d371f42d6c87e3d77cb4890888f8086c
+    - 8a9a1616d4be471a8fe2f389c0a737a69367d78586f4ea5794c4a6a3ddb05b34
     objects:
     - name: Base
       filament: 2
@@ -609,7 +609,7 @@ files:
     source_stls:
     - parts/oobb_part_wire_trunking_upright_cross_1_width_27_mm_depth/3dpr.stl
     source_sha256:
-    - 653ea06e372e610c040a9562394d616086f1aba8482b5140d4aa613a627e2a35
+    - 835e11a0f6321fc804913c55947fee11ac617c5be4a33b23beaec63da4d55759
     objects:
     - name: Base
       filament: 2
@@ -626,7 +626,7 @@ files:
       and install one on each side of the seam. Print the screw joiner countersinks
       down.
 - file: working_4.3mf
-  sha256: 84ded8a2e63a5cc311f4aa6791990420cfc4d3b82842ca8f2cae76a500d1a981
+  sha256: 28184a945047032c1e52d425739e6ef1fbee4fa7196d700e2d6da9bdad347a0b
   plates:
   - plate: 1
     catalogue_plate: 28
@@ -635,7 +635,7 @@ files:
     source_stls:
     - parts/oobb_part_wire_trunking_upright_cross_1_5_width_27_mm_depth/3dpr.stl
     source_sha256:
-    - a32b9c0221e685851f0761e6b99db19ca2cb93d29e470fd7bfb1bfa3c396e357
+    - 22999c054cca67d0ce65f328835757efa805a4ce6ab57d5d54e2e4b399682b81
     objects:
     - name: Base
       filament: 2
@@ -681,7 +681,7 @@ files:
     source_stls:
     - parts/oobb_part_wire_trunking_upright_rise_1_width_21_mm_depth/3dpr.stl
     source_sha256:
-    - a0fee90afbc2d1261bffd4d3c35ebe0cd4060aea19ad142207854214a44bc2a8
+    - 240c8127f55d3618b2a3fc8d5dbeab8149784ac7996e88f79f1a414ee870ff5e
     objects:
     - name: Base
       filament: 2
@@ -704,7 +704,7 @@ files:
     source_stls:
     - parts/oobb_part_wire_trunking_upright_rise_1_width_27_mm_depth/3dpr.stl
     source_sha256:
-    - 9d430daacdb47065227f8d1c3ba31f44690d8a4313bea37008063cf9b85e2ebe
+    - cf53642f19b9f7a22e0ae8a3d1c0a5ebaf44f25346f18ad13532b40abe1c1baa
     objects:
     - name: Base
       filament: 2
@@ -727,7 +727,7 @@ files:
     source_stls:
     - parts/oobb_part_wire_trunking_upright_rise_1_5_width_27_mm_depth/3dpr.stl
     source_sha256:
-    - c6b4a36f5381356dd7f797a2675a6409d78075427f09675d0c0d9b25fe9acfe6
+    - cb50e1ee1558fc3a7ebb9715ba6dc6960f4033a7abf574554915055f5f360b3c
     objects:
     - name: Base
       filament: 2
@@ -750,7 +750,7 @@ files:
     source_stls:
     - parts/oobb_part_wire_trunking_base_down_3_width_6_height_27_mm_depth_3_pitch/3dpr.stl
     source_sha256:
-    - 6b48b2caf245938514bb43d1ea2062424fec8611923ec7c8661ec9c5a02814a9
+    - 72e5880574c3a44fecfb6ce4d234e76eb35da4d5d09142f91cd974d91b9f8f05
     objects:
     - name: Base
       filament: 2
@@ -773,7 +773,7 @@ files:
     source_stls:
     - parts/oobb_part_wire_trunking_base_down_3_width_12_height_27_mm_depth_3_pitch/3dpr.stl
     source_sha256:
-    - 666364f85dfc5e09d081890269713f863df4fa8c22a47034a51e0f0d451f4b53
+    - c36bbfc603b707d7526059858899f018b1b1c35dfb988cd0e4e23cb5f4f8cb4b
     objects:
     - name: Base
       filament: 2
@@ -796,7 +796,7 @@ files:
     source_stls:
     - parts/oobb_part_wire_trunking_base_down_3_width_15_height_27_mm_depth_3_pitch/3dpr.stl
     source_sha256:
-    - d63733577a05372e58e13a9ba66193d09f94fad2c165c7fc8fed8f1652c4a530
+    - 67fc2e3d4e60c13e15a73a8b56c7de85f81e3e0587bbbde2dc4be6d2a10025c8
     objects:
     - name: Base
       filament: 2
@@ -819,7 +819,7 @@ files:
     source_stls:
     - parts/oobb_part_wire_trunking_base_down_1_width_6_height_21_mm_depth_3_pitch/3dpr.stl
     source_sha256:
-    - 80ccd46e39089bdb13976a93d1e617c3e07916c0596a91e6ab9308e2c8b39f39
+    - a3e08baac4898227b361d8a639a2f77d654444f0a5a3271f3fda40349efdd4aa
     objects:
     - name: Base
       filament: 2
@@ -836,7 +836,7 @@ files:
       Supports are disabled on this plate. Print both keys flat and install one on
       each side of the seam. Print the screw joiner countersinks down.
 - file: working_5.3mf
-  sha256: 0a79e18fb62dfbcef1e2d030eadc035e8b11ba7ba6a86f8899699945c4819715
+  sha256: e80a40a56d08fe29dc0f3776141952033d1e382ab3ab132bde464d382f30a2bc
   plates:
   - plate: 1
     catalogue_plate: 37
@@ -845,7 +845,7 @@ files:
     source_stls:
     - parts/oobb_part_wire_trunking_base_down_1_width_12_height_21_mm_depth_3_pitch/3dpr.stl
     source_sha256:
-    - 1c2855a0246f90dbea8322d38686e87dc54e8891f203824dac4bf919e148d32c
+    - 2f2dd4ad90e1289f6c10f0d8c0ea058225c174e623c7a8ed51525bc46d59397f
     objects:
     - name: Base
       filament: 2
@@ -868,7 +868,7 @@ files:
     source_stls:
     - parts/oobb_part_wire_trunking_base_down_1_width_15_height_21_mm_depth_3_pitch/3dpr.stl
     source_sha256:
-    - e96a7c642ad535ef5d94eb0dd3ca004f31bfad370e93a0d07c4164f046d7b02f
+    - f9c26fc14758020dc30f20d8f56206b0846c7e4fbad8b140a9c317f0463157e5
     objects:
     - name: Base
       filament: 2
@@ -891,7 +891,7 @@ files:
     source_stls:
     - parts/oobb_part_wire_trunking_base_down_1_width_6_height_27_mm_depth_3_pitch/3dpr.stl
     source_sha256:
-    - 081ce131bc303db25b3b91126fe526b3740eb9b47efc3e738f9524f4879816d7
+    - 35a2553da60288ddbde9e184e3c032c90292563b551373e05b39259da7d7db01
     objects:
     - name: Base
       filament: 2
@@ -914,7 +914,7 @@ files:
     source_stls:
     - parts/oobb_part_wire_trunking_base_down_1_width_12_height_27_mm_depth_3_pitch/3dpr.stl
     source_sha256:
-    - 85847ebe7284d8fc2b4e8ce3ec92b9efd7f33987f3b02152d3e4480568a7bb8d
+    - a44950821e725f88c0e8a8df0ae2b6a81b4ea23f8d63212c2d13478dfaaa49d6
     objects:
     - name: Base
       filament: 2
@@ -937,7 +937,7 @@ files:
     source_stls:
     - parts/oobb_part_wire_trunking_base_down_1_width_15_height_27_mm_depth_3_pitch/3dpr.stl
     source_sha256:
-    - a8f7fe2dbf12818101612e1a92323fe1ebd8a165b741904fd6b82024d7449dd2
+    - ce2d04f5b8f4e11a1047a090cb2d5ed26b6eb89b8fcf0855b94139c2aed135ac
     objects:
     - name: Base
       filament: 2
@@ -960,7 +960,7 @@ files:
     source_stls:
     - parts/oobb_part_wire_trunking_base_down_1_5_width_6_height_27_mm_depth_3_pitch/3dpr.stl
     source_sha256:
-    - 20e57d1771ba36212f8d97c17a9bd98342c2747dad8a37af70498a0f2af8d3e9
+    - 4be90e82a75c3b9d7e6238ffdb2e567c924ddbd2f13de55f0d5eb5c17e94810a
     objects:
     - name: Base
       filament: 2
@@ -983,7 +983,7 @@ files:
     source_stls:
     - parts/oobb_part_wire_trunking_base_down_1_5_width_12_height_27_mm_depth_3_pitch/3dpr.stl
     source_sha256:
-    - 6913272b333f2af814965023b3b5ee880b0d4c91c387dccef04cc09432d97bdd
+    - 30c1e4177db7c59280485aa9db568c011ea1b945cfdb5b33bab258970666305c
     objects:
     - name: Base
       filament: 2
@@ -1006,7 +1006,7 @@ files:
     source_stls:
     - parts/oobb_part_wire_trunking_base_down_1_5_width_15_height_27_mm_depth_3_pitch/3dpr.stl
     source_sha256:
-    - e0753d25dcdb46f15a71be91b34d1a01ff85384b3c5e244805f07a8918c59452
+    - 866060efda0553ba5be889b36918fec79ba2e12f9abf0afe75ea933f1e3f8d54
     objects:
     - name: Base
       filament: 2
@@ -1029,7 +1029,7 @@ files:
     source_stls:
     - parts/oobb_part_wire_trunking_base_down_3_width_6_height_27_mm_depth_2_pitch/3dpr.stl
     source_sha256:
-    - 9a43006d404dc03eccd3e4c813d1cea047f1f72c6cbff7e1b68c17d1ed4b774d
+    - 5b5d2e933d65178a90b9e9e5bf09b3f7ac4f1c7c99120e6cfe9deec79dfd1a74
     objects:
     - name: Base
       filament: 2
@@ -1046,7 +1046,7 @@ files:
       Supports are disabled on this plate. Print both keys flat and install one on
       each side of the seam. Print the screw joiner countersinks down.
 - file: working_6.3mf
-  sha256: deee65e970a919612b7cfebf3a37ba4cccccb243b9d9742b4bda61b401671573
+  sha256: 5cde8e74b4b29609eb664a698f1ba7f1d11fcf0228ca3b66311be830cfc8c644
   plates:
   - plate: 1
     catalogue_plate: 46
@@ -1055,7 +1055,7 @@ files:
     source_stls:
     - parts/oobb_part_wire_trunking_base_down_3_width_12_height_27_mm_depth_2_pitch/3dpr.stl
     source_sha256:
-    - 441feb336b34a0e8e9c2c3c9f0567981bbf2e2bcce0f141b4db00ec743fb94c9
+    - e47c9fb98269743882c6f860f55e0b9180d1295b5cc65c300af2310eadd125fd
     objects:
     - name: Base
       filament: 2
@@ -1078,7 +1078,7 @@ files:
     source_stls:
     - parts/oobb_part_wire_trunking_base_down_3_width_16_height_27_mm_depth_2_pitch/3dpr.stl
     source_sha256:
-    - 0e22c460729d5211a4943f324346cc2537aa2d0ea29f784076b49c479a034500
+    - 24fc32fd6ac4da9feeb0c1b20d12db014d425119d6ee7244714a91166327159a
     objects:
     - name: Base
       filament: 2
@@ -1101,7 +1101,7 @@ files:
     source_stls:
     - parts/oobb_part_wire_trunking_base_down_1_width_6_height_21_mm_depth_2_pitch/3dpr.stl
     source_sha256:
-    - 83085eab52f6bd2881f4e900225828c64e9e7fca947adf8808886bab2bd68cc3
+    - 8fb874a34df8aa7c3b9ce6c964b79f3094d55efefd13c354faf5244bc7e2580d
     objects:
     - name: Base
       filament: 2
@@ -1124,7 +1124,7 @@ files:
     source_stls:
     - parts/oobb_part_wire_trunking_base_down_1_width_12_height_21_mm_depth_2_pitch/3dpr.stl
     source_sha256:
-    - 24aef8ae80a81f367e0c05c923e5cedeec7e52f5369788c664e13f8243a6ab8c
+    - cb10d240b05a59c031d710fa9b440a916de8aa8938d030d39ee01c3f55896318
     objects:
     - name: Base
       filament: 2
@@ -1147,7 +1147,7 @@ files:
     source_stls:
     - parts/oobb_part_wire_trunking_base_down_1_width_16_height_21_mm_depth_2_pitch/3dpr.stl
     source_sha256:
-    - 49f5e50cc294bf7771fb12c56926f4a2b408d2b2d818779986c64e1cb39094ee
+    - 8bd348c217c0a44d80dbdde88f1e28176be17d6fde84c7503a52495c6a6b95ab
     objects:
     - name: Base
       filament: 2
@@ -1170,7 +1170,7 @@ files:
     source_stls:
     - parts/oobb_part_wire_trunking_base_down_1_width_6_height_27_mm_depth_2_pitch/3dpr.stl
     source_sha256:
-    - 776bc53b3c45525fe5864396cee3a00061aecadb52029447c121be7601f6f1d9
+    - dc7b55ed4aca205c897328e513d4e15ad663c47ba822969e23c0b59a90edd9a7
     objects:
     - name: Base
       filament: 2
@@ -1193,7 +1193,7 @@ files:
     source_stls:
     - parts/oobb_part_wire_trunking_base_down_1_width_12_height_27_mm_depth_2_pitch/3dpr.stl
     source_sha256:
-    - 78e08fcb77a0161d57e51e0ac27efe985a1767da21dabbe259091b8212643a4a
+    - ae1dfc84c4df7788039e77a3147794b01e432435c514d70db3706ad15e50b4b4
     objects:
     - name: Base
       filament: 2
@@ -1216,7 +1216,7 @@ files:
     source_stls:
     - parts/oobb_part_wire_trunking_base_down_1_width_16_height_27_mm_depth_2_pitch/3dpr.stl
     source_sha256:
-    - cefd0ea10824b01b5c072b810df3e330220f7f23665e805b37129e33f8ea7840
+    - 2ac9903dd5befdae0fa9a7f31cc7a03db76504c68fa492248832f71f83894ff1
     objects:
     - name: Base
       filament: 2
@@ -1239,7 +1239,7 @@ files:
     source_stls:
     - parts/oobb_part_wire_trunking_base_down_1_5_width_6_height_27_mm_depth_2_pitch/3dpr.stl
     source_sha256:
-    - e7279e9f6da6fb3ea1e19e08119db83cb38b0493db6178aad9b4a0272c4cd60b
+    - bcc3554d9507ac74a291df5019b961ca1384675aa5207f4948758a695fd91d94
     objects:
     - name: Base
       filament: 2
@@ -1256,7 +1256,7 @@ files:
       Supports are disabled on this plate. Print both keys flat and install one on
       each side of the seam. Print the screw joiner countersinks down.
 - file: working_7.3mf
-  sha256: 1203dc37e812fb3a800143200f39dfaff1fd872786338df7cbddfba6daa3efdd
+  sha256: 819066b54bd261669e44aacdffc73f83f27c3b8c7c776da90d1923bc0fafbd9e
   plates:
   - plate: 1
     catalogue_plate: 55
@@ -1265,7 +1265,7 @@ files:
     source_stls:
     - parts/oobb_part_wire_trunking_base_down_1_5_width_12_height_27_mm_depth_2_pitch/3dpr.stl
     source_sha256:
-    - 14a4774c3f170516c0f6fafdf9e0c73493c692e9654eefc9ca9b68656e4538ee
+    - 0a0df39a0fa084d6dfad906221f5fd2a1e2f35e129e7071db78800eda20e331d
     objects:
     - name: Base
       filament: 2
@@ -1288,7 +1288,7 @@ files:
     source_stls:
     - parts/oobb_part_wire_trunking_base_down_1_5_width_16_height_27_mm_depth_2_pitch/3dpr.stl
     source_sha256:
-    - fcf44db42903c046fa62fd8d7e0ca573047501fe7fc57c91fd8b777ecb887852
+    - 0ab7f5306f75dd0d14ce3467a35f7473bbf5d890fc62b7c90f340877ef89198c
     objects:
     - name: Base
       filament: 2
@@ -1379,7 +1379,7 @@ description: Slotted cable runs, snap-lid junctions and integral end caps with M
   screw joiners.
 slice_validation:
 - file: working.3mf
-  sha256: 725fcb397bf410a01d9561bfe112a5d77ca58a139786ae4806f0ab570f93a69e
+  sha256: 4440e39058e7fc11e0bf3fc7c3b922e887bea49e041099c407e026048455cae0
   slicer: Bambu Studio 02.09.02.65
   plates:
   - plate: 1
@@ -1387,66 +1387,66 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 1693858
+    gcode_bytes: 1539512
     warnings: ''
   - plate: 2
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 2875110
+    gcode_bytes: 2561781
     warnings: ''
   - plate: 3
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 3849443
+    gcode_bytes: 3465271
     warnings: ''
   - plate: 4
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 1402805
+    gcode_bytes: 1325782
     warnings: ''
   - plate: 5
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 2479899
+    gcode_bytes: 2241093
     warnings: ''
   - plate: 6
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 3385513
+    gcode_bytes: 3073150
     warnings: ''
   - plate: 7
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 1389705
+    gcode_bytes: 1303206
     warnings: ''
   - plate: 8
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 2494370
+    gcode_bytes: 2256368
     warnings: ''
   - plate: 9
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 3427646
+    gcode_bytes: 3111831
     warnings: ''
 - file: working_2.3mf
-  sha256: b0ad78d0c556f0ce6c47f9eae4eecda4b48fb212e00844d0715b4115805b595d
+  sha256: b0fb91bc60e585c72e3242c432f39a7be51abd725ee6eef06bc44f1c7a6b0d72
   slicer: Bambu Studio 02.09.02.65
   plates:
   - plate: 1
@@ -1454,21 +1454,21 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 1353348
+    gcode_bytes: 1350591
     warnings: ''
   - plate: 2
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 2524229
+    gcode_bytes: 2366907
     warnings: ''
   - plate: 3
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 3476367
+    gcode_bytes: 3241558
     warnings: ''
   - plate: 4
     objects: 4
@@ -1482,38 +1482,38 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 679537
+    gcode_bytes: 723283
     warnings: ''
   - plate: 6
     objects: 4
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 792185
+    gcode_bytes: 837150
     warnings: ''
   - plate: 7
     objects: 4
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 716797
+    gcode_bytes: 872367
     warnings: ''
   - plate: 8
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 1225286
+    gcode_bytes: 1198526
     warnings: ''
   - plate: 9
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 878762
+    gcode_bytes: 889153
     warnings: ''
 - file: working_3.3mf
-  sha256: 2867c891c98f9696a7f4f26d98e978de82c1f46ccf00251e4b40980f3917ce7c
+  sha256: 92c406dd5d77b47e66d2052df2c4f2f3834b5696381449b64a952ae8eefd24a3
   slicer: Bambu Studio 02.09.02.65
   plates:
   - plate: 1
@@ -1521,66 +1521,66 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 923237
+    gcode_bytes: 933627
     warnings: ''
   - plate: 2
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 983481
+    gcode_bytes: 1083401
     warnings: ''
   - plate: 3
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 1560652
+    gcode_bytes: 1539404
     warnings: ''
   - plate: 4
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 1152137
+    gcode_bytes: 1157447
     warnings: ''
   - plate: 5
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 1203895
+    gcode_bytes: 1215535
     warnings: ''
   - plate: 6
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 1307992
+    gcode_bytes: 1426369
     warnings: ''
   - plate: 7
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 2039247
+    gcode_bytes: 2021986
     warnings: ''
   - plate: 8
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 1498778
+    gcode_bytes: 1506573
     warnings: ''
   - plate: 9
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 1578889
+    gcode_bytes: 1587103
     warnings: ''
 - file: working_4.3mf
-  sha256: 84ded8a2e63a5cc311f4aa6791990420cfc4d3b82842ca8f2cae76a500d1a981
+  sha256: 28184a945047032c1e52d425739e6ef1fbee4fa7196d700e2d6da9bdad347a0b
   slicer: Bambu Studio 02.09.02.65
   plates:
   - plate: 1
@@ -1588,7 +1588,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 1725709
+    gcode_bytes: 1852868
     warnings: ''
   - plate: 2
     objects: 5
@@ -1602,52 +1602,52 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 1962318
+    gcode_bytes: 2028348
     warnings: ''
   - plate: 4
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 1952269
+    gcode_bytes: 2047165
     warnings: ''
   - plate: 5
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 2837892
+    gcode_bytes: 3033430
     warnings: ''
   - plate: 6
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 1232369
+    gcode_bytes: 1173529
     warnings: ''
   - plate: 7
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 1723255
+    gcode_bytes: 1611260
     warnings: ''
   - plate: 8
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 1973015
+    gcode_bytes: 1827590
     warnings: ''
   - plate: 9
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 982108
+    gcode_bytes: 955425
     warnings: ''
 - file: working_5.3mf
-  sha256: 0a79e18fb62dfbcef1e2d030eadc035e8b11ba7ba6a86f8899699945c4819715
+  sha256: e80a40a56d08fe29dc0f3776141952033d1e382ab3ab132bde464d382f30a2bc
   slicer: Bambu Studio 02.09.02.65
   plates:
   - plate: 1
@@ -1655,66 +1655,66 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 1442262
+    gcode_bytes: 1352706
     warnings: ''
   - plate: 2
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 1662774
+    gcode_bytes: 1554341
     warnings: ''
   - plate: 3
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 1055161
+    gcode_bytes: 1033884
     warnings: ''
   - plate: 4
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 1564291
+    gcode_bytes: 1477308
     warnings: ''
   - plate: 5
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 1814334
+    gcode_bytes: 1710733
     warnings: ''
   - plate: 6
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 1048167
+    gcode_bytes: 1125140
     warnings: ''
   - plate: 7
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 1543007
+    gcode_bytes: 1559485
     warnings: ''
   - plate: 8
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 1789542
+    gcode_bytes: 1786418
     warnings: ''
   - plate: 9
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 1380665
+    gcode_bytes: 1319958
     warnings: ''
 - file: working_6.3mf
-  sha256: deee65e970a919612b7cfebf3a37ba4cccccb243b9d9742b4bda61b401671573
+  sha256: 5cde8e74b4b29609eb664a698f1ba7f1d11fcf0228ca3b66311be830cfc8c644
   slicer: Bambu Studio 02.09.02.65
   plates:
   - plate: 1
@@ -1722,66 +1722,66 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 2019093
+    gcode_bytes: 1910907
     warnings: ''
   - plate: 2
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 2491631
+    gcode_bytes: 2312556
     warnings: ''
   - plate: 3
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 1108073
+    gcode_bytes: 1087377
     warnings: ''
   - plate: 4
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 1693455
+    gcode_bytes: 1610293
     warnings: ''
   - plate: 5
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 2110278
+    gcode_bytes: 1964637
     warnings: ''
   - plate: 6
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 1206511
+    gcode_bytes: 1185649
     warnings: ''
   - plate: 7
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 1878758
+    gcode_bytes: 1785796
     warnings: ''
   - plate: 8
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 2322957
+    gcode_bytes: 2191341
     warnings: ''
   - plate: 9
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 1200162
+    gcode_bytes: 1283236
     warnings: ''
 - file: working_7.3mf
-  sha256: 1203dc37e812fb3a800143200f39dfaff1fd872786338df7cbddfba6daa3efdd
+  sha256: 819066b54bd261669e44aacdffc73f83f27c3b8c7c776da90d1923bc0fafbd9e
   slicer: Bambu Studio 02.09.02.65
   plates:
   - plate: 1
@@ -1789,12 +1789,12 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 1840497
+    gcode_bytes: 1860249
     warnings: ''
   - plate: 2
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 2312402
+    gcode_bytes: 2268249
     warnings: ''

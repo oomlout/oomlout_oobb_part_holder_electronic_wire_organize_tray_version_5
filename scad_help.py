@@ -198,6 +198,8 @@ def save_trunking_primary(path, base_path, cap_path, link_path, screw_path, **kw
     paired = kwargs.get("paired_floor_sockets", False)
     head = kwargs.get("key_head_width_mm", 9.0)
     neck = kwargs.get("key_neck_width_mm", 4.0)
+    neck_reach = kwargs.get("key_neck_reach_mm", 1.2)
+    lobe_length = kwargs.get("key_lobe_length_mm", 1.4)
     length = kwargs.get("height", 5) * PITCH
     depth = kwargs.get("depth", 27)
     roof = kwargs.get("cap_mm", 1.6)
@@ -233,7 +235,7 @@ def save_trunking_primary(path, base_path, cap_path, link_path, screw_path, **kw
         key_selector = 'if (piece == "joiner") trunking_joiner();\n'
         positions = [joiner_offset]
         if paired:
-            spacing = 2.6 + head - neck / 2 + gap / 2
+            spacing = neck_reach + lobe_length + head - neck / 2 + gap / 2
             positions = [[joiner_offset[0], y, 0] for y in (-spacing, spacing)]
         for position in positions:
             key_selector += f'if (piece == "all") translate({position}) trunking_joiner();\n'

@@ -43,12 +43,13 @@ kwargs:
   cap_catch_edge_inset_mm: 0.0
   cap_interlock_depth_mm: 5.0
   depth: 27
-  filter: wire_trunking_upright
+  filter: ''
   finger_flare_mm: 0.0
   joint_boss_height_mm: 5.0
   link_skirt_depth_mm: 1.75
   modes:
   - 3dpr
+  mounting_hole_size: m6
   navigation: false
   oomp_mode: project
   oomp_run: true
@@ -74,7 +75,6 @@ kwargs:
   taxonomy_5: 3_width
   taxonomy_6: 27_mm_depth
   trunking_kind: upright_cross
-  typ: all
   wall_inset_mm: 3.0
   wall_mm: 0.82
   width: 3
@@ -91,6 +91,7 @@ md5_6: 6fedf8
 md5_6_alpha: 4d81k
 md5_6_alpha_upper: 4D81K
 md5_6_upper: 6FEDF8
+mounting_hole_size: m6
 name: Oobb Part Wire Trunking Upright Cross 3 Width 27 Mm Depth
 name_no_class: Oobb Part Wire Trunking Upright Cross 3 Width 27 Mm Depth
 name_no_size: Oobb Part Wire Trunking Upright Cross 3 Width 27 Mm Depth
@@ -105,6 +106,7 @@ oobb_details:
   finger_flare_mm: 0.0
   joint_boss_height_mm: 5.0
   link_skirt_depth_mm: 1.75
+  mounting_hole_size: m6
   oobb_type: trunking_upright_junction
   paired_floor_sockets: true
   puzzle_joint: true
@@ -148,6 +150,7 @@ oomlout_ai_roboclick_1:
       finger_flare_mm: 0.0
       joint_boss_height_mm: 5.0
       link_skirt_depth_mm: 1.75
+      mounting_hole_size: m6
       name: oobb_part_wire_trunking_upright_cross_3_width_27_mm_depth
       name_proper: Oobb Part Wire Trunking Upright Cross 3 Width 27 Mm Depth
       name_space: oobb part wire trunking upright cross 3 width 27 mm depth
@@ -159,6 +162,7 @@ oomlout_ai_roboclick_1:
         finger_flare_mm: 0.0
         joint_boss_height_mm: 5.0
         link_skirt_depth_mm: 1.75
+        mounting_hole_size: m6
         oobb_type: trunking_upright_junction
         paired_floor_sockets: true
         puzzle_joint: true

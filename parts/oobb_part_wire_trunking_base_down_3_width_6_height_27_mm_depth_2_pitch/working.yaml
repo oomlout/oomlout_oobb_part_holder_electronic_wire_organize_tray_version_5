@@ -51,6 +51,7 @@ kwargs:
   link_skirt_depth_mm: 1.75
   modes:
   - 3dpr
+  mounting_hole_size: m6
   navigation: false
   oomp_mode: project
   oomp_run: true
@@ -82,7 +83,6 @@ kwargs:
   taxonomy_6: 27_mm_depth
   taxonomy_7: 2_pitch
   trunking_kind: base_down_run
-  typ: all
   wall_inset_mm: 3.0
   wall_mm: 1.23
   width: 3
@@ -99,6 +99,7 @@ md5_6: 6ee890
 md5_6_alpha: 4bseo
 md5_6_alpha_upper: 4BSEO
 md5_6_upper: 6EE890
+mounting_hole_size: m6
 name: Oobb Part Wire Trunking Base Down 3 Width 6 Height 27 Mm Depth 2 Pitch
 name_no_class: Oobb Part Wire Trunking Base Down 3 Width 6 Height 27 Mm Depth 2 Pitch
 name_no_size: Oobb Part Wire Trunking Base Down 3 Width 6 Height 27 Mm Depth 2 Pitch
@@ -114,6 +115,7 @@ oobb_details:
   height: 6
   joint_boss_height_mm: 5.0
   link_skirt_depth_mm: 1.75
+  mounting_hole_size: m6
   oobb_type: trunking_base_down
   paired_floor_sockets: true
   puzzle_joint: true
@@ -164,6 +166,7 @@ oomlout_ai_roboclick_1:
       height: 6
       joint_boss_height_mm: 5.0
       link_skirt_depth_mm: 1.75
+      mounting_hole_size: m6
       name: oobb_part_wire_trunking_base_down_3_width_6_height_27_mm_depth_2_pitch
       name_proper: Oobb Part Wire Trunking Base Down 3 Width 6 Height 27 Mm Depth
         2 Pitch
@@ -179,6 +182,7 @@ oomlout_ai_roboclick_1:
         height: 6
         joint_boss_height_mm: 5.0
         link_skirt_depth_mm: 1.75
+        mounting_hole_size: m6
         oobb_type: trunking_base_down
         paired_floor_sockets: true
         puzzle_joint: true

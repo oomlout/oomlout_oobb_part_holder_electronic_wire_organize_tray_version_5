@@ -104,8 +104,25 @@ def publish_docs(entries, full_catalogue=True):
             instruction = "Print the base floor down and the lid roof down. Each port hood overlaps the adjoining straight lid by 3 mm."
         if kind in ("tee","cross"):
             summary += " Two 1.2 mm rounded relief cuts per port free the straight latch tabs from the corner skirts."
-        assembly = "Butt the floors together and press a loose puzzle key into each side of the seam."
-        assembly += " Insert an M3 nut from below into each facing pad, seat the adapter skirt down and tighten the two countersunk screws from above. Lay in the wires and press on the lid."
+        mounting = record.get("mounting_hole_size")
+        straight = kind in ("run", "base_down_run")
+        if mounting == "m6":
+            if straight:
+                summary += " Plain 6.5 mm M6 clearance holes pass through the flat 1.6 mm floor."
+            else:
+                summary += " A plain 6.5 mm M6 clearance hole passes through the centre of the flat 1.6 mm floor."
+        if record.get("compact_floor_keys"):
+            summary += (f" Use the {record['key_thickness_mm']:g} mm thick keys supplied for the "
+                        f"{record['width']*15:g} mm channel. They require the enlarged sockets.")
+        if straight and record["width"] == 1:
+            instruction += (" Check head and driver clearance between the snap lips. Feed the screw head "
+                            "through a side slot or open end before joining sections if needed.")
+        assembly = "Butt the floors together and press the two keys in from below, one on each side of the seam."
+        assembly += " Insert an M3 nut from below into each facing pad, seat the adapter skirt down and tighten the two countersunk screws from above."
+        if mounting:
+            holes = "holes" if straight else "hole"
+            assembly += f" Fasten the base through the {mounting.upper()} floor mounting {holes}."
+        assembly += " Lay in the wires and press on the lid."
         if kind == "end":
             assembly = ("Insert both nuts from below. Slide half the screw adapter into the end pocket, skirt down. "
                         "Bring the end to the run and seat the other half over the run pad. Fit the two floor keys from below "

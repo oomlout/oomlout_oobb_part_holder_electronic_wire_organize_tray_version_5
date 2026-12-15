@@ -4,7 +4,7 @@ AI-generated images and instructions. Errors possible.
 
 ## Summary
 
-A rounded, one-piece termination with a roof, an adapter pocket and top access for the M3 screw.
+A rounded, one-piece termination with a roof, an adapter pocket and top access for the M3 screw. Use the 2.4 mm thick keys supplied for the 22.5 mm channel. They require the enlarged sockets.
 
 ![Production geometry, angled and top views](../../../../../../../parts/oobb_part_wire_trunking_upright_end_plate_1_5_width_27_mm_depth/studio.png)
 
@@ -29,9 +29,11 @@ integral_end_roof: true
 joint_boss_height_mm: 5.0
 key_clearance_mm: 0.18
 key_detent_mm: 0.26
-key_head_width_mm: 2.1
-key_neck_width_mm: 1.3
-key_thickness_mm: 1.6
+key_head_width_mm: 5.0
+key_lobe_length_mm: 2.2
+key_neck_reach_mm: 2.0
+key_neck_width_mm: 3.0
+key_thickness_mm: 2.4
 link_skirt_depth_mm: 1.75
 oobb_details:
   cap_catch_edge_inset_mm: 0.0
@@ -45,9 +47,11 @@ oobb_details:
   joint_boss_height_mm: 5.0
   key_clearance_mm: 0.18
   key_detent_mm: 0.26
-  key_head_width_mm: 2.1
-  key_neck_width_mm: 1.3
-  key_thickness_mm: 1.6
+  key_head_width_mm: 5.0
+  key_lobe_length_mm: 2.2
+  key_neck_reach_mm: 2.0
+  key_neck_width_mm: 3.0
+  key_thickness_mm: 2.4
   link_skirt_depth_mm: 1.75
   oobb_type: trunking_upright_end
   paired_floor_sockets: true
