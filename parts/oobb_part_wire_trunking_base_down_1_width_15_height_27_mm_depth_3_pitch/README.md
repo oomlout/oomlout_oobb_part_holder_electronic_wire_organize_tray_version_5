@@ -2,6 +2,8 @@
 # Base-down run (15 mm wide, 27 mm high, 225 mm long, 45 mm pitch)
 
 <!-- workshop:start -->
+[Print project](working.3mf) · [Print layout](3dpr.stl)
+
 [Recreate this exact design](README_AI.md) · [Project overview](../../README.md)
 <!-- workshop:end -->
 

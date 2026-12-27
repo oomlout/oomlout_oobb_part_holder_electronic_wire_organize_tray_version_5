@@ -1,44 +1,6 @@
 {
   "home": "README.md",
-  "id": "oobb_part_wire_trunking_zip_tie_2_width_tee_9_mm_depth",
-  "example": "a tied cable branch",
-  "purpose": "Route leads through a tee on an open strip or inside a slotted channel. Choose the route before choosing covers and joining pieces.",
-  "caption": "Four leads enter the strip and leave the tee in two pairs. The ties hold each group close to its branch.",
-  "check": "Measure the bundle and bend radius. The example tee joins the 30 mm zip-tie strip.",
-  "verify": "Check the socket and tongue direction at each end, then verify clearance with the intended cover and a sample cable.",
-  "edit": "Edit the full-ID YAML in `config/part_details/` and preserve its taxonomy.",
-  "source": "Edit the full-ID YAML in `config/part_details/` and preserve its taxonomy. See [the build entry point]({root}action_make_all.py) for downstream stages. The project publisher also updates related records.",
-  "photo": "",
-  "photo_path": null,
-  "links": [
-    [
-      "parts/oobb_part_wire_trunking_zip_tie_2_width_tee_9_mm_depth/",
-      "Example design"
-    ],
-    [
-      "parts/oobb_part_wire_trunking_zip_tie_2_width_tee_9_mm_depth/working.3mf",
-      "Print project"
-    ],
-    [
-      "parts/oobb_part_wire_trunking_zip_tie_2_width_tee_9_mm_depth/3dpr.stl",
-      "Print layout"
-    ],
-    [
-      "installation/zip-25/assembly_instructions.html",
-      "Offline guide"
-    ],
-    [
-      "installation/zip-25/assembly_instructions.pdf",
-      "Assembly PDF"
-    ],
-    [
-      "navigation_oobb/",
-      "Browse sizes"
-    ]
-  ],
   "mode": "design",
-  "image": "showcase/in-use.jpg",
-  "scene": "presentation/zip-tie-route.blend",
   "render": [
     "blender",
     "-b",
@@ -52,7 +14,6 @@
     "-P",
     "showcase/render.py"
   ],
-  "credit": "[OOBB system](https://github.com/oomlout/oomlout_oobb_version_5) · AI-generated CAD illustration. Check physical fit before use.",
   "extra": [],
   "exclude": []
 }

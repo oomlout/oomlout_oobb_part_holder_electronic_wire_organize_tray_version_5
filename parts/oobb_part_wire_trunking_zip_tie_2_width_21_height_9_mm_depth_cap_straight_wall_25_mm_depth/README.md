@@ -2,6 +2,8 @@
 # Straight-wall run cap (33.16 mm profile, 25 mm high, 315 mm run)
 
 <!-- workshop:start -->
+[Print project](working.3mf) · [Print layout](3dpr.stl)
+
 [Recreate this exact design](README_AI.md) · [Project overview](../../README.md)
 <!-- workshop:end -->
 

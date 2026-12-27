@@ -2,6 +2,8 @@
 # Stepped tee cap (60 mm profile, 46.95 mm high)
 
 <!-- workshop:start -->
+[Print project](working.3mf) · [Print layout](3dpr.stl)
+
 [Recreate this exact design](README_AI.md) · [Project overview](../../README.md)
 <!-- workshop:end -->
 

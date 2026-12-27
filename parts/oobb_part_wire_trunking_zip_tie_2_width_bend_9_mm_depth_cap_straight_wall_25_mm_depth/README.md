@@ -2,6 +2,8 @@
 # Straight-wall 90 degree bend cap (33.16 mm profile, 26.95 mm high)
 
 <!-- workshop:start -->
+[Print project](working.3mf) · [Print layout](3dpr.stl)
+
 [Recreate this exact design](README_AI.md) · [Project overview](../../README.md)
 <!-- workshop:end -->
 

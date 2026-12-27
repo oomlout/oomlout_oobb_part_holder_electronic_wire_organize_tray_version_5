@@ -48,7 +48,7 @@ for name in files:
 
 Edit the full-ID YAML in `config/part_details/` and preserve its taxonomy. See [the build entry point](../../action_make_all.py) for downstream stages. The project publisher also updates related records.
 
-**Check the result** — Check the socket and tongue direction at each end, then verify clearance with the intended cover and a sample cable.
+**Check the result** — Check the socket and tongue direction at each end, then verify clearance with the intended cover and a sample cable. Measure the bundle and bend radius. The example tee joins the 30 mm zip-tie strip.
 
 [Layout SCAD](3dpr.scad) · [Layout STL](3dpr.stl) · [Printer project](working.3mf) · [Plate assignments](plates.yaml) · [First of 1 indexed pieces](part_1/)
 <!-- workshop:end -->

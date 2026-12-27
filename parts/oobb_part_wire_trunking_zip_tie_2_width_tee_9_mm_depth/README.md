@@ -2,6 +2,10 @@
 # Zip-tie T junction (30 mm wide, 9 mm high)
 
 <!-- workshop:start -->
+[Print project](working.3mf) · [Print layout](3dpr.stl)
+
+**Before you print** — Measure the bundle and bend radius. The example tee joins the 30 mm zip-tie strip.
+
 [Recreate this exact design](README_AI.md) · [Project overview](../../README.md)
 <!-- workshop:end -->
 
