@@ -4,7 +4,7 @@
 <!-- workshop:start -->
 Route leads through a tee on an open strip or inside a slotted channel. Choose the route before choosing covers and joining pieces.
 
-[Example design](parts/oobb_part_wire_trunking_zip_tie_2_width_tee_9_mm_depth/) · [Print project](parts/oobb_part_wire_trunking_zip_tie_2_width_tee_9_mm_depth/working.3mf) · [Print layout](parts/oobb_part_wire_trunking_zip_tie_2_width_tee_9_mm_depth/3dpr.stl) · [Offline guide](installation/zip-25/assembly_instructions.html) · [Assembly PDF](installation/zip-25/assembly_instructions.pdf) · [Browse sizes](navigation_oobb/)
+[Example design](parts/oobb_part_wire_trunking_zip_tie_2_width_tee_9_mm_depth/) · [Print project](parts/oobb_part_wire_trunking_zip_tie_2_width_tee_9_mm_depth/working.3mf) · [Print layout](parts/oobb_part_wire_trunking_zip_tie_2_width_tee_9_mm_depth/3dpr.stl) · [Open assembly guide](https://oomlout.github.io/oomlout_oobb_part_holder_electronic_wire_organize_tray_version_5/installation/zip-25/assembly_instructions.html) · [Assembly PDF](installation/zip-25/assembly_instructions.pdf) · [Browse sizes](navigation_oobb/)
 
 [![a tied cable branch](showcase/in-use.jpg)](presentation/zip-tie-route.blend)
 
