@@ -1,6 +1,10 @@
 <!-- oomp:readme:start -->
 # Stepped cross cap (60 mm profile, 46.95 mm high)
 
+<!-- workshop:start -->
+[Recreate this exact design](README_AI.md) · [Project overview](../../README.md)
+<!-- workshop:end -->
+
 AI-generated CAD images and instructions. Errors possible.
 
 ## Summary

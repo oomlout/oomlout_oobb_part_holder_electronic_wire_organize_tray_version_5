@@ -1,6 +1,10 @@
 <!-- oomp:readme:start -->
 # Zip-tie plus junction (30 mm wide, 9 mm high)
 
+<!-- workshop:start -->
+[Recreate this exact design](README_AI.md) · [Project overview](../../README.md)
+<!-- workshop:end -->
+
 AI-generated CAD images and instructions. Errors possible.
 
 ## Summary

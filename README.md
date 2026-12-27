@@ -1,6 +1,20 @@
 <!-- oomp:readme:start -->
 # OOBB wire trunking
 
+<!-- workshop:start -->
+Route leads through a tee on an open strip or inside a slotted channel. Choose the route before choosing covers and joining pieces.
+
+[Example design](parts/oobb_part_wire_trunking_zip_tie_2_width_tee_9_mm_depth/) · [Print project](parts/oobb_part_wire_trunking_zip_tie_2_width_tee_9_mm_depth/working.3mf) · [Print layout](parts/oobb_part_wire_trunking_zip_tie_2_width_tee_9_mm_depth/3dpr.stl) · [Offline guide](installation/zip-25/assembly_instructions.html) · [Assembly PDF](installation/zip-25/assembly_instructions.pdf) · [Browse sizes](navigation_oobb/)
+
+[![a tied cable branch](showcase/in-use.jpg)](presentation/zip-tie-route.blend)
+
+*Four leads enter the strip and leave the tee in two pairs. The ties hold each group close to its branch.* [Open the Blender scene](presentation/zip-tie-route.blend) · [Rebuild this example](README_AI.md)
+
+**Before you print** — Measure the bundle and bend radius. The example tee joins the 30 mm zip-tie strip.
+
+[OOBB system](https://github.com/oomlout/oomlout_oobb_version_5) · AI-generated CAD illustration. Check physical fit before use.
+<!-- workshop:end -->
+
 Secure wires to a board with an open zip-tie strip or route them inside a slotted channel with a snap-on lid. The slotted designs take inspiration from [open trunking at CEF](https://www.cef.co.uk/catalogue/products/4349444-25mm-x-25mm-open-slotted-trunking-grey-2m-length) and [RS PRO cable trunking](https://uk.rs-online.com/web/p/cable-trunking/8793713). The zip-tie strip comes from a separate workshop brief.
 
 AI-generated CAD images and instructions. Errors possible.

@@ -1,6 +1,10 @@
 <!-- oomp:readme:start -->
 # Straight-wall run cap (33.16 mm profile, 25 mm high, 75 mm run)
 
+<!-- workshop:start -->
+[Recreate this exact design](README_AI.md) · [Project overview](../../README.md)
+<!-- workshop:end -->
+
 AI-generated CAD images and instructions. Errors possible.
 
 ## Summary
