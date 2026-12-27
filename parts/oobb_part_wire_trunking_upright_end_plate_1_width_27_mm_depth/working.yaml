@@ -11,6 +11,14 @@ bip_39_3_word_array:
 bip_39_3_word_no_space: tableinterestusual
 bip_39_3_word_space: table interest usual
 bip_39_3_word_underscore: table_interest_usual
+bip_39_4_word_array:
+- table
+- interest
+- usual
+- coast
+bip_39_4_word_no_space: tableinterestusualcoast
+bip_39_4_word_space: table interest usual coast
+bip_39_4_word_underscore: table_interest_usual_coast
 bip_39_full_array:
 - table
 - interest
@@ -30,12 +38,15 @@ bip_39_full_space: table interest usual coast fabric fashion little crater sauce
 bip_39_full_underscore: table_interest_usual_coast_fabric_fashion_little_crater_sauce_empower_detail_grid
 cap_catch_edge_inset_mm: 0.0
 cap_interlock_depth_mm: 5.0
+catalogue_order: 15
 compact_floor_keys: true
 depth: 27
+design_source: Existing trunking release 2bb482f
 directory: parts/oobb_part_wire_trunking_upright_end_plate_1_width_27_mm_depth
 driver_access_diameter_mm: 7.8
 end_nut_depth_mm: 2.45
 finger_flare_mm: 0.0
+fit_status: Digital fit only. Check printed key retention and lid force.
 id: oobb_part_wire_trunking_upright_end_plate_1_width_27_mm_depth
 id_no_class: oobb_part_wire_trunking_upright_end_plate_1_width_27_mm_depth
 id_no_size: oobb_part_wire_trunking_upright_end_plate_1_width_27_mm_depth
@@ -53,12 +64,15 @@ key_thickness_mm: 2.4
 kwargs:
   cap_catch_edge_inset_mm: 0.0
   cap_interlock_depth_mm: 5.0
+  catalogue_order: 15
   compact_floor_keys: true
   depth: 27
+  design_source: Existing trunking release 2bb482f
   driver_access_diameter_mm: 7.8
   end_nut_depth_mm: 2.45
   filter: ''
   finger_flare_mm: 0.0
+  fit_status: Digital fit only. Check printed key retention and lid force.
   integral_end_roof: true
   joint_boss_height_mm: 5.0
   key_clearance_mm: 0.18
@@ -69,13 +83,36 @@ kwargs:
   key_neck_width_mm: 1.65
   key_thickness_mm: 2.4
   link_skirt_depth_mm: 1.75
+  material: PLA
   modes:
   - 3dpr
-  navigation: false
+  navigation: true
   oomp_mode: project
   oomp_run: true
   overwrite: true
   paired_floor_sockets: true
+  pitch_mm: 15
+  printed_pieces:
+  - color: black
+    index: 1
+    name: End cap
+    role: base
+    source: 3dpr_base
+  - color: yellow
+    index: 2
+    name: Puzzle key 1
+    role: key_left
+    source: 3dpr_link
+  - color: yellow
+    index: 3
+    name: Puzzle key 2
+    role: key_right
+    source: 3dpr_link
+  - color: yellow
+    index: 4
+    name: M3 screw joiner
+    role: screw_joiner
+    source: 3dpr_screw_joiner
   puzzle_joint: true
   rim_barb_mm: 3.0
   scad_companions:
@@ -93,6 +130,7 @@ kwargs:
   taxonomy_5: 1_width
   taxonomy_6: 27_mm_depth
   trunking_kind: upright_end
+  typ: all
   wall_inset_mm: 3.0
   wall_mm: 0.82
   width: 1
@@ -100,14 +138,16 @@ link_github: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/p
 link_main: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_wire_trunking_upright_end_plate_1_width_27_mm_depth
 link_redirect: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_wire_trunking_upright_end_plate_1_width_27_mm_depth
 link_skirt_depth_mm: 1.75
+material: PLA
 md5: dceeb7c0966516a6a0a194bf8920f133
 md5_10: dceeb7c096
 md5_10_upper: DCEEB7C096
 md5_5: dceeb
 md5_5_upper: DCEEB
 md5_6: dceeb7
-md5_6_alpha: 8mc3b
-md5_6_alpha_upper: 8MC3B
+md5_6_alpha: 8mc3bh
+md5_6_alpha_legacy: 8mc3b
+md5_6_alpha_upper: 8MC3BH
 md5_6_upper: DCEEB7
 name: Oobb Part Wire Trunking Upright End Plate 1 Width 27 Mm Depth
 name_no_class: Oobb Part Wire Trunking Upright End Plate 1 Width 27 Mm Depth
@@ -119,11 +159,14 @@ name_upper: OOBB PART WIRE TRUNKING UPRIGHT END PLATE 1 WIDTH 27 MM DEPTH
 oobb_details:
   cap_catch_edge_inset_mm: 0.0
   cap_interlock_depth_mm: 5.0
+  catalogue_order: 15
   compact_floor_keys: true
   depth: 27
+  design_source: Existing trunking release 2bb482f
   driver_access_diameter_mm: 7.8
   end_nut_depth_mm: 2.45
   finger_flare_mm: 0.0
+  fit_status: Digital fit only. Check printed key retention and lid force.
   integral_end_roof: true
   joint_boss_height_mm: 5.0
   key_clearance_mm: 0.18
@@ -134,16 +177,39 @@ oobb_details:
   key_neck_width_mm: 1.65
   key_thickness_mm: 2.4
   link_skirt_depth_mm: 1.75
+  material: PLA
   oobb_type: trunking_upright_end
   paired_floor_sockets: true
+  pitch_mm: 15
+  printed_pieces: &id004
+  - color: black
+    index: 1
+    name: End cap
+    role: base
+    source: 3dpr_base
+  - color: yellow
+    index: 2
+    name: Puzzle key 1
+    role: key_left
+    source: 3dpr_link
+  - color: yellow
+    index: 3
+    name: Puzzle key 2
+    role: key_right
+    source: 3dpr_link
+  - color: yellow
+    index: 4
+    name: M3 screw joiner
+    role: screw_joiner
+    source: 3dpr_screw_joiner
   puzzle_joint: true
   rim_barb_mm: 3.0
   run_scad: true
   run_solidcraft: false
-  scad_companions: &id003
+  scad_companions: &id005
   - link
   - screw_joiner
-  scad_shared_recipes: &id004
+  scad_shared_recipes: &id006
     link: get_trunking_upright_link
     screw_joiner: get_trunking_screw_joiner
   skirt_wall_mm: 0.82
@@ -169,12 +235,15 @@ oomlout_ai_roboclick_1:
     dict_data:
       cap_catch_edge_inset_mm: 0.0
       cap_interlock_depth_mm: 5.0
+      catalogue_order: 15
       compact_floor_keys: true
       depth: 27
+      design_source: Existing trunking release 2bb482f
       directory: parts\oobb_part_wire_trunking_upright_end_plate_1_width_27_mm_depth
       driver_access_diameter_mm: 7.8
       end_nut_depth_mm: 2.45
       finger_flare_mm: 0.0
+      fit_status: Digital fit only. Check printed key retention and lid force.
       integral_end_roof: true
       joint_boss_height_mm: 5.0
       key_clearance_mm: 0.18
@@ -185,6 +254,7 @@ oomlout_ai_roboclick_1:
       key_neck_width_mm: 1.65
       key_thickness_mm: 2.4
       link_skirt_depth_mm: 1.75
+      material: PLA
       name: oobb_part_wire_trunking_upright_end_plate_1_width_27_mm_depth
       name_proper: Oobb Part Wire Trunking Upright End Plate 1 Width 27 Mm Depth
       name_space: oobb part wire trunking upright end plate 1 width 27 mm depth
@@ -192,11 +262,14 @@ oomlout_ai_roboclick_1:
       oobb_details:
         cap_catch_edge_inset_mm: 0.0
         cap_interlock_depth_mm: 5.0
+        catalogue_order: 15
         compact_floor_keys: true
         depth: 27
+        design_source: Existing trunking release 2bb482f
         driver_access_diameter_mm: 7.8
         end_nut_depth_mm: 2.45
         finger_flare_mm: 0.0
+        fit_status: Digital fit only. Check printed key retention and lid force.
         integral_end_roof: true
         joint_boss_height_mm: 5.0
         key_clearance_mm: 0.18
@@ -207,16 +280,39 @@ oomlout_ai_roboclick_1:
         key_neck_width_mm: 1.65
         key_thickness_mm: 2.4
         link_skirt_depth_mm: 1.75
+        material: PLA
         oobb_type: trunking_upright_end
         paired_floor_sockets: true
+        pitch_mm: 15
+        printed_pieces: &id001
+        - color: black
+          index: 1
+          name: End cap
+          role: base
+          source: 3dpr_base
+        - color: yellow
+          index: 2
+          name: Puzzle key 1
+          role: key_left
+          source: 3dpr_link
+        - color: yellow
+          index: 3
+          name: Puzzle key 2
+          role: key_right
+          source: 3dpr_link
+        - color: yellow
+          index: 4
+          name: M3 screw joiner
+          role: screw_joiner
+          source: 3dpr_screw_joiner
         puzzle_joint: true
         rim_barb_mm: 3.0
         run_scad: true
         run_solidcraft: false
-        scad_companions: &id001
+        scad_companions: &id002
         - link
         - screw_joiner
-        scad_shared_recipes: &id002
+        scad_shared_recipes: &id003
           link: get_trunking_upright_link
           screw_joiner: get_trunking_screw_joiner
         skirt_wall_mm: 0.82
@@ -233,10 +329,14 @@ oomlout_ai_roboclick_1:
         width: 1
       oobb_type: trunking_upright_end
       paired_floor_sockets: true
+      pitch_mm: 15
+      printed_pieces: *id001
       puzzle_joint: true
       rim_barb_mm: 3.0
-      scad_companions: *id001
-      scad_shared_recipes: *id002
+      run_scad: true
+      run_solidcraft: false
+      scad_companions: *id002
+      scad_shared_recipes: *id003
       skirt_wall_mm: 0.82
       straight_cap_depth_mm: 7.5
       taxonomy_1: oobb
@@ -268,11 +368,15 @@ oomlout_ai_roboclick_1:
   retries_until_complete: 0
 oomp_key: oomp_oobb_part_wire_trunking_upright_end_plate_1_width_27_mm_depth
 paired_floor_sockets: true
+pitch_mm: 15
+printed_pieces: *id004
 project_name: C:\gh\oomlout_oobb_part_holder_electronic_wire_organize_tray_version_5
 puzzle_joint: true
 rim_barb_mm: 3.0
-scad_companions: *id003
-scad_shared_recipes: *id004
+run_scad: true
+run_solidcraft: false
+scad_companions: *id005
+scad_shared_recipes: *id006
 skirt_wall_mm: 0.82
 straight_cap_depth_mm: 7.5
 taxonomy_1: oobb

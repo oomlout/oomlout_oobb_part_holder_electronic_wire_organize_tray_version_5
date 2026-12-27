@@ -1,0 +1,381 @@
+{
+  "key": "slotted-22.5-27",
+  "title": "Slotted tray / 22.5 x 27 mm",
+  "subtitle": "Five signal leads / bend and tee",
+  "scene": "wired-trunking-1.5w-27mm",
+  "zipped": false,
+  "narrow": true,
+  "length": 75,
+  "reach": 33.75,
+  "width": 22.5,
+  "seams": 8,
+  "mounts": 10,
+  "kits": [
+    {
+      "role": "run",
+      "label": "75 mm straight",
+      "identity": "oobb_part_wire_trunking_upright_1_5_width_5_height_27_mm_depth",
+      "count": 4,
+      "pieces": 5,
+      "profile": "50928c12e6827b470468818657d5e3a30395dd8515eb4b052ca96270d0cf6596"
+    },
+    {
+      "role": "bend",
+      "label": "90 degree bend",
+      "identity": "oobb_part_wire_trunking_upright_bend_1_5_width_27_mm_depth",
+      "count": 1,
+      "pieces": 5,
+      "profile": "3d7a656158d8495998fbdd7d3107a6571789255d2f80b47da2837b7f327a656b"
+    },
+    {
+      "role": "tee",
+      "label": "Tee",
+      "identity": "oobb_part_wire_trunking_upright_tee_1_5_width_27_mm_depth",
+      "count": 1,
+      "pieces": 5,
+      "profile": "ba9463b6effe613de147445449a3ed0f3f46551cb2b3c75f918b40f98e3cca69"
+    },
+    {
+      "role": "end",
+      "label": "Rounded end",
+      "identity": "oobb_part_wire_trunking_upright_end_plate_1_5_width_27_mm_depth",
+      "count": 3,
+      "pieces": 4,
+      "profile": "5626edc01febf4983b905e127a49289f34094f1876cc6eafb2dd444dfa9b3c1c"
+    }
+  ],
+  "hardware": [
+    {
+      "name": "M3 countersunk screws",
+      "count": 16,
+      "detail": "Two per seam. Check thread engagement and a flush underside on a trial joint."
+    },
+    {
+      "name": "M3 hex nuts",
+      "count": 16,
+      "detail": "One in each facing pad. Insert from below before mounting."
+    },
+    {
+      "name": "Floor fixings",
+      "count": 10,
+      "detail": "For 6.5 mm clearance holes. Select heads and length to suit channel and support."
+    }
+  ],
+  "inventory": [
+    {
+      "kind": "print",
+      "group": "75 mm straight",
+      "name": "Base",
+      "index": 1,
+      "quantity": 4,
+      "used": 4,
+      "spare": 0,
+      "source": "parts/oobb_part_wire_trunking_upright_1_5_width_5_height_27_mm_depth/part_1",
+      "link": "https://github.com/oomlout/oomlout_oobb_part_holder_electronic_wire_organize_tray_version_5/tree/main/parts/oobb_part_wire_trunking_upright_1_5_width_5_height_27_mm_depth/part_1",
+      "sha256": "17722765a517f302aee945ce7e4a46c3cf1dbef05f8792f1b05d374b3f52424c",
+      "notes": "https://oom.lt/a/8p29xa_1"
+    },
+    {
+      "kind": "print",
+      "group": "75 mm straight",
+      "name": "Snap lid",
+      "index": 2,
+      "quantity": 4,
+      "used": 4,
+      "spare": 0,
+      "source": "parts/oobb_part_wire_trunking_upright_1_5_width_5_height_27_mm_depth/part_2",
+      "link": "https://github.com/oomlout/oomlout_oobb_part_holder_electronic_wire_organize_tray_version_5/tree/main/parts/oobb_part_wire_trunking_upright_1_5_width_5_height_27_mm_depth/part_2",
+      "sha256": "06ca0dc8ec16496648cc5fc340fefe61bf61e4dc55af3a35b5fdc5edc9e56f0b",
+      "notes": "https://oom.lt/a/8p29xa_2"
+    },
+    {
+      "kind": "print",
+      "group": "75 mm straight",
+      "name": "Puzzle key 1",
+      "index": 3,
+      "quantity": 4,
+      "used": 4,
+      "spare": 0,
+      "source": "parts/oobb_part_wire_trunking_upright_1_5_width_5_height_27_mm_depth/part_3",
+      "link": "https://github.com/oomlout/oomlout_oobb_part_holder_electronic_wire_organize_tray_version_5/tree/main/parts/oobb_part_wire_trunking_upright_1_5_width_5_height_27_mm_depth/part_3",
+      "sha256": "de8a389f29d3a27652b3e51e4278c3107774a82298204322c18c2367b45a3a01",
+      "notes": "https://oom.lt/a/8p29xa_3"
+    },
+    {
+      "kind": "print",
+      "group": "75 mm straight",
+      "name": "Puzzle key 2",
+      "index": 4,
+      "quantity": 4,
+      "used": 4,
+      "spare": 0,
+      "source": "parts/oobb_part_wire_trunking_upright_1_5_width_5_height_27_mm_depth/part_4",
+      "link": "https://github.com/oomlout/oomlout_oobb_part_holder_electronic_wire_organize_tray_version_5/tree/main/parts/oobb_part_wire_trunking_upright_1_5_width_5_height_27_mm_depth/part_4",
+      "sha256": "de8a389f29d3a27652b3e51e4278c3107774a82298204322c18c2367b45a3a01",
+      "notes": "https://oom.lt/a/8p29xa_4"
+    },
+    {
+      "kind": "print",
+      "group": "75 mm straight",
+      "name": "M3 screw joiner",
+      "index": 5,
+      "quantity": 4,
+      "used": 4,
+      "spare": 0,
+      "source": "parts/oobb_part_wire_trunking_upright_1_5_width_5_height_27_mm_depth/part_5",
+      "link": "https://github.com/oomlout/oomlout_oobb_part_holder_electronic_wire_organize_tray_version_5/tree/main/parts/oobb_part_wire_trunking_upright_1_5_width_5_height_27_mm_depth/part_5",
+      "sha256": "9ac574a00abbe5286d0080742330dd8350bd893f3cf5d0b9ac11bc6f4c27602d",
+      "notes": "https://oom.lt/a/8p29xa_5"
+    },
+    {
+      "kind": "print",
+      "group": "90 degree bend",
+      "name": "Base",
+      "index": 1,
+      "quantity": 1,
+      "used": 1,
+      "spare": 0,
+      "source": "parts/oobb_part_wire_trunking_upright_bend_1_5_width_27_mm_depth/part_1",
+      "link": "https://github.com/oomlout/oomlout_oobb_part_holder_electronic_wire_organize_tray_version_5/tree/main/parts/oobb_part_wire_trunking_upright_bend_1_5_width_27_mm_depth/part_1",
+      "sha256": "71a4ad7d2bc32c5de39285e24f2cd0a5e22e5200be98243a60188ef4e43785a6",
+      "notes": "https://oom.lt/a/5jx1nf_1"
+    },
+    {
+      "kind": "print",
+      "group": "90 degree bend",
+      "name": "Snap lid",
+      "index": 2,
+      "quantity": 1,
+      "used": 1,
+      "spare": 0,
+      "source": "parts/oobb_part_wire_trunking_upright_bend_1_5_width_27_mm_depth/part_2",
+      "link": "https://github.com/oomlout/oomlout_oobb_part_holder_electronic_wire_organize_tray_version_5/tree/main/parts/oobb_part_wire_trunking_upright_bend_1_5_width_27_mm_depth/part_2",
+      "sha256": "75980c5b99b3c806834db072400729d2eaeffce8e9a29420421cf97feaff79aa",
+      "notes": "https://oom.lt/a/5jx1nf_2"
+    },
+    {
+      "kind": "print",
+      "group": "90 degree bend",
+      "name": "Puzzle key 1",
+      "index": 3,
+      "quantity": 1,
+      "used": 1,
+      "spare": 0,
+      "source": "parts/oobb_part_wire_trunking_upright_bend_1_5_width_27_mm_depth/part_3",
+      "link": "https://github.com/oomlout/oomlout_oobb_part_holder_electronic_wire_organize_tray_version_5/tree/main/parts/oobb_part_wire_trunking_upright_bend_1_5_width_27_mm_depth/part_3",
+      "sha256": "de8a389f29d3a27652b3e51e4278c3107774a82298204322c18c2367b45a3a01",
+      "notes": "https://oom.lt/a/5jx1nf_3"
+    },
+    {
+      "kind": "print",
+      "group": "90 degree bend",
+      "name": "Puzzle key 2",
+      "index": 4,
+      "quantity": 1,
+      "used": 1,
+      "spare": 0,
+      "source": "parts/oobb_part_wire_trunking_upright_bend_1_5_width_27_mm_depth/part_4",
+      "link": "https://github.com/oomlout/oomlout_oobb_part_holder_electronic_wire_organize_tray_version_5/tree/main/parts/oobb_part_wire_trunking_upright_bend_1_5_width_27_mm_depth/part_4",
+      "sha256": "de8a389f29d3a27652b3e51e4278c3107774a82298204322c18c2367b45a3a01",
+      "notes": "https://oom.lt/a/5jx1nf_4"
+    },
+    {
+      "kind": "print",
+      "group": "90 degree bend",
+      "name": "M3 screw joiner",
+      "index": 5,
+      "quantity": 1,
+      "used": 1,
+      "spare": 0,
+      "source": "parts/oobb_part_wire_trunking_upright_bend_1_5_width_27_mm_depth/part_5",
+      "link": "https://github.com/oomlout/oomlout_oobb_part_holder_electronic_wire_organize_tray_version_5/tree/main/parts/oobb_part_wire_trunking_upright_bend_1_5_width_27_mm_depth/part_5",
+      "sha256": "9ac574a00abbe5286d0080742330dd8350bd893f3cf5d0b9ac11bc6f4c27602d",
+      "notes": "https://oom.lt/a/5jx1nf_5"
+    },
+    {
+      "kind": "print",
+      "group": "Tee",
+      "name": "Base",
+      "index": 1,
+      "quantity": 1,
+      "used": 1,
+      "spare": 0,
+      "source": "parts/oobb_part_wire_trunking_upright_tee_1_5_width_27_mm_depth/part_1",
+      "link": "https://github.com/oomlout/oomlout_oobb_part_holder_electronic_wire_organize_tray_version_5/tree/main/parts/oobb_part_wire_trunking_upright_tee_1_5_width_27_mm_depth/part_1",
+      "sha256": "9de276327c8b4b51f350b6256daef7d8ec75a9f0d8a7e0b94f6a6aea1e8f1551",
+      "notes": "https://oom.lt/a/546hjt_1"
+    },
+    {
+      "kind": "print",
+      "group": "Tee",
+      "name": "Snap lid",
+      "index": 2,
+      "quantity": 1,
+      "used": 1,
+      "spare": 0,
+      "source": "parts/oobb_part_wire_trunking_upright_tee_1_5_width_27_mm_depth/part_2",
+      "link": "https://github.com/oomlout/oomlout_oobb_part_holder_electronic_wire_organize_tray_version_5/tree/main/parts/oobb_part_wire_trunking_upright_tee_1_5_width_27_mm_depth/part_2",
+      "sha256": "a8765a123070e1b4661ecfa0f6fad7164d4735a5715f7ad2a729fc2f2eecc5f1",
+      "notes": "https://oom.lt/a/546hjt_2"
+    },
+    {
+      "kind": "print",
+      "group": "Tee",
+      "name": "Puzzle key 1",
+      "index": 3,
+      "quantity": 1,
+      "used": 0,
+      "spare": 1,
+      "source": "parts/oobb_part_wire_trunking_upright_tee_1_5_width_27_mm_depth/part_3",
+      "link": "https://github.com/oomlout/oomlout_oobb_part_holder_electronic_wire_organize_tray_version_5/tree/main/parts/oobb_part_wire_trunking_upright_tee_1_5_width_27_mm_depth/part_3",
+      "sha256": "de8a389f29d3a27652b3e51e4278c3107774a82298204322c18c2367b45a3a01",
+      "notes": "https://oom.lt/a/546hjt_3"
+    },
+    {
+      "kind": "print",
+      "group": "Tee",
+      "name": "Puzzle key 2",
+      "index": 4,
+      "quantity": 1,
+      "used": 0,
+      "spare": 1,
+      "source": "parts/oobb_part_wire_trunking_upright_tee_1_5_width_27_mm_depth/part_4",
+      "link": "https://github.com/oomlout/oomlout_oobb_part_holder_electronic_wire_organize_tray_version_5/tree/main/parts/oobb_part_wire_trunking_upright_tee_1_5_width_27_mm_depth/part_4",
+      "sha256": "de8a389f29d3a27652b3e51e4278c3107774a82298204322c18c2367b45a3a01",
+      "notes": "https://oom.lt/a/546hjt_4"
+    },
+    {
+      "kind": "print",
+      "group": "Tee",
+      "name": "M3 screw joiner",
+      "index": 5,
+      "quantity": 1,
+      "used": 0,
+      "spare": 1,
+      "source": "parts/oobb_part_wire_trunking_upright_tee_1_5_width_27_mm_depth/part_5",
+      "link": "https://github.com/oomlout/oomlout_oobb_part_holder_electronic_wire_organize_tray_version_5/tree/main/parts/oobb_part_wire_trunking_upright_tee_1_5_width_27_mm_depth/part_5",
+      "sha256": "9ac574a00abbe5286d0080742330dd8350bd893f3cf5d0b9ac11bc6f4c27602d",
+      "notes": "https://oom.lt/a/546hjt_5"
+    },
+    {
+      "kind": "print",
+      "group": "Rounded end",
+      "name": "End cap",
+      "index": 1,
+      "quantity": 3,
+      "used": 3,
+      "spare": 0,
+      "source": "parts/oobb_part_wire_trunking_upright_end_plate_1_5_width_27_mm_depth/part_1",
+      "link": "https://github.com/oomlout/oomlout_oobb_part_holder_electronic_wire_organize_tray_version_5/tree/main/parts/oobb_part_wire_trunking_upright_end_plate_1_5_width_27_mm_depth/part_1",
+      "sha256": "fac500041218898059dded333860217c02920e74fe25e0af29ec28511b437937",
+      "notes": "https://oom.lt/a/4s1ycd_1"
+    },
+    {
+      "kind": "print",
+      "group": "Rounded end",
+      "name": "Puzzle key 1",
+      "index": 2,
+      "quantity": 3,
+      "used": 3,
+      "spare": 0,
+      "source": "parts/oobb_part_wire_trunking_upright_end_plate_1_5_width_27_mm_depth/part_2",
+      "link": "https://github.com/oomlout/oomlout_oobb_part_holder_electronic_wire_organize_tray_version_5/tree/main/parts/oobb_part_wire_trunking_upright_end_plate_1_5_width_27_mm_depth/part_2",
+      "sha256": "de8a389f29d3a27652b3e51e4278c3107774a82298204322c18c2367b45a3a01",
+      "notes": "https://oom.lt/a/4s1ycd_2"
+    },
+    {
+      "kind": "print",
+      "group": "Rounded end",
+      "name": "Puzzle key 2",
+      "index": 3,
+      "quantity": 3,
+      "used": 3,
+      "spare": 0,
+      "source": "parts/oobb_part_wire_trunking_upright_end_plate_1_5_width_27_mm_depth/part_3",
+      "link": "https://github.com/oomlout/oomlout_oobb_part_holder_electronic_wire_organize_tray_version_5/tree/main/parts/oobb_part_wire_trunking_upright_end_plate_1_5_width_27_mm_depth/part_3",
+      "sha256": "de8a389f29d3a27652b3e51e4278c3107774a82298204322c18c2367b45a3a01",
+      "notes": "https://oom.lt/a/4s1ycd_3"
+    },
+    {
+      "kind": "print",
+      "group": "Rounded end",
+      "name": "M3 screw joiner",
+      "index": 4,
+      "quantity": 3,
+      "used": 3,
+      "spare": 0,
+      "source": "parts/oobb_part_wire_trunking_upright_end_plate_1_5_width_27_mm_depth/part_4",
+      "link": "https://github.com/oomlout/oomlout_oobb_part_holder_electronic_wire_organize_tray_version_5/tree/main/parts/oobb_part_wire_trunking_upright_end_plate_1_5_width_27_mm_depth/part_4",
+      "sha256": "9ac574a00abbe5286d0080742330dd8350bd893f3cf5d0b9ac11bc6f4c27602d",
+      "notes": "https://oom.lt/a/4s1ycd_4"
+    },
+    {
+      "kind": "supply",
+      "name": "M3 countersunk screws",
+      "quantity": 16,
+      "used": 16,
+      "spare": 0,
+      "notes": "Two per seam. Check thread engagement and a flush underside on a trial joint."
+    },
+    {
+      "kind": "supply",
+      "name": "M3 hex nuts",
+      "quantity": 16,
+      "used": 16,
+      "spare": 0,
+      "notes": "One in each facing pad. Insert from below before mounting."
+    },
+    {
+      "kind": "supply",
+      "name": "Floor fixings",
+      "quantity": 10,
+      "used": 10,
+      "spare": 0,
+      "notes": "For 6.5 mm clearance holes. Select heads and length to suit channel and support."
+    }
+  ],
+  "steps": [
+    {
+      "title": "Arrange the floors",
+      "actions": [
+        "Turn the feed through the bend. Use one straight between bend and tee, then turn the tee outlets across the feed.",
+        "Put a rounded end on each of the three free ends. Align the full-width slots with the intended cable exits.",
+        "Work on a flat surface with access underneath. Check screw head and driver clearance before closing the ends. Insert heads through a side slot first if needed."
+      ]
+    },
+    {
+      "title": "Join the seams",
+      "actions": [
+        "Insert a nut under each facing centre pad. Butt the floors and fit two matching puzzle keys from below, one on either side.",
+        "Seat the screw joiner skirt down over both pads. Start two countersunk M3 screws from above. Check neither tip projects underneath.",
+        "At each end slide the joiner halfway into the end pocket first. Mate it to the run, fit the keys, then reach the end screw through the roof."
+      ]
+    },
+    {
+      "title": "Mount and route",
+      "actions": [
+        "Check all 8 seams. Mark through the actual floors. Use the 10 mounting holes, keeping the heads below the cable path.",
+        "Feed five leads through the bend. Split three towards the servo and two to the opposite branch. Bring each group out through a side slot.",
+        "Keep bends relaxed. Check the bundle sits below the catches and does not rub on the fasteners. The pictures illustrate routing only."
+      ]
+    },
+    {
+      "title": "Close the channel",
+      "actions": [
+        "Slip each straight lid under the lip of any rounded end. Press along the straight runs until both sides catch.",
+        "Snap the bend and tee lids over the straight lids last. Inspect all five overlaps.",
+        "Check the slots from both sides. Confirm that no wire lies between lid and wall and the cables can leave without a sharp bend."
+      ]
+    }
+  ],
+  "images": {
+    "presentation/wired-trunking-1.5w-27mm.png": "455f5d1c99b3bcbefb771ce6d922cb0b091fb3357fd5a4625919453ca40fa258",
+    "presentation/wired-trunking-1.5w-27mm-exploded.png": "249b21adbe66d20e4cd31e25eaf7061f2e3ea508c061dc62fe78fa261e5bd2ad",
+    "presentation/wired-trunking-1.5w-27mm-capped.png": "ef45ae7ce651a8e8252fdd0a8f2ada4e179547b5afd94594f08668a6173af35c"
+  },
+  "files": {
+    "parts.csv": "95c009d49dc34fcd2d21d97f94b2f16364c1e07b98fca6c87fe3d9d292bf87ff",
+    "assembly_instructions.pdf": "bca4c14fa9ac965fd2f7e4103c0bd6aff9b5a1d7fbc0bd8c3486dd518994ff13",
+    "assembly_instructions.html": "510778c05d81c5171ef26d27af50729ae8ea7e0c08b5be2c4f179e96f41a68f6"
+  }
+}

@@ -1,0 +1,72 @@
+[
+  {
+    "parent": "oobb_part_wire_trunking_base_down_1_width_6_height_21_mm_depth_3_pitch",
+    "index": 1,
+    "role": "base",
+    "name": "Base",
+    "folder": "part_1",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/yygzub_1",
+      "bip": "https://oom.lt/bip/body_blossom_tail_cupboard_1",
+      "md5": "https://oom.lt/md5/18e303_1",
+      "oomp": "https://oom.lt/oomp/oobb_part_wire_trunking_base_down_1_width_6_height_21_mm_depth_3_pitch_1"
+    }
+  },
+  {
+    "parent": "oobb_part_wire_trunking_base_down_1_width_6_height_21_mm_depth_3_pitch",
+    "index": 2,
+    "role": "cap",
+    "name": "Snap lid",
+    "folder": "part_2",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/yygzub_2",
+      "bip": "https://oom.lt/bip/body_blossom_tail_cupboard_2",
+      "md5": "https://oom.lt/md5/18e303_2",
+      "oomp": "https://oom.lt/oomp/oobb_part_wire_trunking_base_down_1_width_6_height_21_mm_depth_3_pitch_2"
+    }
+  },
+  {
+    "parent": "oobb_part_wire_trunking_base_down_1_width_6_height_21_mm_depth_3_pitch",
+    "index": 3,
+    "role": "key_left",
+    "name": "Puzzle key 1",
+    "folder": "part_3",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/yygzub_3",
+      "bip": "https://oom.lt/bip/body_blossom_tail_cupboard_3",
+      "md5": "https://oom.lt/md5/18e303_3",
+      "oomp": "https://oom.lt/oomp/oobb_part_wire_trunking_base_down_1_width_6_height_21_mm_depth_3_pitch_3"
+    }
+  },
+  {
+    "parent": "oobb_part_wire_trunking_base_down_1_width_6_height_21_mm_depth_3_pitch",
+    "index": 4,
+    "role": "key_right",
+    "name": "Puzzle key 2",
+    "folder": "part_4",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/yygzub_4",
+      "bip": "https://oom.lt/bip/body_blossom_tail_cupboard_4",
+      "md5": "https://oom.lt/md5/18e303_4",
+      "oomp": "https://oom.lt/oomp/oobb_part_wire_trunking_base_down_1_width_6_height_21_mm_depth_3_pitch_4"
+    }
+  },
+  {
+    "parent": "oobb_part_wire_trunking_base_down_1_width_6_height_21_mm_depth_3_pitch",
+    "index": 5,
+    "role": "screw_joiner",
+    "name": "M3 screw joiner",
+    "folder": "part_5",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/yygzub_5",
+      "bip": "https://oom.lt/bip/body_blossom_tail_cupboard_5",
+      "md5": "https://oom.lt/md5/18e303_5",
+      "oomp": "https://oom.lt/oomp/oobb_part_wire_trunking_base_down_1_width_6_height_21_mm_depth_3_pitch_5"
+    }
+  }
+]

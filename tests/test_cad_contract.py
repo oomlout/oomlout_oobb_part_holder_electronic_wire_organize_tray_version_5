@@ -28,7 +28,7 @@ class CadContractTests(unittest.TestCase):
         with patch.dict(sys.modules,{'oomp_populate_helper':helpers,'working_oomp_populate_extra_detail':SimpleNamespace(main=lambda **kwargs:None)}):
             populate=load('population_contract',PROJECT/'working_oomp_populate.py')
             with TemporaryDirectory() as project, chdir(project):
-                populate.main()
+                populate.main(root=PROJECT)
         options=writer.call_args.args[0]
         self.assertTrue(options)
         upright = [p for p in options if p.get("trunking_kind","").startswith("upright_")]
@@ -50,8 +50,10 @@ class CadContractTests(unittest.TestCase):
                              [5, 10, 15])
             self.assertCountEqual([p["trunking_kind"] for p in family if p["trunking_kind"] != "upright_run"],
                                   ["upright_end", "upright_bend", "upright_tee", "upright_cross", "upright_rise"])
-        with self.assertRaises(ValueError):
-            populate.base_down_part(height=5, slot_pitch_units=3)
+        incomplete = dict(flat[0], height=5, slot_pitch_units=3)
+        with patch.object(populate, 'load_definitions', return_value=[incomplete]):
+            with self.assertRaisesRegex(ValueError, "complete repeats"):
+                populate.get_active_parts()
         for option in options:
             self.assertEqual(option['oobb_details']['oobb_type'],option['oobb_type'])
             self.assertTrue(option['oobb_type'])

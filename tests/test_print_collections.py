@@ -26,7 +26,7 @@ class PrintCollectionTests(unittest.TestCase):
     def test_all_and_width_downloads_cover_their_designs(self):
         root = Path(__file__).resolve().parents[1]
         entries = list(designs())
-        for width in (None, 1, 1.5, 3):
+        for width in (None, 1, 1.5, 2, 3):
             folder = root / "output" / ("main" if width is None else f"{slugify(width)}_width")
             with self.subTest(folder=folder.name):
                 expected = [identity for record, identity, _ in entries if width is None or record["width"] == width]

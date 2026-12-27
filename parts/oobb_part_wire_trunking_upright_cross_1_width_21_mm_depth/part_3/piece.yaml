@@ -1,0 +1,11 @@
+parent: oobb_part_wire_trunking_upright_cross_1_width_21_mm_depth
+index: 3
+role: key_left
+name: Puzzle key 1
+folder: part_3
+plate: 1
+links:
+  a: https://oom.lt/a/942h4a_3
+  bip: https://oom.lt/bip/trumpet_inmate_alien_gadget_3
+  md5: https://oom.lt/md5/e98e88_3
+  oomp: https://oom.lt/oomp/oobb_part_wire_trunking_upright_cross_1_width_21_mm_depth_3

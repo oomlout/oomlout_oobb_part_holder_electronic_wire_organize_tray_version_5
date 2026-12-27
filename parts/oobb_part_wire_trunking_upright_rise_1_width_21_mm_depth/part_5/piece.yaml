@@ -1,0 +1,11 @@
+parent: oobb_part_wire_trunking_upright_rise_1_width_21_mm_depth
+index: 5
+role: screw_joiner
+name: M3 screw joiner
+folder: part_5
+plate: 1
+links:
+  a: https://oom.lt/a/743kox_5
+  bip: https://oom.lt/bip/rent_move_cat_situate_5
+  md5: https://oom.lt/md5/b65218_5
+  oomp: https://oom.lt/oomp/oobb_part_wire_trunking_upright_rise_1_width_21_mm_depth_5

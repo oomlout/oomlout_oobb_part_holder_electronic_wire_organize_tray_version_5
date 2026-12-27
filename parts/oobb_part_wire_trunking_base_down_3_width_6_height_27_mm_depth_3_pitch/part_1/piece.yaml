@@ -1,0 +1,11 @@
+parent: oobb_part_wire_trunking_base_down_3_width_6_height_27_mm_depth_3_pitch
+index: 1
+role: base
+name: Base
+folder: part_1
+plate: 1
+links:
+  a: https://oom.lt/a/2cyz9f_1
+  bip: https://oom.lt/bip/detect_vague_flush_flash_1
+  md5: https://oom.lt/md5/3c7e15_1
+  oomp: https://oom.lt/oomp/oobb_part_wire_trunking_base_down_3_width_6_height_27_mm_depth_3_pitch_1

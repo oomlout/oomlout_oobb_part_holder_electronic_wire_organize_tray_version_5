@@ -1,0 +1,11 @@
+parent: oobb_part_wire_trunking_upright_bend_3_width_27_mm_depth
+index: 5
+role: screw_joiner
+name: M3 screw joiner
+folder: part_5
+plate: 1
+links:
+  a: https://oom.lt/a/89sw4h_5
+  bip: https://oom.lt/bip/staff_before_cupboard_tattoo_5
+  md5: https://oom.lt/md5/d40284_5
+  oomp: https://oom.lt/oomp/oobb_part_wire_trunking_upright_bend_3_width_27_mm_depth_5

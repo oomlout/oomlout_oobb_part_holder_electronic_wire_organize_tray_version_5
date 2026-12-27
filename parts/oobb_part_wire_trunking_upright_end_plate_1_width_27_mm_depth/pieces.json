@@ -1,0 +1,58 @@
+[
+  {
+    "parent": "oobb_part_wire_trunking_upright_end_plate_1_width_27_mm_depth",
+    "index": 1,
+    "role": "base",
+    "name": "End cap",
+    "folder": "part_1",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/8mc3bh_1",
+      "bip": "https://oom.lt/bip/table_interest_usual_coast_1",
+      "md5": "https://oom.lt/md5/dceeb7_1",
+      "oomp": "https://oom.lt/oomp/oobb_part_wire_trunking_upright_end_plate_1_width_27_mm_depth_1"
+    }
+  },
+  {
+    "parent": "oobb_part_wire_trunking_upright_end_plate_1_width_27_mm_depth",
+    "index": 2,
+    "role": "key_left",
+    "name": "Puzzle key 1",
+    "folder": "part_2",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/8mc3bh_2",
+      "bip": "https://oom.lt/bip/table_interest_usual_coast_2",
+      "md5": "https://oom.lt/md5/dceeb7_2",
+      "oomp": "https://oom.lt/oomp/oobb_part_wire_trunking_upright_end_plate_1_width_27_mm_depth_2"
+    }
+  },
+  {
+    "parent": "oobb_part_wire_trunking_upright_end_plate_1_width_27_mm_depth",
+    "index": 3,
+    "role": "key_right",
+    "name": "Puzzle key 2",
+    "folder": "part_3",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/8mc3bh_3",
+      "bip": "https://oom.lt/bip/table_interest_usual_coast_3",
+      "md5": "https://oom.lt/md5/dceeb7_3",
+      "oomp": "https://oom.lt/oomp/oobb_part_wire_trunking_upright_end_plate_1_width_27_mm_depth_3"
+    }
+  },
+  {
+    "parent": "oobb_part_wire_trunking_upright_end_plate_1_width_27_mm_depth",
+    "index": 4,
+    "role": "screw_joiner",
+    "name": "M3 screw joiner",
+    "folder": "part_4",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/8mc3bh_4",
+      "bip": "https://oom.lt/bip/table_interest_usual_coast_4",
+      "md5": "https://oom.lt/md5/dceeb7_4",
+      "oomp": "https://oom.lt/oomp/oobb_part_wire_trunking_upright_end_plate_1_width_27_mm_depth_4"
+    }
+  }
+]

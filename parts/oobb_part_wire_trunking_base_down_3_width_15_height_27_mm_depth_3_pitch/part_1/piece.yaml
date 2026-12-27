@@ -1,0 +1,11 @@
+parent: oobb_part_wire_trunking_base_down_3_width_15_height_27_mm_depth_3_pitch
+index: 1
+role: base
+name: Base
+folder: part_1
+plate: 1
+links:
+  a: https://oom.lt/a/3udxnz_1
+  bip: https://oom.lt/bip/glad_choose_sphere_put_1
+  md5: https://oom.lt/md5/62850b_1
+  oomp: https://oom.lt/oomp/oobb_part_wire_trunking_base_down_3_width_15_height_27_mm_depth_3_pitch_1

@@ -1,0 +1,11 @@
+parent: oobb_part_wire_trunking_base_down_3_width_12_height_27_mm_depth_2_pitch
+index: 3
+role: key_left
+name: Puzzle key 1
+folder: part_3
+plate: 1
+links:
+  a: https://oom.lt/a/44lwno_3
+  bip: https://oom.lt/bip/hawk_game_story_audit_3
+  md5: https://oom.lt/md5/69cbe7_3
+  oomp: https://oom.lt/oomp/oobb_part_wire_trunking_base_down_3_width_12_height_27_mm_depth_2_pitch_3

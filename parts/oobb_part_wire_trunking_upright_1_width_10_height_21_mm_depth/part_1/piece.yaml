@@ -1,0 +1,11 @@
+parent: oobb_part_wire_trunking_upright_1_width_10_height_21_mm_depth
+index: 1
+role: base
+name: Base
+folder: part_1
+plate: 1
+links:
+  a: https://oom.lt/a/2z72la_1
+  bip: https://oom.lt/bip/era_love_either_acoustic_1
+  md5: https://oom.lt/md5/4c508d_1
+  oomp: https://oom.lt/oomp/oobb_part_wire_trunking_upright_1_width_10_height_21_mm_depth_1

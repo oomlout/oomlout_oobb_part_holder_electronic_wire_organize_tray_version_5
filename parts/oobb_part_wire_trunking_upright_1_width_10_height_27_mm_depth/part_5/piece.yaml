@@ -1,0 +1,11 @@
+parent: oobb_part_wire_trunking_upright_1_width_10_height_27_mm_depth
+index: 5
+role: screw_joiner
+name: M3 screw joiner
+folder: part_5
+plate: 1
+links:
+  a: https://oom.lt/a/9tmm9i_5
+  bip: https://oom.lt/bip/wink_alcohol_hair_elder_5
+  md5: https://oom.lt/md5/fbc0c1_5
+  oomp: https://oom.lt/oomp/oobb_part_wire_trunking_upright_1_width_10_height_27_mm_depth_5

@@ -1,0 +1,99 @@
+arm_play_mm: 0.35
+base_id: oobb_part_wire_trunking_zip_tie_2_width_16_height_9_mm_depth
+cap_profile: straight_wall
+catalogue_order: 65
+depth: 25
+design_source: Workshop brief. Snap cover over the matching zip-tie path.
+finger_width_mm: 5.6
+fit_status: Digital fit only. Check snap travel, tie heads and release on a short
+  print.
+foot_clearance_mm: 0.15
+foot_engagement_mm: 0.55
+height: 16
+hook_clearance_mm: 0.25
+hook_engagement_mm: 1.5
+material: PLA
+oobb_details:
+  arm_play_mm: 0.35
+  base_id: oobb_part_wire_trunking_zip_tie_2_width_16_height_9_mm_depth
+  cap_profile: straight_wall
+  catalogue_order: 65
+  depth: 25
+  design_source: Workshop brief. Snap cover over the matching zip-tie path.
+  finger_width_mm: 5.6
+  fit_status: Digital fit only. Check snap travel, tie heads and release on a short
+    print.
+  foot_clearance_mm: 0.15
+  foot_engagement_mm: 0.55
+  height: 16
+  hook_clearance_mm: 0.25
+  hook_engagement_mm: 1.5
+  material: PLA
+  oobb_type: trunking_zip_tie_cap
+  print_gap_mm: 8
+  printed_pieces: &id001
+  - color: teal
+    index: 1
+    name: Straight-wall run cap
+    role: cap
+    source: 3dpr
+  revision: B
+  roof_mm: 1.6
+  run_scad: true
+  run_solidcraft: false
+  seam_gap_mm: 0.4
+  side_gap_mm: 0.35
+  skip_passages: &id002
+  - 1
+  - 8
+  taxonomy_1: oobb
+  taxonomy_10: 25_mm_depth
+  taxonomy_2: part
+  taxonomy_3: wire_trunking
+  taxonomy_4: zip_tie
+  taxonomy_5: 2_width
+  taxonomy_6: 16_height
+  taxonomy_7: 9_mm_depth
+  taxonomy_8: cap
+  taxonomy_9: straight_wall
+  trunking_kind: zip_tie_cap
+  wall_mm: 1.23
+  width: 2
+  window_bottom_mm: 11.6
+  window_height_mm: 3.4
+  window_offset_mm: 6
+  window_width_mm: 5.8
+  zip_shape: straight
+oobb_type: trunking_zip_tie_cap
+print_gap_mm: 8
+printed_pieces: *id001
+revision: B
+roof_mm: 1.6
+run_scad: true
+run_solidcraft: false
+seam_gap_mm: 0.4
+side_gap_mm: 0.35
+skip_passages: *id002
+taxonomy_1: oobb
+taxonomy_10: 25_mm_depth
+taxonomy_11: ''
+taxonomy_12: ''
+taxonomy_13: ''
+taxonomy_14: ''
+taxonomy_15: ''
+taxonomy_2: part
+taxonomy_3: wire_trunking
+taxonomy_4: zip_tie
+taxonomy_5: 2_width
+taxonomy_6: 16_height
+taxonomy_7: 9_mm_depth
+taxonomy_8: cap
+taxonomy_9: straight_wall
+trunking_kind: zip_tie_cap
+wall_mm: 1.23
+width: 2
+window_bottom_mm: 11.6
+window_height_mm: 3.4
+window_offset_mm: 6
+window_width_mm: 5.8
+zip_shape: straight

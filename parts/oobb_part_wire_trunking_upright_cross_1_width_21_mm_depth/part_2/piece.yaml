@@ -1,0 +1,11 @@
+parent: oobb_part_wire_trunking_upright_cross_1_width_21_mm_depth
+index: 2
+role: cap
+name: Snap lid
+folder: part_2
+plate: 1
+links:
+  a: https://oom.lt/a/942h4a_2
+  bip: https://oom.lt/bip/trumpet_inmate_alien_gadget_2
+  md5: https://oom.lt/md5/e98e88_2
+  oomp: https://oom.lt/oomp/oobb_part_wire_trunking_upright_cross_1_width_21_mm_depth_2

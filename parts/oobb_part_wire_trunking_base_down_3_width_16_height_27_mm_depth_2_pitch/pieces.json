@@ -1,0 +1,72 @@
+[
+  {
+    "parent": "oobb_part_wire_trunking_base_down_3_width_16_height_27_mm_depth_2_pitch",
+    "index": 1,
+    "role": "base",
+    "name": "Base",
+    "folder": "part_1",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/22w5iq_1",
+      "bip": "https://oom.lt/bip/crystal_mechanic_rail_rural_1",
+      "md5": "https://oom.lt/md5/355146_1",
+      "oomp": "https://oom.lt/oomp/oobb_part_wire_trunking_base_down_3_width_16_height_27_mm_depth_2_pitch_1"
+    }
+  },
+  {
+    "parent": "oobb_part_wire_trunking_base_down_3_width_16_height_27_mm_depth_2_pitch",
+    "index": 2,
+    "role": "cap",
+    "name": "Snap lid",
+    "folder": "part_2",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/22w5iq_2",
+      "bip": "https://oom.lt/bip/crystal_mechanic_rail_rural_2",
+      "md5": "https://oom.lt/md5/355146_2",
+      "oomp": "https://oom.lt/oomp/oobb_part_wire_trunking_base_down_3_width_16_height_27_mm_depth_2_pitch_2"
+    }
+  },
+  {
+    "parent": "oobb_part_wire_trunking_base_down_3_width_16_height_27_mm_depth_2_pitch",
+    "index": 3,
+    "role": "key_left",
+    "name": "Puzzle key 1",
+    "folder": "part_3",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/22w5iq_3",
+      "bip": "https://oom.lt/bip/crystal_mechanic_rail_rural_3",
+      "md5": "https://oom.lt/md5/355146_3",
+      "oomp": "https://oom.lt/oomp/oobb_part_wire_trunking_base_down_3_width_16_height_27_mm_depth_2_pitch_3"
+    }
+  },
+  {
+    "parent": "oobb_part_wire_trunking_base_down_3_width_16_height_27_mm_depth_2_pitch",
+    "index": 4,
+    "role": "key_right",
+    "name": "Puzzle key 2",
+    "folder": "part_4",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/22w5iq_4",
+      "bip": "https://oom.lt/bip/crystal_mechanic_rail_rural_4",
+      "md5": "https://oom.lt/md5/355146_4",
+      "oomp": "https://oom.lt/oomp/oobb_part_wire_trunking_base_down_3_width_16_height_27_mm_depth_2_pitch_4"
+    }
+  },
+  {
+    "parent": "oobb_part_wire_trunking_base_down_3_width_16_height_27_mm_depth_2_pitch",
+    "index": 5,
+    "role": "screw_joiner",
+    "name": "M3 screw joiner",
+    "folder": "part_5",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/22w5iq_5",
+      "bip": "https://oom.lt/bip/crystal_mechanic_rail_rural_5",
+      "md5": "https://oom.lt/md5/355146_5",
+      "oomp": "https://oom.lt/oomp/oobb_part_wire_trunking_base_down_3_width_16_height_27_mm_depth_2_pitch_5"
+    }
+  }
+]

@@ -1,0 +1,72 @@
+[
+  {
+    "parent": "oobb_part_wire_trunking_upright_bend_1_5_width_27_mm_depth",
+    "index": 1,
+    "role": "base",
+    "name": "Base",
+    "folder": "part_1",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/5jx1nf_1",
+      "bip": "https://oom.lt/bip/advance_pass_hat_hamster_1",
+      "md5": "https://oom.lt/md5/03f415_1",
+      "oomp": "https://oom.lt/oomp/oobb_part_wire_trunking_upright_bend_1_5_width_27_mm_depth_1"
+    }
+  },
+  {
+    "parent": "oobb_part_wire_trunking_upright_bend_1_5_width_27_mm_depth",
+    "index": 2,
+    "role": "cap",
+    "name": "Snap lid",
+    "folder": "part_2",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/5jx1nf_2",
+      "bip": "https://oom.lt/bip/advance_pass_hat_hamster_2",
+      "md5": "https://oom.lt/md5/03f415_2",
+      "oomp": "https://oom.lt/oomp/oobb_part_wire_trunking_upright_bend_1_5_width_27_mm_depth_2"
+    }
+  },
+  {
+    "parent": "oobb_part_wire_trunking_upright_bend_1_5_width_27_mm_depth",
+    "index": 3,
+    "role": "key_left",
+    "name": "Puzzle key 1",
+    "folder": "part_3",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/5jx1nf_3",
+      "bip": "https://oom.lt/bip/advance_pass_hat_hamster_3",
+      "md5": "https://oom.lt/md5/03f415_3",
+      "oomp": "https://oom.lt/oomp/oobb_part_wire_trunking_upright_bend_1_5_width_27_mm_depth_3"
+    }
+  },
+  {
+    "parent": "oobb_part_wire_trunking_upright_bend_1_5_width_27_mm_depth",
+    "index": 4,
+    "role": "key_right",
+    "name": "Puzzle key 2",
+    "folder": "part_4",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/5jx1nf_4",
+      "bip": "https://oom.lt/bip/advance_pass_hat_hamster_4",
+      "md5": "https://oom.lt/md5/03f415_4",
+      "oomp": "https://oom.lt/oomp/oobb_part_wire_trunking_upright_bend_1_5_width_27_mm_depth_4"
+    }
+  },
+  {
+    "parent": "oobb_part_wire_trunking_upright_bend_1_5_width_27_mm_depth",
+    "index": 5,
+    "role": "screw_joiner",
+    "name": "M3 screw joiner",
+    "folder": "part_5",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/5jx1nf_5",
+      "bip": "https://oom.lt/bip/advance_pass_hat_hamster_5",
+      "md5": "https://oom.lt/md5/03f415_5",
+      "oomp": "https://oom.lt/oomp/oobb_part_wire_trunking_upright_bend_1_5_width_27_mm_depth_5"
+    }
+  }
+]

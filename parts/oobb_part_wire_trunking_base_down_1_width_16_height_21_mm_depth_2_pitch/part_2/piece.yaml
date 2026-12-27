@@ -1,0 +1,11 @@
+parent: oobb_part_wire_trunking_base_down_1_width_16_height_21_mm_depth_2_pitch
+index: 2
+role: cap
+name: Snap lid
+folder: part_2
+plate: 1
+links:
+  a: https://oom.lt/a/1ra8jf_2
+  bip: https://oom.lt/bip/code_hold_vicious_quote_2
+  md5: https://oom.lt/md5/2d0d93_2
+  oomp: https://oom.lt/oomp/oobb_part_wire_trunking_base_down_1_width_16_height_21_mm_depth_2_pitch_2

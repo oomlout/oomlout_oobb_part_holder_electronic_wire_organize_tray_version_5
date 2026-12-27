@@ -1,98 +1,31 @@
+<!-- oomp:readme:start -->
 # 90° bend (45 mm wide, 27 mm high)
 
-AI-generated images and instructions. Errors possible.
+AI-generated CAD images and instructions. Errors possible.
 
 ## Summary
 
 A two-port fitting that turns a cable route through 90°. A plain 6.5 mm M6 clearance hole passes through the centre of the flat 1.6 mm floor.
 
-![Production geometry, angled and top views](../../../../../../../parts/oobb_part_wire_trunking_upright_bend_3_width_27_mm_depth/studio.png)
+[![Generated CAD, angled and top views](../../../../../../../parts/oobb_part_wire_trunking_upright_bend_3_width_27_mm_depth/studio.png)](../../../../../../../parts/oobb_part_wire_trunking_upright_bend_3_width_27_mm_depth/studio.png)
 
 ## Details
 
-Full OOMP ID `oobb_part_wire_trunking_upright_bend_3_width_27_mm_depth`. [Canonical folder](../../../../../../../parts/oobb_part_wire_trunking_upright_bend_3_width_27_mm_depth/) · [Browse trunking](../../../)
+Print the base floor down and the lid roof down. Each port hood overlaps the adjoining straight lid by 3 mm.
 
-Print the base floor down and the lid roof down. Each port hood overlaps the adjoining straight lid by 3 mm. The mounting footprint is 45 mm wide at each port and the open rim is 27 mm high.
-
-<details>
-<summary>Populated part definition</summary>
-
-```yaml
-cap_catch_edge_inset_mm: 0.0
-cap_interlock_depth_mm: 5.0
-depth: 27
-finger_flare_mm: 0.0
-joint_boss_height_mm: 5.0
-link_skirt_depth_mm: 1.75
-mounting_hole_size: m6
-oobb_details:
-  cap_catch_edge_inset_mm: 0.0
-  cap_interlock_depth_mm: 5.0
-  depth: 27
-  finger_flare_mm: 0.0
-  joint_boss_height_mm: 5.0
-  link_skirt_depth_mm: 1.75
-  mounting_hole_size: m6
-  oobb_type: trunking_upright_junction
-  paired_floor_sockets: true
-  puzzle_joint: true
-  rim_barb_mm: 3.0
-  run_scad: true
-  run_solidcraft: false
-  scad_companions: &id001
-  - cap
-  - link
-  - screw_joiner
-  scad_shared_recipes: &id002
-    link: get_trunking_upright_link
-    screw_joiner: get_trunking_screw_joiner
-  skirt_wall_mm: 0.82
-  straight_cap_depth_mm: 10.5
-  taxonomy_1: oobb
-  taxonomy_2: part
-  taxonomy_3: wire_trunking_upright
-  taxonomy_4: bend
-  taxonomy_5: 3_width
-  taxonomy_6: 27_mm_depth
-  trunking_kind: upright_bend
-  wall_inset_mm: 3.0
-  wall_mm: 0.82
-  width: 3
-oobb_type: trunking_upright_junction
-paired_floor_sockets: true
-puzzle_joint: true
-rim_barb_mm: 3.0
-scad_companions: *id001
-scad_shared_recipes: *id002
-skirt_wall_mm: 0.82
-straight_cap_depth_mm: 10.5
-taxonomy_1: oobb
-taxonomy_10: ''
-taxonomy_11: ''
-taxonomy_12: ''
-taxonomy_13: ''
-taxonomy_14: ''
-taxonomy_15: ''
-taxonomy_2: part
-taxonomy_3: wire_trunking_upright
-taxonomy_4: bend
-taxonomy_5: 3_width
-taxonomy_6: 27_mm_depth
-taxonomy_7: ''
-taxonomy_8: ''
-taxonomy_9: ''
-trunking_kind: upright_bend
-wall_inset_mm: 3.0
-wall_mm: 0.82
-width: 3
-```
-
-[Full materialized metadata](../../../../../../../parts/oobb_part_wire_trunking_upright_bend_3_width_27_mm_depth/working.yaml)
-</details>
+[Design and build notes](../../../../../../../parts/oobb_part_wire_trunking_upright_bend_3_width_27_mm_depth/README_AI.md) · [Canonical folder](../../../../../../../parts/oobb_part_wire_trunking_upright_bend_3_width_27_mm_depth/) · [Browse by width](../../../)
 
 ## Parts
 
-One [base](../../../../../../../parts/oobb_part_wire_trunking_upright_bend_3_width_27_mm_depth/3dpr_base.stl), one [lid](../../../../../../../parts/oobb_part_wire_trunking_upright_bend_3_width_27_mm_depth/3dpr_cap.stl), two [puzzle keys](../../../../../../../parts/oobb_part_wire_trunking_upright_bend_3_width_27_mm_depth/3dpr_link.stl) and one [M3 screw joiner](../../../../../../../parts/oobb_part_wire_trunking_upright_bend_3_width_27_mm_depth/3dpr_screw_joiner.stl). [Combined print STL](3dpr.stl) · [Editable OpenSCAD model](../../../../../../../parts/oobb_part_wire_trunking_upright_bend_3_width_27_mm_depth/3dpr.scad)
+[Full print project](../../../../../../../parts/oobb_part_wire_trunking_upright_bend_3_width_27_mm_depth/working.3mf) · [Print STL](3dpr.stl) · [OpenSCAD](../../../../../../../parts/oobb_part_wire_trunking_upright_bend_3_width_27_mm_depth/3dpr.scad) · [Piece manifest](../../../../../../../parts/oobb_part_wire_trunking_upright_bend_3_width_27_mm_depth/pieces.json)
+
+| Printed piece | Name | Plate | Alpha | Files |
+| --- | --- | ---: | --- | --- |
+| [<img src="../../../../../../../parts/oobb_part_wire_trunking_upright_bend_3_width_27_mm_depth/part_1/3dpr.png" alt="Base" width="112">](../../../../../../../parts/oobb_part_wire_trunking_upright_bend_3_width_27_mm_depth/part_1/) | [Base](../../../../../../../parts/oobb_part_wire_trunking_upright_bend_3_width_27_mm_depth/part_1/) | 1 | [89sw4h_1](https://oom.lt/a/89sw4h_1) | [STL](../../../../../../../parts/oobb_part_wire_trunking_upright_bend_3_width_27_mm_depth/part_1/3dpr.stl) · [SCAD](../../../../../../../parts/oobb_part_wire_trunking_upright_bend_3_width_27_mm_depth/part_1/3dpr.scad) |
+| [<img src="../../../../../../../parts/oobb_part_wire_trunking_upright_bend_3_width_27_mm_depth/part_2/3dpr.png" alt="Snap lid" width="112">](../../../../../../../parts/oobb_part_wire_trunking_upright_bend_3_width_27_mm_depth/part_2/) | [Snap lid](../../../../../../../parts/oobb_part_wire_trunking_upright_bend_3_width_27_mm_depth/part_2/) | 1 | [89sw4h_2](https://oom.lt/a/89sw4h_2) | [STL](../../../../../../../parts/oobb_part_wire_trunking_upright_bend_3_width_27_mm_depth/part_2/3dpr.stl) · [SCAD](../../../../../../../parts/oobb_part_wire_trunking_upright_bend_3_width_27_mm_depth/part_2/3dpr.scad) |
+| [<img src="../../../../../../../parts/oobb_part_wire_trunking_upright_bend_3_width_27_mm_depth/part_3/3dpr.png" alt="Puzzle key 1" width="112">](../../../../../../../parts/oobb_part_wire_trunking_upright_bend_3_width_27_mm_depth/part_3/) | [Puzzle key 1](../../../../../../../parts/oobb_part_wire_trunking_upright_bend_3_width_27_mm_depth/part_3/) | 1 | [89sw4h_3](https://oom.lt/a/89sw4h_3) | [STL](../../../../../../../parts/oobb_part_wire_trunking_upright_bend_3_width_27_mm_depth/part_3/3dpr.stl) · [SCAD](../../../../../../../parts/oobb_part_wire_trunking_upright_bend_3_width_27_mm_depth/part_3/3dpr.scad) |
+| [<img src="../../../../../../../parts/oobb_part_wire_trunking_upright_bend_3_width_27_mm_depth/part_4/3dpr.png" alt="Puzzle key 2" width="112">](../../../../../../../parts/oobb_part_wire_trunking_upright_bend_3_width_27_mm_depth/part_4/) | [Puzzle key 2](../../../../../../../parts/oobb_part_wire_trunking_upright_bend_3_width_27_mm_depth/part_4/) | 1 | [89sw4h_4](https://oom.lt/a/89sw4h_4) | [STL](../../../../../../../parts/oobb_part_wire_trunking_upright_bend_3_width_27_mm_depth/part_4/3dpr.stl) · [SCAD](../../../../../../../parts/oobb_part_wire_trunking_upright_bend_3_width_27_mm_depth/part_4/3dpr.scad) |
+| [<img src="../../../../../../../parts/oobb_part_wire_trunking_upright_bend_3_width_27_mm_depth/part_5/3dpr.png" alt="M3 screw joiner" width="112">](../../../../../../../parts/oobb_part_wire_trunking_upright_bend_3_width_27_mm_depth/part_5/) | [M3 screw joiner](../../../../../../../parts/oobb_part_wire_trunking_upright_bend_3_width_27_mm_depth/part_5/) | 1 | [89sw4h_5](https://oom.lt/a/89sw4h_5) | [STL](../../../../../../../parts/oobb_part_wire_trunking_upright_bend_3_width_27_mm_depth/part_5/3dpr.stl) · [SCAD](../../../../../../../parts/oobb_part_wire_trunking_upright_bend_3_width_27_mm_depth/part_5/3dpr.scad) |
 
 ### Print plates
 
@@ -108,4 +41,7 @@ Bambu Lab P1S · 0.4 mm nozzle · PLA
 
 ## Assembly
 
+[Base](../../../../../../../parts/oobb_part_wire_trunking_upright_bend_3_width_27_mm_depth/part_1/) [89sw4h_1](https://oom.lt/a/89sw4h_1) · [Snap lid](../../../../../../../parts/oobb_part_wire_trunking_upright_bend_3_width_27_mm_depth/part_2/) [89sw4h_2](https://oom.lt/a/89sw4h_2) · [Puzzle key 1](../../../../../../../parts/oobb_part_wire_trunking_upright_bend_3_width_27_mm_depth/part_3/) [89sw4h_3](https://oom.lt/a/89sw4h_3) · [Puzzle key 2](../../../../../../../parts/oobb_part_wire_trunking_upright_bend_3_width_27_mm_depth/part_4/) [89sw4h_4](https://oom.lt/a/89sw4h_4) · [M3 screw joiner](../../../../../../../parts/oobb_part_wire_trunking_upright_bend_3_width_27_mm_depth/part_5/) [89sw4h_5](https://oom.lt/a/89sw4h_5)
+
 Butt the floors together and press the two keys in from below, one on each side of the seam. Insert an M3 nut from below into each facing pad, seat the adapter skirt down and tighten the two countersunk screws from above. Fasten the base through the M6 floor mounting hole. Lay in the wires and press on the lid.
+<!-- oomp:readme:end -->

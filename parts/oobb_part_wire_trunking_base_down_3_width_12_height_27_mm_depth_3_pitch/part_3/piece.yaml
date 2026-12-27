@@ -1,0 +1,11 @@
+parent: oobb_part_wire_trunking_base_down_3_width_12_height_27_mm_depth_3_pitch
+index: 3
+role: key_left
+name: Puzzle key 1
+folder: part_3
+plate: 1
+links:
+  a: https://oom.lt/a/3gk5bx_3
+  bip: https://oom.lt/bip/flavor_gun_skill_diet_3
+  md5: https://oom.lt/md5/58acff_3
+  oomp: https://oom.lt/oomp/oobb_part_wire_trunking_base_down_3_width_12_height_27_mm_depth_3_pitch_3

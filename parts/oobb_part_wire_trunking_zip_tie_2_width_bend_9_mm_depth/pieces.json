@@ -1,0 +1,16 @@
+[
+  {
+    "parent": "oobb_part_wire_trunking_zip_tie_2_width_bend_9_mm_depth",
+    "index": 1,
+    "role": "bend",
+    "name": "Zip-tie 90° corner",
+    "folder": "part_1",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/5awe2s_1",
+      "bip": "https://oom.lt/bip/margin_design_renew_dirt_1",
+      "md5": "https://oom.lt/md5/87e77a_1",
+      "oomp": "https://oom.lt/oomp/oobb_part_wire_trunking_zip_tie_2_width_bend_9_mm_depth_1"
+    }
+  }
+]

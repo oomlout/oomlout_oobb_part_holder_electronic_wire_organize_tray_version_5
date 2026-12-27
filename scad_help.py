@@ -287,9 +287,14 @@ def save_print_set(folder, mode, base, recipe, companions, **kwargs):
     with TemporaryDirectory(dir=folder) as staging:
         stage = Path(staging) / "models"
         stage.mkdir()
-        paired = mode == "3dpr" and bool(kwargs.get("trunking_kind"))
+        paired = mode == "3dpr" and bool(companions) and bool(kwargs.get("trunking_kind"))
         base_path = stage / (f"{mode}_base.scad" if paired else f"{mode}.scad")
         save_print_piece(base_path, base["components"], **options)
+        if kwargs.get("trunking_kind") == "zip_tie_cap" and len(kwargs["printed_pieces"]) > 1:
+            for spec in kwargs["printed_pieces"]:
+                section = oobb.get_default_thing(**kwargs)
+                recipe(section, cap_piece=spec["index"], **kwargs)
+                save_print_piece(stage / (spec["source"] + ".scad"), section["components"], **options)
         for name in companions:
             companion = oobb.get_default_thing(**kwargs)
             shared = kwargs.get("scad_shared_recipes", {})
@@ -307,7 +312,16 @@ def save_print_set(folder, mode, base, recipe, companions, **kwargs):
         # OOBB puts imported modules beside the model directory. Bundle them
         # inside this size's part folder so its SCAD files also travel together.
         references = Path(staging) / "scad_reference"
-        if references.exists():
+        if kwargs.get("trunking_kind") in ("zip_tie","zip_tie_cap") and references.exists():
+            module = references / f"trunking_{kwargs['trunking_kind']}.scad"
+            directive = f"use <../scad_reference/{module.name}>;"
+            for path in stage.glob("*.scad"):
+                source = path.read_text(encoding="utf-8")
+                if directive not in source:
+                    raise ValueError(f"Missing {module.name} in {path}")
+                path.write_text(source.replace(directive,module.read_text(encoding="utf-8")), encoding="utf-8")
+            references = None
+        if references and references.exists():
             for resource in references.rglob("*.scad"):
                 target = Path(folder) / "scad_reference" / resource.relative_to(references)
                 target.parent.mkdir(parents=True, exist_ok=True)
@@ -404,7 +418,7 @@ def make_scad_generic(part):
         
 
         companions = part.get("scad_companions", [])
-        if companions:
+        if companions or kwargs.get("trunking_kind") in ("zip_tie","zip_tie_cap"):
             save_print_set(folder, mode, thing, func, companions, **kwargs)
         else:
             oobb.opsc_make_object(f'{folder}/{mode}.scad', thing["components"], mode=mode, save_type=save_type, overwrite=overwrite, layers=layers, tilediff=tilediff, start=start)
@@ -445,17 +459,19 @@ def make_scad_generic(part):
     print(f"done {oomp_id}")
 
 def generate_navigation(folder="parts", sort=["width", "height", "thickness"]):
+    from working_oomp_populate import active_ids
+    catalogue = active_ids()
     #crawl though all directories in scad_output and load all the working.yaml files
     parts = {}
     for root, dirs, files in os.walk(folder):
-        if 'working.yaml' in files:
+        if 'working.yaml' in files and os.path.basename(root) in catalogue:
             yaml_file = os.path.join(root, 'working.yaml')
             #if working.yaml isn't in the root directory, then do it
             if root != folder:
-                with open(yaml_file, 'r') as file:
+                with open(yaml_file, 'r', encoding='utf-8') as file:
                     part = yaml.safe_load(file)
                     # Process the loaded YAML content as needed
-                    if part.get("trunking_kind", "").startswith(("upright_", "base_down_")):
+                    if part.get("trunking_kind", "").startswith(("upright_", "base_down_", "zip_tie")):
                         continue  # The print publisher builds compact navigation leaves.
                     part["folder"] = root
                     part_name = root.replace(f"{folder}","")

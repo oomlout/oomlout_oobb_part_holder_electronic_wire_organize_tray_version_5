@@ -202,15 +202,17 @@ def make_svg_generic(part):
 
 
 def generate_navigation(folder="parts", sort=["oobb_name", "width", "height"]):
+    from working_oomp_populate import active_ids
+    catalogue = active_ids()
     #crawl through all directories in parts/ and load all working.yaml files
     parts = {}
     for root, dirs, files in os.walk(folder):
-        if "working.yaml" in files:
+        if "working.yaml" in files and os.path.basename(root) in catalogue:
             yaml_file = os.path.join(root, "working.yaml")
             if root != folder:
                 with open(yaml_file, "r", encoding="utf-8") as file:
                     part = yaml.safe_load(file)
-                    if part.get("trunking_kind", "").startswith("upright_"):
+                    if part.get("trunking_kind", "").startswith(("upright_", "base_down_", "zip_tie")):
                         continue  # The print publisher builds compact navigation leaves.
                     part["folder"] = root
                     part_name = root.replace(f"{folder}", "")

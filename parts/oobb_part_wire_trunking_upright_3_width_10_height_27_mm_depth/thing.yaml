@@ -11,6 +11,14 @@ bip_39_3_word_array:
 bip_39_3_word_no_space: relaxchefharvest
 bip_39_3_word_space: relax chef harvest
 bip_39_3_word_underscore: relax_chef_harvest
+bip_39_4_word_array:
+- relax
+- chef
+- harvest
+- dove
+bip_39_4_word_no_space: relaxchefharvestdove
+bip_39_4_word_space: relax chef harvest dove
+bip_39_4_word_underscore: relax_chef_harvest_dove
 bip_39_full_array:
 - relax
 - chef
@@ -30,9 +38,12 @@ bip_39_full_space: relax chef harvest dove better silly rose awful advance bean 
 bip_39_full_underscore: relax_chef_harvest_dove_better_silly_rose_awful_advance_bean_matrix_floor
 cap_catch_edge_inset_mm: 0.0
 cap_interlock_depth_mm: 5.0
+catalogue_order: 2
 depth: 27
+design_source: Existing trunking release 2bb482f
 directory: parts/oobb_part_wire_trunking_upright_3_width_10_height_27_mm_depth
 finger_flare_mm: 0.0
+fit_status: Digital fit only. Check printed key retention and lid force.
 height: 10
 id: oobb_part_wire_trunking_upright_3_width_10_height_27_mm_depth
 id_no_class: oobb_part_wire_trunking_upright_3_width_10_height_27_mm_depth
@@ -43,20 +54,51 @@ joint_boss_height_mm: 5.0
 kwargs:
   cap_catch_edge_inset_mm: 0.0
   cap_interlock_depth_mm: 5.0
+  catalogue_order: 2
   depth: 27
+  design_source: Existing trunking release 2bb482f
   filter: ''
   finger_flare_mm: 0.0
+  fit_status: Digital fit only. Check printed key retention and lid force.
   height: 10
   joint_boss_height_mm: 5.0
   link_skirt_depth_mm: 1.75
+  material: PLA
   modes:
   - 3dpr
   mounting_hole_size: m6
-  navigation: false
+  navigation: true
   oomp_mode: project
   oomp_run: true
   overwrite: true
   paired_floor_sockets: true
+  pitch_mm: 15
+  printed_pieces:
+  - color: teal
+    index: 1
+    name: Base
+    role: base
+    source: 3dpr_base
+  - color: teal
+    index: 2
+    name: Snap lid
+    role: cap
+    source: 3dpr_cap
+  - color: yellow
+    index: 3
+    name: Puzzle key 1
+    role: key_left
+    source: 3dpr_link
+  - color: yellow
+    index: 4
+    name: Puzzle key 2
+    role: key_right
+    source: 3dpr_link
+  - color: yellow
+    index: 5
+    name: M3 screw joiner
+    role: screw_joiner
+    source: 3dpr_screw_joiner
   puzzle_joint: true
   rim_barb_mm: 3.0
   scad_companions:
@@ -80,6 +122,7 @@ kwargs:
   taxonomy_5: 10_height
   taxonomy_6: 27_mm_depth
   trunking_kind: upright_run
+  typ: all
   wall_inset_mm: 3.0
   wall_mm: 0.82
   width: 3
@@ -87,14 +130,16 @@ link_github: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/p
 link_main: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_wire_trunking_upright_3_width_10_height_27_mm_depth
 link_redirect: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_wire_trunking_upright_3_width_10_height_27_mm_depth
 link_skirt_depth_mm: 1.75
+material: PLA
 md5: b504e9a5a0e159916f008503e27224ac
 md5_10: b504e9a5a0
 md5_10_upper: B504E9A5A0
 md5_5: b504e
 md5_5_upper: B504E
 md5_6: b504e9
-md5_6_alpha: 729rd
-md5_6_alpha_upper: 729RD
+md5_6_alpha: 729rdc
+md5_6_alpha_legacy: 729rd
+md5_6_alpha_upper: 729RDC
 md5_6_upper: B504E9
 mounting_hole_size: m6
 name: Oobb Part Wire Trunking Upright 3 Width 10 Height 27 Mm Depth
@@ -107,23 +152,54 @@ name_upper: OOBB PART WIRE TRUNKING UPRIGHT 3 WIDTH 10 HEIGHT 27 MM DEPTH
 oobb_details:
   cap_catch_edge_inset_mm: 0.0
   cap_interlock_depth_mm: 5.0
+  catalogue_order: 2
   depth: 27
+  design_source: Existing trunking release 2bb482f
   finger_flare_mm: 0.0
+  fit_status: Digital fit only. Check printed key retention and lid force.
   height: 10
   joint_boss_height_mm: 5.0
   link_skirt_depth_mm: 1.75
+  material: PLA
   mounting_hole_size: m6
   oobb_type: trunking_upright
   paired_floor_sockets: true
+  pitch_mm: 15
+  printed_pieces: &id004
+  - color: teal
+    index: 1
+    name: Base
+    role: base
+    source: 3dpr_base
+  - color: teal
+    index: 2
+    name: Snap lid
+    role: cap
+    source: 3dpr_cap
+  - color: yellow
+    index: 3
+    name: Puzzle key 1
+    role: key_left
+    source: 3dpr_link
+  - color: yellow
+    index: 4
+    name: Puzzle key 2
+    role: key_right
+    source: 3dpr_link
+  - color: yellow
+    index: 5
+    name: M3 screw joiner
+    role: screw_joiner
+    source: 3dpr_screw_joiner
   puzzle_joint: true
   rim_barb_mm: 3.0
   run_scad: true
   run_solidcraft: false
-  scad_companions: &id003
+  scad_companions: &id005
   - cap
   - link
   - screw_joiner
-  scad_shared_recipes: &id004
+  scad_shared_recipes: &id006
     link: get_trunking_upright_link
     screw_joiner: get_trunking_screw_joiner
   sill_extra_lines: 2
@@ -154,12 +230,16 @@ oomlout_ai_roboclick_1:
     dict_data:
       cap_catch_edge_inset_mm: 0.0
       cap_interlock_depth_mm: 5.0
+      catalogue_order: 2
       depth: 27
+      design_source: Existing trunking release 2bb482f
       directory: parts\oobb_part_wire_trunking_upright_3_width_10_height_27_mm_depth
       finger_flare_mm: 0.0
+      fit_status: Digital fit only. Check printed key retention and lid force.
       height: 10
       joint_boss_height_mm: 5.0
       link_skirt_depth_mm: 1.75
+      material: PLA
       mounting_hole_size: m6
       name: oobb_part_wire_trunking_upright_3_width_10_height_27_mm_depth
       name_proper: Oobb Part Wire Trunking Upright 3 Width 10 Height 27 Mm Depth
@@ -168,23 +248,54 @@ oomlout_ai_roboclick_1:
       oobb_details:
         cap_catch_edge_inset_mm: 0.0
         cap_interlock_depth_mm: 5.0
+        catalogue_order: 2
         depth: 27
+        design_source: Existing trunking release 2bb482f
         finger_flare_mm: 0.0
+        fit_status: Digital fit only. Check printed key retention and lid force.
         height: 10
         joint_boss_height_mm: 5.0
         link_skirt_depth_mm: 1.75
+        material: PLA
         mounting_hole_size: m6
         oobb_type: trunking_upright
         paired_floor_sockets: true
+        pitch_mm: 15
+        printed_pieces: &id001
+        - color: teal
+          index: 1
+          name: Base
+          role: base
+          source: 3dpr_base
+        - color: teal
+          index: 2
+          name: Snap lid
+          role: cap
+          source: 3dpr_cap
+        - color: yellow
+          index: 3
+          name: Puzzle key 1
+          role: key_left
+          source: 3dpr_link
+        - color: yellow
+          index: 4
+          name: Puzzle key 2
+          role: key_right
+          source: 3dpr_link
+        - color: yellow
+          index: 5
+          name: M3 screw joiner
+          role: screw_joiner
+          source: 3dpr_screw_joiner
         puzzle_joint: true
         rim_barb_mm: 3.0
         run_scad: true
         run_solidcraft: false
-        scad_companions: &id001
+        scad_companions: &id002
         - cap
         - link
         - screw_joiner
-        scad_shared_recipes: &id002
+        scad_shared_recipes: &id003
           link: get_trunking_upright_link
           screw_joiner: get_trunking_screw_joiner
         sill_extra_lines: 2
@@ -206,10 +317,14 @@ oomlout_ai_roboclick_1:
         width: 3
       oobb_type: trunking_upright
       paired_floor_sockets: true
+      pitch_mm: 15
+      printed_pieces: *id001
       puzzle_joint: true
       rim_barb_mm: 3.0
-      scad_companions: *id001
-      scad_shared_recipes: *id002
+      run_scad: true
+      run_solidcraft: false
+      scad_companions: *id002
+      scad_shared_recipes: *id003
       sill_extra_lines: 2
       sill_line_width_mm: 0.41
       sill_overlap_mm: 5.0
@@ -246,11 +361,15 @@ oomlout_ai_roboclick_1:
   retries_until_complete: 0
 oomp_key: oomp_oobb_part_wire_trunking_upright_3_width_10_height_27_mm_depth
 paired_floor_sockets: true
+pitch_mm: 15
+printed_pieces: *id004
 project_name: C:\gh\oomlout_oobb_part_holder_electronic_wire_organize_tray_version_5
 puzzle_joint: true
 rim_barb_mm: 3.0
-scad_companions: *id003
-scad_shared_recipes: *id004
+run_scad: true
+run_solidcraft: false
+scad_companions: *id005
+scad_shared_recipes: *id006
 sill_extra_lines: 2
 sill_line_width_mm: 0.41
 sill_overlap_mm: 5.0
@@ -371,6 +490,14 @@ thing:
   bip_39_3_word_no_space: relaxchefharvest
   bip_39_3_word_space: relax chef harvest
   bip_39_3_word_underscore: relax_chef_harvest
+  bip_39_4_word_array:
+  - relax
+  - chef
+  - harvest
+  - dove
+  bip_39_4_word_no_space: relaxchefharvestdove
+  bip_39_4_word_space: relax chef harvest dove
+  bip_39_4_word_underscore: relax_chef_harvest_dove
   bip_39_full_array:
   - relax
   - chef
@@ -390,6 +517,7 @@ thing:
   bip_39_full_underscore: relax_chef_harvest_dove_better_silly_rose_awful_advance_bean_matrix_floor
   cap_catch_edge_inset_mm: 0.0
   cap_interlock_depth_mm: 5.0
+  catalogue_order: 2
   classification: oobb
   color: ''
   components:
@@ -2673,8 +2801,10 @@ thing:
   description: default trunking upright 3x10x0
   description_extra: 27_depth
   description_main: 3_width_10_height
+  design_source: Existing trunking release 2bb482f
   directory: parts/oobb_part_wire_trunking_upright_3_width_10_height_27_mm_depth
   finger_flare_mm: 0.0
+  fit_status: Digital fit only. Check printed key retention and lid force.
   height: 10
   height_mm: 149
   id: oobb_part_wire_trunking_upright_3_width_10_height_27_mm_depth
@@ -2685,20 +2815,51 @@ thing:
   kwargs:
     cap_catch_edge_inset_mm: 0.0
     cap_interlock_depth_mm: 5.0
+    catalogue_order: 2
     depth: 27
+    design_source: Existing trunking release 2bb482f
     filter: ''
     finger_flare_mm: 0.0
+    fit_status: Digital fit only. Check printed key retention and lid force.
     height: 10
     joint_boss_height_mm: 5.0
     link_skirt_depth_mm: 1.75
+    material: PLA
     modes:
     - 3dpr
     mounting_hole_size: m6
-    navigation: false
+    navigation: true
     oomp_mode: project
     oomp_run: true
     overwrite: true
     paired_floor_sockets: true
+    pitch_mm: 15
+    printed_pieces:
+    - color: teal
+      index: 1
+      name: Base
+      role: base
+      source: 3dpr_base
+    - color: teal
+      index: 2
+      name: Snap lid
+      role: cap
+      source: 3dpr_cap
+    - color: yellow
+      index: 3
+      name: Puzzle key 1
+      role: key_left
+      source: 3dpr_link
+    - color: yellow
+      index: 4
+      name: Puzzle key 2
+      role: key_right
+      source: 3dpr_link
+    - color: yellow
+      index: 5
+      name: M3 screw joiner
+      role: screw_joiner
+      source: 3dpr_screw_joiner
     puzzle_joint: true
     rim_barb_mm: 3.0
     save_type: all
@@ -2723,6 +2884,7 @@ thing:
     taxonomy_5: 10_height
     taxonomy_6: 27_mm_depth
     trunking_kind: upright_run
+    typ: all
     wall_inset_mm: 3.0
     wall_mm: 0.82
     width: 3
@@ -2731,14 +2893,16 @@ thing:
   link_redirect: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_wire_trunking_upright_3_width_10_height_27_mm_depth
   link_skirt_depth_mm: 1.75
   manufacturer: ''
+  material: PLA
   md5: b504e9a5a0e159916f008503e27224ac
   md5_10: b504e9a5a0
   md5_10_upper: B504E9A5A0
   md5_5: b504e
   md5_5_upper: B504E
   md5_6: b504e9
-  md5_6_alpha: 729rd
-  md5_6_alpha_upper: 729RD
+  md5_6_alpha: 729rdc
+  md5_6_alpha_legacy: 729rd
+  md5_6_alpha_upper: 729RDC
   md5_6_upper: B504E9
   mounting_hole_size: m6
   name: Oobb Part Wire Trunking Upright 3 Width 10 Height 27 Mm Depth
@@ -2753,23 +2917,54 @@ thing:
   oobb_details:
     cap_catch_edge_inset_mm: 0.0
     cap_interlock_depth_mm: 5.0
+    catalogue_order: 2
     depth: 27
+    design_source: Existing trunking release 2bb482f
     finger_flare_mm: 0.0
+    fit_status: Digital fit only. Check printed key retention and lid force.
     height: 10
     joint_boss_height_mm: 5.0
     link_skirt_depth_mm: 1.75
+    material: PLA
     mounting_hole_size: m6
     oobb_type: trunking_upright
     paired_floor_sockets: true
+    pitch_mm: 15
+    printed_pieces: &id010
+    - color: teal
+      index: 1
+      name: Base
+      role: base
+      source: 3dpr_base
+    - color: teal
+      index: 2
+      name: Snap lid
+      role: cap
+      source: 3dpr_cap
+    - color: yellow
+      index: 3
+      name: Puzzle key 1
+      role: key_left
+      source: 3dpr_link
+    - color: yellow
+      index: 4
+      name: Puzzle key 2
+      role: key_right
+      source: 3dpr_link
+    - color: yellow
+      index: 5
+      name: M3 screw joiner
+      role: screw_joiner
+      source: 3dpr_screw_joiner
     puzzle_joint: true
     rim_barb_mm: 3.0
     run_scad: true
     run_solidcraft: false
-    scad_companions: &id007
+    scad_companions: &id011
     - cap
     - link
     - screw_joiner
-    scad_shared_recipes: &id008
+    scad_shared_recipes: &id012
       link: get_trunking_upright_link
       screw_joiner: get_trunking_screw_joiner
     sill_extra_lines: 2
@@ -2800,12 +2995,16 @@ thing:
       dict_data:
         cap_catch_edge_inset_mm: 0.0
         cap_interlock_depth_mm: 5.0
+        catalogue_order: 2
         depth: 27
+        design_source: Existing trunking release 2bb482f
         directory: parts\oobb_part_wire_trunking_upright_3_width_10_height_27_mm_depth
         finger_flare_mm: 0.0
+        fit_status: Digital fit only. Check printed key retention and lid force.
         height: 10
         joint_boss_height_mm: 5.0
         link_skirt_depth_mm: 1.75
+        material: PLA
         mounting_hole_size: m6
         name: oobb_part_wire_trunking_upright_3_width_10_height_27_mm_depth
         name_proper: Oobb Part Wire Trunking Upright 3 Width 10 Height 27 Mm Depth
@@ -2814,23 +3013,54 @@ thing:
         oobb_details:
           cap_catch_edge_inset_mm: 0.0
           cap_interlock_depth_mm: 5.0
+          catalogue_order: 2
           depth: 27
+          design_source: Existing trunking release 2bb482f
           finger_flare_mm: 0.0
+          fit_status: Digital fit only. Check printed key retention and lid force.
           height: 10
           joint_boss_height_mm: 5.0
           link_skirt_depth_mm: 1.75
+          material: PLA
           mounting_hole_size: m6
           oobb_type: trunking_upright
           paired_floor_sockets: true
+          pitch_mm: 15
+          printed_pieces: &id007
+          - color: teal
+            index: 1
+            name: Base
+            role: base
+            source: 3dpr_base
+          - color: teal
+            index: 2
+            name: Snap lid
+            role: cap
+            source: 3dpr_cap
+          - color: yellow
+            index: 3
+            name: Puzzle key 1
+            role: key_left
+            source: 3dpr_link
+          - color: yellow
+            index: 4
+            name: Puzzle key 2
+            role: key_right
+            source: 3dpr_link
+          - color: yellow
+            index: 5
+            name: M3 screw joiner
+            role: screw_joiner
+            source: 3dpr_screw_joiner
           puzzle_joint: true
           rim_barb_mm: 3.0
           run_scad: true
           run_solidcraft: false
-          scad_companions: &id005
+          scad_companions: &id008
           - cap
           - link
           - screw_joiner
-          scad_shared_recipes: &id006
+          scad_shared_recipes: &id009
             link: get_trunking_upright_link
             screw_joiner: get_trunking_screw_joiner
           sill_extra_lines: 2
@@ -2852,10 +3082,14 @@ thing:
           width: 3
         oobb_type: trunking_upright
         paired_floor_sockets: true
+        pitch_mm: 15
+        printed_pieces: *id007
         puzzle_joint: true
         rim_barb_mm: 3.0
-        scad_companions: *id005
-        scad_shared_recipes: *id006
+        run_scad: true
+        run_solidcraft: false
+        scad_companions: *id008
+        scad_shared_recipes: *id009
         sill_extra_lines: 2
         sill_line_width_mm: 0.41
         sill_overlap_mm: 5.0
@@ -2893,10 +3127,14 @@ thing:
   oomp_key: oomp_oobb_part_wire_trunking_upright_3_width_10_height_27_mm_depth
   paired_floor_sockets: true
   part_number: ''
+  pitch_mm: 15
+  printed_pieces: *id010
   puzzle_joint: true
   rim_barb_mm: 3.0
-  scad_companions: *id007
-  scad_shared_recipes: *id008
+  run_scad: true
+  run_solidcraft: false
+  scad_companions: *id011
+  scad_shared_recipes: *id012
   short_name: ''
   sill_extra_lines: 2
   sill_line_width_mm: 0.41

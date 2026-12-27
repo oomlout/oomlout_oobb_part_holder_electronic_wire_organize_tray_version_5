@@ -1,0 +1,11 @@
+parent: oobb_part_wire_trunking_upright_1_width_5_height_27_mm_depth
+index: 1
+role: base
+name: Base
+folder: part_1
+plate: 1
+links:
+  a: https://oom.lt/a/9milud_1
+  bip: https://oom.lt/bip/wall_machine_palace_twin_1
+  md5: https://oom.lt/md5/f6b0b2_1
+  oomp: https://oom.lt/oomp/oobb_part_wire_trunking_upright_1_width_5_height_27_mm_depth_1

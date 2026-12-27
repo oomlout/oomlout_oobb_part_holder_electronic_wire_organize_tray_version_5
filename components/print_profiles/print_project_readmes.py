@@ -100,7 +100,8 @@ def update_print_links(repo_root, indexes):
         if data["scope"] == "catalogue":
             readme = repo_root / "README.md"
             content = ("The combined 3MFs and plate summary are in "
-                       "[`output/main/`](output/main/). Each design has its own printer files in `parts/<id>/`.")
+                       "[`output/main/`](output/main/). See the [print plate guide](output/main/README.md) for plate names and settings. "
+                       "Each design has its own printer files in `parts/<id>/`.")
             within = "3D Print"
         else:
             readme = index.parent / "README.md"

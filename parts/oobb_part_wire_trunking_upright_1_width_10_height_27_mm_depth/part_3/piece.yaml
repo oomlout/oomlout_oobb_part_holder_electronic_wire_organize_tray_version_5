@@ -1,0 +1,11 @@
+parent: oobb_part_wire_trunking_upright_1_width_10_height_27_mm_depth
+index: 3
+role: key_left
+name: Puzzle key 1
+folder: part_3
+plate: 1
+links:
+  a: https://oom.lt/a/9tmm9i_3
+  bip: https://oom.lt/bip/wink_alcohol_hair_elder_3
+  md5: https://oom.lt/md5/fbc0c1_3
+  oomp: https://oom.lt/oomp/oobb_part_wire_trunking_upright_1_width_10_height_27_mm_depth_3

@@ -1,0 +1,11 @@
+parent: oobb_part_wire_trunking_upright_tee_3_width_27_mm_depth
+index: 3
+role: key_left
+name: Puzzle key 1
+folder: part_3
+plate: 1
+links:
+  a: https://oom.lt/a/3erxip_3
+  bip: https://oom.lt/bip/first_dish_present_such_3
+  md5: https://oom.lt/md5/5767e6_3
+  oomp: https://oom.lt/oomp/oobb_part_wire_trunking_upright_tee_3_width_27_mm_depth_3

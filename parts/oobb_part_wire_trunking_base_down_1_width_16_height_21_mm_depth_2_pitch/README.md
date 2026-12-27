@@ -1,131 +1,31 @@
+<!-- oomp:readme:start -->
 # Base-down run (15 mm wide, 21 mm high, 240 mm long, 30 mm pitch)
 
-AI-generated images and instructions. Errors possible.
+AI-generated CAD images and instructions. Errors possible.
 
 ## Summary
 
 A straight channel printed with the floor on the bed. The side walls are vertical up to the bevel below the snap tooth. Each side has 8 vertical slots at 30 mm centres. Each repeat has 15 mm of wall and a 15 mm opening. The 1.23 mm walls use three nominal 0.41 mm lines. The two extra wall lines follow the foot of each slot and extend 5 mm into its neighbouring walls. Plain 6.5 mm M6 clearance holes pass through the flat 1.6 mm floor. Use the 2.4 mm thick keys supplied for the 15 mm channel. They require the enlarged sockets.
 
-![Production geometry, angled and top views](./studio.png)
+[![Generated CAD, angled and top views](./studio.png)](./studio.png)
 
 ## Details
 
-Full OOMP ID `oobb_part_wire_trunking_base_down_1_width_16_height_21_mm_depth_2_pitch`. [Canonical folder](./) · [Browse trunking](../../navigation_oobb/oobb/part/wire_trunking_upright/)
+Print the base floor down with supports off. Print the 7.5 mm lid roof down. With the lid fitted, the terminal slot has 7.6 mm of vertical clearance above the sill. Check head and driver clearance between the snap lips. Feed the screw head through a side slot or open end before joining sections if needed.
 
-Print the base floor down with supports off. Print the 7.5 mm lid roof down. With the lid fitted, the terminal slot has 7.6 mm of vertical clearance above the sill. Check head and driver clearance between the snap lips. Feed the screw head through a side slot or open end before joining sections if needed. The mounting footprint is 15 mm wide at each port and the open rim is 21 mm high.
-
-<details>
-<summary>Populated part definition</summary>
-
-```yaml
-cap_catch_edge_inset_mm: 0.0
-cap_interlock_depth_mm: 5.0
-compact_floor_keys: true
-depth: 21
-finger_flare_mm: 0.0
-height: 16
-joint_boss_height_mm: 5.0
-key_clearance_mm: 0.18
-key_detent_mm: 0.26
-key_head_width_mm: 2.35
-key_lobe_length_mm: 3.8
-key_neck_reach_mm: 2.0
-key_neck_width_mm: 1.65
-key_thickness_mm: 2.4
-link_skirt_depth_mm: 1.75
-mounting_hole_size: m6
-oobb_details:
-  cap_catch_edge_inset_mm: 0.0
-  cap_interlock_depth_mm: 5.0
-  compact_floor_keys: true
-  depth: 21
-  finger_flare_mm: 0.0
-  height: 16
-  joint_boss_height_mm: 5.0
-  key_clearance_mm: 0.18
-  key_detent_mm: 0.26
-  key_head_width_mm: 2.35
-  key_lobe_length_mm: 3.8
-  key_neck_reach_mm: 2.0
-  key_neck_width_mm: 1.65
-  key_thickness_mm: 2.4
-  link_skirt_depth_mm: 1.75
-  mounting_hole_size: m6
-  oobb_type: trunking_base_down
-  paired_floor_sockets: true
-  puzzle_joint: true
-  rim_barb_mm: 3.0
-  run_scad: true
-  run_solidcraft: false
-  scad_companions: &id001
-  - cap
-  - link
-  - screw_joiner
-  scad_shared_recipes: &id002
-    link: get_trunking_upright_link
-    screw_joiner: get_trunking_screw_joiner
-  sill_extra_lines: 2
-  sill_line_width_mm: 0.41
-  sill_overlap_mm: 5.0
-  skirt_wall_mm: 0.82
-  slot_angle_deg: 0
-  slot_pitch_units: 2
-  socket_wall_mm: 0.82
-  solid_span_mm: 15.0
-  straight_cap_depth_mm: 7.5
-  taxonomy_1: oobb
-  taxonomy_2: part
-  taxonomy_3: wire_trunking_base_down
-  taxonomy_4: 1_width
-  taxonomy_5: 16_height
-  taxonomy_6: 21_mm_depth
-  taxonomy_7: 2_pitch
-  trunking_kind: base_down_run
-  wall_inset_mm: 3.0
-  wall_mm: 1.23
-  width: 1
-oobb_type: trunking_base_down
-paired_floor_sockets: true
-puzzle_joint: true
-rim_barb_mm: 3.0
-scad_companions: *id001
-scad_shared_recipes: *id002
-sill_extra_lines: 2
-sill_line_width_mm: 0.41
-sill_overlap_mm: 5.0
-skirt_wall_mm: 0.82
-slot_angle_deg: 0
-slot_pitch_units: 2
-socket_wall_mm: 0.82
-solid_span_mm: 15.0
-straight_cap_depth_mm: 7.5
-taxonomy_1: oobb
-taxonomy_10: ''
-taxonomy_11: ''
-taxonomy_12: ''
-taxonomy_13: ''
-taxonomy_14: ''
-taxonomy_15: ''
-taxonomy_2: part
-taxonomy_3: wire_trunking_base_down
-taxonomy_4: 1_width
-taxonomy_5: 16_height
-taxonomy_6: 21_mm_depth
-taxonomy_7: 2_pitch
-taxonomy_8: ''
-taxonomy_9: ''
-trunking_kind: base_down_run
-wall_inset_mm: 3.0
-wall_mm: 1.23
-width: 1
-```
-
-[Full materialized metadata](./working.yaml)
-</details>
+[Design and build notes](./README_AI.md) · [Canonical folder](./) · [Browse by width](../../navigation_oobb/oobb/part/wire_trunking_upright/)
 
 ## Parts
 
-One [base](./3dpr_base.stl), one [lid](./3dpr_cap.stl), two [puzzle keys](./3dpr_link.stl) and one [M3 screw joiner](./3dpr_screw_joiner.stl). [Combined print STL](3dpr.stl) · [Editable OpenSCAD model](./3dpr.scad)
+[Full print project](./working.3mf) · [Print STL](3dpr.stl) · [OpenSCAD](./3dpr.scad) · [Piece manifest](./pieces.json)
+
+| Printed piece | Name | Plate | Alpha | Files |
+| --- | --- | ---: | --- | --- |
+| [<img src="./part_1/3dpr.png" alt="Base" width="112">](./part_1/) | [Base](./part_1/) | 1 | [1ra8jf_1](https://oom.lt/a/1ra8jf_1) | [STL](./part_1/3dpr.stl) · [SCAD](./part_1/3dpr.scad) |
+| [<img src="./part_2/3dpr.png" alt="Snap lid" width="112">](./part_2/) | [Snap lid](./part_2/) | 1 | [1ra8jf_2](https://oom.lt/a/1ra8jf_2) | [STL](./part_2/3dpr.stl) · [SCAD](./part_2/3dpr.scad) |
+| [<img src="./part_3/3dpr.png" alt="Puzzle key 1" width="112">](./part_3/) | [Puzzle key 1](./part_3/) | 1 | [1ra8jf_3](https://oom.lt/a/1ra8jf_3) | [STL](./part_3/3dpr.stl) · [SCAD](./part_3/3dpr.scad) |
+| [<img src="./part_4/3dpr.png" alt="Puzzle key 2" width="112">](./part_4/) | [Puzzle key 2](./part_4/) | 1 | [1ra8jf_4](https://oom.lt/a/1ra8jf_4) | [STL](./part_4/3dpr.stl) · [SCAD](./part_4/3dpr.scad) |
+| [<img src="./part_5/3dpr.png" alt="M3 screw joiner" width="112">](./part_5/) | [M3 screw joiner](./part_5/) | 1 | [1ra8jf_5](https://oom.lt/a/1ra8jf_5) | [STL](./part_5/3dpr.stl) · [SCAD](./part_5/3dpr.scad) |
 
 ### Print plates
 
@@ -141,4 +41,7 @@ Bambu Lab P1S · 0.4 mm nozzle · PLA
 
 ## Assembly
 
+[Base](./part_1/) [1ra8jf_1](https://oom.lt/a/1ra8jf_1) · [Snap lid](./part_2/) [1ra8jf_2](https://oom.lt/a/1ra8jf_2) · [Puzzle key 1](./part_3/) [1ra8jf_3](https://oom.lt/a/1ra8jf_3) · [Puzzle key 2](./part_4/) [1ra8jf_4](https://oom.lt/a/1ra8jf_4) · [M3 screw joiner](./part_5/) [1ra8jf_5](https://oom.lt/a/1ra8jf_5)
+
 Butt the floors together and press the two keys in from below, one on each side of the seam. Insert an M3 nut from below into each facing pad, seat the adapter skirt down and tighten the two countersunk screws from above. Fasten the base through the M6 floor mounting holes. Lay in the wires and press on the lid.
+<!-- oomp:readme:end -->

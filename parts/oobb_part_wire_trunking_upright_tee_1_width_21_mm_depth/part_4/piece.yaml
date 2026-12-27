@@ -1,0 +1,11 @@
+parent: oobb_part_wire_trunking_upright_tee_1_width_21_mm_depth
+index: 4
+role: key_right
+name: Puzzle key 2
+folder: part_4
+plate: 1
+links:
+  a: https://oom.lt/a/925hpa_4
+  bip: https://oom.lt/bip/all_odor_kid_globe_4
+  md5: https://oom.lt/md5/067325_4
+  oomp: https://oom.lt/oomp/oobb_part_wire_trunking_upright_tee_1_width_21_mm_depth_4

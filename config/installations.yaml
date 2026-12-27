@@ -1,0 +1,43 @@
+zip-25:
+  title: Zip-tie tee / 25 mm covers
+  scene: zip-tie-route
+  profile: straight_wall
+  strip: oobb_part_wire_trunking_zip_tie_2_width_5_height_9_mm_depth
+  tee: oobb_part_wire_trunking_zip_tie_2_width_tee_9_mm_depth
+  lid: oobb_part_wire_trunking_zip_tie_2_width_5_height_9_mm_depth_cap_straight_wall_25_mm_depth
+  sleeve: oobb_part_wire_trunking_zip_tie_2_width_tee_9_mm_depth_cap_straight_wall_25_mm_depth
+zip-45:
+  title: Zip-tie tee / 45 mm covers
+  scene: zip-tie-route-4w-45mm
+  profile: stepped_4_width
+  strip: oobb_part_wire_trunking_zip_tie_2_width_5_height_9_mm_depth
+  tee: oobb_part_wire_trunking_zip_tie_2_width_tee_9_mm_depth
+  lid: oobb_part_wire_trunking_zip_tie_2_width_5_height_9_mm_depth_cap_stepped_4_width_45_mm_depth
+  sleeve: oobb_part_wire_trunking_zip_tie_2_width_tee_9_mm_depth_cap_stepped_4_width_45_mm_depth
+slotted-15-21:
+  title: Slotted tray / 15 x 21 mm
+  scene: wired-trunking-1w-21mm
+  run: oobb_part_wire_trunking_upright_1_width_5_height_21_mm_depth
+  tee: oobb_part_wire_trunking_upright_tee_1_width_21_mm_depth
+  end: oobb_part_wire_trunking_upright_end_plate_1_width_21_mm_depth
+  bend: oobb_part_wire_trunking_upright_bend_1_width_21_mm_depth
+slotted-15-27:
+  title: Slotted tray / 15 x 27 mm
+  scene: wired-trunking-1w-27mm
+  run: oobb_part_wire_trunking_upright_1_width_5_height_27_mm_depth
+  tee: oobb_part_wire_trunking_upright_tee_1_width_27_mm_depth
+  end: oobb_part_wire_trunking_upright_end_plate_1_width_27_mm_depth
+  bend: oobb_part_wire_trunking_upright_bend_1_width_27_mm_depth
+slotted-22.5-27:
+  title: Slotted tray / 22.5 x 27 mm
+  scene: wired-trunking-1.5w-27mm
+  run: oobb_part_wire_trunking_upright_1_5_width_5_height_27_mm_depth
+  tee: oobb_part_wire_trunking_upright_tee_1_5_width_27_mm_depth
+  end: oobb_part_wire_trunking_upright_end_plate_1_5_width_27_mm_depth
+  bend: oobb_part_wire_trunking_upright_bend_1_5_width_27_mm_depth
+slotted-45-27:
+  title: Slotted tray / 45 x 27 mm
+  scene: wired-trunking
+  run: oobb_part_wire_trunking_upright_3_width_10_height_27_mm_depth
+  tee: oobb_part_wire_trunking_upright_tee_3_width_27_mm_depth
+  end: oobb_part_wire_trunking_upright_end_plate_3_width_27_mm_depth

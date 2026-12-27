@@ -36,6 +36,8 @@ def make_svg(**kwargs):
 
 
 def get_parts(kwargs, oomp_mode):
+    from working_oomp_populate import active_ids
+    catalogue = active_ids(**kwargs)
     parts = []
 
     #load parts from parts/folder/working.yaml
@@ -44,6 +46,8 @@ def get_parts(kwargs, oomp_mode):
         return parts
 
     for folder in os.listdir(parts_directory):
+        if folder not in catalogue:
+            continue
         folder_path = os.path.join(parts_directory, folder)
         if not os.path.isdir(folder_path):
             continue

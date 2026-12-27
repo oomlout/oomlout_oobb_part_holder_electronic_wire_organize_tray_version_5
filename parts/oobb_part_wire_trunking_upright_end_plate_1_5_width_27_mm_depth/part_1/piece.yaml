@@ -1,0 +1,11 @@
+parent: oobb_part_wire_trunking_upright_end_plate_1_5_width_27_mm_depth
+index: 1
+role: base
+name: End cap
+folder: part_1
+plate: 1
+links:
+  a: https://oom.lt/a/4s1ycd_1
+  bip: https://oom.lt/bip/kidney_transfer_base_submit_1
+  md5: https://oom.lt/md5/7a7ce4_1
+  oomp: https://oom.lt/oomp/oobb_part_wire_trunking_upright_end_plate_1_5_width_27_mm_depth_1

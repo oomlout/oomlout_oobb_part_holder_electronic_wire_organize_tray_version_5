@@ -1,0 +1,11 @@
+parent: oobb_part_wire_trunking_upright_end_plate_3_width_27_mm_depth
+index: 3
+role: key_right
+name: Puzzle key 2
+folder: part_3
+plate: 1
+links:
+  a: https://oom.lt/a/6al0jc_3
+  bip: https://oom.lt/bip/pattern_jacket_tiny_gloom_3
+  md5: https://oom.lt/md5/a14ee3_3
+  oomp: https://oom.lt/oomp/oobb_part_wire_trunking_upright_end_plate_3_width_27_mm_depth_3

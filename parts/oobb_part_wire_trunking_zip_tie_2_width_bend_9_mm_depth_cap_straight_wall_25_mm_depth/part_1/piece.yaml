@@ -1,0 +1,11 @@
+parent: oobb_part_wire_trunking_zip_tie_2_width_bend_9_mm_depth_cap_straight_wall_25_mm_depth
+index: 1
+role: cap
+name: Straight-wall 90 degree bend cap
+folder: part_1
+plate: 1
+links:
+  a: https://oom.lt/a/9a45cn_1
+  bip: https://oom.lt/bip/universe_tomato_adjust_riot_1
+  md5: https://oom.lt/md5/eddc80_1
+  oomp: https://oom.lt/oomp/oobb_part_wire_trunking_zip_tie_2_width_bend_9_mm_depth_cap_straight_wall_25_mm_depth_1

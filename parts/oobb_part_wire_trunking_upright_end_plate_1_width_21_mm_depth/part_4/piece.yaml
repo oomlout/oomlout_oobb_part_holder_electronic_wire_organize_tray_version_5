@@ -1,0 +1,11 @@
+parent: oobb_part_wire_trunking_upright_end_plate_1_width_21_mm_depth
+index: 4
+role: screw_joiner
+name: M3 screw joiner
+folder: part_4
+plate: 1
+links:
+  a: https://oom.lt/a/2loyaa_4
+  bip: https://oom.lt/bip/dress_orient_offer_slogan_4
+  md5: https://oom.lt/md5/42b392_4
+  oomp: https://oom.lt/oomp/oobb_part_wire_trunking_upright_end_plate_1_width_21_mm_depth_4

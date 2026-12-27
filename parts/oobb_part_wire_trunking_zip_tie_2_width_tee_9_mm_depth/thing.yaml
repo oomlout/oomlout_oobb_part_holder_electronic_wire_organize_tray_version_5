@@ -1,0 +1,2254 @@
+assumptions: &id001
+- One receiving socket on the incoming arm. All outgoing arms have the same tongue
+  as the straight strip.
+- One centreline board fixing at the hub and one tie passage per arm.
+bed_margin_mm: 3
+bip_39_2_word_array:
+- push
+- minimum
+bip_39_2_word_no_space: pushminimum
+bip_39_2_word_space: push minimum
+bip_39_2_word_underscore: push_minimum
+bip_39_3_word_array:
+- push
+- minimum
+- enroll
+bip_39_3_word_no_space: pushminimumenroll
+bip_39_3_word_space: push minimum enroll
+bip_39_3_word_underscore: push_minimum_enroll
+bip_39_4_word_array:
+- push
+- minimum
+- enroll
+- civil
+bip_39_4_word_no_space: pushminimumenrollcivil
+bip_39_4_word_space: push minimum enroll civil
+bip_39_4_word_underscore: push_minimum_enroll_civil
+bip_39_full_array:
+- push
+- minimum
+- enroll
+- civil
+- elder
+- involve
+- pool
+- elite
+- vacuum
+- deputy
+- broken
+- shaft
+bip_39_full_no_space: pushminimumenrollcivilelderinvolvepoolelitevacuumdeputybrokenshaft
+bip_39_full_space: push minimum enroll civil elder involve pool elite vacuum deputy
+  broken shaft
+bip_39_full_underscore: push_minimum_enroll_civil_elder_involve_pool_elite_vacuum_deputy_broken_shaft
+catalogue_order: 61
+corner_radius_mm: 7
+depth: 9
+design_source: Workshop brief, 26 December 2026. Open strip for wires held by transverse
+  cable ties.
+directory: parts/oobb_part_wire_trunking_zip_tie_2_width_tee_9_mm_depth
+edge_radius_mm: 1.5
+filter: zip_tie
+first_passage_mm: 17.5
+fit_status: Digital checks only. Test tie seating in both rounded side recesses, the
+  bridges, stacked release, screw seating and joint fit before batch production.
+hardware: &id002
+  mounts: M3 countersunk, length to suit substrate
+  seam: One M3 x 8 mm countersunk machine screw and one M3 hex nut per joint
+  ties: 3 nylon ties, provisional envelope 4.8 by 1.5 mm
+head_width_mm: 15
+hub_distance_mm: 37.5
+id: oobb_part_wire_trunking_zip_tie_2_width_tee_9_mm_depth
+id_no_class: oobb_part_wire_trunking_zip_tie_2_width_tee_9_mm_depth
+id_no_size: oobb_part_wire_trunking_zip_tie_2_width_tee_9_mm_depth
+id_no_type: oobb_part_wire_trunking_zip_tie_2_width_tee_9_mm_depth
+id_oobb: oobb_part_wire_trunking_zip_tie_2_width_tee_9_mm_depth
+kwargs:
+  assumptions:
+  - One receiving socket on the incoming arm. All outgoing arms have the same tongue
+    as the straight strip.
+  - One centreline board fixing at the hub and one tie passage per arm.
+  bed_margin_mm: 3
+  catalogue_order: 61
+  corner_radius_mm: 7
+  depth: 9
+  design_source: Workshop brief, 26 December 2026. Open strip for wires held by transverse
+    cable ties.
+  edge_radius_mm: 1.5
+  filter: zip_tie
+  first_passage_mm: 17.5
+  fit_status: Digital checks only. Test tie seating in both rounded side recesses,
+    the bridges, stacked release, screw seating and joint fit before batch production.
+  hardware:
+    mounts: M3 countersunk, length to suit substrate
+    seam: One M3 x 8 mm countersunk machine screw and one M3 hex nut per joint
+    ties: 3 nylon ties, provisional envelope 4.8 by 1.5 mm
+  head_width_mm: 15
+  hub_distance_mm: 37.5
+  lock_center_mm: 6
+  lock_length_mm: 8
+  lock_size: m3
+  material: PLA
+  modes:
+  - 3dpr
+  mount_size: m3
+  navigation: false
+  neck_length_mm: 2
+  neck_width_mm: 10
+  nut_seat_mm: 3.8
+  nut_thickness_mm: 2.4
+  oomp_mode: project
+  oomp_run: true
+  overwrite: true
+  passage_flare_mm: 1
+  passage_height_mm: 3
+  passage_width_mm: 6.4
+  pitch_mm: 15
+  print_angle_deg: 0
+  printed_pieces:
+  - color: teal
+    index: 1
+    name: Zip-tie T junction
+    role: tee
+    source: 3dpr
+  revision: B
+  shoulder_run_mm: 2.5
+  socket_gap_mm: 0.25
+  stack_copies: 5
+  stack_slots:
+  - 2
+  - 4
+  stack_source: organization_storage_drawer_unit b83515b, action_make_layered.py.
+    Alternate whole 9 mm copies.
+  station_pitch_mm: 30
+  taxonomy_1: oobb
+  taxonomy_2: part
+  taxonomy_3: wire_trunking
+  taxonomy_4: zip_tie
+  taxonomy_5: 2_width
+  taxonomy_6: tee
+  taxonomy_7: 9_mm_depth
+  tie_bend_radius_mm: 2.5
+  tie_side_clearance_mm: 0.1
+  tie_thickness_mm: 1.5
+  tie_width_mm: 4.8
+  tip_chamfer_mm: 1.5
+  tongue_reach_mm: 12
+  tongue_thickness_mm: 5.2
+  trunking_kind: zip_tie
+  typ: all
+  vertical_gap_mm: 0.25
+  width: 2
+  zip_shape: tee
+link_github: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_wire_trunking_zip_tie_2_width_tee_9_mm_depth
+link_main: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_wire_trunking_zip_tie_2_width_tee_9_mm_depth
+link_redirect: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_wire_trunking_zip_tie_2_width_tee_9_mm_depth
+lock_center_mm: 6
+lock_length_mm: 8
+lock_size: m3
+material: PLA
+md5: aeb1a12c94c474ec6a0240f087687262
+md5_10: aeb1a12c94
+md5_10_upper: AEB1A12C94
+md5_5: aeb1a
+md5_5_upper: AEB1A
+md5_6: aeb1a1
+md5_6_alpha: 6tdwhm
+md5_6_alpha_legacy: 6tdwh
+md5_6_alpha_upper: 6TDWHM
+md5_6_upper: AEB1A1
+mount_size: m3
+name: Oobb Part Wire Trunking Zip Tie 2 Width Tee 9 Mm Depth
+name_no_class: Oobb Part Wire Trunking Zip Tie 2 Width Tee 9 Mm Depth
+name_no_size: Oobb Part Wire Trunking Zip Tie 2 Width Tee 9 Mm Depth
+name_no_type: Oobb Part Wire Trunking Zip Tie 2 Width Tee 9 Mm Depth
+name_proper: Oobb Part Wire Trunking Zip Tie 2 Width Tee 9 Mm Depth
+name_space: oobb part wire trunking zip tie 2 width tee 9 mm depth
+name_upper: OOBB PART WIRE TRUNKING ZIP TIE 2 WIDTH TEE 9 MM DEPTH
+navigation: false
+neck_length_mm: 2
+neck_width_mm: 10
+nut_seat_mm: 3.8
+nut_thickness_mm: 2.4
+oobb_details:
+  assumptions: *id001
+  bed_margin_mm: 3
+  catalogue_order: 61
+  corner_radius_mm: 7
+  depth: 9
+  design_source: Workshop brief, 26 December 2026. Open strip for wires held by transverse
+    cable ties.
+  edge_radius_mm: 1.5
+  first_passage_mm: 17.5
+  fit_status: Digital checks only. Test tie seating in both rounded side recesses,
+    the bridges, stacked release, screw seating and joint fit before batch production.
+  hardware: *id002
+  head_width_mm: 15
+  hub_distance_mm: 37.5
+  lock_center_mm: 6
+  lock_length_mm: 8
+  lock_size: m3
+  material: PLA
+  mount_size: m3
+  neck_length_mm: 2
+  neck_width_mm: 10
+  nut_seat_mm: 3.8
+  nut_thickness_mm: 2.4
+  oobb_type: trunking_zip_tie
+  passage_flare_mm: 1
+  passage_height_mm: 3
+  passage_width_mm: 6.4
+  pitch_mm: 15
+  print_angle_deg: 0
+  printed_pieces: &id007
+  - color: teal
+    index: 1
+    name: Zip-tie T junction
+    role: tee
+    source: 3dpr
+  revision: B
+  run_scad: true
+  run_solidcraft: false
+  shoulder_run_mm: 2.5
+  socket_gap_mm: 0.25
+  stack_copies: 5
+  stack_slots: &id008
+  - 2
+  - 4
+  stack_source: organization_storage_drawer_unit b83515b, action_make_layered.py.
+    Alternate whole 9 mm copies.
+  station_pitch_mm: 30
+  taxonomy_1: oobb
+  taxonomy_2: part
+  taxonomy_3: wire_trunking
+  taxonomy_4: zip_tie
+  taxonomy_5: 2_width
+  taxonomy_6: tee
+  taxonomy_7: 9_mm_depth
+  tie_bend_radius_mm: 2.5
+  tie_side_clearance_mm: 0.1
+  tie_thickness_mm: 1.5
+  tie_width_mm: 4.8
+  tip_chamfer_mm: 1.5
+  tongue_reach_mm: 12
+  tongue_thickness_mm: 5.2
+  trunking_kind: zip_tie
+  vertical_gap_mm: 0.25
+  width: 2
+  zip_shape: tee
+oobb_name: trunking_zip_tie
+oobb_type: trunking_zip_tie
+oomlout_ai_roboclick_1:
+  action_name: step_0_jinja_template_label_oomp.svg
+  actions:
+  - command: text_jinja_template
+    convert_to_pdf: false
+    convert_to_png: false
+    dict_data:
+      assumptions: &id003
+      - One receiving socket on the incoming arm. All outgoing arms have the same
+        tongue as the straight strip.
+      - One centreline board fixing at the hub and one tie passage per arm.
+      bed_margin_mm: 3
+      catalogue_order: 61
+      corner_radius_mm: 7
+      depth: 9
+      design_source: Workshop brief, 26 December 2026. Open strip for wires held by
+        transverse cable ties.
+      directory: parts\oobb_part_wire_trunking_zip_tie_2_width_tee_9_mm_depth
+      edge_radius_mm: 1.5
+      first_passage_mm: 17.5
+      fit_status: Digital checks only. Test tie seating in both rounded side recesses,
+        the bridges, stacked release, screw seating and joint fit before batch production.
+      hardware: &id004
+        mounts: M3 countersunk, length to suit substrate
+        seam: One M3 x 8 mm countersunk machine screw and one M3 hex nut per joint
+        ties: 3 nylon ties, provisional envelope 4.8 by 1.5 mm
+      head_width_mm: 15
+      hub_distance_mm: 37.5
+      lock_center_mm: 6
+      lock_length_mm: 8
+      lock_size: m3
+      material: PLA
+      mount_size: m3
+      name: oobb_part_wire_trunking_zip_tie_2_width_tee_9_mm_depth
+      name_proper: Oobb Part Wire Trunking Zip Tie 2 Width Tee 9 Mm Depth
+      name_space: oobb part wire trunking zip tie 2 width tee 9 mm depth
+      name_upper: OOBB PART WIRE TRUNKING ZIP TIE 2 WIDTH TEE 9 MM DEPTH
+      neck_length_mm: 2
+      neck_width_mm: 10
+      nut_seat_mm: 3.8
+      nut_thickness_mm: 2.4
+      oobb_details:
+        assumptions: *id003
+        bed_margin_mm: 3
+        catalogue_order: 61
+        corner_radius_mm: 7
+        depth: 9
+        design_source: Workshop brief, 26 December 2026. Open strip for wires held
+          by transverse cable ties.
+        edge_radius_mm: 1.5
+        first_passage_mm: 17.5
+        fit_status: Digital checks only. Test tie seating in both rounded side recesses,
+          the bridges, stacked release, screw seating and joint fit before batch production.
+        hardware: *id004
+        head_width_mm: 15
+        hub_distance_mm: 37.5
+        lock_center_mm: 6
+        lock_length_mm: 8
+        lock_size: m3
+        material: PLA
+        mount_size: m3
+        neck_length_mm: 2
+        neck_width_mm: 10
+        nut_seat_mm: 3.8
+        nut_thickness_mm: 2.4
+        oobb_type: trunking_zip_tie
+        passage_flare_mm: 1
+        passage_height_mm: 3
+        passage_width_mm: 6.4
+        pitch_mm: 15
+        print_angle_deg: 0
+        printed_pieces: &id005
+        - color: teal
+          index: 1
+          name: Zip-tie T junction
+          role: tee
+          source: 3dpr
+        revision: B
+        run_scad: true
+        run_solidcraft: false
+        shoulder_run_mm: 2.5
+        socket_gap_mm: 0.25
+        stack_copies: 5
+        stack_slots: &id006
+        - 2
+        - 4
+        stack_source: organization_storage_drawer_unit b83515b, action_make_layered.py.
+          Alternate whole 9 mm copies.
+        station_pitch_mm: 30
+        taxonomy_1: oobb
+        taxonomy_2: part
+        taxonomy_3: wire_trunking
+        taxonomy_4: zip_tie
+        taxonomy_5: 2_width
+        taxonomy_6: tee
+        taxonomy_7: 9_mm_depth
+        tie_bend_radius_mm: 2.5
+        tie_side_clearance_mm: 0.1
+        tie_thickness_mm: 1.5
+        tie_width_mm: 4.8
+        tip_chamfer_mm: 1.5
+        tongue_reach_mm: 12
+        tongue_thickness_mm: 5.2
+        trunking_kind: zip_tie
+        vertical_gap_mm: 0.25
+        width: 2
+        zip_shape: tee
+      oobb_type: trunking_zip_tie
+      passage_flare_mm: 1
+      passage_height_mm: 3
+      passage_width_mm: 6.4
+      pitch_mm: 15
+      print_angle_deg: 0
+      printed_pieces: *id005
+      revision: B
+      run_scad: true
+      run_solidcraft: false
+      shoulder_run_mm: 2.5
+      socket_gap_mm: 0.25
+      stack_copies: 5
+      stack_slots: *id006
+      stack_source: organization_storage_drawer_unit b83515b, action_make_layered.py.
+        Alternate whole 9 mm copies.
+      station_pitch_mm: 30
+      taxonomy_1: oobb
+      taxonomy_10: ''
+      taxonomy_11: ''
+      taxonomy_12: ''
+      taxonomy_13: ''
+      taxonomy_14: ''
+      taxonomy_15: ''
+      taxonomy_2: part
+      taxonomy_3: wire_trunking
+      taxonomy_4: zip_tie
+      taxonomy_5: 2_width
+      taxonomy_6: tee
+      taxonomy_7: 9_mm_depth
+      taxonomy_8: ''
+      taxonomy_9: ''
+      tie_bend_radius_mm: 2.5
+      tie_side_clearance_mm: 0.1
+      tie_thickness_mm: 1.5
+      tie_width_mm: 4.8
+      tip_chamfer_mm: 1.5
+      tongue_reach_mm: 12
+      tongue_thickness_mm: 5.2
+      trunking_kind: zip_tie
+      url_chat: ''
+      vertical_gap_mm: 0.25
+      width: 2
+      zip_shape: tee
+    dict_data_files: {}
+    dict_data_files_exists: {}
+    file_output: label_oomp.svg
+    file_template: C:\gh\oomlout_oobb_part_holder_electronic_wire_organize_tray_version_5\source_file\template_jinja\template_jinja_label_oomlout_76_2_mm_50_8_mm\working.svg.j2
+    search_and_replace: []
+  file_test: label_oomp.pdf
+  retries_until_complete: 0
+oomp_key: oomp_oobb_part_wire_trunking_zip_tie_2_width_tee_9_mm_depth
+passage_flare_mm: 1
+passage_height_mm: 3
+passage_width_mm: 6.4
+pitch_mm: 15
+print_angle_deg: 0
+printed_pieces: *id007
+project_name: C:\gh\oomlout_oobb_part_holder_electronic_wire_organize_tray_version_5
+revision: B
+run_scad: true
+run_solidcraft: false
+shoulder_run_mm: 2.5
+socket_gap_mm: 0.25
+stack_copies: 5
+stack_slots: *id008
+stack_source: organization_storage_drawer_unit b83515b, action_make_layered.py. Alternate
+  whole 9 mm copies.
+station_pitch_mm: 30
+taxonomy_1: oobb
+taxonomy_10: ''
+taxonomy_11: ''
+taxonomy_12: ''
+taxonomy_13: ''
+taxonomy_14: ''
+taxonomy_15: ''
+taxonomy_1_capital: Oobb
+taxonomy_1_first_letter: o
+taxonomy_1_first_letter_upper: O
+taxonomy_1_length_1: o
+taxonomy_1_length_2: oo
+taxonomy_1_length_3: oob
+taxonomy_1_length_4: oobb
+taxonomy_1_length_5: oobb
+taxonomy_1_upper: OOBB
+taxonomy_1_upper_length_1: O
+taxonomy_1_upper_length_2: OO
+taxonomy_1_upper_length_3: OOB
+taxonomy_1_upper_length_4: OOBB
+taxonomy_1_upper_length_5: OOBB
+taxonomy_2: part
+taxonomy_2_capital: Part
+taxonomy_2_first_letter: p
+taxonomy_2_first_letter_upper: P
+taxonomy_2_length_1: p
+taxonomy_2_length_2: pa
+taxonomy_2_length_3: par
+taxonomy_2_length_4: part
+taxonomy_2_length_5: part
+taxonomy_2_upper: PART
+taxonomy_2_upper_length_1: P
+taxonomy_2_upper_length_2: PA
+taxonomy_2_upper_length_3: PAR
+taxonomy_2_upper_length_4: PART
+taxonomy_2_upper_length_5: PART
+taxonomy_3: wire_trunking
+taxonomy_3_capital: Wire Trunking
+taxonomy_3_first_letter: w
+taxonomy_3_first_letter_upper: W
+taxonomy_3_length_1: w
+taxonomy_3_length_2: wi
+taxonomy_3_length_3: wir
+taxonomy_3_length_4: wire
+taxonomy_3_length_5: wire_
+taxonomy_3_upper: WIRE_TRUNKING
+taxonomy_3_upper_length_1: W
+taxonomy_3_upper_length_2: WI
+taxonomy_3_upper_length_3: WIR
+taxonomy_3_upper_length_4: WIRE
+taxonomy_3_upper_length_5: WIRE_
+taxonomy_4: zip_tie
+taxonomy_4_capital: Zip Tie
+taxonomy_4_first_letter: z
+taxonomy_4_first_letter_upper: Z
+taxonomy_4_length_1: z
+taxonomy_4_length_2: zi
+taxonomy_4_length_3: zip
+taxonomy_4_length_4: zip_
+taxonomy_4_length_5: zip_t
+taxonomy_4_upper: ZIP_TIE
+taxonomy_4_upper_length_1: Z
+taxonomy_4_upper_length_2: ZI
+taxonomy_4_upper_length_3: ZIP
+taxonomy_4_upper_length_4: ZIP_
+taxonomy_4_upper_length_5: ZIP_T
+taxonomy_5: 2_width
+taxonomy_5_capital: 2 Width
+taxonomy_5_first_letter: '2'
+taxonomy_5_first_letter_upper: '2'
+taxonomy_5_length_1: '2'
+taxonomy_5_length_2: '2_'
+taxonomy_5_length_3: 2_w
+taxonomy_5_length_4: 2_wi
+taxonomy_5_length_5: 2_wid
+taxonomy_5_upper: 2_WIDTH
+taxonomy_5_upper_length_1: '2'
+taxonomy_5_upper_length_2: '2_'
+taxonomy_5_upper_length_3: 2_W
+taxonomy_5_upper_length_4: 2_WI
+taxonomy_5_upper_length_5: 2_WID
+taxonomy_6: tee
+taxonomy_6_capital: Tee
+taxonomy_6_first_letter: t
+taxonomy_6_first_letter_upper: T
+taxonomy_6_length_1: t
+taxonomy_6_length_2: te
+taxonomy_6_length_3: tee
+taxonomy_6_length_4: tee
+taxonomy_6_length_5: tee
+taxonomy_6_upper: TEE
+taxonomy_6_upper_length_1: T
+taxonomy_6_upper_length_2: TE
+taxonomy_6_upper_length_3: TEE
+taxonomy_6_upper_length_4: TEE
+taxonomy_6_upper_length_5: TEE
+taxonomy_7: 9_mm_depth
+taxonomy_7_capital: 9 mm Depth
+taxonomy_7_first_letter: '9'
+taxonomy_7_first_letter_upper: '9'
+taxonomy_7_length_1: '9'
+taxonomy_7_length_2: '9_'
+taxonomy_7_length_3: 9_m
+taxonomy_7_length_4: 9_mm
+taxonomy_7_length_5: 9_mm_
+taxonomy_7_upper: 9_MM_DEPTH
+taxonomy_7_upper_length_1: '9'
+taxonomy_7_upper_length_2: '9_'
+taxonomy_7_upper_length_3: 9_M
+taxonomy_7_upper_length_4: 9_MM
+taxonomy_7_upper_length_5: 9_MM_
+taxonomy_8: ''
+taxonomy_9: ''
+thing:
+  assumptions: &id009
+  - One receiving socket on the incoming arm. All outgoing arms have the same tongue
+    as the straight strip.
+  - One centreline board fixing at the hub and one tie passage per arm.
+  bed_margin_mm: 3
+  bip_39_2_word_array:
+  - push
+  - minimum
+  bip_39_2_word_no_space: pushminimum
+  bip_39_2_word_space: push minimum
+  bip_39_2_word_underscore: push_minimum
+  bip_39_3_word_array:
+  - push
+  - minimum
+  - enroll
+  bip_39_3_word_no_space: pushminimumenroll
+  bip_39_3_word_space: push minimum enroll
+  bip_39_3_word_underscore: push_minimum_enroll
+  bip_39_4_word_array:
+  - push
+  - minimum
+  - enroll
+  - civil
+  bip_39_4_word_no_space: pushminimumenrollcivil
+  bip_39_4_word_space: push minimum enroll civil
+  bip_39_4_word_underscore: push_minimum_enroll_civil
+  bip_39_full_array:
+  - push
+  - minimum
+  - enroll
+  - civil
+  - elder
+  - involve
+  - pool
+  - elite
+  - vacuum
+  - deputy
+  - broken
+  - shaft
+  bip_39_full_no_space: pushminimumenrollcivilelderinvolvepoolelitevacuumdeputybrokenshaft
+  bip_39_full_space: push minimum enroll civil elder involve pool elite vacuum deputy
+    broken shaft
+  bip_39_full_underscore: push_minimum_enroll_civil_elder_involve_pool_elite_vacuum_deputy_broken_shaft
+  catalogue_order: 61
+  classification: oobb
+  color: ''
+  components:
+  - - module: trunking_zip_tie
+      module_kwargs:
+        bend: 2.5
+        clearance: 3
+        corner: 7
+        d: 9
+        flare: 1
+        gap: 0.25
+        head: 15
+        hub: 37.5
+        l: 37.5
+        lift: 0.25
+        neck: 10
+        outlets:
+        - -90
+        - 90
+        passages:
+        - 17.5
+        r: 1.5
+        reach: 12
+        recess: 1.6
+        slot: 6.4
+        straight: 2
+        taper: 2.5
+        thickness: 5.2
+        tie_inset: 17.5
+        tip: 1.5
+        w: 30
+      pos:
+      - 0
+      - 0
+      - 0
+      shape: raw_scad
+      source: "// X across the strip, Y along the installation, Z up from the board.\n\
+        module trunking_zip_tie(w, l, d, r, passages, slot, clearance, flare, recess,\
+        \ bend,\n                       reach, thickness, neck, head, straight, taper,\
+        \ tip, gap, lift,\n                       hub=0, corner=7, outlets=[0], tie_inset=17.5)\
+        \ {\n    eps = 0.02;\n    module key() {\n        a = neck/2;\n        b =\
+        \ head/2;\n        polygon([[-a,-eps], [a,-eps], [a,straight], [b,straight+taper],\n\
+        \                 [b,reach-tip], [b-tip,reach], [tip-b,reach],\n         \
+        \        [-b,reach-tip], [-b,straight+taper], [-a,straight]]);\n    }\n\n\
+        \    module tie_path() {\n        // Cut from below and up both sides. The\
+        \ remaining rounded bridge\n        // supports the strap all the way from\
+        \ the board to the cable bundle.\n        a = slot/2;\n        b = w/2;\n\
+        \        difference() {\n            translate([0,0,-eps]) linear_extrude(d+2*eps)\n\
+        \                polygon([[-b-eps,-a-flare], [flare-b,-a], [b-flare,-a], [b+eps,-a-flare],\n\
+        \                         [b+eps,a+flare], [b-flare,a], [flare-b,a], [-b-eps,a+flare]]);\n\
+        \            rotate([90,0,0]) linear_extrude(slot+2*flare+2*eps,center=true)\n\
+        \                translate([recess+bend-b,clearance+bend]) offset(r=bend,$fn=64)\n\
+        \                    square([w-2*(recess+bend),d-clearance-2*bend]);\n   \
+        \     }\n    }\n\n    module rail(length) {\n        translate([0,length,0])\
+        \ rotate([90,0,0]) linear_extrude(length)\n            translate([r-w/2,r])\
+        \ offset(r=r,$fn=48) square([w-2*r,d-2*r]);\n    }\n    // The inlet stays\
+        \ at Y=0. Each outlet rotates the same +Y port about the hub.\n    module\
+        \ outlet(a) {\n        translate([0,hub,0]) rotate([0,0,a]) children();\n\
+        \    }\n    // One continuous perimeter per height. Only the long edges roll\
+        \ over.\n    // The arms terminate in flat seam faces matching the straight\
+        \ section.\n    function rim(inset) =\n        let(b=w/2-inset, c=w/2-corner)\n\
+        \        concat([[-b,-hub],[b,-hub],[b,-b],[hub,-b],[hub,b]],\n          \
+        \  len(outlets)==3 ? [[b,b],[b,hub],[-b,hub],[-b,b]] : [],\n            len(outlets)>1\
+        \ ? [[-hub,b],[-hub,-b],[-b,-b]] :\n                [for (a=[90:7.5:180])\
+        \ [-c+(corner-inset)*cos(a),c+(corner-inset)*sin(a)]]);\n    module branch_body()\
+        \ {\n        levels=concat([for (a=[90:-7.5:0]) [r-r*cos(a),r-r*sin(a)]],\n\
+        \                      [for (a=[0:7.5:90]) [r-r*cos(a),d-r+r*sin(a)]]);\n\
+        \        n=len(rim(0));\n        k=len(levels);\n        vertices=[for (level=levels)\
+        \ for (q=rim(level[0])) [q.x,q.y+hub,level[1]]];\n        faces=concat([[for\
+        \ (i=[0:n-1]) i]],\n            [for (j=[0:k-2], i=[0:n-1]) let(v=j*n+i, u=j*n+(i+1)%n)\n\
+        \              each [[v,v+n,u+n],[v,u+n,u]]],\n            [[for (i=[n-1:-1:0])\
+        \ (k-1)*n+i]]);\n        polyhedron(vertices,faces,convexity=8);\n    }\n\
+        \    difference() {\n        union() {\n            if (hub>0) branch_body();\n\
+        \            else rail(l);\n            for (a=outlets) outlet(a) {\n    \
+        \            translate([0,l,0]) linear_extrude(thickness) key();\n       \
+        \     }\n        }\n        translate([0,0,-eps]) linear_extrude(thickness+lift+eps)\n\
+        \            offset(delta=gap) key();\n        for (y=passages) translate([0,y,0])\
+        \ tie_path();\n        if (hub>0) for (a=outlets)\n            outlet(a) translate([0,l-tie_inset,0])\
+        \ tie_path();\n    }\n}\n"
+      type: positive
+  - - objects:
+      - - depth: 9.04
+          h: 1.7
+          inclusion: laser
+          pos:
+          - 0
+          - 0
+          - -1.7
+          r1: 1.5
+          r2: 2.4
+          shape: cylinder
+          type: positive
+      - - depth: 9.04
+          h: 9.04
+          inclusion: laser
+          pos:
+          - 0
+          - 0
+          - -9.04
+          r: 1.5
+          radius: 1.5
+          shape: cylinder
+          type: positive
+        - depth: 9.04
+          h: 9.04
+          inclusion: 3dpr
+          pos:
+          - 0
+          - 0
+          - -9.04
+          r: 1.5
+          shape: cylinder
+          type: positive
+        - depth: 9.04
+          h: 9.04
+          inclusion: 'true'
+          pos:
+          - 0
+          - 0
+          - -9.04
+          r: 1.5
+          radius: 1.5
+          shape: cylinder
+          type: positive
+      - - depth: 9.04
+          h: 1.9
+          inclusion: 3dpr
+          pos:
+          - 0
+          - 0
+          - -1.9
+          r1: 1.8
+          r2: 3.6
+          shape: cylinder
+          type: positive
+      - - depth: 9.04
+          h: 9.04
+          inclusion: laser
+          pos:
+          - 0
+          - 0
+          - -9.04
+          r: 1.8
+          radius: 1.8
+          shape: cylinder
+          type: positive
+        - depth: 9.04
+          h: 9.04
+          inclusion: 3dpr
+          pos:
+          - 0
+          - 0
+          - -9.04
+          r: 1.8
+          shape: cylinder
+          type: positive
+        - depth: 9.04
+          h: 9.04
+          inclusion: 'true'
+          pos:
+          - 0
+          - 0
+          - -9.04
+          r: 1.8
+          radius: 1.8
+          shape: cylinder
+          type: positive
+      - - depth: 9.04
+          h: 1.7
+          inclusion: 'true'
+          pos:
+          - 0
+          - 0
+          - -1.7
+          r1: 1.5
+          r2: 2.9
+          shape: cylinder
+          type: positive
+      - - depth: 9.04
+          h: 9.04
+          inclusion: laser
+          pos:
+          - 0
+          - 0
+          - -9.04
+          r: 1.5
+          radius: 1.5
+          shape: cylinder
+          type: positive
+        - depth: 9.04
+          h: 9.04
+          inclusion: 3dpr
+          pos:
+          - 0
+          - 0
+          - -9.04
+          r: 1.5
+          shape: cylinder
+          type: positive
+        - depth: 9.04
+          h: 9.04
+          inclusion: 'true'
+          pos:
+          - 0
+          - 0
+          - -9.04
+          r: 1.5
+          radius: 1.5
+          shape: cylinder
+          type: positive
+      pos:
+      - 0
+      - 37.5
+      - 9.02
+      rot:
+      - 0
+      - 0
+      - 0
+      type: rotation
+      typetype: negative
+  - - objects:
+      - - depth: 9.04
+          h: 1.7
+          inclusion: laser
+          pos:
+          - 0
+          - 0
+          - -1.7
+          r1: 1.5
+          r2: 2.4
+          shape: cylinder
+          type: positive
+      - - depth: 9.04
+          h: 9.04
+          inclusion: laser
+          pos:
+          - 0
+          - 0
+          - -9.04
+          r: 1.5
+          radius: 1.5
+          shape: cylinder
+          type: positive
+        - depth: 9.04
+          h: 9.04
+          inclusion: 3dpr
+          pos:
+          - 0
+          - 0
+          - -9.04
+          r: 1.5
+          shape: cylinder
+          type: positive
+        - depth: 9.04
+          h: 9.04
+          inclusion: 'true'
+          pos:
+          - 0
+          - 0
+          - -9.04
+          r: 1.5
+          radius: 1.5
+          shape: cylinder
+          type: positive
+      - - depth: 9.04
+          h: 1.9
+          inclusion: 3dpr
+          pos:
+          - 0
+          - 0
+          - -1.9
+          r1: 1.8
+          r2: 3.6
+          shape: cylinder
+          type: positive
+      - - depth: 9.04
+          h: 9.04
+          inclusion: laser
+          pos:
+          - 0
+          - 0
+          - -9.04
+          r: 1.8
+          radius: 1.8
+          shape: cylinder
+          type: positive
+        - depth: 9.04
+          h: 9.04
+          inclusion: 3dpr
+          pos:
+          - 0
+          - 0
+          - -9.04
+          r: 1.8
+          shape: cylinder
+          type: positive
+        - depth: 9.04
+          h: 9.04
+          inclusion: 'true'
+          pos:
+          - 0
+          - 0
+          - -9.04
+          r: 1.8
+          radius: 1.8
+          shape: cylinder
+          type: positive
+      - - depth: 9.04
+          h: 1.7
+          inclusion: 'true'
+          pos:
+          - 0
+          - 0
+          - -1.7
+          r1: 1.5
+          r2: 2.9
+          shape: cylinder
+          type: positive
+      - - depth: 9.04
+          h: 9.04
+          inclusion: laser
+          pos:
+          - 0
+          - 0
+          - -9.04
+          r: 1.5
+          radius: 1.5
+          shape: cylinder
+          type: positive
+        - depth: 9.04
+          h: 9.04
+          inclusion: 3dpr
+          pos:
+          - 0
+          - 0
+          - -9.04
+          r: 1.5
+          shape: cylinder
+          type: positive
+        - depth: 9.04
+          h: 9.04
+          inclusion: 'true'
+          pos:
+          - 0
+          - 0
+          - -9.04
+          r: 1.5
+          radius: 1.5
+          shape: cylinder
+          type: positive
+      pos:
+      - 0
+      - 6
+      - 9.02
+      rot:
+      - 0
+      - 0
+      - 0
+      type: rotation
+      typetype: negative
+  - - depth: 5.24
+      h: 5.24
+      inclusion: laser
+      pos:
+      - 43.5
+      - 37.5
+      - -0.02
+      r: 1.5
+      shape: cylinder
+      type: negative
+    - depth: 5.24
+      h: 5.24
+      inclusion: 3dpr
+      pos:
+      - 43.5
+      - 37.5
+      - -0.02
+      r: 1.8
+      shape: cylinder
+      type: negative
+    - depth: 5.24
+      h: 5.24
+      inclusion: 'true'
+      pos:
+      - 43.5
+      - 37.5
+      - -0.02
+      r: 1.5
+      shape: cylinder
+      type: negative
+  - - objects:
+      - depth: 3.82
+        height: 3.82
+        inclusion: laser
+        pos:
+        - 0
+        - 0
+        - 0
+        r: 3.1734999999999998
+        shape: polyg
+        sides: 6
+        type: positive
+      - - - - - - depth: 3.82
+                  inclusion: 3dpr
+                  pos:
+                  - -1.75
+                  - -3.25
+                  - -0.3
+                  rotX: 0
+                  rotY: 0
+                  rotZ: 0
+                  shape: cube
+                  size:
+                  - 3.5
+                  - 6.5
+                  - 0.3
+                  type: positive
+          - - - - depth: 3.82
+                  inclusion: 3dpr
+                  pos:
+                  - -1.75
+                  - -1.75
+                  - -0.6
+                  rotX: 0
+                  rotY: 0
+                  rotZ: 0
+                  shape: cube
+                  size:
+                  - 3.5
+                  - 3.5
+                  - 0.3
+                  type: positive
+      - - - - - - depth: 3.82
+                  inclusion: 3dpr
+                  pos:
+                  - -1.75
+                  - -3.25
+                  - 3.82
+                  rotX: 0
+                  rotY: 0
+                  rotZ: 0
+                  shape: cube
+                  size:
+                  - 3.5
+                  - 6.5
+                  - 0.3
+                  type: positive
+          - - - - depth: 3.82
+                  inclusion: 3dpr
+                  pos:
+                  - -1.75
+                  - -1.75
+                  - 4.12
+                  rotX: 0
+                  rotY: 0
+                  rotZ: 0
+                  shape: cube
+                  size:
+                  - 3.5
+                  - 3.5
+                  - 0.3
+                  type: positive
+      - depth: 3.82
+        height: 3.82
+        inclusion: 3dpr
+        pos:
+        - 0
+        - 0
+        - 0
+        r: 3.4619999999999997
+        shape: polyg
+        sides: 6
+        type: positive
+      - - - - - - depth: 3.82
+                  inclusion: 3dpr
+                  pos:
+                  - -1.75
+                  - -3.25
+                  - -0.3
+                  rotX: 0
+                  rotY: 0
+                  rotZ: 0
+                  shape: cube
+                  size:
+                  - 3.5
+                  - 6.5
+                  - 0.3
+                  type: positive
+          - - - - depth: 3.82
+                  inclusion: 3dpr
+                  pos:
+                  - -1.75
+                  - -1.75
+                  - -0.6
+                  rotX: 0
+                  rotY: 0
+                  rotZ: 0
+                  shape: cube
+                  size:
+                  - 3.5
+                  - 3.5
+                  - 0.3
+                  type: positive
+      - - - - - - depth: 3.82
+                  inclusion: 3dpr
+                  pos:
+                  - -1.75
+                  - -3.25
+                  - 3.82
+                  rotX: 0
+                  rotY: 0
+                  rotZ: 0
+                  shape: cube
+                  size:
+                  - 3.5
+                  - 6.5
+                  - 0.3
+                  type: positive
+          - - - - depth: 3.82
+                  inclusion: 3dpr
+                  pos:
+                  - -1.75
+                  - -1.75
+                  - 4.12
+                  rotX: 0
+                  rotY: 0
+                  rotZ: 0
+                  shape: cube
+                  size:
+                  - 3.5
+                  - 3.5
+                  - 0.3
+                  type: positive
+      - depth: 3.82
+        height: 3.82
+        inclusion: 'true'
+        pos:
+        - 0
+        - 0
+        - 0
+        r: 3.1734999999999998
+        shape: polyg
+        sides: 6
+        type: positive
+      - - - - - - depth: 3.82
+                  inclusion: 3dpr
+                  pos:
+                  - -1.75
+                  - -3.25
+                  - -0.3
+                  rotX: 0
+                  rotY: 0
+                  rotZ: 0
+                  shape: cube
+                  size:
+                  - 3.5
+                  - 6.5
+                  - 0.3
+                  type: positive
+          - - - - depth: 3.82
+                  inclusion: 3dpr
+                  pos:
+                  - -1.75
+                  - -1.75
+                  - -0.6
+                  rotX: 0
+                  rotY: 0
+                  rotZ: 0
+                  shape: cube
+                  size:
+                  - 3.5
+                  - 3.5
+                  - 0.3
+                  type: positive
+      - - - - - - depth: 3.82
+                  inclusion: 3dpr
+                  pos:
+                  - -1.75
+                  - -3.25
+                  - 3.82
+                  rotX: 0
+                  rotY: 0
+                  rotZ: 0
+                  shape: cube
+                  size:
+                  - 3.5
+                  - 6.5
+                  - 0.3
+                  type: positive
+          - - - - depth: 3.82
+                  inclusion: 3dpr
+                  pos:
+                  - -1.75
+                  - -1.75
+                  - 4.12
+                  rotX: 0
+                  rotY: 0
+                  rotZ: 0
+                  shape: cube
+                  size:
+                  - 3.5
+                  - 3.5
+                  - 0.3
+                  type: positive
+      pos:
+      - 43.5
+      - 37.5
+      - -0.02
+      rot:
+      - 0
+      - 0
+      - -90
+      type: rotation
+      typetype: negative
+  - - depth: 5.24
+      h: 5.24
+      inclusion: laser
+      pos:
+      - -43.5
+      - 37.5
+      - -0.02
+      r: 1.5
+      shape: cylinder
+      type: negative
+    - depth: 5.24
+      h: 5.24
+      inclusion: 3dpr
+      pos:
+      - -43.5
+      - 37.5
+      - -0.02
+      r: 1.8
+      shape: cylinder
+      type: negative
+    - depth: 5.24
+      h: 5.24
+      inclusion: 'true'
+      pos:
+      - -43.5
+      - 37.5
+      - -0.02
+      r: 1.5
+      shape: cylinder
+      type: negative
+  - - objects:
+      - depth: 3.82
+        height: 3.82
+        inclusion: laser
+        pos:
+        - 0
+        - 0
+        - 0
+        r: 3.1734999999999998
+        shape: polyg
+        sides: 6
+        type: positive
+      - - - - - - depth: 3.82
+                  inclusion: 3dpr
+                  pos:
+                  - -1.75
+                  - -3.25
+                  - -0.3
+                  rotX: 0
+                  rotY: 0
+                  rotZ: 0
+                  shape: cube
+                  size:
+                  - 3.5
+                  - 6.5
+                  - 0.3
+                  type: positive
+          - - - - depth: 3.82
+                  inclusion: 3dpr
+                  pos:
+                  - -1.75
+                  - -1.75
+                  - -0.6
+                  rotX: 0
+                  rotY: 0
+                  rotZ: 0
+                  shape: cube
+                  size:
+                  - 3.5
+                  - 3.5
+                  - 0.3
+                  type: positive
+      - - - - - - depth: 3.82
+                  inclusion: 3dpr
+                  pos:
+                  - -1.75
+                  - -3.25
+                  - 3.82
+                  rotX: 0
+                  rotY: 0
+                  rotZ: 0
+                  shape: cube
+                  size:
+                  - 3.5
+                  - 6.5
+                  - 0.3
+                  type: positive
+          - - - - depth: 3.82
+                  inclusion: 3dpr
+                  pos:
+                  - -1.75
+                  - -1.75
+                  - 4.12
+                  rotX: 0
+                  rotY: 0
+                  rotZ: 0
+                  shape: cube
+                  size:
+                  - 3.5
+                  - 3.5
+                  - 0.3
+                  type: positive
+      - depth: 3.82
+        height: 3.82
+        inclusion: 3dpr
+        pos:
+        - 0
+        - 0
+        - 0
+        r: 3.4619999999999997
+        shape: polyg
+        sides: 6
+        type: positive
+      - - - - - - depth: 3.82
+                  inclusion: 3dpr
+                  pos:
+                  - -1.75
+                  - -3.25
+                  - -0.3
+                  rotX: 0
+                  rotY: 0
+                  rotZ: 0
+                  shape: cube
+                  size:
+                  - 3.5
+                  - 6.5
+                  - 0.3
+                  type: positive
+          - - - - depth: 3.82
+                  inclusion: 3dpr
+                  pos:
+                  - -1.75
+                  - -1.75
+                  - -0.6
+                  rotX: 0
+                  rotY: 0
+                  rotZ: 0
+                  shape: cube
+                  size:
+                  - 3.5
+                  - 3.5
+                  - 0.3
+                  type: positive
+      - - - - - - depth: 3.82
+                  inclusion: 3dpr
+                  pos:
+                  - -1.75
+                  - -3.25
+                  - 3.82
+                  rotX: 0
+                  rotY: 0
+                  rotZ: 0
+                  shape: cube
+                  size:
+                  - 3.5
+                  - 6.5
+                  - 0.3
+                  type: positive
+          - - - - depth: 3.82
+                  inclusion: 3dpr
+                  pos:
+                  - -1.75
+                  - -1.75
+                  - 4.12
+                  rotX: 0
+                  rotY: 0
+                  rotZ: 0
+                  shape: cube
+                  size:
+                  - 3.5
+                  - 3.5
+                  - 0.3
+                  type: positive
+      - depth: 3.82
+        height: 3.82
+        inclusion: 'true'
+        pos:
+        - 0
+        - 0
+        - 0
+        r: 3.1734999999999998
+        shape: polyg
+        sides: 6
+        type: positive
+      - - - - - - depth: 3.82
+                  inclusion: 3dpr
+                  pos:
+                  - -1.75
+                  - -3.25
+                  - -0.3
+                  rotX: 0
+                  rotY: 0
+                  rotZ: 0
+                  shape: cube
+                  size:
+                  - 3.5
+                  - 6.5
+                  - 0.3
+                  type: positive
+          - - - - depth: 3.82
+                  inclusion: 3dpr
+                  pos:
+                  - -1.75
+                  - -1.75
+                  - -0.6
+                  rotX: 0
+                  rotY: 0
+                  rotZ: 0
+                  shape: cube
+                  size:
+                  - 3.5
+                  - 3.5
+                  - 0.3
+                  type: positive
+      - - - - - - depth: 3.82
+                  inclusion: 3dpr
+                  pos:
+                  - -1.75
+                  - -3.25
+                  - 3.82
+                  rotX: 0
+                  rotY: 0
+                  rotZ: 0
+                  shape: cube
+                  size:
+                  - 3.5
+                  - 6.5
+                  - 0.3
+                  type: positive
+          - - - - depth: 3.82
+                  inclusion: 3dpr
+                  pos:
+                  - -1.75
+                  - -1.75
+                  - 4.12
+                  rotX: 0
+                  rotY: 0
+                  rotZ: 0
+                  shape: cube
+                  size:
+                  - 3.5
+                  - 3.5
+                  - 0.3
+                  type: positive
+      pos:
+      - -43.5
+      - 37.5
+      - -0.02
+      rot:
+      - 0
+      - 0
+      - 90
+      type: rotation
+      typetype: negative
+  components_objects:
+  - module: trunking_zip_tie
+    module_kwargs:
+      bend: 2.5
+      clearance: 3
+      corner: 7
+      d: 9
+      flare: 1
+      gap: 0.25
+      head: 15
+      hub: 37.5
+      l: 37.5
+      lift: 0.25
+      neck: 10
+      outlets:
+      - -90
+      - 90
+      passages:
+      - 17.5
+      r: 1.5
+      reach: 12
+      recess: 1.6
+      slot: 6.4
+      straight: 2
+      taper: 2.5
+      thickness: 5.2
+      tie_inset: 17.5
+      tip: 1.5
+      w: 30
+    pos:
+    - 0
+    - 0
+    - 0
+    shape: raw_scad
+    source: "// X across the strip, Y along the installation, Z up from the board.\n\
+      module trunking_zip_tie(w, l, d, r, passages, slot, clearance, flare, recess,\
+      \ bend,\n                       reach, thickness, neck, head, straight, taper,\
+      \ tip, gap, lift,\n                       hub=0, corner=7, outlets=[0], tie_inset=17.5)\
+      \ {\n    eps = 0.02;\n    module key() {\n        a = neck/2;\n        b = head/2;\n\
+      \        polygon([[-a,-eps], [a,-eps], [a,straight], [b,straight+taper],\n \
+      \                [b,reach-tip], [b-tip,reach], [tip-b,reach],\n            \
+      \     [-b,reach-tip], [-b,straight+taper], [-a,straight]]);\n    }\n\n    module\
+      \ tie_path() {\n        // Cut from below and up both sides. The remaining rounded\
+      \ bridge\n        // supports the strap all the way from the board to the cable\
+      \ bundle.\n        a = slot/2;\n        b = w/2;\n        difference() {\n \
+      \           translate([0,0,-eps]) linear_extrude(d+2*eps)\n                polygon([[-b-eps,-a-flare],\
+      \ [flare-b,-a], [b-flare,-a], [b+eps,-a-flare],\n                         [b+eps,a+flare],\
+      \ [b-flare,a], [flare-b,a], [-b-eps,a+flare]]);\n            rotate([90,0,0])\
+      \ linear_extrude(slot+2*flare+2*eps,center=true)\n                translate([recess+bend-b,clearance+bend])\
+      \ offset(r=bend,$fn=64)\n                    square([w-2*(recess+bend),d-clearance-2*bend]);\n\
+      \        }\n    }\n\n    module rail(length) {\n        translate([0,length,0])\
+      \ rotate([90,0,0]) linear_extrude(length)\n            translate([r-w/2,r])\
+      \ offset(r=r,$fn=48) square([w-2*r,d-2*r]);\n    }\n    // The inlet stays at\
+      \ Y=0. Each outlet rotates the same +Y port about the hub.\n    module outlet(a)\
+      \ {\n        translate([0,hub,0]) rotate([0,0,a]) children();\n    }\n    //\
+      \ One continuous perimeter per height. Only the long edges roll over.\n    //\
+      \ The arms terminate in flat seam faces matching the straight section.\n   \
+      \ function rim(inset) =\n        let(b=w/2-inset, c=w/2-corner)\n        concat([[-b,-hub],[b,-hub],[b,-b],[hub,-b],[hub,b]],\n\
+      \            len(outlets)==3 ? [[b,b],[b,hub],[-b,hub],[-b,b]] : [],\n     \
+      \       len(outlets)>1 ? [[-hub,b],[-hub,-b],[-b,-b]] :\n                [for\
+      \ (a=[90:7.5:180]) [-c+(corner-inset)*cos(a),c+(corner-inset)*sin(a)]]);\n \
+      \   module branch_body() {\n        levels=concat([for (a=[90:-7.5:0]) [r-r*cos(a),r-r*sin(a)]],\n\
+      \                      [for (a=[0:7.5:90]) [r-r*cos(a),d-r+r*sin(a)]]);\n  \
+      \      n=len(rim(0));\n        k=len(levels);\n        vertices=[for (level=levels)\
+      \ for (q=rim(level[0])) [q.x,q.y+hub,level[1]]];\n        faces=concat([[for\
+      \ (i=[0:n-1]) i]],\n            [for (j=[0:k-2], i=[0:n-1]) let(v=j*n+i, u=j*n+(i+1)%n)\n\
+      \              each [[v,v+n,u+n],[v,u+n,u]]],\n            [[for (i=[n-1:-1:0])\
+      \ (k-1)*n+i]]);\n        polyhedron(vertices,faces,convexity=8);\n    }\n  \
+      \  difference() {\n        union() {\n            if (hub>0) branch_body();\n\
+      \            else rail(l);\n            for (a=outlets) outlet(a) {\n      \
+      \          translate([0,l,0]) linear_extrude(thickness) key();\n           \
+      \ }\n        }\n        translate([0,0,-eps]) linear_extrude(thickness+lift+eps)\n\
+      \            offset(delta=gap) key();\n        for (y=passages) translate([0,y,0])\
+      \ tie_path();\n        if (hub>0) for (a=outlets)\n            outlet(a) translate([0,l-tie_inset,0])\
+      \ tie_path();\n    }\n}\n"
+    type: positive
+  - depth: 9.04
+    hole: true
+    nut_include: false
+    overhang: false
+    pos:
+    - 0
+    - 37.5
+    - 9.02
+    radius_name: m3
+    shape: oobb_screw_countersunk
+    type: negative
+    zz: top
+  - depth: 9.04
+    hole: true
+    nut_include: false
+    overhang: false
+    pos:
+    - 0
+    - 6
+    - 9.02
+    radius_name: m3
+    shape: oobb_screw_countersunk
+    type: negative
+    zz: top
+  - depth: 5.24
+    pos:
+    - 43.5
+    - 37.5
+    - -0.02
+    radius_name: m3
+    shape: oobb_hole
+    type: negative
+  - depth: 3.82
+    overhang: true
+    pos:
+    - 43.5
+    - 37.5
+    - -0.02
+    radius_name: m3
+    rot:
+    - 0
+    - 0
+    - -90
+    shape: oobb_nut
+    type: negative
+    zz: bottom
+  - depth: 5.24
+    pos:
+    - -43.5
+    - 37.5
+    - -0.02
+    radius_name: m3
+    shape: oobb_hole
+    type: negative
+  - depth: 3.82
+    overhang: true
+    pos:
+    - -43.5
+    - 37.5
+    - -0.02
+    radius_name: m3
+    rot:
+    - 0
+    - 0
+    - 90
+    shape: oobb_nut
+    type: negative
+    zz: bottom
+  components_string:
+  - 'raw_scad_shape_positive_type_trunking_zip_tie_module_//xacrossthestrip_yalongtheinstallation_zupfromtheboard.
+
+    moduletrunking_zip_tie(w_l_d_r_passages_slot_clearance_flare_recess_bend_
+
+    reach_thickness_neck_head_straight_taper_tip_gap_lift_
+
+    hub=0_corner=7_outlets=0_tie_inset=17.5){
+
+    eps=0.02;
+
+    modulekey(){
+
+    a=neck/2;
+
+    b=head/2;
+
+    polygon(-a_-eps_a_-eps_a_straight_b_straight+taper_
+
+    b_reach-tip_b-tip_reach_tip-b_reach_
+
+    -b_reach-tip_-b_straight+taper_-a_straight);
+
+    }
+
+
+    moduletie_path(){
+
+    //cutfrombelowandupbothsides.theremainingroundedbridge
+
+    //supportsthestrapallthewayfromtheboardtothecablebundle.
+
+    a=slot/2;
+
+    b=w/2;
+
+    difference(){
+
+    translate(0_0_-eps)linear_extrude(d+2*eps)
+
+    polygon(-b-eps_-a-flare_flare-b_-a_b-flare_-a_b+eps_-a-flare_
+
+    b+eps_a+flare_b-flare_a_flare-b_a_-b-eps_a+flare);
+
+    rotate(90_0_0)linear_extrude(slot+2*flare+2*eps_center=true)
+
+    translate(recess+bend-b_clearance+bend)offset(r=bend_$fn=64)
+
+    square(w-2*(recess+bend)_d-clearance-2*bend);
+
+    }
+
+    }
+
+
+    modulerail(length){
+
+    translate(0_length_0)rotate(90_0_0)linear_extrude(length)
+
+    translate(r-w/2_r)offset(r=r_$fn=48)square(w-2*r_d-2*r);
+
+    }
+
+    //theinletstaysaty=0.eachoutletrotatesthesame+yportaboutthehub.
+
+    moduleoutlet(a){
+
+    translate(0_hub_0)rotate(0_0_a)children();
+
+    }
+
+    //onecontinuousperimeterperheight.onlythelongedgesrollover.
+
+    //thearmsterminateinflatseamfacesmatchingthestraightsection.
+
+    functionrim(inset)=
+
+    let(b=w/2-inset_c=w/2-corner)
+
+    concat(-b_-hub_b_-hub_b_-b_hub_-b_hub_b_
+
+    len(outlets)==3?b_b_b_hub_-b_hub_-b_b:_
+
+    len(outlets)>1?-hub_b_-hub_-b_-b_-b:
+
+    for(a=90:7.5:180)-c+(corner-inset)*cos(a)_c+(corner-inset)*sin(a));
+
+    modulebranch_body(){
+
+    levels=concat(for(a=90:-7.5:0)r-r*cos(a)_r-r*sin(a)_
+
+    for(a=0:7.5:90)r-r*cos(a)_d-r+r*sin(a));
+
+    n=len(rim(0));
+
+    k=len(levels);
+
+    vertices=for(level=levels)for(q=rim(level0))q.x_q.y+hub_level1;
+
+    faces=concat(for(i=0:n-1)i_
+
+    for(j=0:k-2_i=0:n-1)let(v=j*n+i_u=j*n+(i+1)%n)
+
+    eachv_v+n_u+n_v_u+n_u_
+
+    for(i=n-1:-1:0)(k-1)*n+i);
+
+    polyhedron(vertices_faces_convexity=8);
+
+    }
+
+    difference(){
+
+    union(){
+
+    if(hub>0)branch_body();
+
+    elserail(l);
+
+    for(a=outlets)outlet(a){
+
+    translate(0_l_0)linear_extrude(thickness)key();
+
+    }
+
+    }
+
+    translate(0_0_-eps)linear_extrude(thickness+lift+eps)
+
+    offset(delta=gap)key();
+
+    for(y=passages)translate(0_y_0)tie_path();
+
+    if(hub>0)for(a=outlets)
+
+    outlet(a)translate(0_l-tie_inset_0)tie_path();
+
+    }
+
+    }
+
+    _source_{''w'':30_''l'':37.5_''d'':9_''r'':1.5_''passages'':17.5_''slot'':6.4_''clearance'':3_''flare'':1_''recess'':1.6_''bend'':2.5_''reach'':12_''thickness'':5.2_''neck'':10_''head'':15_''straight'':2_''taper'':2.5_''tip'':1.5_''gap'':0.25_''lift'':0.25_''hub'':37.5_''corner'':7_''outlets'':-90_90_''tie_inset'':17.5}_module_kwargs'
+  - oobb_screw_countersunk_shape_negative_type_m3_radius_name_9.04_depth_0_37.5_9.02_pos_top_zz_true_hole_false_nut_include_false_overhang
+  - oobb_screw_countersunk_shape_negative_type_m3_radius_name_9.04_depth_0_6_9.02_pos_top_zz_true_hole_false_nut_include_false_overhang
+  - oobb_hole_shape_negative_type_m3_radius_name_5.24_depth_43.5_37.5_-0.02_pos
+  - oobb_nut_shape_negative_type_m3_radius_name_3.82_depth_43.5_37.5_-0.02_pos_bottom_zz_true_overhang_0_0_-90_rot
+  - oobb_hole_shape_negative_type_m3_radius_name_5.24_depth_-43.5_37.5_-0.02_pos
+  - oobb_nut_shape_negative_type_m3_radius_name_3.82_depth_-43.5_37.5_-0.02_pos_bottom_zz_true_overhang_0_0_90_rot
+  corner_radius_mm: 7
+  depth: 9
+  description: default trunking zip tie 2x0x0
+  description_extra: 9_depth
+  description_main: 2_width
+  design_source: Workshop brief, 26 December 2026. Open strip for wires held by transverse
+    cable ties.
+  directory: parts/oobb_part_wire_trunking_zip_tie_2_width_tee_9_mm_depth
+  edge_radius_mm: 1.5
+  filter: zip_tie
+  first_passage_mm: 17.5
+  fit_status: Digital checks only. Test tie seating in both rounded side recesses,
+    the bridges, stacked release, screw seating and joint fit before batch production.
+  hardware: &id010
+    mounts: M3 countersunk, length to suit substrate
+    seam: One M3 x 8 mm countersunk machine screw and one M3 hex nut per joint
+    ties: 3 nylon ties, provisional envelope 4.8 by 1.5 mm
+  head_width_mm: 15
+  hub_distance_mm: 37.5
+  id: oobb_part_wire_trunking_zip_tie_2_width_tee_9_mm_depth
+  id_no_class: oobb_part_wire_trunking_zip_tie_2_width_tee_9_mm_depth
+  id_no_size: oobb_part_wire_trunking_zip_tie_2_width_tee_9_mm_depth
+  id_no_type: oobb_part_wire_trunking_zip_tie_2_width_tee_9_mm_depth
+  kwargs:
+    assumptions:
+    - One receiving socket on the incoming arm. All outgoing arms have the same tongue
+      as the straight strip.
+    - One centreline board fixing at the hub and one tie passage per arm.
+    bed_margin_mm: 3
+    catalogue_order: 61
+    corner_radius_mm: 7
+    depth: 9
+    design_source: Workshop brief, 26 December 2026. Open strip for wires held by
+      transverse cable ties.
+    edge_radius_mm: 1.5
+    filter: zip_tie
+    first_passage_mm: 17.5
+    fit_status: Digital checks only. Test tie seating in both rounded side recesses,
+      the bridges, stacked release, screw seating and joint fit before batch production.
+    hardware:
+      mounts: M3 countersunk, length to suit substrate
+      seam: One M3 x 8 mm countersunk machine screw and one M3 hex nut per joint
+      ties: 3 nylon ties, provisional envelope 4.8 by 1.5 mm
+    head_width_mm: 15
+    hub_distance_mm: 37.5
+    lock_center_mm: 6
+    lock_length_mm: 8
+    lock_size: m3
+    material: PLA
+    modes:
+    - 3dpr
+    mount_size: m3
+    navigation: false
+    neck_length_mm: 2
+    neck_width_mm: 10
+    nut_seat_mm: 3.8
+    nut_thickness_mm: 2.4
+    oomp_mode: project
+    oomp_run: true
+    overwrite: true
+    passage_flare_mm: 1
+    passage_height_mm: 3
+    passage_width_mm: 6.4
+    pitch_mm: 15
+    print_angle_deg: 0
+    printed_pieces:
+    - color: teal
+      index: 1
+      name: Zip-tie T junction
+      role: tee
+      source: 3dpr
+    revision: B
+    save_type: all
+    shoulder_run_mm: 2.5
+    socket_gap_mm: 0.25
+    stack_copies: 5
+    stack_slots:
+    - 2
+    - 4
+    stack_source: organization_storage_drawer_unit b83515b, action_make_layered.py.
+      Alternate whole 9 mm copies.
+    station_pitch_mm: 30
+    taxonomy_1: oobb
+    taxonomy_2: part
+    taxonomy_3: wire_trunking
+    taxonomy_4: zip_tie
+    taxonomy_5: 2_width
+    taxonomy_6: tee
+    taxonomy_7: 9_mm_depth
+    tie_bend_radius_mm: 2.5
+    tie_side_clearance_mm: 0.1
+    tie_thickness_mm: 1.5
+    tie_width_mm: 4.8
+    tip_chamfer_mm: 1.5
+    tongue_reach_mm: 12
+    tongue_thickness_mm: 5.2
+    trunking_kind: zip_tie
+    typ: all
+    vertical_gap_mm: 0.25
+    width: 2
+    zip_shape: tee
+  link_github: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_wire_trunking_zip_tie_2_width_tee_9_mm_depth
+  link_main: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_wire_trunking_zip_tie_2_width_tee_9_mm_depth
+  link_redirect: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_wire_trunking_zip_tie_2_width_tee_9_mm_depth
+  lock_center_mm: 6
+  lock_length_mm: 8
+  lock_size: m3
+  manufacturer: ''
+  material: PLA
+  md5: aeb1a12c94c474ec6a0240f087687262
+  md5_10: aeb1a12c94
+  md5_10_upper: AEB1A12C94
+  md5_5: aeb1a
+  md5_5_upper: AEB1A
+  md5_6: aeb1a1
+  md5_6_alpha: 6tdwhm
+  md5_6_alpha_legacy: 6tdwh
+  md5_6_alpha_upper: 6TDWHM
+  md5_6_upper: AEB1A1
+  mount_size: m3
+  name: Oobb Part Wire Trunking Zip Tie 2 Width Tee 9 Mm Depth
+  name_no_class: Oobb Part Wire Trunking Zip Tie 2 Width Tee 9 Mm Depth
+  name_no_size: Oobb Part Wire Trunking Zip Tie 2 Width Tee 9 Mm Depth
+  name_no_type: Oobb Part Wire Trunking Zip Tie 2 Width Tee 9 Mm Depth
+  name_proper: Oobb Part Wire Trunking Zip Tie 2 Width Tee 9 Mm Depth
+  name_short: Default Trunking Zip Tie 2x9 Depth
+  name_space: oobb part wire trunking zip tie 2 width tee 9 mm depth
+  name_text: Oobb Part Default Trunking Zip Tie 2 Width 9 Depth
+  name_upper: OOBB PART WIRE TRUNKING ZIP TIE 2 WIDTH TEE 9 MM DEPTH
+  navigation: false
+  neck_length_mm: 2
+  neck_width_mm: 10
+  nut_seat_mm: 3.8
+  nut_thickness_mm: 2.4
+  oobb_details:
+    assumptions: *id009
+    bed_margin_mm: 3
+    catalogue_order: 61
+    corner_radius_mm: 7
+    depth: 9
+    design_source: Workshop brief, 26 December 2026. Open strip for wires held by
+      transverse cable ties.
+    edge_radius_mm: 1.5
+    first_passage_mm: 17.5
+    fit_status: Digital checks only. Test tie seating in both rounded side recesses,
+      the bridges, stacked release, screw seating and joint fit before batch production.
+    hardware: *id010
+    head_width_mm: 15
+    hub_distance_mm: 37.5
+    lock_center_mm: 6
+    lock_length_mm: 8
+    lock_size: m3
+    material: PLA
+    mount_size: m3
+    neck_length_mm: 2
+    neck_width_mm: 10
+    nut_seat_mm: 3.8
+    nut_thickness_mm: 2.4
+    oobb_type: trunking_zip_tie
+    passage_flare_mm: 1
+    passage_height_mm: 3
+    passage_width_mm: 6.4
+    pitch_mm: 15
+    print_angle_deg: 0
+    printed_pieces: &id015
+    - color: teal
+      index: 1
+      name: Zip-tie T junction
+      role: tee
+      source: 3dpr
+    revision: B
+    run_scad: true
+    run_solidcraft: false
+    shoulder_run_mm: 2.5
+    socket_gap_mm: 0.25
+    stack_copies: 5
+    stack_slots: &id016
+    - 2
+    - 4
+    stack_source: organization_storage_drawer_unit b83515b, action_make_layered.py.
+      Alternate whole 9 mm copies.
+    station_pitch_mm: 30
+    taxonomy_1: oobb
+    taxonomy_2: part
+    taxonomy_3: wire_trunking
+    taxonomy_4: zip_tie
+    taxonomy_5: 2_width
+    taxonomy_6: tee
+    taxonomy_7: 9_mm_depth
+    tie_bend_radius_mm: 2.5
+    tie_side_clearance_mm: 0.1
+    tie_thickness_mm: 1.5
+    tie_width_mm: 4.8
+    tip_chamfer_mm: 1.5
+    tongue_reach_mm: 12
+    tongue_thickness_mm: 5.2
+    trunking_kind: zip_tie
+    vertical_gap_mm: 0.25
+    width: 2
+    zip_shape: tee
+  oobb_name: trunking_zip_tie
+  oobb_type: trunking_zip_tie
+  oomlout_ai_roboclick_1:
+    action_name: step_0_jinja_template_label_oomp.svg
+    actions:
+    - command: text_jinja_template
+      convert_to_pdf: false
+      convert_to_png: false
+      dict_data:
+        assumptions: &id011
+        - One receiving socket on the incoming arm. All outgoing arms have the same
+          tongue as the straight strip.
+        - One centreline board fixing at the hub and one tie passage per arm.
+        bed_margin_mm: 3
+        catalogue_order: 61
+        corner_radius_mm: 7
+        depth: 9
+        design_source: Workshop brief, 26 December 2026. Open strip for wires held
+          by transverse cable ties.
+        directory: parts\oobb_part_wire_trunking_zip_tie_2_width_tee_9_mm_depth
+        edge_radius_mm: 1.5
+        first_passage_mm: 17.5
+        fit_status: Digital checks only. Test tie seating in both rounded side recesses,
+          the bridges, stacked release, screw seating and joint fit before batch production.
+        hardware: &id012
+          mounts: M3 countersunk, length to suit substrate
+          seam: One M3 x 8 mm countersunk machine screw and one M3 hex nut per joint
+          ties: 3 nylon ties, provisional envelope 4.8 by 1.5 mm
+        head_width_mm: 15
+        hub_distance_mm: 37.5
+        lock_center_mm: 6
+        lock_length_mm: 8
+        lock_size: m3
+        material: PLA
+        mount_size: m3
+        name: oobb_part_wire_trunking_zip_tie_2_width_tee_9_mm_depth
+        name_proper: Oobb Part Wire Trunking Zip Tie 2 Width Tee 9 Mm Depth
+        name_space: oobb part wire trunking zip tie 2 width tee 9 mm depth
+        name_upper: OOBB PART WIRE TRUNKING ZIP TIE 2 WIDTH TEE 9 MM DEPTH
+        neck_length_mm: 2
+        neck_width_mm: 10
+        nut_seat_mm: 3.8
+        nut_thickness_mm: 2.4
+        oobb_details:
+          assumptions: *id011
+          bed_margin_mm: 3
+          catalogue_order: 61
+          corner_radius_mm: 7
+          depth: 9
+          design_source: Workshop brief, 26 December 2026. Open strip for wires held
+            by transverse cable ties.
+          edge_radius_mm: 1.5
+          first_passage_mm: 17.5
+          fit_status: Digital checks only. Test tie seating in both rounded side recesses,
+            the bridges, stacked release, screw seating and joint fit before batch
+            production.
+          hardware: *id012
+          head_width_mm: 15
+          hub_distance_mm: 37.5
+          lock_center_mm: 6
+          lock_length_mm: 8
+          lock_size: m3
+          material: PLA
+          mount_size: m3
+          neck_length_mm: 2
+          neck_width_mm: 10
+          nut_seat_mm: 3.8
+          nut_thickness_mm: 2.4
+          oobb_type: trunking_zip_tie
+          passage_flare_mm: 1
+          passage_height_mm: 3
+          passage_width_mm: 6.4
+          pitch_mm: 15
+          print_angle_deg: 0
+          printed_pieces: &id013
+          - color: teal
+            index: 1
+            name: Zip-tie T junction
+            role: tee
+            source: 3dpr
+          revision: B
+          run_scad: true
+          run_solidcraft: false
+          shoulder_run_mm: 2.5
+          socket_gap_mm: 0.25
+          stack_copies: 5
+          stack_slots: &id014
+          - 2
+          - 4
+          stack_source: organization_storage_drawer_unit b83515b, action_make_layered.py.
+            Alternate whole 9 mm copies.
+          station_pitch_mm: 30
+          taxonomy_1: oobb
+          taxonomy_2: part
+          taxonomy_3: wire_trunking
+          taxonomy_4: zip_tie
+          taxonomy_5: 2_width
+          taxonomy_6: tee
+          taxonomy_7: 9_mm_depth
+          tie_bend_radius_mm: 2.5
+          tie_side_clearance_mm: 0.1
+          tie_thickness_mm: 1.5
+          tie_width_mm: 4.8
+          tip_chamfer_mm: 1.5
+          tongue_reach_mm: 12
+          tongue_thickness_mm: 5.2
+          trunking_kind: zip_tie
+          vertical_gap_mm: 0.25
+          width: 2
+          zip_shape: tee
+        oobb_type: trunking_zip_tie
+        passage_flare_mm: 1
+        passage_height_mm: 3
+        passage_width_mm: 6.4
+        pitch_mm: 15
+        print_angle_deg: 0
+        printed_pieces: *id013
+        revision: B
+        run_scad: true
+        run_solidcraft: false
+        shoulder_run_mm: 2.5
+        socket_gap_mm: 0.25
+        stack_copies: 5
+        stack_slots: *id014
+        stack_source: organization_storage_drawer_unit b83515b, action_make_layered.py.
+          Alternate whole 9 mm copies.
+        station_pitch_mm: 30
+        taxonomy_1: oobb
+        taxonomy_10: ''
+        taxonomy_11: ''
+        taxonomy_12: ''
+        taxonomy_13: ''
+        taxonomy_14: ''
+        taxonomy_15: ''
+        taxonomy_2: part
+        taxonomy_3: wire_trunking
+        taxonomy_4: zip_tie
+        taxonomy_5: 2_width
+        taxonomy_6: tee
+        taxonomy_7: 9_mm_depth
+        taxonomy_8: ''
+        taxonomy_9: ''
+        tie_bend_radius_mm: 2.5
+        tie_side_clearance_mm: 0.1
+        tie_thickness_mm: 1.5
+        tie_width_mm: 4.8
+        tip_chamfer_mm: 1.5
+        tongue_reach_mm: 12
+        tongue_thickness_mm: 5.2
+        trunking_kind: zip_tie
+        url_chat: ''
+        vertical_gap_mm: 0.25
+        width: 2
+        zip_shape: tee
+      dict_data_files: {}
+      dict_data_files_exists: {}
+      file_output: label_oomp.svg
+      file_template: C:\gh\oomlout_oobb_part_holder_electronic_wire_organize_tray_version_5\source_file\template_jinja\template_jinja_label_oomlout_76_2_mm_50_8_mm\working.svg.j2
+      search_and_replace: []
+    file_test: label_oomp.pdf
+    retries_until_complete: 0
+  oomp_key: oomp_oobb_part_wire_trunking_zip_tie_2_width_tee_9_mm_depth
+  part_number: ''
+  passage_flare_mm: 1
+  passage_height_mm: 3
+  passage_width_mm: 6.4
+  pitch_mm: 15
+  print_angle_deg: 0
+  printed_pieces: *id015
+  revision: B
+  run_scad: true
+  run_solidcraft: false
+  short_name: ''
+  shoulder_run_mm: 2.5
+  size: default_trunking_zip_tie
+  socket_gap_mm: 0.25
+  stack_copies: 5
+  stack_slots: *id016
+  stack_source: organization_storage_drawer_unit b83515b, action_make_layered.py.
+    Alternate whole 9 mm copies.
+  station_pitch_mm: 30
+  taxonomy_1: oobb
+  taxonomy_10: ''
+  taxonomy_11: ''
+  taxonomy_12: ''
+  taxonomy_13: ''
+  taxonomy_14: ''
+  taxonomy_15: ''
+  taxonomy_1_capital: Oobb
+  taxonomy_1_first_letter: o
+  taxonomy_1_first_letter_upper: O
+  taxonomy_1_length_1: o
+  taxonomy_1_length_2: oo
+  taxonomy_1_length_3: oob
+  taxonomy_1_length_4: oobb
+  taxonomy_1_length_5: oobb
+  taxonomy_1_upper: OOBB
+  taxonomy_1_upper_length_1: O
+  taxonomy_1_upper_length_2: OO
+  taxonomy_1_upper_length_3: OOB
+  taxonomy_1_upper_length_4: OOBB
+  taxonomy_1_upper_length_5: OOBB
+  taxonomy_2: part
+  taxonomy_2_capital: Part
+  taxonomy_2_first_letter: p
+  taxonomy_2_first_letter_upper: P
+  taxonomy_2_length_1: p
+  taxonomy_2_length_2: pa
+  taxonomy_2_length_3: par
+  taxonomy_2_length_4: part
+  taxonomy_2_length_5: part
+  taxonomy_2_upper: PART
+  taxonomy_2_upper_length_1: P
+  taxonomy_2_upper_length_2: PA
+  taxonomy_2_upper_length_3: PAR
+  taxonomy_2_upper_length_4: PART
+  taxonomy_2_upper_length_5: PART
+  taxonomy_3: wire_trunking
+  taxonomy_3_capital: Wire Trunking
+  taxonomy_3_first_letter: w
+  taxonomy_3_first_letter_upper: W
+  taxonomy_3_length_1: w
+  taxonomy_3_length_2: wi
+  taxonomy_3_length_3: wir
+  taxonomy_3_length_4: wire
+  taxonomy_3_length_5: wire_
+  taxonomy_3_upper: WIRE_TRUNKING
+  taxonomy_3_upper_length_1: W
+  taxonomy_3_upper_length_2: WI
+  taxonomy_3_upper_length_3: WIR
+  taxonomy_3_upper_length_4: WIRE
+  taxonomy_3_upper_length_5: WIRE_
+  taxonomy_4: zip_tie
+  taxonomy_4_capital: Zip Tie
+  taxonomy_4_first_letter: z
+  taxonomy_4_first_letter_upper: Z
+  taxonomy_4_length_1: z
+  taxonomy_4_length_2: zi
+  taxonomy_4_length_3: zip
+  taxonomy_4_length_4: zip_
+  taxonomy_4_length_5: zip_t
+  taxonomy_4_upper: ZIP_TIE
+  taxonomy_4_upper_length_1: Z
+  taxonomy_4_upper_length_2: ZI
+  taxonomy_4_upper_length_3: ZIP
+  taxonomy_4_upper_length_4: ZIP_
+  taxonomy_4_upper_length_5: ZIP_T
+  taxonomy_5: 2_width
+  taxonomy_5_capital: 2 Width
+  taxonomy_5_first_letter: '2'
+  taxonomy_5_first_letter_upper: '2'
+  taxonomy_5_length_1: '2'
+  taxonomy_5_length_2: '2_'
+  taxonomy_5_length_3: 2_w
+  taxonomy_5_length_4: 2_wi
+  taxonomy_5_length_5: 2_wid
+  taxonomy_5_upper: 2_WIDTH
+  taxonomy_5_upper_length_1: '2'
+  taxonomy_5_upper_length_2: '2_'
+  taxonomy_5_upper_length_3: 2_W
+  taxonomy_5_upper_length_4: 2_WI
+  taxonomy_5_upper_length_5: 2_WID
+  taxonomy_6: tee
+  taxonomy_6_capital: Tee
+  taxonomy_6_first_letter: t
+  taxonomy_6_first_letter_upper: T
+  taxonomy_6_length_1: t
+  taxonomy_6_length_2: te
+  taxonomy_6_length_3: tee
+  taxonomy_6_length_4: tee
+  taxonomy_6_length_5: tee
+  taxonomy_6_upper: TEE
+  taxonomy_6_upper_length_1: T
+  taxonomy_6_upper_length_2: TE
+  taxonomy_6_upper_length_3: TEE
+  taxonomy_6_upper_length_4: TEE
+  taxonomy_6_upper_length_5: TEE
+  taxonomy_7: 9_mm_depth
+  taxonomy_7_capital: 9 mm Depth
+  taxonomy_7_first_letter: '9'
+  taxonomy_7_first_letter_upper: '9'
+  taxonomy_7_length_1: '9'
+  taxonomy_7_length_2: '9_'
+  taxonomy_7_length_3: 9_m
+  taxonomy_7_length_4: 9_mm
+  taxonomy_7_length_5: 9_mm_
+  taxonomy_7_upper: 9_MM_DEPTH
+  taxonomy_7_upper_length_1: '9'
+  taxonomy_7_upper_length_2: '9_'
+  taxonomy_7_upper_length_3: 9_M
+  taxonomy_7_upper_length_4: 9_MM
+  taxonomy_7_upper_length_5: 9_MM_
+  taxonomy_8: ''
+  taxonomy_9: ''
+  tie_bend_radius_mm: 2.5
+  tie_side_clearance_mm: 0.1
+  tie_thickness_mm: 1.5
+  tie_width_mm: 4.8
+  tip_chamfer_mm: 1.5
+  tongue_reach_mm: 12
+  tongue_thickness_mm: 5.2
+  trunking_kind: zip_tie
+  type: part
+  url_chat: ''
+  vertical_gap_mm: 0.25
+  width: 2
+  width_mm: 29
+  zip_shape: tee
+tie_bend_radius_mm: 2.5
+tie_side_clearance_mm: 0.1
+tie_thickness_mm: 1.5
+tie_width_mm: 4.8
+tip_chamfer_mm: 1.5
+tongue_reach_mm: 12
+tongue_thickness_mm: 5.2
+trunking_kind: zip_tie
+url_chat: ''
+vertical_gap_mm: 0.25
+width: 2
+zip_shape: tee

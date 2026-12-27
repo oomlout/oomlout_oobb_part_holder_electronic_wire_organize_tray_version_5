@@ -1,0 +1,468 @@
+base_id: oobb_part_wire_trunking_zip_tie_2_width_cross_9_mm_depth
+bip_39_2_word_array:
+- render
+- athlete
+bip_39_2_word_no_space: renderathlete
+bip_39_2_word_space: render athlete
+bip_39_2_word_underscore: render_athlete
+bip_39_3_word_array:
+- render
+- athlete
+- athlete
+bip_39_3_word_no_space: renderathleteathlete
+bip_39_3_word_space: render athlete athlete
+bip_39_3_word_underscore: render_athlete_athlete
+bip_39_4_word_array:
+- render
+- athlete
+- athlete
+- limit
+bip_39_4_word_no_space: renderathleteathletelimit
+bip_39_4_word_space: render athlete athlete limit
+bip_39_4_word_underscore: render_athlete_athlete_limit
+bip_39_full_array:
+- render
+- athlete
+- athlete
+- limit
+- kingdom
+- lemon
+- explain
+- ladder
+- six
+- kit
+- account
+- tell
+bip_39_full_no_space: renderathleteathletelimitkingdomlemonexplainladdersixkitaccounttell
+bip_39_full_space: render athlete athlete limit kingdom lemon explain ladder six kit
+  account tell
+bip_39_full_underscore: render_athlete_athlete_limit_kingdom_lemon_explain_ladder_six_kit_account_tell
+cap_profile: straight_wall
+catalogue_order: 73
+clip_engagement_mm: 0.9
+clip_width_mm: 4.8
+depth: 25
+design_source: Workshop brief. Snap cover over the matching zip-tie path.
+directory: parts/oobb_part_wire_trunking_zip_tie_2_width_cross_9_mm_depth_cap_straight_wall_25_mm_depth
+filter: 9_mm_depth_cap_
+fit_status: Digital fit only. Check snap travel, tie heads and release on a short
+  print.
+id: oobb_part_wire_trunking_zip_tie_2_width_cross_9_mm_depth_cap_straight_wall_25_mm_depth
+id_no_class: oobb_part_wire_trunking_zip_tie_2_width_cross_9_mm_depth_cap_straight_wall_25_mm_depth
+id_no_size: oobb_part_wire_trunking_zip_tie_2_width_cross_9_mm_depth_cap_straight_wall_25_mm_depth
+id_no_type: oobb_part_wire_trunking_zip_tie_2_width_cross_9_mm_depth_cap_straight_wall_25_mm_depth
+id_oobb: oobb_part_wire_trunking_zip_tie_2_width_cross_9_mm_depth_cap_straight_wall_25_mm_depth
+kwargs:
+  base_id: oobb_part_wire_trunking_zip_tie_2_width_cross_9_mm_depth
+  cap_profile: straight_wall
+  catalogue_order: 73
+  clip_engagement_mm: 0.9
+  clip_width_mm: 4.8
+  depth: 25
+  design_source: Workshop brief. Snap cover over the matching zip-tie path.
+  filter: 9_mm_depth_cap_
+  fit_status: Digital fit only. Check snap travel, tie heads and release on a short
+    print.
+  lip_clearance_mm: 0.35
+  material: PLA
+  modes:
+  - 3dpr
+  navigation: false
+  oomp_mode: project
+  oomp_run: true
+  overlap_mm: 11
+  overwrite: true
+  printed_pieces:
+  - color: teal
+    index: 1
+    name: Straight-wall cross cap
+    role: cap
+    source: 3dpr
+  relief_mm: 1.15
+  revision: A
+  roof_mm: 1.6
+  seam_gap_mm: 0.4
+  side_gap_mm: 0.35
+  taxonomy_1: oobb
+  taxonomy_10: 25_mm_depth
+  taxonomy_2: part
+  taxonomy_3: wire_trunking
+  taxonomy_4: zip_tie
+  taxonomy_5: 2_width
+  taxonomy_6: cross
+  taxonomy_7: 9_mm_depth
+  taxonomy_8: cap
+  taxonomy_9: straight_wall
+  trunking_kind: zip_tie_cap
+  typ: all
+  wall_mm: 1.23
+  width: 2
+  window_bottom_mm: 11.6
+  window_height_mm: 3.4
+  window_offset_mm: 6
+  window_width_mm: 5.8
+  zip_shape: cross
+link_github: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_wire_trunking_zip_tie_2_width_cross_9_mm_depth_cap_straight_wall_25_mm_depth
+link_main: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_wire_trunking_zip_tie_2_width_cross_9_mm_depth_cap_straight_wall_25_mm_depth
+link_redirect: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_wire_trunking_zip_tie_2_width_cross_9_mm_depth_cap_straight_wall_25_mm_depth
+lip_clearance_mm: 0.35
+material: PLA
+md5: b601c438c0f7aaff9423e3c9cf5c066f
+md5_10: b601c438c0
+md5_10_upper: B601C438C0
+md5_5: b601c
+md5_5_upper: B601C
+md5_6: b601c4
+md5_6_alpha: 73npgb
+md5_6_alpha_legacy: 73npg
+md5_6_alpha_upper: 73NPGB
+md5_6_upper: B601C4
+name: Oobb Part Wire Trunking Zip Tie 2 Width Cross 9 Mm Depth Cap Straight Wall 25
+  Mm Depth
+name_no_class: Oobb Part Wire Trunking Zip Tie 2 Width Cross 9 Mm Depth Cap Straight
+  Wall 25 Mm Depth
+name_no_size: Oobb Part Wire Trunking Zip Tie 2 Width Cross 9 Mm Depth Cap Straight
+  Wall 25 Mm Depth
+name_no_type: Oobb Part Wire Trunking Zip Tie 2 Width Cross 9 Mm Depth Cap Straight
+  Wall 25 Mm Depth
+name_proper: Oobb Part Wire Trunking Zip Tie 2 Width Cross 9 Mm Depth Cap Straight
+  Wall 25 Mm Depth
+name_space: oobb part wire trunking zip tie 2 width cross 9 mm depth cap straight
+  wall 25 mm depth
+name_upper: OOBB PART WIRE TRUNKING ZIP TIE 2 WIDTH CROSS 9 MM DEPTH CAP STRAIGHT
+  WALL 25 MM DEPTH
+navigation: false
+oobb_details:
+  base_id: oobb_part_wire_trunking_zip_tie_2_width_cross_9_mm_depth
+  cap_profile: straight_wall
+  catalogue_order: 73
+  clip_engagement_mm: 0.9
+  clip_width_mm: 4.8
+  depth: 25
+  design_source: Workshop brief. Snap cover over the matching zip-tie path.
+  fit_status: Digital fit only. Check snap travel, tie heads and release on a short
+    print.
+  lip_clearance_mm: 0.35
+  material: PLA
+  oobb_type: trunking_zip_tie_cap
+  overlap_mm: 11
+  printed_pieces: &id002
+  - color: teal
+    index: 1
+    name: Straight-wall cross cap
+    role: cap
+    source: 3dpr
+  relief_mm: 1.15
+  revision: A
+  roof_mm: 1.6
+  run_scad: true
+  run_solidcraft: false
+  seam_gap_mm: 0.4
+  side_gap_mm: 0.35
+  taxonomy_1: oobb
+  taxonomy_10: 25_mm_depth
+  taxonomy_2: part
+  taxonomy_3: wire_trunking
+  taxonomy_4: zip_tie
+  taxonomy_5: 2_width
+  taxonomy_6: cross
+  taxonomy_7: 9_mm_depth
+  taxonomy_8: cap
+  taxonomy_9: straight_wall
+  trunking_kind: zip_tie_cap
+  wall_mm: 1.23
+  width: 2
+  window_bottom_mm: 11.6
+  window_height_mm: 3.4
+  window_offset_mm: 6
+  window_width_mm: 5.8
+  zip_shape: cross
+oobb_name: trunking_zip_tie_cap
+oobb_type: trunking_zip_tie_cap
+oomlout_ai_roboclick_1:
+  action_name: step_0_jinja_template_label_oomp.svg
+  actions:
+  - command: text_jinja_template
+    convert_to_pdf: false
+    convert_to_png: false
+    dict_data:
+      base_id: oobb_part_wire_trunking_zip_tie_2_width_cross_9_mm_depth
+      cap_profile: straight_wall
+      catalogue_order: 73
+      clip_engagement_mm: 0.9
+      clip_width_mm: 4.8
+      depth: 25
+      design_source: Workshop brief. Snap cover over the matching zip-tie path.
+      directory: parts\oobb_part_wire_trunking_zip_tie_2_width_cross_9_mm_depth_cap_straight_wall_25_mm_depth
+      fit_status: Digital fit only. Check snap travel, tie heads and release on a
+        short print.
+      lip_clearance_mm: 0.35
+      material: PLA
+      name: oobb_part_wire_trunking_zip_tie_2_width_cross_9_mm_depth_cap_straight_wall_25_mm_depth
+      name_proper: Oobb Part Wire Trunking Zip Tie 2 Width Cross 9 Mm Depth Cap Straight
+        Wall 25 Mm Depth
+      name_space: oobb part wire trunking zip tie 2 width cross 9 mm depth cap straight
+        wall 25 mm depth
+      name_upper: OOBB PART WIRE TRUNKING ZIP TIE 2 WIDTH CROSS 9 MM DEPTH CAP STRAIGHT
+        WALL 25 MM DEPTH
+      oobb_details:
+        base_id: oobb_part_wire_trunking_zip_tie_2_width_cross_9_mm_depth
+        cap_profile: straight_wall
+        catalogue_order: 73
+        clip_engagement_mm: 0.9
+        clip_width_mm: 4.8
+        depth: 25
+        design_source: Workshop brief. Snap cover over the matching zip-tie path.
+        fit_status: Digital fit only. Check snap travel, tie heads and release on
+          a short print.
+        lip_clearance_mm: 0.35
+        material: PLA
+        oobb_type: trunking_zip_tie_cap
+        overlap_mm: 11
+        printed_pieces: &id001
+        - color: teal
+          index: 1
+          name: Straight-wall cross cap
+          role: cap
+          source: 3dpr
+        relief_mm: 1.15
+        revision: A
+        roof_mm: 1.6
+        run_scad: true
+        run_solidcraft: false
+        seam_gap_mm: 0.4
+        side_gap_mm: 0.35
+        taxonomy_1: oobb
+        taxonomy_10: 25_mm_depth
+        taxonomy_2: part
+        taxonomy_3: wire_trunking
+        taxonomy_4: zip_tie
+        taxonomy_5: 2_width
+        taxonomy_6: cross
+        taxonomy_7: 9_mm_depth
+        taxonomy_8: cap
+        taxonomy_9: straight_wall
+        trunking_kind: zip_tie_cap
+        wall_mm: 1.23
+        width: 2
+        window_bottom_mm: 11.6
+        window_height_mm: 3.4
+        window_offset_mm: 6
+        window_width_mm: 5.8
+        zip_shape: cross
+      oobb_type: trunking_zip_tie_cap
+      overlap_mm: 11
+      printed_pieces: *id001
+      relief_mm: 1.15
+      revision: A
+      roof_mm: 1.6
+      run_scad: true
+      run_solidcraft: false
+      seam_gap_mm: 0.4
+      side_gap_mm: 0.35
+      taxonomy_1: oobb
+      taxonomy_10: 25_mm_depth
+      taxonomy_11: ''
+      taxonomy_12: ''
+      taxonomy_13: ''
+      taxonomy_14: ''
+      taxonomy_15: ''
+      taxonomy_2: part
+      taxonomy_3: wire_trunking
+      taxonomy_4: zip_tie
+      taxonomy_5: 2_width
+      taxonomy_6: cross
+      taxonomy_7: 9_mm_depth
+      taxonomy_8: cap
+      taxonomy_9: straight_wall
+      trunking_kind: zip_tie_cap
+      url_chat: ''
+      wall_mm: 1.23
+      width: 2
+      window_bottom_mm: 11.6
+      window_height_mm: 3.4
+      window_offset_mm: 6
+      window_width_mm: 5.8
+      zip_shape: cross
+    dict_data_files: {}
+    dict_data_files_exists: {}
+    file_output: label_oomp.svg
+    file_template: C:\gh\oomlout_oobb_part_holder_electronic_wire_organize_tray_version_5\source_file\template_jinja\template_jinja_label_oomlout_76_2_mm_50_8_mm\working.svg.j2
+    search_and_replace: []
+  file_test: label_oomp.pdf
+  retries_until_complete: 0
+oomp_key: oomp_oobb_part_wire_trunking_zip_tie_2_width_cross_9_mm_depth_cap_straight_wall_25_mm_depth
+overlap_mm: 11
+printed_pieces: *id002
+project_name: C:\gh\oomlout_oobb_part_holder_electronic_wire_organize_tray_version_5
+relief_mm: 1.15
+revision: A
+roof_mm: 1.6
+run_scad: true
+run_solidcraft: false
+seam_gap_mm: 0.4
+side_gap_mm: 0.35
+taxonomy_1: oobb
+taxonomy_10: 25_mm_depth
+taxonomy_10_capital: 25 mm Depth
+taxonomy_10_first_letter: '2'
+taxonomy_10_first_letter_upper: '2'
+taxonomy_10_length_1: '2'
+taxonomy_10_length_2: '25'
+taxonomy_10_length_3: '25_'
+taxonomy_10_length_4: 25_m
+taxonomy_10_length_5: 25_mm
+taxonomy_10_upper: 25_MM_DEPTH
+taxonomy_10_upper_length_1: '2'
+taxonomy_10_upper_length_2: '25'
+taxonomy_10_upper_length_3: '25_'
+taxonomy_10_upper_length_4: 25_M
+taxonomy_10_upper_length_5: 25_MM
+taxonomy_11: ''
+taxonomy_12: ''
+taxonomy_13: ''
+taxonomy_14: ''
+taxonomy_15: ''
+taxonomy_1_capital: Oobb
+taxonomy_1_first_letter: o
+taxonomy_1_first_letter_upper: O
+taxonomy_1_length_1: o
+taxonomy_1_length_2: oo
+taxonomy_1_length_3: oob
+taxonomy_1_length_4: oobb
+taxonomy_1_length_5: oobb
+taxonomy_1_upper: OOBB
+taxonomy_1_upper_length_1: O
+taxonomy_1_upper_length_2: OO
+taxonomy_1_upper_length_3: OOB
+taxonomy_1_upper_length_4: OOBB
+taxonomy_1_upper_length_5: OOBB
+taxonomy_2: part
+taxonomy_2_capital: Part
+taxonomy_2_first_letter: p
+taxonomy_2_first_letter_upper: P
+taxonomy_2_length_1: p
+taxonomy_2_length_2: pa
+taxonomy_2_length_3: par
+taxonomy_2_length_4: part
+taxonomy_2_length_5: part
+taxonomy_2_upper: PART
+taxonomy_2_upper_length_1: P
+taxonomy_2_upper_length_2: PA
+taxonomy_2_upper_length_3: PAR
+taxonomy_2_upper_length_4: PART
+taxonomy_2_upper_length_5: PART
+taxonomy_3: wire_trunking
+taxonomy_3_capital: Wire Trunking
+taxonomy_3_first_letter: w
+taxonomy_3_first_letter_upper: W
+taxonomy_3_length_1: w
+taxonomy_3_length_2: wi
+taxonomy_3_length_3: wir
+taxonomy_3_length_4: wire
+taxonomy_3_length_5: wire_
+taxonomy_3_upper: WIRE_TRUNKING
+taxonomy_3_upper_length_1: W
+taxonomy_3_upper_length_2: WI
+taxonomy_3_upper_length_3: WIR
+taxonomy_3_upper_length_4: WIRE
+taxonomy_3_upper_length_5: WIRE_
+taxonomy_4: zip_tie
+taxonomy_4_capital: Zip Tie
+taxonomy_4_first_letter: z
+taxonomy_4_first_letter_upper: Z
+taxonomy_4_length_1: z
+taxonomy_4_length_2: zi
+taxonomy_4_length_3: zip
+taxonomy_4_length_4: zip_
+taxonomy_4_length_5: zip_t
+taxonomy_4_upper: ZIP_TIE
+taxonomy_4_upper_length_1: Z
+taxonomy_4_upper_length_2: ZI
+taxonomy_4_upper_length_3: ZIP
+taxonomy_4_upper_length_4: ZIP_
+taxonomy_4_upper_length_5: ZIP_T
+taxonomy_5: 2_width
+taxonomy_5_capital: 2 Width
+taxonomy_5_first_letter: '2'
+taxonomy_5_first_letter_upper: '2'
+taxonomy_5_length_1: '2'
+taxonomy_5_length_2: '2_'
+taxonomy_5_length_3: 2_w
+taxonomy_5_length_4: 2_wi
+taxonomy_5_length_5: 2_wid
+taxonomy_5_upper: 2_WIDTH
+taxonomy_5_upper_length_1: '2'
+taxonomy_5_upper_length_2: '2_'
+taxonomy_5_upper_length_3: 2_W
+taxonomy_5_upper_length_4: 2_WI
+taxonomy_5_upper_length_5: 2_WID
+taxonomy_6: cross
+taxonomy_6_capital: Cross
+taxonomy_6_first_letter: c
+taxonomy_6_first_letter_upper: C
+taxonomy_6_length_1: c
+taxonomy_6_length_2: cr
+taxonomy_6_length_3: cro
+taxonomy_6_length_4: cros
+taxonomy_6_length_5: cross
+taxonomy_6_upper: CROSS
+taxonomy_6_upper_length_1: C
+taxonomy_6_upper_length_2: CR
+taxonomy_6_upper_length_3: CRO
+taxonomy_6_upper_length_4: CROS
+taxonomy_6_upper_length_5: CROSS
+taxonomy_7: 9_mm_depth
+taxonomy_7_capital: 9 mm Depth
+taxonomy_7_first_letter: '9'
+taxonomy_7_first_letter_upper: '9'
+taxonomy_7_length_1: '9'
+taxonomy_7_length_2: '9_'
+taxonomy_7_length_3: 9_m
+taxonomy_7_length_4: 9_mm
+taxonomy_7_length_5: 9_mm_
+taxonomy_7_upper: 9_MM_DEPTH
+taxonomy_7_upper_length_1: '9'
+taxonomy_7_upper_length_2: '9_'
+taxonomy_7_upper_length_3: 9_M
+taxonomy_7_upper_length_4: 9_MM
+taxonomy_7_upper_length_5: 9_MM_
+taxonomy_8: cap
+taxonomy_8_capital: Cap
+taxonomy_8_first_letter: c
+taxonomy_8_first_letter_upper: C
+taxonomy_8_length_1: c
+taxonomy_8_length_2: ca
+taxonomy_8_length_3: cap
+taxonomy_8_length_4: cap
+taxonomy_8_length_5: cap
+taxonomy_8_upper: CAP
+taxonomy_8_upper_length_1: C
+taxonomy_8_upper_length_2: CA
+taxonomy_8_upper_length_3: CAP
+taxonomy_8_upper_length_4: CAP
+taxonomy_8_upper_length_5: CAP
+taxonomy_9: straight_wall
+taxonomy_9_capital: Straight Wall
+taxonomy_9_first_letter: s
+taxonomy_9_first_letter_upper: S
+taxonomy_9_length_1: s
+taxonomy_9_length_2: st
+taxonomy_9_length_3: str
+taxonomy_9_length_4: stra
+taxonomy_9_length_5: strai
+taxonomy_9_upper: STRAIGHT_WALL
+taxonomy_9_upper_length_1: S
+taxonomy_9_upper_length_2: ST
+taxonomy_9_upper_length_3: STR
+taxonomy_9_upper_length_4: STRA
+taxonomy_9_upper_length_5: STRAI
+trunking_kind: zip_tie_cap
+url_chat: ''
+wall_mm: 1.23
+width: 2
+window_bottom_mm: 11.6
+window_height_mm: 3.4
+window_offset_mm: 6
+window_width_mm: 5.8
+zip_shape: cross

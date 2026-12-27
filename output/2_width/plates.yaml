@@ -1,0 +1,479 @@
+project: OOBB wire trunking · 30 mm wide
+source_paths_relative_to: repository root
+max_plates_per_file: 9
+total_plates: 20
+files:
+- file: working.3mf
+  sha256: a77649904da5a4b08741e06656fec2f71a5a9073a13b021e5739a4d2865dfabe
+  plates:
+  - plate: 1
+    catalogue_plate: 1
+    part_id: oobb_part_wire_trunking_zip_tie_2_width_5_height_9_mm_depth
+    name: Zip-tie strip (30 mm wide, 9 mm high, 75 mm installed)
+    source_stls:
+    - parts/oobb_part_wire_trunking_zip_tie_2_width_5_height_9_mm_depth/3dpr.stl
+    source_sha256:
+    - 66c933557cef02d2bca622d61d0b28ce76c02e150ee384e15f36d591cd550013
+    objects:
+    - name: Zip-tie strip
+      filament: 2
+    printed_pieces: 1
+    notes: Print flat without a brim. Check the rounded tie recesses, bridges and
+      socket.
+  - plate: 2
+    catalogue_plate: 2
+    part_id: oobb_part_wire_trunking_zip_tie_2_width_16_height_9_mm_depth
+    name: Zip-tie strip (30 mm wide, 9 mm high, 240 mm installed)
+    source_stls:
+    - parts/oobb_part_wire_trunking_zip_tie_2_width_16_height_9_mm_depth/3dpr.stl
+    source_sha256:
+    - 7933e752d298e3ea8621c734110211fdd8c28723cab8ec81e267ac1239ec8bba
+    objects:
+    - name: Zip-tie strip
+      filament: 2
+    printed_pieces: 1
+    notes: Print flat without a brim. Check the rounded tie recesses, bridges and
+      socket.
+  - plate: 3
+    catalogue_plate: 3
+    part_id: oobb_part_wire_trunking_zip_tie_2_width_21_height_9_mm_depth
+    name: Zip-tie strip (30 mm wide, 9 mm high, 315 mm installed)
+    source_stls:
+    - parts/oobb_part_wire_trunking_zip_tie_2_width_21_height_9_mm_depth/3dpr.stl
+    source_sha256:
+    - 86b5ff89290893da0b2db4c7a9742bbeaf68a5a98d3a9a525ac78911fb95f594
+    objects:
+    - name: Zip-tie strip
+      filament: 2
+    printed_pieces: 1
+    notes: Print flat without a brim. Check the rounded tie recesses, bridges and
+      socket. The plate includes the 45° rotation.
+  - plate: 4
+    catalogue_plate: 4
+    part_id: oobb_part_wire_trunking_zip_tie_2_width_bend_9_mm_depth
+    name: Zip-tie 90° corner (30 mm wide, 9 mm high)
+    source_stls:
+    - parts/oobb_part_wire_trunking_zip_tie_2_width_bend_9_mm_depth/3dpr.stl
+    source_sha256:
+    - 3e2b794b125ed4f0d077fb0b195c21669b455dfd9763a0f59b9f9f36a0fe7faf
+    objects:
+    - name: Zip-tie 90° corner
+      filament: 2
+    printed_pieces: 1
+    notes: Print flat without a brim. Check the rounded tie recesses, bridges and
+      socket.
+  - plate: 5
+    catalogue_plate: 5
+    part_id: oobb_part_wire_trunking_zip_tie_2_width_tee_9_mm_depth
+    name: Zip-tie T junction (30 mm wide, 9 mm high)
+    source_stls:
+    - parts/oobb_part_wire_trunking_zip_tie_2_width_tee_9_mm_depth/3dpr.stl
+    source_sha256:
+    - dced95d8725172a1267aeda80bfd3e4368fe01104836f8e83c5c24e36447c892
+    objects:
+    - name: Zip-tie T junction
+      filament: 2
+    printed_pieces: 1
+    notes: Print flat without a brim. Check the rounded tie recesses, bridges and
+      socket.
+  - plate: 6
+    catalogue_plate: 6
+    part_id: oobb_part_wire_trunking_zip_tie_2_width_cross_9_mm_depth
+    name: Zip-tie plus junction (30 mm wide, 9 mm high)
+    source_stls:
+    - parts/oobb_part_wire_trunking_zip_tie_2_width_cross_9_mm_depth/3dpr.stl
+    source_sha256:
+    - 35a0a81b876bca2eb3869192ea0a2a4bbadc6e4d20d9e511934dd1338eda2b3c
+    objects:
+    - name: Zip-tie plus junction
+      filament: 2
+    printed_pieces: 1
+    notes: Print flat without a brim. Check the rounded tie recesses, bridges and
+      socket.
+  - plate: 7
+    catalogue_plate: 7
+    part_id: oobb_part_wire_trunking_zip_tie_2_width_5_height_9_mm_depth_cap_straight_wall_25_mm_depth
+    name: Straight-wall run cap (33.16 mm profile, 25 mm high, 75 mm run)
+    source_stls:
+    - parts/oobb_part_wire_trunking_zip_tie_2_width_5_height_9_mm_depth_cap_straight_wall_25_mm_depth/3dpr.stl
+    source_sha256:
+    - 0823d9eebffa326ef1053cbc433a30ac73e6a8f37c7c52d3e6275b4234423a4a
+    objects:
+    - name: Straight-wall run cap
+      filament: 2
+    printed_pieces: 1
+    notes: Print on end. Keep the hooks clear.
+  - plate: 8
+    catalogue_plate: 8
+    part_id: oobb_part_wire_trunking_zip_tie_2_width_5_height_9_mm_depth_cap_stepped_4_width_45_mm_depth
+    name: Stepped run cap (60 mm profile, 45 mm high, 75 mm run)
+    source_stls:
+    - parts/oobb_part_wire_trunking_zip_tie_2_width_5_height_9_mm_depth_cap_stepped_4_width_45_mm_depth/3dpr.stl
+    source_sha256:
+    - 123fc26eac5c3c8ffe30478e9431e9e2bdb567142f378601fe057f849eda0aa4
+    objects:
+    - name: Stepped run cap
+      filament: 2
+    printed_pieces: 1
+    notes: Print on end. Keep the hooks clear.
+  - plate: 9
+    catalogue_plate: 9
+    part_id: oobb_part_wire_trunking_zip_tie_2_width_16_height_9_mm_depth_cap_straight_wall_25_mm_depth
+    name: Straight-wall run cap (33.16 mm profile, 25 mm high, 240 mm run)
+    source_stls:
+    - parts/oobb_part_wire_trunking_zip_tie_2_width_16_height_9_mm_depth_cap_straight_wall_25_mm_depth/3dpr.stl
+    source_sha256:
+    - 5fd965726867f0103ce0f1a1a3209f35d94914fc385943c200d55f71b8b85ba5
+    objects:
+    - name: Straight-wall run cap
+      filament: 2
+    printed_pieces: 1
+    notes: Print on end. Keep the hooks clear.
+- file: working_2.3mf
+  sha256: 19848e67739478027949fe02bb12c0f97b8d1089c08557117017ecd3c4dca4d9
+  plates:
+  - plate: 1
+    catalogue_plate: 10
+    part_id: oobb_part_wire_trunking_zip_tie_2_width_16_height_9_mm_depth_cap_stepped_4_width_45_mm_depth
+    name: Stepped run cap (60 mm profile, 45 mm high, 240 mm run)
+    source_stls:
+    - parts/oobb_part_wire_trunking_zip_tie_2_width_16_height_9_mm_depth_cap_stepped_4_width_45_mm_depth/3dpr.stl
+    source_sha256:
+    - 21196595a6254f2bf15df4ed695f5e0e3b8d96cf899801191fda39ee219b227d
+    objects:
+    - name: Stepped run cap
+      filament: 2
+    printed_pieces: 1
+    notes: Print on end. Keep the hooks clear.
+  - plate: 2
+    catalogue_plate: 11
+    part_id: oobb_part_wire_trunking_zip_tie_2_width_21_height_9_mm_depth_cap_straight_wall_25_mm_depth
+    name: Straight-wall run cap (33.16 mm profile, 25 mm high, 315 mm run)
+    source_stls:
+    - parts/oobb_part_wire_trunking_zip_tie_2_width_21_height_9_mm_depth_cap_straight_wall_25_mm_depth/3dpr.stl
+    source_sha256:
+    - 026d86ff543b969e0807adf0e65d4974a9da928f448ad619414351c74fa63b82
+    objects:
+    - name: Straight-wall run cap - inlet
+      filament: 2
+    - name: Straight-wall run cap - outlet
+      filament: 2
+    printed_pieces: 2
+    notes: Print on end. Keep the hooks clear.
+  - plate: 3
+    catalogue_plate: 12
+    part_id: oobb_part_wire_trunking_zip_tie_2_width_21_height_9_mm_depth_cap_stepped_4_width_45_mm_depth
+    name: Stepped run cap (60 mm profile, 45 mm high, 315 mm run)
+    source_stls:
+    - parts/oobb_part_wire_trunking_zip_tie_2_width_21_height_9_mm_depth_cap_stepped_4_width_45_mm_depth/3dpr.stl
+    source_sha256:
+    - 7ea3a1c9b6b890650a244f7c8c199ce0a952af06a74c4f2c6579904d83d2c104
+    objects:
+    - name: Stepped run cap - inlet
+      filament: 2
+    - name: Stepped run cap - outlet
+      filament: 2
+    printed_pieces: 2
+    notes: Print on end. Keep the hooks clear.
+  - plate: 4
+    catalogue_plate: 13
+    part_id: oobb_part_wire_trunking_zip_tie_2_width_bend_9_mm_depth_cap_straight_wall_25_mm_depth
+    name: Straight-wall 90 degree bend cap (33.16 mm profile, 26.95 mm high)
+    source_stls:
+    - parts/oobb_part_wire_trunking_zip_tie_2_width_bend_9_mm_depth_cap_straight_wall_25_mm_depth/3dpr.stl
+    source_sha256:
+    - d44cd84b2865344f84f958789fef6c281cc35a37e1443221d3d413b97be6ea9b
+    objects:
+    - name: Straight-wall 90 degree bend cap
+      filament: 2
+    printed_pieces: 1
+    notes: Print roof down. Keep the spring fingers free.
+  - plate: 5
+    catalogue_plate: 14
+    part_id: oobb_part_wire_trunking_zip_tie_2_width_bend_9_mm_depth_cap_stepped_4_width_45_mm_depth
+    name: Stepped 90 degree bend cap (60 mm profile, 46.95 mm high)
+    source_stls:
+    - parts/oobb_part_wire_trunking_zip_tie_2_width_bend_9_mm_depth_cap_stepped_4_width_45_mm_depth/3dpr.stl
+    source_sha256:
+    - 29ff630578d356e47cdb948a379e1decdc903c6e52484120d060c69949d0be0b
+    objects:
+    - name: Stepped 90 degree bend cap
+      filament: 2
+    printed_pieces: 1
+    notes: Print roof down. Keep the spring fingers free.
+  - plate: 6
+    catalogue_plate: 15
+    part_id: oobb_part_wire_trunking_zip_tie_2_width_tee_9_mm_depth_cap_straight_wall_25_mm_depth
+    name: Straight-wall tee cap (33.16 mm profile, 26.95 mm high)
+    source_stls:
+    - parts/oobb_part_wire_trunking_zip_tie_2_width_tee_9_mm_depth_cap_straight_wall_25_mm_depth/3dpr.stl
+    source_sha256:
+    - e3cfde87b931c3d51fbada59437badc0dec636a5b2e3e9a3eff85a5cbc348238
+    objects:
+    - name: Straight-wall tee cap
+      filament: 2
+    printed_pieces: 1
+    notes: Print roof down. Keep the spring fingers free.
+  - plate: 7
+    catalogue_plate: 16
+    part_id: oobb_part_wire_trunking_zip_tie_2_width_tee_9_mm_depth_cap_stepped_4_width_45_mm_depth
+    name: Stepped tee cap (60 mm profile, 46.95 mm high)
+    source_stls:
+    - parts/oobb_part_wire_trunking_zip_tie_2_width_tee_9_mm_depth_cap_stepped_4_width_45_mm_depth/3dpr.stl
+    source_sha256:
+    - 7921fa4a3dc68b5e14de2a10ea3d1de68f29cb9fae66f3e6017c95540b0cb4c4
+    objects:
+    - name: Stepped tee cap
+      filament: 2
+    printed_pieces: 1
+    notes: Print roof down. Keep the spring fingers free.
+  - plate: 8
+    catalogue_plate: 17
+    part_id: oobb_part_wire_trunking_zip_tie_2_width_cross_9_mm_depth_cap_straight_wall_25_mm_depth
+    name: Straight-wall cross cap (33.16 mm profile, 26.95 mm high)
+    source_stls:
+    - parts/oobb_part_wire_trunking_zip_tie_2_width_cross_9_mm_depth_cap_straight_wall_25_mm_depth/3dpr.stl
+    source_sha256:
+    - 5c3dbe29e9ec5994c744507e3ca7decb2a2658c193e9cede3949a01e36f25d24
+    objects:
+    - name: Straight-wall cross cap
+      filament: 2
+    printed_pieces: 1
+    notes: Print roof down. Keep the spring fingers free.
+  - plate: 9
+    catalogue_plate: 18
+    part_id: oobb_part_wire_trunking_zip_tie_2_width_cross_9_mm_depth_cap_stepped_4_width_45_mm_depth
+    name: Stepped cross cap (60 mm profile, 46.95 mm high)
+    source_stls:
+    - parts/oobb_part_wire_trunking_zip_tie_2_width_cross_9_mm_depth_cap_stepped_4_width_45_mm_depth/3dpr.stl
+    source_sha256:
+    - e1195d9a03b4023aad076605cc3dec54afaad8520b56f7efdf8c2324915eeeb3
+    objects:
+    - name: Stepped cross cap
+      filament: 2
+    printed_pieces: 1
+    notes: Print roof down. Keep the spring fingers free.
+- file: working_3.3mf
+  sha256: 43afd085df751358d6fa27e46d857bad07f87f5d22dd22f2f0dc733f69bf1048
+  plates:
+  - plate: 1
+    catalogue_plate: 19
+    part_id: oobb_part_wire_trunking_zip_tie_2_width_15_height_9_mm_depth_cap_straight_wall_25_mm_depth
+    name: Straight-wall run cap (33.16 mm profile, 25 mm high, 225 mm run)
+    source_stls:
+    - parts/oobb_part_wire_trunking_zip_tie_2_width_15_height_9_mm_depth_cap_straight_wall_25_mm_depth/3dpr.stl
+    source_sha256:
+    - ee3014bd17273fa21231b60b5927b46433277bf32e3fa0c46e964003c902488a
+    objects:
+    - name: Straight-wall run cap
+      filament: 2
+    printed_pieces: 1
+    notes: Print on end. Keep the hooks clear.
+  - plate: 2
+    catalogue_plate: 20
+    part_id: oobb_part_wire_trunking_zip_tie_2_width_15_height_9_mm_depth_cap_stepped_4_width_45_mm_depth
+    name: Stepped run cap (60 mm profile, 45 mm high, 225 mm run)
+    source_stls:
+    - parts/oobb_part_wire_trunking_zip_tie_2_width_15_height_9_mm_depth_cap_stepped_4_width_45_mm_depth/3dpr.stl
+    source_sha256:
+    - 5acc2366f3309d6888a25200bb2eb4f2dd96e9d1572183a5bcc37359bf39cb4b
+    objects:
+    - name: Stepped run cap
+      filament: 2
+    printed_pieces: 1
+    notes: Print on end. Keep the hooks clear.
+print_setup:
+  printer: Bambu Lab P1S
+  nozzle_diameter_mm: 0.4
+  filaments:
+  - slot: 2
+    material: PLA
+    preset: Bambu PLA Basic @BBL P1S 0.4 nozzle
+    colour: '#00B1B7'
+  print_settings:
+    process: oobb_base_layer_p1s
+    build_plate: Textured PEI Plate
+    layer_height_mm: 0.2
+    wall_loops: 2
+    infill_density: 30%
+    infill_pattern: tri-hexagon
+    supports_enabled: true
+    support_type: tree(auto)
+format: oobb-print-projects-v1
+scope: collection
+template: source_file/print_profiles/default.3mf
+template_sha256: 2dbe41cec9ed16e34dbe2c74a136f2b2d7bc7ec4a4ba0353d2cfd04c581c8d9e
+description: Open zip-tie strips and slotted cable runs with snap lids and fittings.
+slice_validation:
+- file: working.3mf
+  sha256: a77649904da5a4b08741e06656fec2f71a5a9073a13b021e5739a4d2865dfabe
+  slicer: Bambu Studio 02.09.02.65
+  plates:
+  - plate: 1
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 2
+    gcode_bytes: 627009
+    warnings: ''
+    pause_after_mm: []
+  - plate: 2
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 2
+    gcode_bytes: 1541136
+    warnings: ''
+    pause_after_mm: []
+  - plate: 3
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 2
+    gcode_bytes: 1710504
+    warnings: ''
+    pause_after_mm: []
+  - plate: 4
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 2
+    gcode_bytes: 619731
+    warnings: ''
+    pause_after_mm: []
+  - plate: 5
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 2
+    gcode_bytes: 754136
+    warnings: ''
+    pause_after_mm: []
+  - plate: 6
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 2
+    gcode_bytes: 931543
+    warnings: ''
+    pause_after_mm: []
+  - plate: 7
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 2
+    gcode_bytes: 1157796
+    warnings: ''
+    pause_after_mm: []
+  - plate: 8
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 2
+    gcode_bytes: 1173347
+    warnings: ''
+    pause_after_mm: []
+  - plate: 9
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 2
+    gcode_bytes: 3546632
+    warnings: ''
+    pause_after_mm: []
+- file: working_2.3mf
+  sha256: 19848e67739478027949fe02bb12c0f97b8d1089c08557117017ecd3c4dca4d9
+  slicer: Bambu Studio 02.09.02.65
+  plates:
+  - plate: 1
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 2
+    gcode_bytes: 3494743
+    warnings: ''
+    pause_after_mm: []
+  - plate: 2
+    objects: 2
+    filament_changes: 0
+    filament_slots:
+    - 2
+    gcode_bytes: 4596274
+    warnings: ''
+    pause_after_mm: []
+  - plate: 3
+    objects: 2
+    filament_changes: 0
+    filament_slots:
+    - 2
+    gcode_bytes: 4715105
+    warnings: ''
+    pause_after_mm: []
+  - plate: 4
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 2
+    gcode_bytes: 590679
+    warnings: ''
+    pause_after_mm: []
+  - plate: 5
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 2
+    gcode_bytes: 1456345
+    warnings: ''
+    pause_after_mm: []
+  - plate: 6
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 2
+    gcode_bytes: 766693
+    warnings: ''
+    pause_after_mm: []
+  - plate: 7
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 2
+    gcode_bytes: 2014257
+    warnings: ''
+    pause_after_mm: []
+  - plate: 8
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 2
+    gcode_bytes: 1045516
+    warnings: ''
+    pause_after_mm: []
+  - plate: 9
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 2
+    gcode_bytes: 2674971
+    warnings: ''
+    pause_after_mm: []
+- file: working_3.3mf
+  sha256: 43afd085df751358d6fa27e46d857bad07f87f5d22dd22f2f0dc733f69bf1048
+  slicer: Bambu Studio 02.09.02.65
+  plates:
+  - plate: 1
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 2
+    gcode_bytes: 3356893
+    warnings: ''
+    pause_after_mm: []
+  - plate: 2
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 2
+    gcode_bytes: 3296310
+    warnings: ''
+    pause_after_mm: []

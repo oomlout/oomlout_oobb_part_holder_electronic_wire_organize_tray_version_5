@@ -4,7 +4,7 @@ max_plates_per_file: 9
 total_plates: 28
 files:
 - file: working.3mf
-  sha256: 0d7ca47429ad035e01b0337d32560fed773600a576919f633f6f3e9647238426
+  sha256: eb110326da07040a261b1956b21f520d9334eabf4b83949a8a4d12de5186b556
   plates:
   - plate: 1
     catalogue_plate: 1
@@ -210,7 +210,7 @@ files:
       and install one on each side of the seam. Print the screw joiner countersinks
       down.
 - file: working_2.3mf
-  sha256: 3deca282a70bef59d81bf5a80baa7f29b277df687669b96232ad44cd6dd3c4f9
+  sha256: 050ee69b67e3869143df4c447471fc5ddde9d7590be00f2149006ab8bea767c4
   plates:
   - plate: 1
     catalogue_plate: 10
@@ -420,7 +420,7 @@ files:
       Supports are disabled on this plate. Print both keys flat and install one on
       each side of the seam. Print the screw joiner countersinks down.
 - file: working_3.3mf
-  sha256: 89431704b7e8aa43461bfc19cea596e23222712de90dac1cc10c4ed7e1ffd5e9
+  sha256: 7efd1e0046cfe88d1f8575d23db64de7316ae1ce91393cb1ead00a4f546394af
   plates:
   - plate: 1
     catalogue_plate: 19
@@ -630,7 +630,7 @@ files:
       Supports are disabled on this plate. Print both keys flat and install one on
       each side of the seam. Print the screw joiner countersinks down.
 - file: working_4.3mf
-  sha256: d9448b2cad795679005125990101ab8cec6acac3f23ce239ba5dde0cb1a86147
+  sha256: b9cc09f5f9679da5fccec88b8f61db2ddef9fe0752e6a601d8afc9da375fbde0
   plates:
   - plate: 1
     catalogue_plate: 28
@@ -676,11 +676,10 @@ format: oobb-print-projects-v1
 scope: collection
 template: source_file/print_profiles/default.3mf
 template_sha256: 2dbe41cec9ed16e34dbe2c74a136f2b2d7bc7ec4a4ba0353d2cfd04c581c8d9e
-description: Slotted cable runs, snap-lid junctions and integral end caps with M3
-  screw joiners.
+description: Open zip-tie strips and slotted cable runs with snap lids and fittings.
 slice_validation:
 - file: working.3mf
-  sha256: 0d7ca47429ad035e01b0337d32560fed773600a576919f633f6f3e9647238426
+  sha256: eb110326da07040a261b1956b21f520d9334eabf4b83949a8a4d12de5186b556
   slicer: Bambu Studio 02.09.02.65
   plates:
   - plate: 1
@@ -688,43 +687,49 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 1323557
+    gcode_bytes: 1323576
     warnings: ''
+    pause_after_mm: []
   - plate: 2
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 2237041
+    gcode_bytes: 2237046
     warnings: ''
+    pause_after_mm: []
   - plate: 3
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 3073209
+    gcode_bytes: 3073213
     warnings: ''
+    pause_after_mm: []
   - plate: 4
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 1303223
+    gcode_bytes: 1303206
     warnings: ''
+    pause_after_mm: []
   - plate: 5
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 2256285
+    gcode_bytes: 2256334
     warnings: ''
+    pause_after_mm: []
   - plate: 6
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 3111843
+    gcode_bytes: 3111826
     warnings: ''
+    pause_after_mm: []
   - plate: 7
     objects: 4
     filament_changes: 0
@@ -732,6 +737,7 @@ slice_validation:
     - 2
     gcode_bytes: 723217
     warnings: ''
+    pause_after_mm: []
   - plate: 8
     objects: 4
     filament_changes: 0
@@ -739,6 +745,7 @@ slice_validation:
     - 2
     gcode_bytes: 837150
     warnings: ''
+    pause_after_mm: []
   - plate: 9
     objects: 5
     filament_changes: 0
@@ -746,8 +753,9 @@ slice_validation:
     - 2
     gcode_bytes: 889153
     warnings: ''
+    pause_after_mm: []
 - file: working_2.3mf
-  sha256: 3deca282a70bef59d81bf5a80baa7f29b277df687669b96232ad44cd6dd3c4f9
+  sha256: 050ee69b67e3869143df4c447471fc5ddde9d7590be00f2149006ab8bea767c4
   slicer: Bambu Studio 02.09.02.65
   plates:
   - plate: 1
@@ -757,6 +765,7 @@ slice_validation:
     - 2
     gcode_bytes: 933627
     warnings: ''
+    pause_after_mm: []
   - plate: 2
     objects: 5
     filament_changes: 0
@@ -764,6 +773,7 @@ slice_validation:
     - 2
     gcode_bytes: 1156598
     warnings: ''
+    pause_after_mm: []
   - plate: 3
     objects: 5
     filament_changes: 0
@@ -771,20 +781,23 @@ slice_validation:
     - 2
     gcode_bytes: 1215538
     warnings: ''
+    pause_after_mm: []
   - plate: 4
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 1506565
+    gcode_bytes: 1506532
     warnings: ''
+    pause_after_mm: []
   - plate: 5
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 1586948
+    gcode_bytes: 1586893
     warnings: ''
+    pause_after_mm: []
   - plate: 6
     objects: 5
     filament_changes: 0
@@ -792,6 +805,7 @@ slice_validation:
     - 2
     gcode_bytes: 2028342
     warnings: ''
+    pause_after_mm: []
   - plate: 7
     objects: 5
     filament_changes: 0
@@ -799,13 +813,15 @@ slice_validation:
     - 2
     gcode_bytes: 2047165
     warnings: ''
+    pause_after_mm: []
   - plate: 8
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 955264
+    gcode_bytes: 955216
     warnings: ''
+    pause_after_mm: []
   - plate: 9
     objects: 5
     filament_changes: 0
@@ -813,8 +829,9 @@ slice_validation:
     - 2
     gcode_bytes: 1353649
     warnings: ''
+    pause_after_mm: []
 - file: working_3.3mf
-  sha256: 89431704b7e8aa43461bfc19cea596e23222712de90dac1cc10c4ed7e1ffd5e9
+  sha256: 7efd1e0046cfe88d1f8575d23db64de7316ae1ce91393cb1ead00a4f546394af
   slicer: Bambu Studio 02.09.02.65
   plates:
   - plate: 1
@@ -824,64 +841,73 @@ slice_validation:
     - 2
     gcode_bytes: 1554208
     warnings: ''
+    pause_after_mm: []
   - plate: 2
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 1033017
+    gcode_bytes: 1033149
     warnings: ''
+    pause_after_mm: []
   - plate: 3
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 1477066
+    gcode_bytes: 1477407
     warnings: ''
+    pause_after_mm: []
   - plate: 4
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 1710665
+    gcode_bytes: 1710634
     warnings: ''
+    pause_after_mm: []
   - plate: 5
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 1087371
+    gcode_bytes: 1087299
     warnings: ''
+    pause_after_mm: []
   - plate: 6
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 1610350
+    gcode_bytes: 1610594
     warnings: ''
+    pause_after_mm: []
   - plate: 7
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 1964599
+    gcode_bytes: 1964578
     warnings: ''
+    pause_after_mm: []
   - plate: 8
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 1185552
+    gcode_bytes: 1185701
     warnings: ''
+    pause_after_mm: []
   - plate: 9
     objects: 5
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 1785737
+    gcode_bytes: 1785862
     warnings: ''
+    pause_after_mm: []
 - file: working_4.3mf
-  sha256: d9448b2cad795679005125990101ab8cec6acac3f23ce239ba5dde0cb1a86147
+  sha256: b9cc09f5f9679da5fccec88b8f61db2ddef9fe0752e6a601d8afc9da375fbde0
   slicer: Bambu Studio 02.09.02.65
   plates:
   - plate: 1
@@ -891,3 +917,4 @@ slice_validation:
     - 2
     gcode_bytes: 2190166
     warnings: ''
+    pause_after_mm: []

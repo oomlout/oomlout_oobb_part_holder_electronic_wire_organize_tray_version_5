@@ -323,7 +323,7 @@ class PublishedTrunkingTests(unittest.TestCase):
             folder = ROOT / "parts" / identity
             with self.subTest(part=identity):
                 bodies = trimesh.load_mesh(folder / "3dpr.stl").split(only_watertight=False, repair=False)
-                self.assertEqual(len(bodies), 4 if record.get("integral_end_roof") else 5)
+                self.assertEqual(len(bodies), len(record["printed_pieces"]))
                 self.assertTrue(all(mesh.is_volume for mesh in bodies))
                 np.testing.assert_allclose([mesh.bounds[0,2] for mesh in bodies], 0, atol=0.001)
                 if record["trunking_kind"] in ("upright_bend", "upright_tee", "upright_cross"):
@@ -407,7 +407,7 @@ class PublishedTrunkingTests(unittest.TestCase):
 
         for record, identity, _ in designs():
             kind = record["trunking_kind"].removeprefix("upright_")
-            if kind in ("run", "base_down_run", "rise"):
+            if kind in ("run", "base_down_run", "rise", "zip_tie", "zip_tie_cap"):
                 continue
             width, depth = record["width"], record["depth"]
             key_x = (3.65+width*7.5-0.82)/2 if width < 3 else 11.25

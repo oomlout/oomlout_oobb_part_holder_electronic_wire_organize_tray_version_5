@@ -1,0 +1,34 @@
+{
+  "file": "3dpr_layered.3mf",
+  "sha256": "238debf90bbc83b3fb90a9445d0b74cbb2bf05d8e44ddffb796e5809b6595e81",
+  "copies": 5,
+  "height_mm": 45,
+  "slots": [
+    2,
+    4,
+    2,
+    4,
+    2
+  ],
+  "tool_changes_z_and_slot": [
+    [
+      9.2,
+      4
+    ],
+    [
+      18.2,
+      2
+    ],
+    [
+      27.2,
+      4
+    ],
+    [
+      36.2,
+      2
+    ]
+  ],
+  "layers": 225,
+  "support_free": true,
+  "warnings": "It seems object 5 stacked copies - Zip-tie plus junction (30 mm wide, 9 mm high) (1 of 1) has floating cantilever. Please re-orient the object or enable support generation."
+}

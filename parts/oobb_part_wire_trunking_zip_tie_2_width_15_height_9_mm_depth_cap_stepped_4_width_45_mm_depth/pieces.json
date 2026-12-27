@@ -1,0 +1,16 @@
+[
+  {
+    "parent": "oobb_part_wire_trunking_zip_tie_2_width_15_height_9_mm_depth_cap_stepped_4_width_45_mm_depth",
+    "index": 1,
+    "role": "cap",
+    "name": "Stepped run cap",
+    "folder": "part_1",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/5so52n_1",
+      "bip": "https://oom.lt/bip/nest_immune_narrow_ten_1",
+      "md5": "https://oom.lt/md5/948e36_1",
+      "oomp": "https://oom.lt/oomp/oobb_part_wire_trunking_zip_tie_2_width_15_height_9_mm_depth_cap_stepped_4_width_45_mm_depth_1"
+    }
+  }
+]

@@ -1,0 +1,11 @@
+parent: oobb_part_wire_trunking_base_down_1_5_width_16_height_27_mm_depth_2_pitch
+index: 3
+role: key_left
+name: Puzzle key 1
+folder: part_3
+plate: 1
+links:
+  a: https://oom.lt/a/81ag2a_3
+  bip: https://oom.lt/bip/social_october_remind_piano_3
+  md5: https://oom.lt/md5/cdf322_3
+  oomp: https://oom.lt/oomp/oobb_part_wire_trunking_base_down_1_5_width_16_height_27_mm_depth_2_pitch_3

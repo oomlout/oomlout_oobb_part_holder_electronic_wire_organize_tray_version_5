@@ -1,0 +1,11 @@
+parent: oobb_part_wire_trunking_base_down_1_width_16_height_27_mm_depth_2_pitch
+index: 4
+role: key_right
+name: Puzzle key 2
+folder: part_4
+plate: 1
+links:
+  a: https://oom.lt/a/3rfpeb_4
+  bip: https://oom.lt/bip/gather_foam_melt_city_4
+  md5: https://oom.lt/md5/606b42_4
+  oomp: https://oom.lt/oomp/oobb_part_wire_trunking_base_down_1_width_16_height_27_mm_depth_2_pitch_4

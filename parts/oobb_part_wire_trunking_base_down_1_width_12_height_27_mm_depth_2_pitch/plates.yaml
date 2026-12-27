@@ -4,7 +4,7 @@ max_plates_per_file: 9
 total_plates: 1
 files:
 - file: working.3mf
-  sha256: 74fc96f6fff4918d05f668b563ec3d24d52eb2798a514243772b370cd15d34b2
+  sha256: 7664861e82bedd680bc8b539225db8228e2d5e2107d91641d72fce6e66079782
   plates:
   - plate: 1
     catalogue_plate: 1
@@ -52,7 +52,7 @@ template: source_file/print_profiles/default.3mf
 template_sha256: 2dbe41cec9ed16e34dbe2c74a136f2b2d7bc7ec4a4ba0353d2cfd04c581c8d9e
 slice_validation:
 - file: working.3mf
-  sha256: 74fc96f6fff4918d05f668b563ec3d24d52eb2798a514243772b370cd15d34b2
+  sha256: 7664861e82bedd680bc8b539225db8228e2d5e2107d91641d72fce6e66079782
   slicer: Bambu Studio 02.09.02.65
   plates:
   - plate: 1
@@ -62,3 +62,4 @@ slice_validation:
     - 2
     gcode_bytes: 1784764
     warnings: ''
+    pause_after_mm: []

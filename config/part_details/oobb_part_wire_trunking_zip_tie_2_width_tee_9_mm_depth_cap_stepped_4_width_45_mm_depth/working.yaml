@@ -1,0 +1,46 @@
+taxonomy_1: oobb
+taxonomy_2: part
+taxonomy_3: wire_trunking
+taxonomy_4: zip_tie
+taxonomy_5: 2_width
+taxonomy_6: tee
+taxonomy_7: 9_mm_depth
+taxonomy_8: cap
+taxonomy_9: stepped_4_width
+taxonomy_10: 45_mm_depth
+catalogue_order: 72
+trunking_kind: zip_tie_cap
+oobb_type: trunking_zip_tie_cap
+run_scad: true
+run_solidcraft: false
+base_id: oobb_part_wire_trunking_zip_tie_2_width_tee_9_mm_depth
+width: 2
+depth: 45
+zip_shape: tee
+cap_profile: stepped_4_width
+material: PLA
+revision: B
+design_source: Workshop brief. Snap cover over the matching zip-tie path.
+fit_status: Digital fit only. Check snap travel, tie heads and release on a short print.
+wall_mm: 1.23
+roof_mm: 1.6
+side_gap_mm: 0.35
+seam_gap_mm: 0.4
+relief_mm: 1.15
+relief_height_mm: 13.72
+roof_width_units: 4
+step_clearance_mm: 0.6
+window_offset_mm: 6
+window_width_mm: 5.8
+window_bottom_mm: 11.6
+window_height_mm: 3.4
+overlap_mm: 11
+lip_clearance_mm: 0.35
+clip_width_mm: 4.8
+clip_engagement_mm: 0.9
+printed_pieces:
+- index: 1
+  role: cap
+  name: Stepped tee cap
+  source: 3dpr
+  color: teal

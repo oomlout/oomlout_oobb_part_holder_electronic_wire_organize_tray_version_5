@@ -1,0 +1,11 @@
+parent: oobb_part_wire_trunking_base_down_1_width_12_height_21_mm_depth_3_pitch
+index: 5
+role: screw_joiner
+name: M3 screw joiner
+folder: part_5
+plate: 1
+links:
+  a: https://oom.lt/a/7hv3if_5
+  bip: https://oom.lt/bip/scale_voice_pumpkin_excite_5
+  md5: https://oom.lt/md5/c01eae_5
+  oomp: https://oom.lt/oomp/oobb_part_wire_trunking_base_down_1_width_12_height_21_mm_depth_3_pitch_5

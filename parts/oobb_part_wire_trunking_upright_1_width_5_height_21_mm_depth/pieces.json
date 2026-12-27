@@ -1,0 +1,72 @@
+[
+  {
+    "parent": "oobb_part_wire_trunking_upright_1_width_5_height_21_mm_depth",
+    "index": 1,
+    "role": "base",
+    "name": "Base",
+    "folder": "part_1",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/4dwfor_1",
+      "bip": "https://oom.lt/bip/idea_entry_alert_rocket_1",
+      "md5": "https://oom.lt/md5/706974_1",
+      "oomp": "https://oom.lt/oomp/oobb_part_wire_trunking_upright_1_width_5_height_21_mm_depth_1"
+    }
+  },
+  {
+    "parent": "oobb_part_wire_trunking_upright_1_width_5_height_21_mm_depth",
+    "index": 2,
+    "role": "cap",
+    "name": "Snap lid",
+    "folder": "part_2",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/4dwfor_2",
+      "bip": "https://oom.lt/bip/idea_entry_alert_rocket_2",
+      "md5": "https://oom.lt/md5/706974_2",
+      "oomp": "https://oom.lt/oomp/oobb_part_wire_trunking_upright_1_width_5_height_21_mm_depth_2"
+    }
+  },
+  {
+    "parent": "oobb_part_wire_trunking_upright_1_width_5_height_21_mm_depth",
+    "index": 3,
+    "role": "key_left",
+    "name": "Puzzle key 1",
+    "folder": "part_3",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/4dwfor_3",
+      "bip": "https://oom.lt/bip/idea_entry_alert_rocket_3",
+      "md5": "https://oom.lt/md5/706974_3",
+      "oomp": "https://oom.lt/oomp/oobb_part_wire_trunking_upright_1_width_5_height_21_mm_depth_3"
+    }
+  },
+  {
+    "parent": "oobb_part_wire_trunking_upright_1_width_5_height_21_mm_depth",
+    "index": 4,
+    "role": "key_right",
+    "name": "Puzzle key 2",
+    "folder": "part_4",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/4dwfor_4",
+      "bip": "https://oom.lt/bip/idea_entry_alert_rocket_4",
+      "md5": "https://oom.lt/md5/706974_4",
+      "oomp": "https://oom.lt/oomp/oobb_part_wire_trunking_upright_1_width_5_height_21_mm_depth_4"
+    }
+  },
+  {
+    "parent": "oobb_part_wire_trunking_upright_1_width_5_height_21_mm_depth",
+    "index": 5,
+    "role": "screw_joiner",
+    "name": "M3 screw joiner",
+    "folder": "part_5",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/4dwfor_5",
+      "bip": "https://oom.lt/bip/idea_entry_alert_rocket_5",
+      "md5": "https://oom.lt/md5/706974_5",
+      "oomp": "https://oom.lt/oomp/oobb_part_wire_trunking_upright_1_width_5_height_21_mm_depth_5"
+    }
+  }
+]

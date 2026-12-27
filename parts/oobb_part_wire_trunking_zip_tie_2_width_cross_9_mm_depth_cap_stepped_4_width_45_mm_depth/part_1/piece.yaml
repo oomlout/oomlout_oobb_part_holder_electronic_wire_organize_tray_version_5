@@ -1,0 +1,11 @@
+parent: oobb_part_wire_trunking_zip_tie_2_width_cross_9_mm_depth_cap_stepped_4_width_45_mm_depth
+index: 1
+role: cap
+name: Stepped cross cap
+folder: part_1
+plate: 1
+links:
+  a: https://oom.lt/a/6wqqhn_1
+  bip: https://oom.lt/bip/rain_print_giggle_drama_1
+  md5: https://oom.lt/md5/b11559_1
+  oomp: https://oom.lt/oomp/oobb_part_wire_trunking_zip_tie_2_width_cross_9_mm_depth_cap_stepped_4_width_45_mm_depth_1

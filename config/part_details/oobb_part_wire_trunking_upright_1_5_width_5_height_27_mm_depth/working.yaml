@@ -1,0 +1,77 @@
+width: 1.5
+height: 5
+depth: 27
+taxonomy_1: oobb
+taxonomy_2: part
+taxonomy_3: wire_trunking_upright
+taxonomy_4: 1_5_width
+taxonomy_5: 5_height
+taxonomy_6: 27_mm_depth
+oobb_type: trunking_upright
+trunking_kind: upright_run
+mounting_hole_size: m6
+solid_span_mm: 60.0
+slot_angle_deg: 45.0
+sill_extra_lines: 2
+sill_line_width_mm: 0.41
+sill_overlap_mm: 5.0
+paired_floor_sockets: true
+cap_interlock_depth_mm: 5.0
+cap_catch_edge_inset_mm: 0.0
+wall_mm: 0.82
+skirt_wall_mm: 0.82
+straight_cap_depth_mm: 10.5
+finger_flare_mm: 0.0
+rim_barb_mm: 3.0
+wall_inset_mm: 3.0
+joint_boss_height_mm: 5.0
+link_skirt_depth_mm: 1.75
+compact_floor_keys: true
+key_head_width_mm: 5.0
+key_neck_width_mm: 3.0
+key_neck_reach_mm: 2.0
+key_lobe_length_mm: 2.2
+key_thickness_mm: 2.4
+key_clearance_mm: 0.18
+key_detent_mm: 0.26
+puzzle_joint: true
+scad_companions:
+- cap
+- link
+- screw_joiner
+scad_shared_recipes:
+  screw_joiner: get_trunking_screw_joiner
+  link: get_trunking_upright_link
+catalogue_order: 10
+run_scad: true
+run_solidcraft: false
+material: PLA
+pitch_mm: 15
+design_source: Existing trunking release 2bb482f
+fit_status: Digital fit only. Check printed key retention and lid force.
+printed_pieces:
+- index: 1
+  role: base
+  name: Base
+  source: 3dpr_base
+  color: teal
+- index: 2
+  role: cap
+  name: Snap lid
+  source: 3dpr_cap
+  color: teal
+- index: 3
+  role: key_left
+  name: Puzzle key 1
+  source: 3dpr_link
+  color: yellow
+- index: 4
+  role: key_right
+  name: Puzzle key 2
+  source: 3dpr_link
+  color: yellow
+- index: 5
+  role: screw_joiner
+  name: M3 screw joiner
+  source: 3dpr_screw_joiner
+  color: yellow

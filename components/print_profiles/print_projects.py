@@ -176,6 +176,27 @@ def publish_print_projects(*, plates, template, repo_root, title, description=No
     return [root / name / "plates.yaml" for name in sets]
 
 
+def check_pause(gcode, expected_height):
+    """Read the completed layer height at each actual Bambu pause command."""
+    heights = []
+    last_height = None
+    supports = False
+    with gcode.open("rb") as stream:
+        for line in stream:
+            if line.startswith(b"; Z_HEIGHT:"):
+                last_height = float(line.split(b":", 1)[1])
+            elif line.startswith(b"; FEATURE: Support"):
+                supports = True
+            elif line.strip() == b"M400 U1":
+                heights.append(last_height)
+    expected = [] if expected_height is None else [expected_height]
+    if heights != expected:
+        raise ValueError(f"Expected pauses {expected}, got {heights} in {gcode}")
+    if expected_height is not None and supports:
+        raise ValueError(f"Support toolpaths could block insertion in {gcode}")
+    return heights
+
+
 def slice_print_projects(indexes, *, executable=None):
     """Slice every listed file and compare Studio's per-plate objects with the saved project."""
     executable = (executable or os.environ.get("BAMBU_STUDIO_EXE") or shutil.which("bambu-studio")
@@ -208,12 +229,14 @@ def slice_print_projects(indexes, *, executable=None):
                 ids = list(range(1, len(saved)+1))
                 if report["return_code"] or [p["id"] for p in rows] != ids or len(saved) != len(volume["plates"]):
                     raise ValueError(f"Unexpected sliced plate count for {project}")
+                pauses = {}
                 for p, objects, row in zip(rows, saved, volume["plates"], strict=True):
                     gcode = scratch / f"plate_{p['id']}.gcode"
                     if (Counter(o["name"] for o in p["objects"]) != objects
                             or objects != Counter(o["name"] for o in row["objects"])
                             or not gcode.is_file() or not gcode.stat().st_size or p["warning_message"]):
                         raise ValueError(f"Inspect {project} plate {p['id']}: {p['warning_message']} / sliced objects {p['objects']}")
+                    pauses[p["id"]] = check_pause(gcode, row.get("pause_after_mm"))
                 with (scratch / "plate_1.gcode").open("rb") as stream:
                     version = re.search(rb"Bambu\s*Studio\s+([0-9.]+)", stream.read(8192), re.I)
                 checks.append(dict(file=project.name, sha256=volume["sha256"],
@@ -221,7 +244,7 @@ def slice_print_projects(indexes, *, executable=None):
                                    plates=[dict(plate=p["id"], objects=len(p["objects"]), filament_changes=p["filament_change_times"],
                                                 filament_slots=[f["id"] for f in p["filaments"]],
                                                 gcode_bytes=(scratch/f"plate_{p['id']}.gcode").stat().st_size,
-                                                warnings=p["warning_message"]) for p in rows]))
+                                                warnings=p["warning_message"], pause_after_mm=pauses[p["id"]]) for p in rows]))
             print(f"Sliced {project}: {len(rows)} plates, {sum(sum(r.values()) for r in saved)} objects, no plate warnings.", flush=True)
         with output_lock(index.parents[2] / "output"), tempfile.TemporaryDirectory(dir=index.parent) as tmp:
             current = yaml.safe_load(index.read_bytes())

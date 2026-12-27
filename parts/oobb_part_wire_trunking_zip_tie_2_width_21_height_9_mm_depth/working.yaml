@@ -1,0 +1,551 @@
+assumptions: &id001
+- The 315 mm installed pitch excludes the projecting tongue.
+- Mount size and tie dimensions are proposed. No general hole grid across tie paths.
+- Square seam faces mate across the full width. The side recesses guide the tie clear
+  of the outer faces.
+- Rotate 45 degrees on the plate, from front right to back left to avoid the exclusion
+  area.
+bed_margin_mm: 3
+bip_39_2_word_array:
+- antique
+- impact
+bip_39_2_word_no_space: antiqueimpact
+bip_39_2_word_space: antique impact
+bip_39_2_word_underscore: antique_impact
+bip_39_3_word_array:
+- antique
+- impact
+- action
+bip_39_3_word_no_space: antiqueimpactaction
+bip_39_3_word_space: antique impact action
+bip_39_3_word_underscore: antique_impact_action
+bip_39_4_word_array:
+- antique
+- impact
+- action
+- agent
+bip_39_4_word_no_space: antiqueimpactactionagent
+bip_39_4_word_space: antique impact action agent
+bip_39_4_word_underscore: antique_impact_action_agent
+bip_39_full_array:
+- antique
+- impact
+- action
+- agent
+- tree
+- diary
+- lawsuit
+- dinner
+- nature
+- book
+- result
+- ranch
+bip_39_full_no_space: antiqueimpactactionagenttreediarylawsuitdinnernaturebookresultranch
+bip_39_full_space: antique impact action agent tree diary lawsuit dinner nature book
+  result ranch
+bip_39_full_underscore: antique_impact_action_agent_tree_diary_lawsuit_dinner_nature_book_result_ranch
+catalogue_order: 59
+depth: 9
+design_source: Workshop brief, 26 December 2026. Open strip for wires held by transverse
+  cable ties.
+directory: parts/oobb_part_wire_trunking_zip_tie_2_width_21_height_9_mm_depth
+edge_radius_mm: 1.5
+filter: zip_tie
+first_mount_mm: 32.5
+first_passage_mm: 17.5
+fit_status: Digital checks only. Test tie seating in both rounded side recesses, the
+  bridges, stacked release, screw seating and joint fit before batch production.
+hardware: &id002
+  mounts: M3 countersunk, length to suit substrate
+  seam: One M3 x 8 mm countersunk machine screw and one M3 hex nut per joint
+  ties: 10 nylon ties, provisional envelope 4.8 by 1.5 mm
+head_width_mm: 15
+height: 21
+id: oobb_part_wire_trunking_zip_tie_2_width_21_height_9_mm_depth
+id_no_class: oobb_part_wire_trunking_zip_tie_2_width_21_height_9_mm_depth
+id_no_size: oobb_part_wire_trunking_zip_tie_2_width_21_height_9_mm_depth
+id_no_type: oobb_part_wire_trunking_zip_tie_2_width_21_height_9_mm_depth
+id_oobb: oobb_part_wire_trunking_zip_tie_2_width_21_height_9_mm_depth
+kwargs:
+  assumptions:
+  - The 315 mm installed pitch excludes the projecting tongue.
+  - Mount size and tie dimensions are proposed. No general hole grid across tie paths.
+  - Square seam faces mate across the full width. The side recesses guide the tie
+    clear of the outer faces.
+  - Rotate 45 degrees on the plate, from front right to back left to avoid the exclusion
+    area.
+  bed_margin_mm: 3
+  catalogue_order: 59
+  depth: 9
+  design_source: Workshop brief, 26 December 2026. Open strip for wires held by transverse
+    cable ties.
+  edge_radius_mm: 1.5
+  filter: zip_tie
+  first_mount_mm: 32.5
+  first_passage_mm: 17.5
+  fit_status: Digital checks only. Test tie seating in both rounded side recesses,
+    the bridges, stacked release, screw seating and joint fit before batch production.
+  hardware:
+    mounts: M3 countersunk, length to suit substrate
+    seam: One M3 x 8 mm countersunk machine screw and one M3 hex nut per joint
+    ties: 10 nylon ties, provisional envelope 4.8 by 1.5 mm
+  head_width_mm: 15
+  height: 21
+  lock_center_mm: 6
+  lock_length_mm: 8
+  lock_size: m3
+  material: PLA
+  modes:
+  - 3dpr
+  mount_size: m3
+  navigation: false
+  neck_length_mm: 2
+  neck_width_mm: 10
+  nut_seat_mm: 3.8
+  nut_thickness_mm: 2.4
+  oomp_mode: project
+  oomp_run: true
+  overwrite: true
+  passage_flare_mm: 1
+  passage_height_mm: 3
+  passage_width_mm: 6.4
+  pitch_mm: 15
+  print_angle_deg: 45
+  printed_pieces:
+  - color: teal
+    index: 1
+    name: Zip-tie strip
+    role: strip
+    source: 3dpr
+  revision: B
+  shoulder_run_mm: 2.5
+  socket_gap_mm: 0.25
+  stack_copies: 5
+  stack_slots:
+  - 2
+  - 4
+  stack_source: organization_storage_drawer_unit b83515b, action_make_layered.py.
+    Alternate whole 9 mm copies.
+  station_pitch_mm: 30
+  taxonomy_1: oobb
+  taxonomy_2: part
+  taxonomy_3: wire_trunking
+  taxonomy_4: zip_tie
+  taxonomy_5: 2_width
+  taxonomy_6: 21_height
+  taxonomy_7: 9_mm_depth
+  tie_bend_radius_mm: 2.5
+  tie_side_clearance_mm: 0.1
+  tie_thickness_mm: 1.5
+  tie_width_mm: 4.8
+  tip_chamfer_mm: 1.5
+  tongue_reach_mm: 12
+  tongue_thickness_mm: 5.2
+  trunking_kind: zip_tie
+  typ: all
+  vertical_gap_mm: 0.25
+  width: 2
+  zip_shape: straight
+link_github: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_wire_trunking_zip_tie_2_width_21_height_9_mm_depth
+link_main: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_wire_trunking_zip_tie_2_width_21_height_9_mm_depth
+link_redirect: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_wire_trunking_zip_tie_2_width_21_height_9_mm_depth
+lock_center_mm: 6
+lock_length_mm: 8
+lock_size: m3
+material: PLA
+md5: 09ee380a027e7e7a9f89f2936332df58
+md5_10: 09ee380a02
+md5_10_upper: 09EE380A02
+md5_5: 09ee3
+md5_5_upper: 09EE3
+md5_6: 09ee38
+md5_6_alpha: dy60yo
+md5_6_alpha_legacy: dy60
+md5_6_alpha_upper: DY60YO
+md5_6_upper: 09EE38
+mount_size: m3
+name: Oobb Part Wire Trunking Zip Tie 2 Width 21 Height 9 Mm Depth
+name_no_class: Oobb Part Wire Trunking Zip Tie 2 Width 21 Height 9 Mm Depth
+name_no_size: Oobb Part Wire Trunking Zip Tie 2 Width 21 Height 9 Mm Depth
+name_no_type: Oobb Part Wire Trunking Zip Tie 2 Width 21 Height 9 Mm Depth
+name_proper: Oobb Part Wire Trunking Zip Tie 2 Width 21 Height 9 Mm Depth
+name_space: oobb part wire trunking zip tie 2 width 21 height 9 mm depth
+name_upper: OOBB PART WIRE TRUNKING ZIP TIE 2 WIDTH 21 HEIGHT 9 MM DEPTH
+navigation: false
+neck_length_mm: 2
+neck_width_mm: 10
+nut_seat_mm: 3.8
+nut_thickness_mm: 2.4
+oobb_details:
+  assumptions: *id001
+  bed_margin_mm: 3
+  catalogue_order: 59
+  depth: 9
+  design_source: Workshop brief, 26 December 2026. Open strip for wires held by transverse
+    cable ties.
+  edge_radius_mm: 1.5
+  first_mount_mm: 32.5
+  first_passage_mm: 17.5
+  fit_status: Digital checks only. Test tie seating in both rounded side recesses,
+    the bridges, stacked release, screw seating and joint fit before batch production.
+  hardware: *id002
+  head_width_mm: 15
+  height: 21
+  lock_center_mm: 6
+  lock_length_mm: 8
+  lock_size: m3
+  material: PLA
+  mount_size: m3
+  neck_length_mm: 2
+  neck_width_mm: 10
+  nut_seat_mm: 3.8
+  nut_thickness_mm: 2.4
+  oobb_type: trunking_zip_tie
+  passage_flare_mm: 1
+  passage_height_mm: 3
+  passage_width_mm: 6.4
+  pitch_mm: 15
+  print_angle_deg: 45
+  printed_pieces: &id007
+  - color: teal
+    index: 1
+    name: Zip-tie strip
+    role: strip
+    source: 3dpr
+  revision: B
+  run_scad: true
+  run_solidcraft: false
+  shoulder_run_mm: 2.5
+  socket_gap_mm: 0.25
+  stack_copies: 5
+  stack_slots: &id008
+  - 2
+  - 4
+  stack_source: organization_storage_drawer_unit b83515b, action_make_layered.py.
+    Alternate whole 9 mm copies.
+  station_pitch_mm: 30
+  taxonomy_1: oobb
+  taxonomy_2: part
+  taxonomy_3: wire_trunking
+  taxonomy_4: zip_tie
+  taxonomy_5: 2_width
+  taxonomy_6: 21_height
+  taxonomy_7: 9_mm_depth
+  tie_bend_radius_mm: 2.5
+  tie_side_clearance_mm: 0.1
+  tie_thickness_mm: 1.5
+  tie_width_mm: 4.8
+  tip_chamfer_mm: 1.5
+  tongue_reach_mm: 12
+  tongue_thickness_mm: 5.2
+  trunking_kind: zip_tie
+  vertical_gap_mm: 0.25
+  width: 2
+  zip_shape: straight
+oobb_name: trunking_zip_tie
+oobb_type: trunking_zip_tie
+oomlout_ai_roboclick_1:
+  action_name: step_0_jinja_template_label_oomp.svg
+  actions:
+  - command: text_jinja_template
+    convert_to_pdf: false
+    convert_to_png: false
+    dict_data:
+      assumptions: &id003
+      - The 315 mm installed pitch excludes the projecting tongue.
+      - Mount size and tie dimensions are proposed. No general hole grid across tie
+        paths.
+      - Square seam faces mate across the full width. The side recesses guide the
+        tie clear of the outer faces.
+      - Rotate 45 degrees on the plate, from front right to back left to avoid the
+        exclusion area.
+      bed_margin_mm: 3
+      catalogue_order: 59
+      depth: 9
+      design_source: Workshop brief, 26 December 2026. Open strip for wires held by
+        transverse cable ties.
+      directory: parts\oobb_part_wire_trunking_zip_tie_2_width_21_height_9_mm_depth
+      edge_radius_mm: 1.5
+      first_mount_mm: 32.5
+      first_passage_mm: 17.5
+      fit_status: Digital checks only. Test tie seating in both rounded side recesses,
+        the bridges, stacked release, screw seating and joint fit before batch production.
+      hardware: &id004
+        mounts: M3 countersunk, length to suit substrate
+        seam: One M3 x 8 mm countersunk machine screw and one M3 hex nut per joint
+        ties: 10 nylon ties, provisional envelope 4.8 by 1.5 mm
+      head_width_mm: 15
+      height: 21
+      lock_center_mm: 6
+      lock_length_mm: 8
+      lock_size: m3
+      material: PLA
+      mount_size: m3
+      name: oobb_part_wire_trunking_zip_tie_2_width_21_height_9_mm_depth
+      name_proper: Oobb Part Wire Trunking Zip Tie 2 Width 21 Height 9 Mm Depth
+      name_space: oobb part wire trunking zip tie 2 width 21 height 9 mm depth
+      name_upper: OOBB PART WIRE TRUNKING ZIP TIE 2 WIDTH 21 HEIGHT 9 MM DEPTH
+      neck_length_mm: 2
+      neck_width_mm: 10
+      nut_seat_mm: 3.8
+      nut_thickness_mm: 2.4
+      oobb_details:
+        assumptions: *id003
+        bed_margin_mm: 3
+        catalogue_order: 59
+        depth: 9
+        design_source: Workshop brief, 26 December 2026. Open strip for wires held
+          by transverse cable ties.
+        edge_radius_mm: 1.5
+        first_mount_mm: 32.5
+        first_passage_mm: 17.5
+        fit_status: Digital checks only. Test tie seating in both rounded side recesses,
+          the bridges, stacked release, screw seating and joint fit before batch production.
+        hardware: *id004
+        head_width_mm: 15
+        height: 21
+        lock_center_mm: 6
+        lock_length_mm: 8
+        lock_size: m3
+        material: PLA
+        mount_size: m3
+        neck_length_mm: 2
+        neck_width_mm: 10
+        nut_seat_mm: 3.8
+        nut_thickness_mm: 2.4
+        oobb_type: trunking_zip_tie
+        passage_flare_mm: 1
+        passage_height_mm: 3
+        passage_width_mm: 6.4
+        pitch_mm: 15
+        print_angle_deg: 45
+        printed_pieces: &id005
+        - color: teal
+          index: 1
+          name: Zip-tie strip
+          role: strip
+          source: 3dpr
+        revision: B
+        run_scad: true
+        run_solidcraft: false
+        shoulder_run_mm: 2.5
+        socket_gap_mm: 0.25
+        stack_copies: 5
+        stack_slots: &id006
+        - 2
+        - 4
+        stack_source: organization_storage_drawer_unit b83515b, action_make_layered.py.
+          Alternate whole 9 mm copies.
+        station_pitch_mm: 30
+        taxonomy_1: oobb
+        taxonomy_2: part
+        taxonomy_3: wire_trunking
+        taxonomy_4: zip_tie
+        taxonomy_5: 2_width
+        taxonomy_6: 21_height
+        taxonomy_7: 9_mm_depth
+        tie_bend_radius_mm: 2.5
+        tie_side_clearance_mm: 0.1
+        tie_thickness_mm: 1.5
+        tie_width_mm: 4.8
+        tip_chamfer_mm: 1.5
+        tongue_reach_mm: 12
+        tongue_thickness_mm: 5.2
+        trunking_kind: zip_tie
+        vertical_gap_mm: 0.25
+        width: 2
+        zip_shape: straight
+      oobb_type: trunking_zip_tie
+      passage_flare_mm: 1
+      passage_height_mm: 3
+      passage_width_mm: 6.4
+      pitch_mm: 15
+      print_angle_deg: 45
+      printed_pieces: *id005
+      revision: B
+      run_scad: true
+      run_solidcraft: false
+      shoulder_run_mm: 2.5
+      socket_gap_mm: 0.25
+      stack_copies: 5
+      stack_slots: *id006
+      stack_source: organization_storage_drawer_unit b83515b, action_make_layered.py.
+        Alternate whole 9 mm copies.
+      station_pitch_mm: 30
+      taxonomy_1: oobb
+      taxonomy_10: ''
+      taxonomy_11: ''
+      taxonomy_12: ''
+      taxonomy_13: ''
+      taxonomy_14: ''
+      taxonomy_15: ''
+      taxonomy_2: part
+      taxonomy_3: wire_trunking
+      taxonomy_4: zip_tie
+      taxonomy_5: 2_width
+      taxonomy_6: 21_height
+      taxonomy_7: 9_mm_depth
+      taxonomy_8: ''
+      taxonomy_9: ''
+      tie_bend_radius_mm: 2.5
+      tie_side_clearance_mm: 0.1
+      tie_thickness_mm: 1.5
+      tie_width_mm: 4.8
+      tip_chamfer_mm: 1.5
+      tongue_reach_mm: 12
+      tongue_thickness_mm: 5.2
+      trunking_kind: zip_tie
+      url_chat: ''
+      vertical_gap_mm: 0.25
+      width: 2
+      zip_shape: straight
+    dict_data_files: {}
+    dict_data_files_exists: {}
+    file_output: label_oomp.svg
+    file_template: C:\gh\oomlout_oobb_part_holder_electronic_wire_organize_tray_version_5\source_file\template_jinja\template_jinja_label_oomlout_76_2_mm_50_8_mm\working.svg.j2
+    search_and_replace: []
+  file_test: label_oomp.pdf
+  retries_until_complete: 0
+oomp_key: oomp_oobb_part_wire_trunking_zip_tie_2_width_21_height_9_mm_depth
+passage_flare_mm: 1
+passage_height_mm: 3
+passage_width_mm: 6.4
+pitch_mm: 15
+print_angle_deg: 45
+printed_pieces: *id007
+project_name: C:\gh\oomlout_oobb_part_holder_electronic_wire_organize_tray_version_5
+revision: B
+run_scad: true
+run_solidcraft: false
+shoulder_run_mm: 2.5
+socket_gap_mm: 0.25
+stack_copies: 5
+stack_slots: *id008
+stack_source: organization_storage_drawer_unit b83515b, action_make_layered.py. Alternate
+  whole 9 mm copies.
+station_pitch_mm: 30
+taxonomy_1: oobb
+taxonomy_10: ''
+taxonomy_11: ''
+taxonomy_12: ''
+taxonomy_13: ''
+taxonomy_14: ''
+taxonomy_15: ''
+taxonomy_1_capital: Oobb
+taxonomy_1_first_letter: o
+taxonomy_1_first_letter_upper: O
+taxonomy_1_length_1: o
+taxonomy_1_length_2: oo
+taxonomy_1_length_3: oob
+taxonomy_1_length_4: oobb
+taxonomy_1_length_5: oobb
+taxonomy_1_upper: OOBB
+taxonomy_1_upper_length_1: O
+taxonomy_1_upper_length_2: OO
+taxonomy_1_upper_length_3: OOB
+taxonomy_1_upper_length_4: OOBB
+taxonomy_1_upper_length_5: OOBB
+taxonomy_2: part
+taxonomy_2_capital: Part
+taxonomy_2_first_letter: p
+taxonomy_2_first_letter_upper: P
+taxonomy_2_length_1: p
+taxonomy_2_length_2: pa
+taxonomy_2_length_3: par
+taxonomy_2_length_4: part
+taxonomy_2_length_5: part
+taxonomy_2_upper: PART
+taxonomy_2_upper_length_1: P
+taxonomy_2_upper_length_2: PA
+taxonomy_2_upper_length_3: PAR
+taxonomy_2_upper_length_4: PART
+taxonomy_2_upper_length_5: PART
+taxonomy_3: wire_trunking
+taxonomy_3_capital: Wire Trunking
+taxonomy_3_first_letter: w
+taxonomy_3_first_letter_upper: W
+taxonomy_3_length_1: w
+taxonomy_3_length_2: wi
+taxonomy_3_length_3: wir
+taxonomy_3_length_4: wire
+taxonomy_3_length_5: wire_
+taxonomy_3_upper: WIRE_TRUNKING
+taxonomy_3_upper_length_1: W
+taxonomy_3_upper_length_2: WI
+taxonomy_3_upper_length_3: WIR
+taxonomy_3_upper_length_4: WIRE
+taxonomy_3_upper_length_5: WIRE_
+taxonomy_4: zip_tie
+taxonomy_4_capital: Zip Tie
+taxonomy_4_first_letter: z
+taxonomy_4_first_letter_upper: Z
+taxonomy_4_length_1: z
+taxonomy_4_length_2: zi
+taxonomy_4_length_3: zip
+taxonomy_4_length_4: zip_
+taxonomy_4_length_5: zip_t
+taxonomy_4_upper: ZIP_TIE
+taxonomy_4_upper_length_1: Z
+taxonomy_4_upper_length_2: ZI
+taxonomy_4_upper_length_3: ZIP
+taxonomy_4_upper_length_4: ZIP_
+taxonomy_4_upper_length_5: ZIP_T
+taxonomy_5: 2_width
+taxonomy_5_capital: 2 Width
+taxonomy_5_first_letter: '2'
+taxonomy_5_first_letter_upper: '2'
+taxonomy_5_length_1: '2'
+taxonomy_5_length_2: '2_'
+taxonomy_5_length_3: 2_w
+taxonomy_5_length_4: 2_wi
+taxonomy_5_length_5: 2_wid
+taxonomy_5_upper: 2_WIDTH
+taxonomy_5_upper_length_1: '2'
+taxonomy_5_upper_length_2: '2_'
+taxonomy_5_upper_length_3: 2_W
+taxonomy_5_upper_length_4: 2_WI
+taxonomy_5_upper_length_5: 2_WID
+taxonomy_6: 21_height
+taxonomy_6_capital: 21 Height
+taxonomy_6_first_letter: '2'
+taxonomy_6_first_letter_upper: '2'
+taxonomy_6_length_1: '2'
+taxonomy_6_length_2: '21'
+taxonomy_6_length_3: '21_'
+taxonomy_6_length_4: 21_h
+taxonomy_6_length_5: 21_he
+taxonomy_6_upper: 21_HEIGHT
+taxonomy_6_upper_length_1: '2'
+taxonomy_6_upper_length_2: '21'
+taxonomy_6_upper_length_3: '21_'
+taxonomy_6_upper_length_4: 21_H
+taxonomy_6_upper_length_5: 21_HE
+taxonomy_7: 9_mm_depth
+taxonomy_7_capital: 9 mm Depth
+taxonomy_7_first_letter: '9'
+taxonomy_7_first_letter_upper: '9'
+taxonomy_7_length_1: '9'
+taxonomy_7_length_2: '9_'
+taxonomy_7_length_3: 9_m
+taxonomy_7_length_4: 9_mm
+taxonomy_7_length_5: 9_mm_
+taxonomy_7_upper: 9_MM_DEPTH
+taxonomy_7_upper_length_1: '9'
+taxonomy_7_upper_length_2: '9_'
+taxonomy_7_upper_length_3: 9_M
+taxonomy_7_upper_length_4: 9_MM
+taxonomy_7_upper_length_5: 9_MM_
+taxonomy_8: ''
+taxonomy_9: ''
+tie_bend_radius_mm: 2.5
+tie_side_clearance_mm: 0.1
+tie_thickness_mm: 1.5
+tie_width_mm: 4.8
+tip_chamfer_mm: 1.5
+tongue_reach_mm: 12
+tongue_thickness_mm: 5.2
+trunking_kind: zip_tie
+url_chat: ''
+vertical_gap_mm: 0.25
+width: 2
+zip_shape: straight

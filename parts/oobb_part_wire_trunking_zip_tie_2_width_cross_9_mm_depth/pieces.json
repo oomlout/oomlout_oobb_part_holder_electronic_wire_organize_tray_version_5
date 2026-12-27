@@ -1,0 +1,16 @@
+[
+  {
+    "parent": "oobb_part_wire_trunking_zip_tie_2_width_cross_9_mm_depth",
+    "index": 1,
+    "role": "cross",
+    "name": "Zip-tie plus junction",
+    "folder": "part_1",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/9nyggd_1",
+      "bip": "https://oom.lt/bip/waste_ridge_boat_vast_1",
+      "md5": "https://oom.lt/md5/f7b730_1",
+      "oomp": "https://oom.lt/oomp/oobb_part_wire_trunking_zip_tie_2_width_cross_9_mm_depth_1"
+    }
+  }
+]

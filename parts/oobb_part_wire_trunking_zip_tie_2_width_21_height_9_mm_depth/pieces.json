@@ -1,0 +1,16 @@
+[
+  {
+    "parent": "oobb_part_wire_trunking_zip_tie_2_width_21_height_9_mm_depth",
+    "index": 1,
+    "role": "strip",
+    "name": "Zip-tie strip",
+    "folder": "part_1",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/dy60yo_1",
+      "bip": "https://oom.lt/bip/antique_impact_action_agent_1",
+      "md5": "https://oom.lt/md5/09ee38_1",
+      "oomp": "https://oom.lt/oomp/oobb_part_wire_trunking_zip_tie_2_width_21_height_9_mm_depth_1"
+    }
+  }
+]

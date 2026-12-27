@@ -1,0 +1,1441 @@
+arm_play_mm: 0.35
+base_count: 3
+base_id: oobb_part_wire_trunking_zip_tie_2_width_5_height_9_mm_depth
+bed_margin_mm: 3
+bip_39_2_word_array:
+- nest
+- immune
+bip_39_2_word_no_space: nestimmune
+bip_39_2_word_space: nest immune
+bip_39_2_word_underscore: nest_immune
+bip_39_3_word_array:
+- nest
+- immune
+- narrow
+bip_39_3_word_no_space: nestimmunenarrow
+bip_39_3_word_space: nest immune narrow
+bip_39_3_word_underscore: nest_immune_narrow
+bip_39_4_word_array:
+- nest
+- immune
+- narrow
+- ten
+bip_39_4_word_no_space: nestimmunenarrowten
+bip_39_4_word_space: nest immune narrow ten
+bip_39_4_word_underscore: nest_immune_narrow_ten
+bip_39_full_array:
+- nest
+- immune
+- narrow
+- ten
+- undo
+- upgrade
+- unusual
+- menu
+- denial
+- sheriff
+- liberty
+- crop
+bip_39_full_no_space: nestimmunenarrowtenundoupgradeunusualmenudenialsherifflibertycrop
+bip_39_full_space: nest immune narrow ten undo upgrade unusual menu denial sheriff
+  liberty crop
+bip_39_full_underscore: nest_immune_narrow_ten_undo_upgrade_unusual_menu_denial_sheriff_liberty_crop
+cap_profile: stepped_4_width
+catalogue_order: 76
+depth: 45
+design_source: One 225 mm upright cover over three joined 75 mm strips. Alternate
+  materials by absolute height as in organization_storage_drawer_unit/action_make_layered.py.
+directory: parts/oobb_part_wire_trunking_zip_tie_2_width_15_height_9_mm_depth_cap_stepped_4_width_45_mm_depth
+filter: _15_height_9_mm_depth_cap_
+finger_width_mm: 5.6
+fit_status: Digital fit only. Check snap travel, tie heads and release on a short
+  print.
+height: 15
+hook_clearance_mm: 0.25
+hook_engagement_mm: 1.5
+id: oobb_part_wire_trunking_zip_tie_2_width_15_height_9_mm_depth_cap_stepped_4_width_45_mm_depth
+id_no_class: oobb_part_wire_trunking_zip_tie_2_width_15_height_9_mm_depth_cap_stepped_4_width_45_mm_depth
+id_no_size: oobb_part_wire_trunking_zip_tie_2_width_15_height_9_mm_depth_cap_stepped_4_width_45_mm_depth
+id_no_type: oobb_part_wire_trunking_zip_tie_2_width_15_height_9_mm_depth_cap_stepped_4_width_45_mm_depth
+id_oobb: oobb_part_wire_trunking_zip_tie_2_width_15_height_9_mm_depth_cap_stepped_4_width_45_mm_depth
+kwargs:
+  arm_play_mm: 0.35
+  base_count: 3
+  base_id: oobb_part_wire_trunking_zip_tie_2_width_5_height_9_mm_depth
+  bed_margin_mm: 3
+  cap_profile: stepped_4_width
+  catalogue_order: 76
+  depth: 45
+  design_source: One 225 mm upright cover over three joined 75 mm strips. Alternate
+    materials by absolute height as in organization_storage_drawer_unit/action_make_layered.py.
+  filter: _15_height_9_mm_depth_cap_
+  finger_width_mm: 5.6
+  fit_status: Digital fit only. Check snap travel, tie heads and release on a short
+    print.
+  height: 15
+  hook_clearance_mm: 0.25
+  hook_engagement_mm: 1.5
+  material: PLA
+  material_interval_mm: 15
+  modes:
+  - 3dpr
+  navigation: false
+  oomp_mode: project
+  oomp_run: true
+  overwrite: true
+  print_gap_mm: 8
+  printed_pieces:
+  - color: teal
+    index: 1
+    name: Stepped run cap
+    role: cap
+    source: 3dpr
+  revision: A
+  roof_mm: 1.6
+  roof_width_units: 4
+  seam_gap_mm: 0
+  side_gap_mm: 0.35
+  skip_passages:
+  - 1
+  - 6
+  stack_slots:
+  - 2
+  - 4
+  step_clearance_mm: 0.6
+  taxonomy_1: oobb
+  taxonomy_10: 45_mm_depth
+  taxonomy_2: part
+  taxonomy_3: wire_trunking
+  taxonomy_4: zip_tie
+  taxonomy_5: 2_width
+  taxonomy_6: 15_height
+  taxonomy_7: 9_mm_depth
+  taxonomy_8: cap
+  taxonomy_9: stepped_4_width
+  trunking_kind: zip_tie_cap
+  typ: all
+  wall_mm: 1.23
+  width: 2
+  window_bottom_mm: 11.6
+  window_height_mm: 3.4
+  window_offset_mm: 6
+  window_width_mm: 5.8
+  zip_shape: straight
+link_github: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_wire_trunking_zip_tie_2_width_15_height_9_mm_depth_cap_stepped_4_width_45_mm_depth
+link_main: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_wire_trunking_zip_tie_2_width_15_height_9_mm_depth_cap_stepped_4_width_45_mm_depth
+link_redirect: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_wire_trunking_zip_tie_2_width_15_height_9_mm_depth_cap_stepped_4_width_45_mm_depth
+material: PLA
+material_interval_mm: 15
+md5: 948e364c6f7ecfdd7b94593a78b20399
+md5_10: 948e364c6f
+md5_10_upper: 948E364C6F
+md5_5: 948e3
+md5_5_upper: 948E3
+md5_6: 948e36
+md5_6_alpha: 5so52n
+md5_6_alpha_legacy: 5so52
+md5_6_alpha_upper: 5SO52N
+md5_6_upper: 948E36
+name: Oobb Part Wire Trunking Zip Tie 2 Width 15 Height 9 Mm Depth Cap Stepped 4 Width
+  45 Mm Depth
+name_no_class: Oobb Part Wire Trunking Zip Tie 2 Width 15 Height 9 Mm Depth Cap Stepped
+  4 Width 45 Mm Depth
+name_no_size: Oobb Part Wire Trunking Zip Tie 2 Width 15 Height 9 Mm Depth Cap Stepped
+  4 Width 45 Mm Depth
+name_no_type: Oobb Part Wire Trunking Zip Tie 2 Width 15 Height 9 Mm Depth Cap Stepped
+  4 Width 45 Mm Depth
+name_proper: Oobb Part Wire Trunking Zip Tie 2 Width 15 Height 9 Mm Depth Cap Stepped
+  4 Width 45 Mm Depth
+name_space: oobb part wire trunking zip tie 2 width 15 height 9 mm depth cap stepped
+  4 width 45 mm depth
+name_upper: OOBB PART WIRE TRUNKING ZIP TIE 2 WIDTH 15 HEIGHT 9 MM DEPTH CAP STEPPED
+  4 WIDTH 45 MM DEPTH
+navigation: false
+oobb_details:
+  arm_play_mm: 0.35
+  base_count: 3
+  base_id: oobb_part_wire_trunking_zip_tie_2_width_5_height_9_mm_depth
+  bed_margin_mm: 3
+  cap_profile: stepped_4_width
+  catalogue_order: 76
+  depth: 45
+  design_source: One 225 mm upright cover over three joined 75 mm strips. Alternate
+    materials by absolute height as in organization_storage_drawer_unit/action_make_layered.py.
+  finger_width_mm: 5.6
+  fit_status: Digital fit only. Check snap travel, tie heads and release on a short
+    print.
+  height: 15
+  hook_clearance_mm: 0.25
+  hook_engagement_mm: 1.5
+  material: PLA
+  material_interval_mm: 15
+  oobb_type: trunking_zip_tie_cap
+  print_gap_mm: 8
+  printed_pieces: &id004
+  - color: teal
+    index: 1
+    name: Stepped run cap
+    role: cap
+    source: 3dpr
+  revision: A
+  roof_mm: 1.6
+  roof_width_units: 4
+  run_scad: true
+  run_solidcraft: false
+  seam_gap_mm: 0
+  side_gap_mm: 0.35
+  skip_passages: &id005
+  - 1
+  - 6
+  stack_slots: &id006
+  - 2
+  - 4
+  step_clearance_mm: 0.6
+  taxonomy_1: oobb
+  taxonomy_10: 45_mm_depth
+  taxonomy_2: part
+  taxonomy_3: wire_trunking
+  taxonomy_4: zip_tie
+  taxonomy_5: 2_width
+  taxonomy_6: 15_height
+  taxonomy_7: 9_mm_depth
+  taxonomy_8: cap
+  taxonomy_9: stepped_4_width
+  trunking_kind: zip_tie_cap
+  wall_mm: 1.23
+  width: 2
+  window_bottom_mm: 11.6
+  window_height_mm: 3.4
+  window_offset_mm: 6
+  window_width_mm: 5.8
+  zip_shape: straight
+oobb_name: trunking_zip_tie_cap
+oobb_type: trunking_zip_tie_cap
+oomlout_ai_roboclick_1:
+  action_name: step_0_jinja_template_label_oomp.svg
+  actions:
+  - command: text_jinja_template
+    convert_to_pdf: false
+    convert_to_png: false
+    dict_data:
+      arm_play_mm: 0.35
+      base_count: 3
+      base_id: oobb_part_wire_trunking_zip_tie_2_width_5_height_9_mm_depth
+      bed_margin_mm: 3
+      cap_profile: stepped_4_width
+      catalogue_order: 76
+      depth: 45
+      design_source: One 225 mm upright cover over three joined 75 mm strips. Alternate
+        materials by absolute height as in organization_storage_drawer_unit/action_make_layered.py.
+      directory: parts\oobb_part_wire_trunking_zip_tie_2_width_15_height_9_mm_depth_cap_stepped_4_width_45_mm_depth
+      finger_width_mm: 5.6
+      fit_status: Digital fit only. Check snap travel, tie heads and release on a
+        short print.
+      height: 15
+      hook_clearance_mm: 0.25
+      hook_engagement_mm: 1.5
+      material: PLA
+      material_interval_mm: 15
+      name: oobb_part_wire_trunking_zip_tie_2_width_15_height_9_mm_depth_cap_stepped_4_width_45_mm_depth
+      name_proper: Oobb Part Wire Trunking Zip Tie 2 Width 15 Height 9 Mm Depth Cap
+        Stepped 4 Width 45 Mm Depth
+      name_space: oobb part wire trunking zip tie 2 width 15 height 9 mm depth cap
+        stepped 4 width 45 mm depth
+      name_upper: OOBB PART WIRE TRUNKING ZIP TIE 2 WIDTH 15 HEIGHT 9 MM DEPTH CAP
+        STEPPED 4 WIDTH 45 MM DEPTH
+      oobb_details:
+        arm_play_mm: 0.35
+        base_count: 3
+        base_id: oobb_part_wire_trunking_zip_tie_2_width_5_height_9_mm_depth
+        bed_margin_mm: 3
+        cap_profile: stepped_4_width
+        catalogue_order: 76
+        depth: 45
+        design_source: One 225 mm upright cover over three joined 75 mm strips. Alternate
+          materials by absolute height as in organization_storage_drawer_unit/action_make_layered.py.
+        finger_width_mm: 5.6
+        fit_status: Digital fit only. Check snap travel, tie heads and release on
+          a short print.
+        height: 15
+        hook_clearance_mm: 0.25
+        hook_engagement_mm: 1.5
+        material: PLA
+        material_interval_mm: 15
+        oobb_type: trunking_zip_tie_cap
+        print_gap_mm: 8
+        printed_pieces: &id001
+        - color: teal
+          index: 1
+          name: Stepped run cap
+          role: cap
+          source: 3dpr
+        revision: A
+        roof_mm: 1.6
+        roof_width_units: 4
+        run_scad: true
+        run_solidcraft: false
+        seam_gap_mm: 0
+        side_gap_mm: 0.35
+        skip_passages: &id002
+        - 1
+        - 6
+        stack_slots: &id003
+        - 2
+        - 4
+        step_clearance_mm: 0.6
+        taxonomy_1: oobb
+        taxonomy_10: 45_mm_depth
+        taxonomy_2: part
+        taxonomy_3: wire_trunking
+        taxonomy_4: zip_tie
+        taxonomy_5: 2_width
+        taxonomy_6: 15_height
+        taxonomy_7: 9_mm_depth
+        taxonomy_8: cap
+        taxonomy_9: stepped_4_width
+        trunking_kind: zip_tie_cap
+        wall_mm: 1.23
+        width: 2
+        window_bottom_mm: 11.6
+        window_height_mm: 3.4
+        window_offset_mm: 6
+        window_width_mm: 5.8
+        zip_shape: straight
+      oobb_type: trunking_zip_tie_cap
+      print_gap_mm: 8
+      printed_pieces: *id001
+      revision: A
+      roof_mm: 1.6
+      roof_width_units: 4
+      run_scad: true
+      run_solidcraft: false
+      seam_gap_mm: 0
+      side_gap_mm: 0.35
+      skip_passages: *id002
+      stack_slots: *id003
+      step_clearance_mm: 0.6
+      taxonomy_1: oobb
+      taxonomy_10: 45_mm_depth
+      taxonomy_11: ''
+      taxonomy_12: ''
+      taxonomy_13: ''
+      taxonomy_14: ''
+      taxonomy_15: ''
+      taxonomy_2: part
+      taxonomy_3: wire_trunking
+      taxonomy_4: zip_tie
+      taxonomy_5: 2_width
+      taxonomy_6: 15_height
+      taxonomy_7: 9_mm_depth
+      taxonomy_8: cap
+      taxonomy_9: stepped_4_width
+      trunking_kind: zip_tie_cap
+      url_chat: ''
+      wall_mm: 1.23
+      width: 2
+      window_bottom_mm: 11.6
+      window_height_mm: 3.4
+      window_offset_mm: 6
+      window_width_mm: 5.8
+      zip_shape: straight
+    dict_data_files: {}
+    dict_data_files_exists: {}
+    file_output: label_oomp.svg
+    file_template: C:\gh\oomlout_oobb_part_holder_electronic_wire_organize_tray_version_5\source_file\template_jinja\template_jinja_label_oomlout_76_2_mm_50_8_mm\working.svg.j2
+    search_and_replace: []
+  file_test: label_oomp.pdf
+  retries_until_complete: 0
+oomp_key: oomp_oobb_part_wire_trunking_zip_tie_2_width_15_height_9_mm_depth_cap_stepped_4_width_45_mm_depth
+print_gap_mm: 8
+printed_pieces: *id004
+project_name: C:\gh\oomlout_oobb_part_holder_electronic_wire_organize_tray_version_5
+revision: A
+roof_mm: 1.6
+roof_width_units: 4
+run_scad: true
+run_solidcraft: false
+seam_gap_mm: 0
+side_gap_mm: 0.35
+skip_passages: *id005
+stack_slots: *id006
+step_clearance_mm: 0.6
+taxonomy_1: oobb
+taxonomy_10: 45_mm_depth
+taxonomy_10_capital: 45 mm Depth
+taxonomy_10_first_letter: '4'
+taxonomy_10_first_letter_upper: '4'
+taxonomy_10_length_1: '4'
+taxonomy_10_length_2: '45'
+taxonomy_10_length_3: '45_'
+taxonomy_10_length_4: 45_m
+taxonomy_10_length_5: 45_mm
+taxonomy_10_upper: 45_MM_DEPTH
+taxonomy_10_upper_length_1: '4'
+taxonomy_10_upper_length_2: '45'
+taxonomy_10_upper_length_3: '45_'
+taxonomy_10_upper_length_4: 45_M
+taxonomy_10_upper_length_5: 45_MM
+taxonomy_11: ''
+taxonomy_12: ''
+taxonomy_13: ''
+taxonomy_14: ''
+taxonomy_15: ''
+taxonomy_1_capital: Oobb
+taxonomy_1_first_letter: o
+taxonomy_1_first_letter_upper: O
+taxonomy_1_length_1: o
+taxonomy_1_length_2: oo
+taxonomy_1_length_3: oob
+taxonomy_1_length_4: oobb
+taxonomy_1_length_5: oobb
+taxonomy_1_upper: OOBB
+taxonomy_1_upper_length_1: O
+taxonomy_1_upper_length_2: OO
+taxonomy_1_upper_length_3: OOB
+taxonomy_1_upper_length_4: OOBB
+taxonomy_1_upper_length_5: OOBB
+taxonomy_2: part
+taxonomy_2_capital: Part
+taxonomy_2_first_letter: p
+taxonomy_2_first_letter_upper: P
+taxonomy_2_length_1: p
+taxonomy_2_length_2: pa
+taxonomy_2_length_3: par
+taxonomy_2_length_4: part
+taxonomy_2_length_5: part
+taxonomy_2_upper: PART
+taxonomy_2_upper_length_1: P
+taxonomy_2_upper_length_2: PA
+taxonomy_2_upper_length_3: PAR
+taxonomy_2_upper_length_4: PART
+taxonomy_2_upper_length_5: PART
+taxonomy_3: wire_trunking
+taxonomy_3_capital: Wire Trunking
+taxonomy_3_first_letter: w
+taxonomy_3_first_letter_upper: W
+taxonomy_3_length_1: w
+taxonomy_3_length_2: wi
+taxonomy_3_length_3: wir
+taxonomy_3_length_4: wire
+taxonomy_3_length_5: wire_
+taxonomy_3_upper: WIRE_TRUNKING
+taxonomy_3_upper_length_1: W
+taxonomy_3_upper_length_2: WI
+taxonomy_3_upper_length_3: WIR
+taxonomy_3_upper_length_4: WIRE
+taxonomy_3_upper_length_5: WIRE_
+taxonomy_4: zip_tie
+taxonomy_4_capital: Zip Tie
+taxonomy_4_first_letter: z
+taxonomy_4_first_letter_upper: Z
+taxonomy_4_length_1: z
+taxonomy_4_length_2: zi
+taxonomy_4_length_3: zip
+taxonomy_4_length_4: zip_
+taxonomy_4_length_5: zip_t
+taxonomy_4_upper: ZIP_TIE
+taxonomy_4_upper_length_1: Z
+taxonomy_4_upper_length_2: ZI
+taxonomy_4_upper_length_3: ZIP
+taxonomy_4_upper_length_4: ZIP_
+taxonomy_4_upper_length_5: ZIP_T
+taxonomy_5: 2_width
+taxonomy_5_capital: 2 Width
+taxonomy_5_first_letter: '2'
+taxonomy_5_first_letter_upper: '2'
+taxonomy_5_length_1: '2'
+taxonomy_5_length_2: '2_'
+taxonomy_5_length_3: 2_w
+taxonomy_5_length_4: 2_wi
+taxonomy_5_length_5: 2_wid
+taxonomy_5_upper: 2_WIDTH
+taxonomy_5_upper_length_1: '2'
+taxonomy_5_upper_length_2: '2_'
+taxonomy_5_upper_length_3: 2_W
+taxonomy_5_upper_length_4: 2_WI
+taxonomy_5_upper_length_5: 2_WID
+taxonomy_6: 15_height
+taxonomy_6_capital: 15 Height
+taxonomy_6_first_letter: '1'
+taxonomy_6_first_letter_upper: '1'
+taxonomy_6_length_1: '1'
+taxonomy_6_length_2: '15'
+taxonomy_6_length_3: '15_'
+taxonomy_6_length_4: 15_h
+taxonomy_6_length_5: 15_he
+taxonomy_6_upper: 15_HEIGHT
+taxonomy_6_upper_length_1: '1'
+taxonomy_6_upper_length_2: '15'
+taxonomy_6_upper_length_3: '15_'
+taxonomy_6_upper_length_4: 15_H
+taxonomy_6_upper_length_5: 15_HE
+taxonomy_7: 9_mm_depth
+taxonomy_7_capital: 9 mm Depth
+taxonomy_7_first_letter: '9'
+taxonomy_7_first_letter_upper: '9'
+taxonomy_7_length_1: '9'
+taxonomy_7_length_2: '9_'
+taxonomy_7_length_3: 9_m
+taxonomy_7_length_4: 9_mm
+taxonomy_7_length_5: 9_mm_
+taxonomy_7_upper: 9_MM_DEPTH
+taxonomy_7_upper_length_1: '9'
+taxonomy_7_upper_length_2: '9_'
+taxonomy_7_upper_length_3: 9_M
+taxonomy_7_upper_length_4: 9_MM
+taxonomy_7_upper_length_5: 9_MM_
+taxonomy_8: cap
+taxonomy_8_capital: Cap
+taxonomy_8_first_letter: c
+taxonomy_8_first_letter_upper: C
+taxonomy_8_length_1: c
+taxonomy_8_length_2: ca
+taxonomy_8_length_3: cap
+taxonomy_8_length_4: cap
+taxonomy_8_length_5: cap
+taxonomy_8_upper: CAP
+taxonomy_8_upper_length_1: C
+taxonomy_8_upper_length_2: CA
+taxonomy_8_upper_length_3: CAP
+taxonomy_8_upper_length_4: CAP
+taxonomy_8_upper_length_5: CAP
+taxonomy_9: stepped_4_width
+taxonomy_9_capital: Stepped 4 Width
+taxonomy_9_first_letter: s
+taxonomy_9_first_letter_upper: S
+taxonomy_9_length_1: s
+taxonomy_9_length_2: st
+taxonomy_9_length_3: ste
+taxonomy_9_length_4: step
+taxonomy_9_length_5: stepp
+taxonomy_9_upper: STEPPED_4_WIDTH
+taxonomy_9_upper_length_1: S
+taxonomy_9_upper_length_2: ST
+taxonomy_9_upper_length_3: STE
+taxonomy_9_upper_length_4: STEP
+taxonomy_9_upper_length_5: STEPP
+thing:
+  arm_play_mm: 0.35
+  base_count: 3
+  base_id: oobb_part_wire_trunking_zip_tie_2_width_5_height_9_mm_depth
+  bed_margin_mm: 3
+  bip_39_2_word_array:
+  - nest
+  - immune
+  bip_39_2_word_no_space: nestimmune
+  bip_39_2_word_space: nest immune
+  bip_39_2_word_underscore: nest_immune
+  bip_39_3_word_array:
+  - nest
+  - immune
+  - narrow
+  bip_39_3_word_no_space: nestimmunenarrow
+  bip_39_3_word_space: nest immune narrow
+  bip_39_3_word_underscore: nest_immune_narrow
+  bip_39_4_word_array:
+  - nest
+  - immune
+  - narrow
+  - ten
+  bip_39_4_word_no_space: nestimmunenarrowten
+  bip_39_4_word_space: nest immune narrow ten
+  bip_39_4_word_underscore: nest_immune_narrow_ten
+  bip_39_full_array:
+  - nest
+  - immune
+  - narrow
+  - ten
+  - undo
+  - upgrade
+  - unusual
+  - menu
+  - denial
+  - sheriff
+  - liberty
+  - crop
+  bip_39_full_no_space: nestimmunenarrowtenundoupgradeunusualmenudenialsherifflibertycrop
+  bip_39_full_space: nest immune narrow ten undo upgrade unusual menu denial sheriff
+    liberty crop
+  bip_39_full_underscore: nest_immune_narrow_ten_undo_upgrade_unusual_menu_denial_sheriff_liberty_crop
+  cap_profile: stepped_4_width
+  catalogue_order: 76
+  classification: oobb
+  color: ''
+  components:
+  - - module: trunking_zip_tie_cap
+      module_kwargs:
+        arm: 13.75
+        bite: 0.9
+        clip: 4.8
+        end_gap: 0.0
+        fit: 0.35
+        h: 45
+        hub: 0
+        inner: 15.35
+        length: 225
+        overlap: 11
+        piece: 0
+        ports: []
+        print_gap: 8
+        relief: 1.15
+        roof: 1.6
+        seat: 2.75
+        spans:
+        - - 0.0
+          - 225.0
+        stations:
+        - 17.5
+        - 197.5
+        step: 9.6
+        t: 1.23
+        tab: 5.6
+        tip: 11.9
+        top: 30.0
+        window:
+        - 6
+        - 5.8
+        - 11.6
+        - 3.4
+      pos:
+      - 0
+      - 0
+      - 0
+      shape: raw_scad
+      source: "// In service X spans the base, Y follows the inlet and Z starts at\
+        \ the board.\nmodule trunking_zip_tie_cap(h,t,roof,inner,top,step,arm,tip,seat,tab,relief,\n\
+        \                            spans,stations,ports,hub,length,window,overlap,fit,\n\
+        \                            clip,bite,end_gap,print_gap,piece=0,toe=[],relief_height=13.72)\
+        \ {\n    eps = .02;\n    foot = inner+t;\n    wide = top>foot+eps;\n    centre\
+        \ = window[0];\n    zc = window[2]+window[3]/2;\n    module along(start,len_y)\
+        \ {\n        translate([0,start+len_y,0]) rotate([90,0,0]) linear_extrude(len_y)\
+        \ children();\n    }\n    module sides() {\n        for (s=[-1,1]) scale([s,1,1])\
+        \ children();\n    }\n    module upright_hook(y) {\n        // The 45-degree\
+        \ print ramp grows from the sidewall at the start\n        // of the skipped\
+        \ tie seat. Its foot cams the wall out on insertion.\n        start = y-tab/2;\n\
+        \        intersection() {\n            along(start,tab)\n                polygon([[arm,.35],[tip,seat-.42],[tip,seat],[arm,seat+arm-tip],\n\
+        \                         [arm,7],[inner+.2,7],[inner+.2,.35]]);\n       \
+        \     linear_extrude(h) polygon([[inner+.08,start],[foot,start],[foot,start+tab],\n\
+        \                                        [inner+.08-tab,start+tab]]);\n  \
+        \      }\n    }\n    module run(a,b) {\n        difference() {\n         \
+        \   along(a,b-a) union() {\n                translate([-top,h-roof]) square([2*top,roof]);\n\
+        \                for (s=[-1,1]) scale([s,1]) {\n                    if (wide)\n\
+        \                        polygon([[inner,0],[foot,0],[foot,step],[top,step],[top,h],\n\
+        \                                 [top-t,h],[top-t,step+t],[inner,step+t]]);\n\
+        \                    else if (len(toe)>0)\n                        polygon(concat(toe,[[inner,h],[foot,h],[foot,0]]));\n\
+        \                    else translate([inner,0]) square([t,h]);\n          \
+        \      }\n            }\n            // Only the two external seams receive\
+        \ junction clips.\n            for (y=[centre,length-centre]) sides()\n  \
+        \              translate([top-t-eps,y-window[1]/2,window[2]])\n          \
+        \          cube([t+2*eps,window[1],window[3]]);\n        }\n        sides()\
+        \ for (y=stations) if (y>a && y<b) upright_hook(y);\n    }\n    // The junction\
+        \ roof is the print surface. Hollow the union of all arms\n    // in one operation,\
+        \ leaving an uninterrupted cable route through the hub.\n    inside = top+fit;\n\
+        \    outside = inside+t;\n    ceiling = h+fit;\n    ledge = step+t;\n    module\
+        \ port(a) {\n        rotate([0,0,a]) children();\n    }\n    module path(w,reach)\
+        \ {\n        for (a=ports) port(a) translate([-w,-w]) square([2*w,w+reach]);\n\
+        \    }\n    module sleeve() {\n        difference() {\n            linear_extrude(ceiling+roof)\
+        \ path(outside,hub+overlap);\n            translate([0,0,-eps]) linear_extrude(ceiling+eps)\
+        \ path(inside,hub+overlap+eps);\n            for (a=ports) port(a) sides()\
+        \ {\n                // Leave the skirt at the seam, clear of the straight\
+        \ step.\n                translate([inside-eps,hub-end_gap,-eps])\n      \
+        \              cube([t+2*eps,overlap+end_gap+eps,ledge+eps]);\n          \
+        \      // Two open-ended cuts isolate each spring, on every arm.\n       \
+        \         for (s=[-1,1])\n                    translate([inside-eps,hub+centre+s*(clip+relief)/2-relief/2,ledge-eps])\n\
+        \                        cube([t+2*eps,relief,relief_height+eps]);\n     \
+        \       }\n        }\n    }\n    module junction() {\n        sleeve();\n\
+        \        for (a=ports) port(a) sides() {\n            // Return the wide skirt\
+        \ to the base without a floating ledge.\n            if (wide) along(hub-end_gap-t,t)\n\
+        \                polygon([[foot+fit,0],[inside+.2,0],[inside+.2,ceiling+.2],\n\
+        \                         [inside,ceiling+.2],[foot+fit,ledge]]);\n      \
+        \      // A two-sided cam snaps into the window in the straight cap.\n   \
+        \         x = top-bite;\n            r = fit+bite;\n            along(hub+centre-clip/2,clip)\n\
+        \                polygon([[inside+.2,zc-r-.15],[x,zc-.15],[x,zc+.15],[inside+.2,zc+r+.15]]);\n\
+        \        }\n    }\n    if (hub>0) translate([0,0,ceiling+roof]) rotate([180,0,0])\
+        \ translate([0,hub,0]) junction();\n    else for (i=[0:len(spans)-1]) if (piece==0\
+        \ || piece==i+1)\n        translate([piece==0 ? i*(2*top+print_gap) : 0,0,0])\n\
+        \            rotate([90,0,0]) translate([0,-spans[i][0],0]) run(spans[i][0],spans[i][1]);\n\
+        }\n"
+      type: positive
+  components_objects:
+  - module: trunking_zip_tie_cap
+    module_kwargs:
+      arm: 13.75
+      bite: 0.9
+      clip: 4.8
+      end_gap: 0.0
+      fit: 0.35
+      h: 45
+      hub: 0
+      inner: 15.35
+      length: 225
+      overlap: 11
+      piece: 0
+      ports: []
+      print_gap: 8
+      relief: 1.15
+      roof: 1.6
+      seat: 2.75
+      spans:
+      - - 0.0
+        - 225.0
+      stations:
+      - 17.5
+      - 197.5
+      step: 9.6
+      t: 1.23
+      tab: 5.6
+      tip: 11.9
+      top: 30.0
+      window:
+      - 6
+      - 5.8
+      - 11.6
+      - 3.4
+    pos:
+    - 0
+    - 0
+    - 0
+    shape: raw_scad
+    source: "// In service X spans the base, Y follows the inlet and Z starts at the\
+      \ board.\nmodule trunking_zip_tie_cap(h,t,roof,inner,top,step,arm,tip,seat,tab,relief,\n\
+      \                            spans,stations,ports,hub,length,window,overlap,fit,\n\
+      \                            clip,bite,end_gap,print_gap,piece=0,toe=[],relief_height=13.72)\
+      \ {\n    eps = .02;\n    foot = inner+t;\n    wide = top>foot+eps;\n    centre\
+      \ = window[0];\n    zc = window[2]+window[3]/2;\n    module along(start,len_y)\
+      \ {\n        translate([0,start+len_y,0]) rotate([90,0,0]) linear_extrude(len_y)\
+      \ children();\n    }\n    module sides() {\n        for (s=[-1,1]) scale([s,1,1])\
+      \ children();\n    }\n    module upright_hook(y) {\n        // The 45-degree\
+      \ print ramp grows from the sidewall at the start\n        // of the skipped\
+      \ tie seat. Its foot cams the wall out on insertion.\n        start = y-tab/2;\n\
+      \        intersection() {\n            along(start,tab)\n                polygon([[arm,.35],[tip,seat-.42],[tip,seat],[arm,seat+arm-tip],\n\
+      \                         [arm,7],[inner+.2,7],[inner+.2,.35]]);\n         \
+      \   linear_extrude(h) polygon([[inner+.08,start],[foot,start],[foot,start+tab],\n\
+      \                                        [inner+.08-tab,start+tab]]);\n    \
+      \    }\n    }\n    module run(a,b) {\n        difference() {\n            along(a,b-a)\
+      \ union() {\n                translate([-top,h-roof]) square([2*top,roof]);\n\
+      \                for (s=[-1,1]) scale([s,1]) {\n                    if (wide)\n\
+      \                        polygon([[inner,0],[foot,0],[foot,step],[top,step],[top,h],\n\
+      \                                 [top-t,h],[top-t,step+t],[inner,step+t]]);\n\
+      \                    else if (len(toe)>0)\n                        polygon(concat(toe,[[inner,h],[foot,h],[foot,0]]));\n\
+      \                    else translate([inner,0]) square([t,h]);\n            \
+      \    }\n            }\n            // Only the two external seams receive junction\
+      \ clips.\n            for (y=[centre,length-centre]) sides()\n             \
+      \   translate([top-t-eps,y-window[1]/2,window[2]])\n                    cube([t+2*eps,window[1],window[3]]);\n\
+      \        }\n        sides() for (y=stations) if (y>a && y<b) upright_hook(y);\n\
+      \    }\n    // The junction roof is the print surface. Hollow the union of all\
+      \ arms\n    // in one operation, leaving an uninterrupted cable route through\
+      \ the hub.\n    inside = top+fit;\n    outside = inside+t;\n    ceiling = h+fit;\n\
+      \    ledge = step+t;\n    module port(a) {\n        rotate([0,0,a]) children();\n\
+      \    }\n    module path(w,reach) {\n        for (a=ports) port(a) translate([-w,-w])\
+      \ square([2*w,w+reach]);\n    }\n    module sleeve() {\n        difference()\
+      \ {\n            linear_extrude(ceiling+roof) path(outside,hub+overlap);\n \
+      \           translate([0,0,-eps]) linear_extrude(ceiling+eps) path(inside,hub+overlap+eps);\n\
+      \            for (a=ports) port(a) sides() {\n                // Leave the skirt\
+      \ at the seam, clear of the straight step.\n                translate([inside-eps,hub-end_gap,-eps])\n\
+      \                    cube([t+2*eps,overlap+end_gap+eps,ledge+eps]);\n      \
+      \          // Two open-ended cuts isolate each spring, on every arm.\n     \
+      \           for (s=[-1,1])\n                    translate([inside-eps,hub+centre+s*(clip+relief)/2-relief/2,ledge-eps])\n\
+      \                        cube([t+2*eps,relief,relief_height+eps]);\n       \
+      \     }\n        }\n    }\n    module junction() {\n        sleeve();\n    \
+      \    for (a=ports) port(a) sides() {\n            // Return the wide skirt to\
+      \ the base without a floating ledge.\n            if (wide) along(hub-end_gap-t,t)\n\
+      \                polygon([[foot+fit,0],[inside+.2,0],[inside+.2,ceiling+.2],\n\
+      \                         [inside,ceiling+.2],[foot+fit,ledge]]);\n        \
+      \    // A two-sided cam snaps into the window in the straight cap.\n       \
+      \     x = top-bite;\n            r = fit+bite;\n            along(hub+centre-clip/2,clip)\n\
+      \                polygon([[inside+.2,zc-r-.15],[x,zc-.15],[x,zc+.15],[inside+.2,zc+r+.15]]);\n\
+      \        }\n    }\n    if (hub>0) translate([0,0,ceiling+roof]) rotate([180,0,0])\
+      \ translate([0,hub,0]) junction();\n    else for (i=[0:len(spans)-1]) if (piece==0\
+      \ || piece==i+1)\n        translate([piece==0 ? i*(2*top+print_gap) : 0,0,0])\n\
+      \            rotate([90,0,0]) translate([0,-spans[i][0],0]) run(spans[i][0],spans[i][1]);\n\
+      }\n"
+    type: positive
+  components_string:
+  - 'raw_scad_shape_positive_type_trunking_zip_tie_cap_module_//inservicexspansthebase_yfollowstheinletandzstartsattheboard.
+
+    moduletrunking_zip_tie_cap(h_t_roof_inner_top_step_arm_tip_seat_tab_relief_
+
+    spans_stations_ports_hub_length_window_overlap_fit_
+
+    clip_bite_end_gap_print_gap_piece=0_toe=_relief_height=13.72){
+
+    eps=.02;
+
+    foot=inner+t;
+
+    wide=top>foot+eps;
+
+    centre=window0;
+
+    zc=window2+window3/2;
+
+    modulealong(start_len_y){
+
+    translate(0_start+len_y_0)rotate(90_0_0)linear_extrude(len_y)children();
+
+    }
+
+    modulesides(){
+
+    for(s=-1_1)scale(s_1_1)children();
+
+    }
+
+    moduleupright_hook(y){
+
+    //the45-degreeprintrampgrowsfromthesidewallatthestart
+
+    //oftheskippedtieseat.itsfootcamsthewalloutoninsertion.
+
+    start=y-tab/2;
+
+    intersection(){
+
+    along(start_tab)
+
+    polygon(arm_.35_tip_seat-.42_tip_seat_arm_seat+arm-tip_
+
+    arm_7_inner+.2_7_inner+.2_.35);
+
+    linear_extrude(h)polygon(inner+.08_start_foot_start_foot_start+tab_
+
+    inner+.08-tab_start+tab);
+
+    }
+
+    }
+
+    modulerun(a_b){
+
+    difference(){
+
+    along(a_b-a)union(){
+
+    translate(-top_h-roof)square(2*top_roof);
+
+    for(s=-1_1)scale(s_1){
+
+    if(wide)
+
+    polygon(inner_0_foot_0_foot_step_top_step_top_h_
+
+    top-t_h_top-t_step+t_inner_step+t);
+
+    elseif(len(toe)>0)
+
+    polygon(concat(toe_inner_h_foot_h_foot_0));
+
+    elsetranslate(inner_0)square(t_h);
+
+    }
+
+    }
+
+    //onlythetwoexternalseamsreceivejunctionclips.
+
+    for(y=centre_length-centre)sides()
+
+    translate(top-t-eps_y-window1/2_window2)
+
+    cube(t+2*eps_window1_window3);
+
+    }
+
+    sides()for(y=stations)if(y>a&&y<b)upright_hook(y);
+
+    }
+
+    //thejunctionroofistheprintsurface.hollowtheunionofallarms
+
+    //inoneoperation_leavinganuninterruptedcableroutethroughthehub.
+
+    inside=top+fit;
+
+    outside=inside+t;
+
+    ceiling=h+fit;
+
+    ledge=step+t;
+
+    moduleport(a){
+
+    rotate(0_0_a)children();
+
+    }
+
+    modulepath(w_reach){
+
+    for(a=ports)port(a)translate(-w_-w)square(2*w_w+reach);
+
+    }
+
+    modulesleeve(){
+
+    difference(){
+
+    linear_extrude(ceiling+roof)path(outside_hub+overlap);
+
+    translate(0_0_-eps)linear_extrude(ceiling+eps)path(inside_hub+overlap+eps);
+
+    for(a=ports)port(a)sides(){
+
+    //leavetheskirtattheseam_clearofthestraightstep.
+
+    translate(inside-eps_hub-end_gap_-eps)
+
+    cube(t+2*eps_overlap+end_gap+eps_ledge+eps);
+
+    //twoopen-endedcutsisolateeachspring_oneveryarm.
+
+    for(s=-1_1)
+
+    translate(inside-eps_hub+centre+s*(clip+relief)/2-relief/2_ledge-eps)
+
+    cube(t+2*eps_relief_relief_height+eps);
+
+    }
+
+    }
+
+    }
+
+    modulejunction(){
+
+    sleeve();
+
+    for(a=ports)port(a)sides(){
+
+    //returnthewideskirttothebasewithoutafloatingledge.
+
+    if(wide)along(hub-end_gap-t_t)
+
+    polygon(foot+fit_0_inside+.2_0_inside+.2_ceiling+.2_
+
+    inside_ceiling+.2_foot+fit_ledge);
+
+    //atwo-sidedcamsnapsintothewindowinthestraightcap.
+
+    x=top-bite;
+
+    r=fit+bite;
+
+    along(hub+centre-clip/2_clip)
+
+    polygon(inside+.2_zc-r-.15_x_zc-.15_x_zc+.15_inside+.2_zc+r+.15);
+
+    }
+
+    }
+
+    if(hub>0)translate(0_0_ceiling+roof)rotate(180_0_0)translate(0_hub_0)junction();
+
+    elsefor(i=0:len(spans)-1)if(piece==0||piece==i+1)
+
+    translate(piece==0?i*(2*top+print_gap):0_0_0)
+
+    rotate(90_0_0)translate(0_-spansi0_0)run(spansi0_spansi1);
+
+    }
+
+    _source_{''h'':45_''t'':1.23_''roof'':1.6_''inner'':15.35_''top'':30.0_''step'':9.6_''arm'':13.75_''tip'':11.9_''seat'':2.75_''tab'':5.6_''relief'':1.15_''spans'':0.0_225.0_''stations'':17.5_197.5_''ports'':_''hub'':0_''length'':225_''window'':6_5.8_11.6_3.4_''overlap'':11_''fit'':0.35_''clip'':4.8_''bite'':0.9_''end_gap'':0.0_''print_gap'':8_''piece'':0}_module_kwargs'
+  depth: 45
+  description: default trunking zip tie cap 2x15x0
+  description_extra: 45_depth
+  description_main: 2_width_15_height
+  design_source: One 225 mm upright cover over three joined 75 mm strips. Alternate
+    materials by absolute height as in organization_storage_drawer_unit/action_make_layered.py.
+  directory: parts/oobb_part_wire_trunking_zip_tie_2_width_15_height_9_mm_depth_cap_stepped_4_width_45_mm_depth
+  filter: _15_height_9_mm_depth_cap_
+  finger_width_mm: 5.6
+  fit_status: Digital fit only. Check snap travel, tie heads and release on a short
+    print.
+  height: 15
+  height_mm: 224
+  hook_clearance_mm: 0.25
+  hook_engagement_mm: 1.5
+  id: oobb_part_wire_trunking_zip_tie_2_width_15_height_9_mm_depth_cap_stepped_4_width_45_mm_depth
+  id_no_class: oobb_part_wire_trunking_zip_tie_2_width_15_height_9_mm_depth_cap_stepped_4_width_45_mm_depth
+  id_no_size: oobb_part_wire_trunking_zip_tie_2_width_15_height_9_mm_depth_cap_stepped_4_width_45_mm_depth
+  id_no_type: oobb_part_wire_trunking_zip_tie_2_width_15_height_9_mm_depth_cap_stepped_4_width_45_mm_depth
+  kwargs:
+    arm_play_mm: 0.35
+    base_count: 3
+    base_id: oobb_part_wire_trunking_zip_tie_2_width_5_height_9_mm_depth
+    bed_margin_mm: 3
+    cap_profile: stepped_4_width
+    catalogue_order: 76
+    depth: 45
+    design_source: One 225 mm upright cover over three joined 75 mm strips. Alternate
+      materials by absolute height as in organization_storage_drawer_unit/action_make_layered.py.
+    filter: _15_height_9_mm_depth_cap_
+    finger_width_mm: 5.6
+    fit_status: Digital fit only. Check snap travel, tie heads and release on a short
+      print.
+    height: 15
+    hook_clearance_mm: 0.25
+    hook_engagement_mm: 1.5
+    material: PLA
+    material_interval_mm: 15
+    modes:
+    - 3dpr
+    navigation: false
+    oomp_mode: project
+    oomp_run: true
+    overwrite: true
+    print_gap_mm: 8
+    printed_pieces:
+    - color: teal
+      index: 1
+      name: Stepped run cap
+      role: cap
+      source: 3dpr
+    revision: A
+    roof_mm: 1.6
+    roof_width_units: 4
+    save_type: all
+    seam_gap_mm: 0
+    side_gap_mm: 0.35
+    skip_passages:
+    - 1
+    - 6
+    stack_slots:
+    - 2
+    - 4
+    step_clearance_mm: 0.6
+    taxonomy_1: oobb
+    taxonomy_10: 45_mm_depth
+    taxonomy_2: part
+    taxonomy_3: wire_trunking
+    taxonomy_4: zip_tie
+    taxonomy_5: 2_width
+    taxonomy_6: 15_height
+    taxonomy_7: 9_mm_depth
+    taxonomy_8: cap
+    taxonomy_9: stepped_4_width
+    trunking_kind: zip_tie_cap
+    typ: all
+    wall_mm: 1.23
+    width: 2
+    window_bottom_mm: 11.6
+    window_height_mm: 3.4
+    window_offset_mm: 6
+    window_width_mm: 5.8
+    zip_shape: straight
+  link_github: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_wire_trunking_zip_tie_2_width_15_height_9_mm_depth_cap_stepped_4_width_45_mm_depth
+  link_main: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_wire_trunking_zip_tie_2_width_15_height_9_mm_depth_cap_stepped_4_width_45_mm_depth
+  link_redirect: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_wire_trunking_zip_tie_2_width_15_height_9_mm_depth_cap_stepped_4_width_45_mm_depth
+  manufacturer: ''
+  material: PLA
+  material_interval_mm: 15
+  md5: 948e364c6f7ecfdd7b94593a78b20399
+  md5_10: 948e364c6f
+  md5_10_upper: 948E364C6F
+  md5_5: 948e3
+  md5_5_upper: 948E3
+  md5_6: 948e36
+  md5_6_alpha: 5so52n
+  md5_6_alpha_legacy: 5so52
+  md5_6_alpha_upper: 5SO52N
+  md5_6_upper: 948E36
+  name: Oobb Part Wire Trunking Zip Tie 2 Width 15 Height 9 Mm Depth Cap Stepped 4
+    Width 45 Mm Depth
+  name_no_class: Oobb Part Wire Trunking Zip Tie 2 Width 15 Height 9 Mm Depth Cap
+    Stepped 4 Width 45 Mm Depth
+  name_no_size: Oobb Part Wire Trunking Zip Tie 2 Width 15 Height 9 Mm Depth Cap Stepped
+    4 Width 45 Mm Depth
+  name_no_type: Oobb Part Wire Trunking Zip Tie 2 Width 15 Height 9 Mm Depth Cap Stepped
+    4 Width 45 Mm Depth
+  name_proper: Oobb Part Wire Trunking Zip Tie 2 Width 15 Height 9 Mm Depth Cap Stepped
+    4 Width 45 Mm Depth
+  name_short: Default Trunking Zip Tie Cap 2x15x45
+  name_space: oobb part wire trunking zip tie 2 width 15 height 9 mm depth cap stepped
+    4 width 45 mm depth
+  name_text: Oobb Part Default Trunking Zip Tie Cap 2 Width 15 Height 45 Depth
+  name_upper: OOBB PART WIRE TRUNKING ZIP TIE 2 WIDTH 15 HEIGHT 9 MM DEPTH CAP STEPPED
+    4 WIDTH 45 MM DEPTH
+  navigation: false
+  oobb_details:
+    arm_play_mm: 0.35
+    base_count: 3
+    base_id: oobb_part_wire_trunking_zip_tie_2_width_5_height_9_mm_depth
+    bed_margin_mm: 3
+    cap_profile: stepped_4_width
+    catalogue_order: 76
+    depth: 45
+    design_source: One 225 mm upright cover over three joined 75 mm strips. Alternate
+      materials by absolute height as in organization_storage_drawer_unit/action_make_layered.py.
+    finger_width_mm: 5.6
+    fit_status: Digital fit only. Check snap travel, tie heads and release on a short
+      print.
+    height: 15
+    hook_clearance_mm: 0.25
+    hook_engagement_mm: 1.5
+    material: PLA
+    material_interval_mm: 15
+    oobb_type: trunking_zip_tie_cap
+    print_gap_mm: 8
+    printed_pieces: &id010
+    - color: teal
+      index: 1
+      name: Stepped run cap
+      role: cap
+      source: 3dpr
+    revision: A
+    roof_mm: 1.6
+    roof_width_units: 4
+    run_scad: true
+    run_solidcraft: false
+    seam_gap_mm: 0
+    side_gap_mm: 0.35
+    skip_passages: &id011
+    - 1
+    - 6
+    stack_slots: &id012
+    - 2
+    - 4
+    step_clearance_mm: 0.6
+    taxonomy_1: oobb
+    taxonomy_10: 45_mm_depth
+    taxonomy_2: part
+    taxonomy_3: wire_trunking
+    taxonomy_4: zip_tie
+    taxonomy_5: 2_width
+    taxonomy_6: 15_height
+    taxonomy_7: 9_mm_depth
+    taxonomy_8: cap
+    taxonomy_9: stepped_4_width
+    trunking_kind: zip_tie_cap
+    wall_mm: 1.23
+    width: 2
+    window_bottom_mm: 11.6
+    window_height_mm: 3.4
+    window_offset_mm: 6
+    window_width_mm: 5.8
+    zip_shape: straight
+  oobb_name: trunking_zip_tie_cap
+  oobb_type: trunking_zip_tie_cap
+  oomlout_ai_roboclick_1:
+    action_name: step_0_jinja_template_label_oomp.svg
+    actions:
+    - command: text_jinja_template
+      convert_to_pdf: false
+      convert_to_png: false
+      dict_data:
+        arm_play_mm: 0.35
+        base_count: 3
+        base_id: oobb_part_wire_trunking_zip_tie_2_width_5_height_9_mm_depth
+        bed_margin_mm: 3
+        cap_profile: stepped_4_width
+        catalogue_order: 76
+        depth: 45
+        design_source: One 225 mm upright cover over three joined 75 mm strips. Alternate
+          materials by absolute height as in organization_storage_drawer_unit/action_make_layered.py.
+        directory: parts\oobb_part_wire_trunking_zip_tie_2_width_15_height_9_mm_depth_cap_stepped_4_width_45_mm_depth
+        finger_width_mm: 5.6
+        fit_status: Digital fit only. Check snap travel, tie heads and release on
+          a short print.
+        height: 15
+        hook_clearance_mm: 0.25
+        hook_engagement_mm: 1.5
+        material: PLA
+        material_interval_mm: 15
+        name: oobb_part_wire_trunking_zip_tie_2_width_15_height_9_mm_depth_cap_stepped_4_width_45_mm_depth
+        name_proper: Oobb Part Wire Trunking Zip Tie 2 Width 15 Height 9 Mm Depth
+          Cap Stepped 4 Width 45 Mm Depth
+        name_space: oobb part wire trunking zip tie 2 width 15 height 9 mm depth cap
+          stepped 4 width 45 mm depth
+        name_upper: OOBB PART WIRE TRUNKING ZIP TIE 2 WIDTH 15 HEIGHT 9 MM DEPTH CAP
+          STEPPED 4 WIDTH 45 MM DEPTH
+        oobb_details:
+          arm_play_mm: 0.35
+          base_count: 3
+          base_id: oobb_part_wire_trunking_zip_tie_2_width_5_height_9_mm_depth
+          bed_margin_mm: 3
+          cap_profile: stepped_4_width
+          catalogue_order: 76
+          depth: 45
+          design_source: One 225 mm upright cover over three joined 75 mm strips.
+            Alternate materials by absolute height as in organization_storage_drawer_unit/action_make_layered.py.
+          finger_width_mm: 5.6
+          fit_status: Digital fit only. Check snap travel, tie heads and release on
+            a short print.
+          height: 15
+          hook_clearance_mm: 0.25
+          hook_engagement_mm: 1.5
+          material: PLA
+          material_interval_mm: 15
+          oobb_type: trunking_zip_tie_cap
+          print_gap_mm: 8
+          printed_pieces: &id007
+          - color: teal
+            index: 1
+            name: Stepped run cap
+            role: cap
+            source: 3dpr
+          revision: A
+          roof_mm: 1.6
+          roof_width_units: 4
+          run_scad: true
+          run_solidcraft: false
+          seam_gap_mm: 0
+          side_gap_mm: 0.35
+          skip_passages: &id008
+          - 1
+          - 6
+          stack_slots: &id009
+          - 2
+          - 4
+          step_clearance_mm: 0.6
+          taxonomy_1: oobb
+          taxonomy_10: 45_mm_depth
+          taxonomy_2: part
+          taxonomy_3: wire_trunking
+          taxonomy_4: zip_tie
+          taxonomy_5: 2_width
+          taxonomy_6: 15_height
+          taxonomy_7: 9_mm_depth
+          taxonomy_8: cap
+          taxonomy_9: stepped_4_width
+          trunking_kind: zip_tie_cap
+          wall_mm: 1.23
+          width: 2
+          window_bottom_mm: 11.6
+          window_height_mm: 3.4
+          window_offset_mm: 6
+          window_width_mm: 5.8
+          zip_shape: straight
+        oobb_type: trunking_zip_tie_cap
+        print_gap_mm: 8
+        printed_pieces: *id007
+        revision: A
+        roof_mm: 1.6
+        roof_width_units: 4
+        run_scad: true
+        run_solidcraft: false
+        seam_gap_mm: 0
+        side_gap_mm: 0.35
+        skip_passages: *id008
+        stack_slots: *id009
+        step_clearance_mm: 0.6
+        taxonomy_1: oobb
+        taxonomy_10: 45_mm_depth
+        taxonomy_11: ''
+        taxonomy_12: ''
+        taxonomy_13: ''
+        taxonomy_14: ''
+        taxonomy_15: ''
+        taxonomy_2: part
+        taxonomy_3: wire_trunking
+        taxonomy_4: zip_tie
+        taxonomy_5: 2_width
+        taxonomy_6: 15_height
+        taxonomy_7: 9_mm_depth
+        taxonomy_8: cap
+        taxonomy_9: stepped_4_width
+        trunking_kind: zip_tie_cap
+        url_chat: ''
+        wall_mm: 1.23
+        width: 2
+        window_bottom_mm: 11.6
+        window_height_mm: 3.4
+        window_offset_mm: 6
+        window_width_mm: 5.8
+        zip_shape: straight
+      dict_data_files: {}
+      dict_data_files_exists: {}
+      file_output: label_oomp.svg
+      file_template: C:\gh\oomlout_oobb_part_holder_electronic_wire_organize_tray_version_5\source_file\template_jinja\template_jinja_label_oomlout_76_2_mm_50_8_mm\working.svg.j2
+      search_and_replace: []
+    file_test: label_oomp.pdf
+    retries_until_complete: 0
+  oomp_key: oomp_oobb_part_wire_trunking_zip_tie_2_width_15_height_9_mm_depth_cap_stepped_4_width_45_mm_depth
+  part_number: ''
+  print_gap_mm: 8
+  printed_pieces: *id010
+  revision: A
+  roof_mm: 1.6
+  roof_width_units: 4
+  run_scad: true
+  run_solidcraft: false
+  seam_gap_mm: 0
+  short_name: ''
+  side_gap_mm: 0.35
+  size: default_trunking_zip_tie_cap
+  skip_passages: *id011
+  stack_slots: *id012
+  step_clearance_mm: 0.6
+  taxonomy_1: oobb
+  taxonomy_10: 45_mm_depth
+  taxonomy_10_capital: 45 mm Depth
+  taxonomy_10_first_letter: '4'
+  taxonomy_10_first_letter_upper: '4'
+  taxonomy_10_length_1: '4'
+  taxonomy_10_length_2: '45'
+  taxonomy_10_length_3: '45_'
+  taxonomy_10_length_4: 45_m
+  taxonomy_10_length_5: 45_mm
+  taxonomy_10_upper: 45_MM_DEPTH
+  taxonomy_10_upper_length_1: '4'
+  taxonomy_10_upper_length_2: '45'
+  taxonomy_10_upper_length_3: '45_'
+  taxonomy_10_upper_length_4: 45_M
+  taxonomy_10_upper_length_5: 45_MM
+  taxonomy_11: ''
+  taxonomy_12: ''
+  taxonomy_13: ''
+  taxonomy_14: ''
+  taxonomy_15: ''
+  taxonomy_1_capital: Oobb
+  taxonomy_1_first_letter: o
+  taxonomy_1_first_letter_upper: O
+  taxonomy_1_length_1: o
+  taxonomy_1_length_2: oo
+  taxonomy_1_length_3: oob
+  taxonomy_1_length_4: oobb
+  taxonomy_1_length_5: oobb
+  taxonomy_1_upper: OOBB
+  taxonomy_1_upper_length_1: O
+  taxonomy_1_upper_length_2: OO
+  taxonomy_1_upper_length_3: OOB
+  taxonomy_1_upper_length_4: OOBB
+  taxonomy_1_upper_length_5: OOBB
+  taxonomy_2: part
+  taxonomy_2_capital: Part
+  taxonomy_2_first_letter: p
+  taxonomy_2_first_letter_upper: P
+  taxonomy_2_length_1: p
+  taxonomy_2_length_2: pa
+  taxonomy_2_length_3: par
+  taxonomy_2_length_4: part
+  taxonomy_2_length_5: part
+  taxonomy_2_upper: PART
+  taxonomy_2_upper_length_1: P
+  taxonomy_2_upper_length_2: PA
+  taxonomy_2_upper_length_3: PAR
+  taxonomy_2_upper_length_4: PART
+  taxonomy_2_upper_length_5: PART
+  taxonomy_3: wire_trunking
+  taxonomy_3_capital: Wire Trunking
+  taxonomy_3_first_letter: w
+  taxonomy_3_first_letter_upper: W
+  taxonomy_3_length_1: w
+  taxonomy_3_length_2: wi
+  taxonomy_3_length_3: wir
+  taxonomy_3_length_4: wire
+  taxonomy_3_length_5: wire_
+  taxonomy_3_upper: WIRE_TRUNKING
+  taxonomy_3_upper_length_1: W
+  taxonomy_3_upper_length_2: WI
+  taxonomy_3_upper_length_3: WIR
+  taxonomy_3_upper_length_4: WIRE
+  taxonomy_3_upper_length_5: WIRE_
+  taxonomy_4: zip_tie
+  taxonomy_4_capital: Zip Tie
+  taxonomy_4_first_letter: z
+  taxonomy_4_first_letter_upper: Z
+  taxonomy_4_length_1: z
+  taxonomy_4_length_2: zi
+  taxonomy_4_length_3: zip
+  taxonomy_4_length_4: zip_
+  taxonomy_4_length_5: zip_t
+  taxonomy_4_upper: ZIP_TIE
+  taxonomy_4_upper_length_1: Z
+  taxonomy_4_upper_length_2: ZI
+  taxonomy_4_upper_length_3: ZIP
+  taxonomy_4_upper_length_4: ZIP_
+  taxonomy_4_upper_length_5: ZIP_T
+  taxonomy_5: 2_width
+  taxonomy_5_capital: 2 Width
+  taxonomy_5_first_letter: '2'
+  taxonomy_5_first_letter_upper: '2'
+  taxonomy_5_length_1: '2'
+  taxonomy_5_length_2: '2_'
+  taxonomy_5_length_3: 2_w
+  taxonomy_5_length_4: 2_wi
+  taxonomy_5_length_5: 2_wid
+  taxonomy_5_upper: 2_WIDTH
+  taxonomy_5_upper_length_1: '2'
+  taxonomy_5_upper_length_2: '2_'
+  taxonomy_5_upper_length_3: 2_W
+  taxonomy_5_upper_length_4: 2_WI
+  taxonomy_5_upper_length_5: 2_WID
+  taxonomy_6: 15_height
+  taxonomy_6_capital: 15 Height
+  taxonomy_6_first_letter: '1'
+  taxonomy_6_first_letter_upper: '1'
+  taxonomy_6_length_1: '1'
+  taxonomy_6_length_2: '15'
+  taxonomy_6_length_3: '15_'
+  taxonomy_6_length_4: 15_h
+  taxonomy_6_length_5: 15_he
+  taxonomy_6_upper: 15_HEIGHT
+  taxonomy_6_upper_length_1: '1'
+  taxonomy_6_upper_length_2: '15'
+  taxonomy_6_upper_length_3: '15_'
+  taxonomy_6_upper_length_4: 15_H
+  taxonomy_6_upper_length_5: 15_HE
+  taxonomy_7: 9_mm_depth
+  taxonomy_7_capital: 9 mm Depth
+  taxonomy_7_first_letter: '9'
+  taxonomy_7_first_letter_upper: '9'
+  taxonomy_7_length_1: '9'
+  taxonomy_7_length_2: '9_'
+  taxonomy_7_length_3: 9_m
+  taxonomy_7_length_4: 9_mm
+  taxonomy_7_length_5: 9_mm_
+  taxonomy_7_upper: 9_MM_DEPTH
+  taxonomy_7_upper_length_1: '9'
+  taxonomy_7_upper_length_2: '9_'
+  taxonomy_7_upper_length_3: 9_M
+  taxonomy_7_upper_length_4: 9_MM
+  taxonomy_7_upper_length_5: 9_MM_
+  taxonomy_8: cap
+  taxonomy_8_capital: Cap
+  taxonomy_8_first_letter: c
+  taxonomy_8_first_letter_upper: C
+  taxonomy_8_length_1: c
+  taxonomy_8_length_2: ca
+  taxonomy_8_length_3: cap
+  taxonomy_8_length_4: cap
+  taxonomy_8_length_5: cap
+  taxonomy_8_upper: CAP
+  taxonomy_8_upper_length_1: C
+  taxonomy_8_upper_length_2: CA
+  taxonomy_8_upper_length_3: CAP
+  taxonomy_8_upper_length_4: CAP
+  taxonomy_8_upper_length_5: CAP
+  taxonomy_9: stepped_4_width
+  taxonomy_9_capital: Stepped 4 Width
+  taxonomy_9_first_letter: s
+  taxonomy_9_first_letter_upper: S
+  taxonomy_9_length_1: s
+  taxonomy_9_length_2: st
+  taxonomy_9_length_3: ste
+  taxonomy_9_length_4: step
+  taxonomy_9_length_5: stepp
+  taxonomy_9_upper: STEPPED_4_WIDTH
+  taxonomy_9_upper_length_1: S
+  taxonomy_9_upper_length_2: ST
+  taxonomy_9_upper_length_3: STE
+  taxonomy_9_upper_length_4: STEP
+  taxonomy_9_upper_length_5: STEPP
+  trunking_kind: zip_tie_cap
+  type: part
+  url_chat: ''
+  wall_mm: 1.23
+  width: 2
+  width_mm: 29
+  window_bottom_mm: 11.6
+  window_height_mm: 3.4
+  window_offset_mm: 6
+  window_width_mm: 5.8
+  zip_shape: straight
+trunking_kind: zip_tie_cap
+url_chat: ''
+wall_mm: 1.23
+width: 2
+window_bottom_mm: 11.6
+window_height_mm: 3.4
+window_offset_mm: 6
+window_width_mm: 5.8
+zip_shape: straight

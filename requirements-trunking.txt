@@ -1,0 +1,14 @@
+PyYAML
+numpy
+trimesh>=4.5
+manifold3d
+rtree
+shapely>=2
+Pillow
+matplotlib
+filelock
+reportlab
+PyMuPDF
+pytest
+Flask
+playwright

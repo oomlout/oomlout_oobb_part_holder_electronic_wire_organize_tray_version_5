@@ -1,0 +1,72 @@
+[
+  {
+    "parent": "oobb_part_wire_trunking_base_down_1_5_width_16_height_27_mm_depth_2_pitch",
+    "index": 1,
+    "role": "base",
+    "name": "Base",
+    "folder": "part_1",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/81ag2a_1",
+      "bip": "https://oom.lt/bip/social_october_remind_piano_1",
+      "md5": "https://oom.lt/md5/cdf322_1",
+      "oomp": "https://oom.lt/oomp/oobb_part_wire_trunking_base_down_1_5_width_16_height_27_mm_depth_2_pitch_1"
+    }
+  },
+  {
+    "parent": "oobb_part_wire_trunking_base_down_1_5_width_16_height_27_mm_depth_2_pitch",
+    "index": 2,
+    "role": "cap",
+    "name": "Snap lid",
+    "folder": "part_2",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/81ag2a_2",
+      "bip": "https://oom.lt/bip/social_october_remind_piano_2",
+      "md5": "https://oom.lt/md5/cdf322_2",
+      "oomp": "https://oom.lt/oomp/oobb_part_wire_trunking_base_down_1_5_width_16_height_27_mm_depth_2_pitch_2"
+    }
+  },
+  {
+    "parent": "oobb_part_wire_trunking_base_down_1_5_width_16_height_27_mm_depth_2_pitch",
+    "index": 3,
+    "role": "key_left",
+    "name": "Puzzle key 1",
+    "folder": "part_3",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/81ag2a_3",
+      "bip": "https://oom.lt/bip/social_october_remind_piano_3",
+      "md5": "https://oom.lt/md5/cdf322_3",
+      "oomp": "https://oom.lt/oomp/oobb_part_wire_trunking_base_down_1_5_width_16_height_27_mm_depth_2_pitch_3"
+    }
+  },
+  {
+    "parent": "oobb_part_wire_trunking_base_down_1_5_width_16_height_27_mm_depth_2_pitch",
+    "index": 4,
+    "role": "key_right",
+    "name": "Puzzle key 2",
+    "folder": "part_4",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/81ag2a_4",
+      "bip": "https://oom.lt/bip/social_october_remind_piano_4",
+      "md5": "https://oom.lt/md5/cdf322_4",
+      "oomp": "https://oom.lt/oomp/oobb_part_wire_trunking_base_down_1_5_width_16_height_27_mm_depth_2_pitch_4"
+    }
+  },
+  {
+    "parent": "oobb_part_wire_trunking_base_down_1_5_width_16_height_27_mm_depth_2_pitch",
+    "index": 5,
+    "role": "screw_joiner",
+    "name": "M3 screw joiner",
+    "folder": "part_5",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/81ag2a_5",
+      "bip": "https://oom.lt/bip/social_october_remind_piano_5",
+      "md5": "https://oom.lt/md5/cdf322_5",
+      "oomp": "https://oom.lt/oomp/oobb_part_wire_trunking_base_down_1_5_width_16_height_27_mm_depth_2_pitch_5"
+    }
+  }
+]

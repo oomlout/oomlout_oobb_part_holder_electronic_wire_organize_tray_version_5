@@ -31,11 +31,30 @@ class SummaryPlate:
     keep_layout: bool = False
     center_layout: bool = True
     supports_enabled: bool | None = None
+    pause_after_mm: float | None = None
+    bed_margin_mm: float = 3
 
     def slots(self):
         if self.filaments and len(self.filaments) != len(self.pieces):
             raise ValueError(f"Supply one filament slot per piece on {self.name}")
         return self.filaments or [1] * len(self.pieces)
+
+
+def pause_schedule(plates):
+    """Bambu Studio runs the pause after completing the layer at top_z."""
+    schedule = ET.Element("custom_gcodes_per_layer")
+    for number, plate in enumerate(plates, 1):
+        if plate.pause_after_mm is None:
+            continue
+        height = plate.pause_after_mm
+        if not math.isfinite(height) or not 0 < height < max(mesh.extents[2] for _, mesh in plate.pieces):
+            raise ValueError(f"Pause height must lie within the print on {plate.name}")
+        entry = ET.SubElement(schedule, "plate")
+        ET.SubElement(entry, "plate_info", id=str(number))
+        ET.SubElement(entry, "layer", top_z=f"{height:g}", type="1", extruder="1",
+                      color="", extra="", gcode="M400 U1")
+        ET.SubElement(entry, "mode", value="SingleExtruder")
+    return ET.tostring(schedule, encoding="utf-8", xml_declaration=True) if len(schedule) else None
 
 
 def member(name):
@@ -88,7 +107,7 @@ def xy(points):
     return np.array([list(map(float, point.split("x"))) for point in points])
 
 
-def production_layout(pieces, bed, excluded, height, *, center=True):
+def production_layout(pieces, bed, excluded, height, *, center=True, margin=3):
     """Keep a prearranged print STL together, including pieces nested in real openings."""
     import shapely
     bounds = np.array([mesh.bounds for _, mesh in pieces])
@@ -96,7 +115,7 @@ def production_layout(pieces, bed, excluded, height, *, center=True):
         raise ValueError("Production pieces must fit the printer height and start on the bed")
     lows, highs = bounds[:, 0, :2], bounds[:, 1, :2]
     shift = (bed - highs.max(axis=0) - lows.min(axis=0)) / 2 if center else np.zeros(2)
-    if np.any(lows + shift < 3) or np.any(highs + shift > bed - 3):
+    if margin < 2 or np.any(lows + shift < margin) or np.any(highs + shift > bed - margin):
         raise ValueError("Source plate exceeds the printable bed margin")
     outlines = {}
     def outline(index):
@@ -106,7 +125,8 @@ def production_layout(pieces, bed, excluded, height, *, center=True):
             outlines[index] = shapely.union_all(shapely.polygons(triangles))
         return outlines[index]
     for i, (low, high) in enumerate(zip(lows, highs)):
-        if any(np.all(high + shift > a) and np.all(low + shift < b) for a, b in excluded):
+        if any(np.all(high + shift > a) and np.all(low + shift < b)
+               and outline(i).intersects(shapely.box(*(a-shift), *(b-shift))) for a, b in excluded):
             raise ValueError(f"Piece enters the printer exclusion area: {pieces[i][0]}")
         for j in range(i):
             if np.all(high >= lows[j]) and np.all(highs[j] >= low) and outline(i).intersects(outline(j)):
@@ -181,6 +201,7 @@ def write_summary(*, plates, template, output, title):
     resources = ET.SubElement(model, core("resources"))
     build = ET.SubElement(model, core("build"))
     config = ET.Element("config")
+    pauses = pause_schedule(plates)
     serial = 0
     expected_geometry = {}
     output = Path(output)
@@ -188,9 +209,11 @@ def write_summary(*, plates, template, output, title):
     with tempfile.TemporaryDirectory(dir=output.parent) as tmp:
         archive = Path(tmp) / "working.3mf"
         with ZipFile(archive, "w", ZIP_DEFLATED) as destination:
-            destination.writestr(member("[Content_Types].xml"), '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/><Default Extension="config" ContentType="application/octet-stream"/><Default Extension="png" ContentType="image/png"/></Types>')
+            destination.writestr(member("[Content_Types].xml"), '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="config" ContentType="application/octet-stream"/><Default Extension="png" ContentType="image/png"/></Types>')
             destination.writestr(member("_rels/.rels"), '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="model" Target="/3D/3dmodel.model" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/><Relationship Id="thumb" Target="/Metadata/plate_1.png" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/thumbnail"/></Relationships>')
             destination.writestr(member("Metadata/project_settings.config"), profile)
+            if pauses is not None:
+                destination.writestr(member("Metadata/custom_gcode_per_layer.xml"), pauses)
             for i, spec in enumerate(plates):
                 name, pieces = spec.name, spec.pieces
                 if not pieces:
@@ -202,13 +225,17 @@ def write_summary(*, plates, template, output, title):
                 image = Image.new("RGB", (400, 400), "#f1f1ed")
                 draw = ImageDraw.Draw(image)
                 origin = bed * 1.2 * np.array([i % columns, -(i // columns)])
-                layout = partial(production_layout, center=spec.center_layout) if spec.keep_layout else arrange
+                layout = partial(production_layout, center=spec.center_layout, margin=spec.bed_margin_mm) if spec.keep_layout else arrange
                 for (label, mesh), low, slot in zip(pieces, layout(pieces, bed, excluded, height), spec.slots(), strict=True):
                     if not 1 <= slot <= len(printer["filament_colour"]):
                         raise ValueError(f"Unknown filament {slot} for {label}")
-                    if not mesh.is_volume or mesh.body_count != 1:
-                        raise ValueError(f"Expected closed production mesh: {label}")
                     mesh = mesh.copy()
+                    solid_count = mesh.body_count
+                    if spec.pause_after_mm is not None and solid_count > 1:
+                        # An enclosed magnet cavity has an inward-facing shell.
+                        solid_count = sum(shell.volume > 1e-6 for shell in mesh.split(only_watertight=False))
+                    if not mesh.is_volume or solid_count != 1:
+                        raise ValueError(f"Expected one closed physical solid: {label}")
                     mesh.apply_translation(-mesh.bounds[0])
                     serial += 1
                     x, y = origin + low
@@ -216,6 +243,10 @@ def write_summary(*, plates, template, output, title):
                     add_printable_copy(serial=serial, name=label, mesh=geometry(mesh), resources=resources,
                                        build=build, settings=config, plate=plate, filament=slot,
                                        transform=transform, supports_enabled=spec.supports_enabled)
+                    if spec.pause_after_mm is not None:
+                        # Keep insertion pockets clear of supports before the pause.
+                        obj = config.find(f"object[@id='{2*serial}']")
+                        ET.SubElement(obj, "metadata", key="enable_support", value="0")
                     expected_geometry[str(2*serial)] = mesh.extents, transform
                     points = (mesh.triangles[mesh.face_normals[:, 2] > 0.001, :, :2] + low) * (400 / bed)
                     points[:, :, 1] = 400 - points[:, :, 1]
@@ -238,6 +269,9 @@ def write_summary(*, plates, template, output, title):
         with ZipFile(archive) as z:
             if z.testzip() is not None or z.read("Metadata/project_settings.config") != profile:
                 raise ValueError("Archive CRC mismatch")
+            saved_pauses = "Metadata/custom_gcode_per_layer.xml"
+            if pauses is not None and z.read(saved_pauses) != pauses:
+                raise ValueError("Saved pauses differ from the plate schedule")
             actual = ET.fromstring(z.read("Metadata/model_settings.config"))
             with z.open("3D/3dmodel.model") as xml_stream:
                 for _, item in ET.iterparse(xml_stream, events=("end",)):
@@ -288,6 +322,8 @@ def publish_summary(*, plates, template, title, repo_root, folder=None, include_
                                  objects=[dict(name=name, filament=slot) for (name, _), slot
                                           in zip(plate.pieces, plate.slots(), strict=True)],
                                  printed_pieces=len(plate.pieces), notes=plate.notes))
+                if plate.pause_after_mm is not None:
+                    rows[-1]["pause_after_mm"] = plate.pause_after_mm
             write_summary(plates=batch, template=template,
                           title=f"{title} ({number} of {math.ceil(len(plates) / PLATES_PER_FILE)})",
                           output=stage / filename)

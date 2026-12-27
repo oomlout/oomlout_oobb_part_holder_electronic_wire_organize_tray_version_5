@@ -1,0 +1,11 @@
+parent: oobb_part_wire_trunking_upright_1_width_15_height_21_mm_depth
+index: 5
+role: screw_joiner
+name: M3 screw joiner
+folder: part_5
+plate: 1
+links:
+  a: https://oom.lt/a/ltnvkz_5
+  bip: https://oom.lt/bip/auto_ensure_volcano_glue_5
+  md5: https://oom.lt/md5/0f896b_5
+  oomp: https://oom.lt/oomp/oobb_part_wire_trunking_upright_1_width_15_height_21_mm_depth_5

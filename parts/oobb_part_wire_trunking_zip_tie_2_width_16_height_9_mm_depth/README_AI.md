@@ -1,0 +1,30 @@
+<!-- oomp:readme:start -->
+# Zip-tie strip (30 mm wide, 9 mm high, 240 mm installed) build notes
+
+[Overview](README.md) · [Editable definition](../../config/part_details/oobb_part_wire_trunking_zip_tie_2_width_16_height_9_mm_depth/working.yaml) · [Materialised metadata](working.yaml) · [Piece manifest](pieces.json)
+
+## Sources and assumptions
+
+Workshop brief, 26 December 2026. Open strip for wires held by transverse cable ties. The [CAD recipe](../../working_zip_tie.py) uses `trunking_zip_tie`. Width and length use the 15 mm OOBB grid. Depth is in millimetres.
+
+Digital checks only. Test tie seating in both rounded side recesses, the bridges, stacked release, screw seating and joint fit before batch production.
+
+- The 240 mm installed pitch excludes the projecting tongue.
+- Mount size and tie dimensions are proposed. No general hole grid across tie paths.
+- Square seam faces mate across the full width. The side recesses guide the tie clear of the outer faces.
+- The 252 mm print leaves 2 mm at each end on a 256 mm P1S bed. Keep the brim off.
+
+## Interface and stacked printing
+
+Use the seam plane as the datum, Z = 0 at the board. The male key projects 12 mm and is 5.2 mm thick. Its 10 mm neck widens to 15 mm. The female pocket adds 0.25 mm per side and 0.25 mm above. Locate the common screw axis 6 mm beyond the seam on the centreline. The shoulders take longitudinal load. The screw holds the layers together.
+
+The corner turns right from the incoming socket. The tee branches left and right. The plus adds a straight exit. Every outlet accepts the same socket.
+
+Stack source — organization_storage_drawer_unit b83515b, action_make_layered.py. Alternate whole 9 mm copies. Register one body per copy with no added supports. Use `overhang=True` for the OOBB nut pocket on each tongue. The nut pocket has two bridge steps. The 3.8 mm gap between tongues stays open. See [the layered publisher](../../action_make_layered.py).
+
+The screw length includes the head. With a flush head, the tip is 1 mm above the board. The nominal 2.4 mm nut seats at Z = 3.8 mm. Check the actual head depth, nut retention, bridge sag and tie feed on two physical prints. The [review sheet](contact_sheet.pdf) uses the production mesh.
+
+## Rebuild
+
+From the repository root run `python action_make_all.py`. For a targeted rebuild use `python -c "import action_make_all as build; build.main(filter='oobb_part_wire_trunking_zip_tie_2_width_16_height_9_mm_depth')"`. Rebuild the entire catalogue after a targeted change to update combined plates. See the [project guide](../../README_AI.md) for prerequisites and tests.
+<!-- oomp:readme:end -->

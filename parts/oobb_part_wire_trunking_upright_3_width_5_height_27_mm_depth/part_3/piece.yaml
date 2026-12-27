@@ -1,0 +1,11 @@
+parent: oobb_part_wire_trunking_upright_3_width_5_height_27_mm_depth
+index: 3
+role: key_left
+name: Puzzle key 1
+folder: part_3
+plate: 1
+links:
+  a: https://oom.lt/a/7ys45j_3
+  bip: https://oom.lt/bip/slow_exchange_label_engage_3
+  md5: https://oom.lt/md5/cc29d5_3
+  oomp: https://oom.lt/oomp/oobb_part_wire_trunking_upright_3_width_5_height_27_mm_depth_3

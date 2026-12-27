@@ -13,9 +13,10 @@ def load_parts(**kwargs):
     create_generic(**kwargs)
 
 def create_generic(**kwargs):
-    from working_oomp_populate import active_straight_ids, RUN_KINDS
+    from working_oomp_populate import active_ids
     selected_ids = kwargs.pop("part_ids", None)
-    active_runs = active_straight_ids(**kwargs)
+    selected = kwargs.get("filter") or ""
+    catalogue = active_ids(**kwargs)
     print(f"  loading parts from part_source")
     things = {}    
     
@@ -28,7 +29,9 @@ def create_generic(**kwargs):
         os.makedirs(directory_source)
     directories = os.listdir(directory_source)
     for directory in directories:
-        if selected_ids is not None and directory not in selected_ids:
+        if directory not in catalogue or (selected_ids is not None and directory not in selected_ids):
+            continue
+        if selected and selected not in directory:
             continue
         directory_full = f"{directory_source}/{directory}"
         filenames = os.listdir(f"{directory_full}")
@@ -40,8 +43,6 @@ def create_generic(**kwargs):
                 file_path = os.path.join(directory_full, filename)
                 with open(file_path, 'r', encoding='utf-8') as file:
                     data = yaml.safe_load(file)
-                    if data.get("trunking_kind") in RUN_KINDS and directory not in active_runs:
-                        continue
                     thing_details = {}
                     for deet in data:
                         thing_details[deet] = data[deet]

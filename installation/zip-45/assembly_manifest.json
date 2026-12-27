@@ -1,0 +1,199 @@
+{
+  "key": "zip-45",
+  "title": "Zip-tie tee / 45 mm covers",
+  "subtitle": "Four leads / two pairs / 45 mm run height",
+  "scene": "zip-tie-route-4w-45mm",
+  "zipped": true,
+  "narrow": false,
+  "length": 75,
+  "reach": 37.5,
+  "width": 30,
+  "seams": 3,
+  "mounts": 7,
+  "kits": [
+    {
+      "role": "strip",
+      "label": "75 mm strip",
+      "identity": "oobb_part_wire_trunking_zip_tie_2_width_5_height_9_mm_depth",
+      "count": 3,
+      "pieces": 1,
+      "profile": "b69f24621d871bdef290c99d910348ce162f47586e2006c7e1f8df118020e157"
+    },
+    {
+      "role": "tee",
+      "label": "Tee base",
+      "identity": "oobb_part_wire_trunking_zip_tie_2_width_tee_9_mm_depth",
+      "count": 1,
+      "pieces": 1,
+      "profile": "f6d4422c31e6c650da226dde1cba436678999dd653248c317dddbb83b3f6741d"
+    },
+    {
+      "role": "lid",
+      "label": "Straight cover",
+      "identity": "oobb_part_wire_trunking_zip_tie_2_width_5_height_9_mm_depth_cap_stepped_4_width_45_mm_depth",
+      "count": 3,
+      "pieces": 1,
+      "profile": "22e4ce41931c48a6ae96d6d9c5698dbf198924ea8a4ed31a6dc7c102fec1f769"
+    },
+    {
+      "role": "sleeve",
+      "label": "Tee sleeve",
+      "identity": "oobb_part_wire_trunking_zip_tie_2_width_tee_9_mm_depth_cap_stepped_4_width_45_mm_depth",
+      "count": 1,
+      "pieces": 1,
+      "profile": "5b19428b51e475c50307f28e33ddc5654679872cbd7217c545c3474828e4406e"
+    }
+  ],
+  "hardware": [
+    {
+      "name": "M3 x 8 mm countersunk screws",
+      "count": 3,
+      "detail": "One per connected tongue, inserted from above."
+    },
+    {
+      "name": "M3 hex nuts",
+      "count": 3,
+      "detail": "Seat under each connected tongue before lowering the socket."
+    },
+    {
+      "name": "M3 board screws",
+      "count": 7,
+      "detail": "Countersunk. Choose a length and thread for the support."
+    },
+    {
+      "name": "Nylon cable ties",
+      "count": 6,
+      "detail": "Check a 4.8 x 1.5 mm tie first. Allow for the bundle and buckle."
+    }
+  ],
+  "inventory": [
+    {
+      "kind": "print",
+      "group": "75 mm strip",
+      "name": "Zip-tie strip",
+      "index": 1,
+      "quantity": 3,
+      "used": 3,
+      "spare": 0,
+      "source": "parts/oobb_part_wire_trunking_zip_tie_2_width_5_height_9_mm_depth/part_1",
+      "link": "https://github.com/oomlout/oomlout_oobb_part_holder_electronic_wire_organize_tray_version_5/tree/main/parts/oobb_part_wire_trunking_zip_tie_2_width_5_height_9_mm_depth/part_1",
+      "sha256": "66c933557cef02d2bca622d61d0b28ce76c02e150ee384e15f36d591cd550013",
+      "notes": "https://oom.lt/a/4af6pz_1"
+    },
+    {
+      "kind": "print",
+      "group": "Tee base",
+      "name": "Zip-tie T junction",
+      "index": 1,
+      "quantity": 1,
+      "used": 1,
+      "spare": 0,
+      "source": "parts/oobb_part_wire_trunking_zip_tie_2_width_tee_9_mm_depth/part_1",
+      "link": "https://github.com/oomlout/oomlout_oobb_part_holder_electronic_wire_organize_tray_version_5/tree/main/parts/oobb_part_wire_trunking_zip_tie_2_width_tee_9_mm_depth/part_1",
+      "sha256": "dced95d8725172a1267aeda80bfd3e4368fe01104836f8e83c5c24e36447c892",
+      "notes": "https://oom.lt/a/6tdwhm_1"
+    },
+    {
+      "kind": "print",
+      "group": "Straight cover",
+      "name": "Stepped run cap",
+      "index": 1,
+      "quantity": 3,
+      "used": 3,
+      "spare": 0,
+      "source": "parts/oobb_part_wire_trunking_zip_tie_2_width_5_height_9_mm_depth_cap_stepped_4_width_45_mm_depth/part_1",
+      "link": "https://github.com/oomlout/oomlout_oobb_part_holder_electronic_wire_organize_tray_version_5/tree/main/parts/oobb_part_wire_trunking_zip_tie_2_width_5_height_9_mm_depth_cap_stepped_4_width_45_mm_depth/part_1",
+      "sha256": "123fc26eac5c3c8ffe30478e9431e9e2bdb567142f378601fe057f849eda0aa4",
+      "notes": "https://oom.lt/a/yjptwm_1"
+    },
+    {
+      "kind": "print",
+      "group": "Tee sleeve",
+      "name": "Stepped tee cap",
+      "index": 1,
+      "quantity": 1,
+      "used": 1,
+      "spare": 0,
+      "source": "parts/oobb_part_wire_trunking_zip_tie_2_width_tee_9_mm_depth_cap_stepped_4_width_45_mm_depth/part_1",
+      "link": "https://github.com/oomlout/oomlout_oobb_part_holder_electronic_wire_organize_tray_version_5/tree/main/parts/oobb_part_wire_trunking_zip_tie_2_width_tee_9_mm_depth_cap_stepped_4_width_45_mm_depth/part_1",
+      "sha256": "7921fa4a3dc68b5e14de2a10ea3d1de68f29cb9fae66f3e6017c95540b0cb4c4",
+      "notes": "https://oom.lt/a/5fe9pe_1"
+    },
+    {
+      "kind": "supply",
+      "name": "M3 x 8 mm countersunk screws",
+      "quantity": 3,
+      "used": 3,
+      "spare": 0,
+      "notes": "One per connected tongue, inserted from above."
+    },
+    {
+      "kind": "supply",
+      "name": "M3 hex nuts",
+      "quantity": 3,
+      "used": 3,
+      "spare": 0,
+      "notes": "Seat under each connected tongue before lowering the socket."
+    },
+    {
+      "kind": "supply",
+      "name": "M3 board screws",
+      "quantity": 7,
+      "used": 7,
+      "spare": 0,
+      "notes": "Countersunk. Choose a length and thread for the support."
+    },
+    {
+      "kind": "supply",
+      "name": "Nylon cable ties",
+      "quantity": 6,
+      "used": 6,
+      "spare": 0,
+      "notes": "Check a 4.8 x 1.5 mm tie first. Allow for the bundle and buckle."
+    }
+  ],
+  "steps": [
+    {
+      "title": "Lay out the tee",
+      "actions": [
+        "Start with one strip pointing into the tee. Its tongue points towards the centre. Leave the socket at the start of the feed unpaired.",
+        "Point the two branch tongues away from the tee. Each branch socket drops onto a tongue of the tee.",
+        "Check the board space before drilling. The outer tongues extend beyond the last strip. Use the physical parts to mark support holes."
+      ]
+    },
+    {
+      "title": "Lock the three joints",
+      "actions": [
+        "Fit a nut under the feed tongue. Lower the tee socket straight onto it. Start one M3 x 8 mm screw from above.",
+        "Repeat on each branch. Seat both shoulders of every joint, then tighten by hand. Leave the free ends empty.",
+        "Use 7 board screws. The tee has one central hole. Each straight has holes at 32.5 and 62.5 mm from its socket end."
+      ]
+    },
+    {
+      "title": "Route and tie the leads",
+      "actions": [
+        "On every straight, keep the first passage at 17.5 mm from the socket clear for the cover hooks. Thread a tie through the second at 47.5 mm.",
+        "Thread one tie through each of the three tee arms. Feed four leads together. Turn two into each branch.",
+        "Seat the ties in both side recesses. Keep buckles above the bundle. Check the insulation and leave room for the cover before trimming."
+      ]
+    },
+    {
+      "title": "Fit the covers",
+      "actions": [
+        "Align the hooks of each straight cover with the unused passage. Press each cover down until both sides seat.",
+        "Lower the matching tee sleeve over the three straight covers last. Keep every wire clear of the overlap.",
+        "Allow 46.95 mm above the board at the hub. Check each catch and remove any trapped lead before pressing again."
+      ]
+    }
+  ],
+  "images": {
+    "presentation/zip-tie-route-4w-45mm.png": "f3f43173da057ee0b115a30872b95cf8fec9ed444da76284c3e20004308fb7d0",
+    "presentation/zip-tie-route-4w-45mm-exploded.png": "018b015b8f0e9986976b0c65e3dd060bc9fb68830240b7ff9489993bed3682d7",
+    "presentation/zip-tie-route-4w-45mm-capped.png": "a120d4ba454e6a2934f76285f3808618daca77b938d46005a0b880ad30e792ed"
+  },
+  "files": {
+    "parts.csv": "171f616158e754a2d96d9e67a5ec0ec000b60427114d4c851b15cdebcbf260fe",
+    "assembly_instructions.pdf": "feb24b00d2d1fbf76a53cb545eef48866f7e91cdb73bfb45eb1743f2efb657bf",
+    "assembly_instructions.html": "520895eaf0edd984c9bed09b5ce733b5aed2b4c7223e8c6d494b9f8664869e9e"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "file": "3dpr_layered.3mf",
+  "sha256": "739e46ab3dddea2f2dad1d0b11c54088bfdf1ba41c6d32b3b1c413da055770ad",
+  "copies": 5,
+  "height_mm": 45,
+  "slots": [
+    2,
+    4,
+    2,
+    4,
+    2
+  ],
+  "tool_changes_z_and_slot": [
+    [
+      9.2,
+      4
+    ],
+    [
+      18.2,
+      2
+    ],
+    [
+      27.2,
+      4
+    ],
+    [
+      36.2,
+      2
+    ]
+  ],
+  "layers": 225,
+  "support_free": true,
+  "warnings": "It seems object 5 stacked copies - Zip-tie 90\u00b0 corner (30 mm wide, 9 mm high) (1 of 1) has floating cantilever. Please re-orient the object or enable support generation."
+}

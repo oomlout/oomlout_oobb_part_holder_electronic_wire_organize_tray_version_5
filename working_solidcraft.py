@@ -78,6 +78,11 @@ def configuration():
 
 
 def main(*, solidcraft_context=None, **kwargs):
+    from working_oomp_populate import get_active_parts
+    import working_cad
+    if not any(working_cad.enabled(record["oobb_details"], "solidcraft")
+               for record in get_active_parts() if "oobb_details" in record):
+        return
     context = dict(solidcraft_context or {})
     context.setdefault("export_stl", EXPORT_STL)
     context.setdefault("export_extras", EXPORT_EXTRAS)

@@ -1,0 +1,11 @@
+parent: oobb_part_wire_trunking_upright_3_width_5_height_27_mm_depth
+index: 1
+role: base
+name: Base
+folder: part_1
+plate: 1
+links:
+  a: https://oom.lt/a/7ys45j_1
+  bip: https://oom.lt/bip/slow_exchange_label_engage_1
+  md5: https://oom.lt/md5/cc29d5_1
+  oomp: https://oom.lt/oomp/oobb_part_wire_trunking_upright_3_width_5_height_27_mm_depth_1

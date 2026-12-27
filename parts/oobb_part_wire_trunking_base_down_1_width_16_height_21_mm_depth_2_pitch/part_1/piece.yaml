@@ -1,0 +1,11 @@
+parent: oobb_part_wire_trunking_base_down_1_width_16_height_21_mm_depth_2_pitch
+index: 1
+role: base
+name: Base
+folder: part_1
+plate: 1
+links:
+  a: https://oom.lt/a/1ra8jf_1
+  bip: https://oom.lt/bip/code_hold_vicious_quote_1
+  md5: https://oom.lt/md5/2d0d93_1
+  oomp: https://oom.lt/oomp/oobb_part_wire_trunking_base_down_1_width_16_height_21_mm_depth_2_pitch_1

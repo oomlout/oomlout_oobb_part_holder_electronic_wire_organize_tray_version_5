@@ -1,0 +1,56 @@
+project: Zip-tie 90° corner (30 mm wide, 9 mm high)
+source_paths_relative_to: repository root
+max_plates_per_file: 9
+total_plates: 1
+files:
+- file: working.3mf
+  sha256: 5e51e9351c07476dd4dc57e85453c3a4b2db69eed823f19ee37c7ffee5107d42
+  plates:
+  - plate: 1
+    catalogue_plate: 1
+    part_id: oobb_part_wire_trunking_zip_tie_2_width_bend_9_mm_depth
+    name: Zip-tie 90° corner (30 mm wide, 9 mm high)
+    source_stls:
+    - parts/oobb_part_wire_trunking_zip_tie_2_width_bend_9_mm_depth/3dpr.stl
+    source_sha256:
+    - 3e2b794b125ed4f0d077fb0b195c21669b455dfd9763a0f59b9f9f36a0fe7faf
+    objects:
+    - name: Zip-tie 90° corner
+      filament: 2
+    printed_pieces: 1
+    notes: Print flat without a brim. Check the rounded tie recesses, bridges and
+      socket.
+print_setup:
+  printer: Bambu Lab P1S
+  nozzle_diameter_mm: 0.4
+  filaments:
+  - slot: 2
+    material: PLA
+    preset: Bambu PLA Basic @BBL P1S 0.4 nozzle
+    colour: '#00B1B7'
+  print_settings:
+    process: oobb_base_layer_p1s
+    build_plate: Textured PEI Plate
+    layer_height_mm: 0.2
+    wall_loops: 2
+    infill_density: 30%
+    infill_pattern: tri-hexagon
+    supports_enabled: true
+    support_type: tree(auto)
+format: oobb-print-projects-v1
+scope: part
+template: source_file/print_profiles/default.3mf
+template_sha256: 2dbe41cec9ed16e34dbe2c74a136f2b2d7bc7ec4a4ba0353d2cfd04c581c8d9e
+slice_validation:
+- file: working.3mf
+  sha256: 5e51e9351c07476dd4dc57e85453c3a4b2db69eed823f19ee37c7ffee5107d42
+  slicer: Bambu Studio 02.09.02.65
+  plates:
+  - plate: 1
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 2
+    gcode_bytes: 619739
+    warnings: ''
+    pause_after_mm: []
