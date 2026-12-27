@@ -17,7 +17,7 @@ Print the base floor down with supports off. Print the 7.5 mm lid roof down. Wit
 
 ## Parts
 
-[Full print project](../../../../../../../../parts/oobb_part_wire_trunking_base_down_1_width_12_height_21_mm_depth_2_pitch/working.3mf) · [Print STL](3dpr.stl) · [OpenSCAD](../../../../../../../../parts/oobb_part_wire_trunking_base_down_1_width_12_height_21_mm_depth_2_pitch/3dpr.scad) · [Piece manifest](../../../../../../../../parts/oobb_part_wire_trunking_base_down_1_width_12_height_21_mm_depth_2_pitch/pieces.json)
+[Full print project](../../../../../../../../parts/oobb_part_wire_trunking_base_down_1_width_12_height_21_mm_depth_2_pitch/working.3mf) · [Print STL](../../../../../../../../parts/oobb_part_wire_trunking_base_down_1_width_12_height_21_mm_depth_2_pitch/3dpr.stl) · [OpenSCAD](../../../../../../../../parts/oobb_part_wire_trunking_base_down_1_width_12_height_21_mm_depth_2_pitch/3dpr.scad) · [Piece manifest](../../../../../../../../parts/oobb_part_wire_trunking_base_down_1_width_12_height_21_mm_depth_2_pitch/pieces.json)
 
 | Printed piece | Name | Plate | Alpha | Files |
 | --- | --- | ---: | --- | --- |

@@ -19,7 +19,7 @@ Leave all the junction tie passages available for ties. Retention comes from the
 
 ## Parts
 
-[Full print project](../../../../../../../../../parts/oobb_part_wire_trunking_zip_tie_2_width_cross_9_mm_depth_cap_stepped_4_width_45_mm_depth/working.3mf) · [Print STL](3dpr.stl) · [OpenSCAD](../../../../../../../../../parts/oobb_part_wire_trunking_zip_tie_2_width_cross_9_mm_depth_cap_stepped_4_width_45_mm_depth/3dpr.scad) · [Piece manifest](../../../../../../../../../parts/oobb_part_wire_trunking_zip_tie_2_width_cross_9_mm_depth_cap_stepped_4_width_45_mm_depth/pieces.json)
+[Full print project](../../../../../../../../../parts/oobb_part_wire_trunking_zip_tie_2_width_cross_9_mm_depth_cap_stepped_4_width_45_mm_depth/working.3mf) · [Print STL](../../../../../../../../../parts/oobb_part_wire_trunking_zip_tie_2_width_cross_9_mm_depth_cap_stepped_4_width_45_mm_depth/3dpr.stl) · [OpenSCAD](../../../../../../../../../parts/oobb_part_wire_trunking_zip_tie_2_width_cross_9_mm_depth_cap_stepped_4_width_45_mm_depth/3dpr.scad) · [Piece manifest](../../../../../../../../../parts/oobb_part_wire_trunking_zip_tie_2_width_cross_9_mm_depth_cap_stepped_4_width_45_mm_depth/pieces.json)
 
 | Printed piece | Name | Plate | Alpha | Files |
 | --- | --- | ---: | --- | --- |

@@ -17,7 +17,7 @@ Print the integral roof and its overlap lip flat on the bed. The lip covers 3 mm
 
 ## Parts
 
-[Full print project](../../../../../../../parts/oobb_part_wire_trunking_upright_end_plate_1_5_width_27_mm_depth/working.3mf) · [Print STL](3dpr.stl) · [OpenSCAD](../../../../../../../parts/oobb_part_wire_trunking_upright_end_plate_1_5_width_27_mm_depth/3dpr.scad) · [Piece manifest](../../../../../../../parts/oobb_part_wire_trunking_upright_end_plate_1_5_width_27_mm_depth/pieces.json)
+[Full print project](../../../../../../../parts/oobb_part_wire_trunking_upright_end_plate_1_5_width_27_mm_depth/working.3mf) · [Print STL](../../../../../../../parts/oobb_part_wire_trunking_upright_end_plate_1_5_width_27_mm_depth/3dpr.stl) · [OpenSCAD](../../../../../../../parts/oobb_part_wire_trunking_upright_end_plate_1_5_width_27_mm_depth/3dpr.scad) · [Piece manifest](../../../../../../../parts/oobb_part_wire_trunking_upright_end_plate_1_5_width_27_mm_depth/pieces.json)
 
 | Printed piece | Name | Plate | Alpha | Files |
 | --- | --- | ---: | --- | --- |

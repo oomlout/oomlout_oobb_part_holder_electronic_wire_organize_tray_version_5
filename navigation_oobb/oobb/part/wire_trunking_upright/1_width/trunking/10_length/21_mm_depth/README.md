@@ -17,7 +17,7 @@ Stand the base on its full-wall end. Print the 7.5 mm lid roof down. With the li
 
 ## Parts
 
-[Full print project](../../../../../../../../parts/oobb_part_wire_trunking_upright_1_width_10_height_21_mm_depth/working.3mf) · [Print STL](3dpr.stl) · [OpenSCAD](../../../../../../../../parts/oobb_part_wire_trunking_upright_1_width_10_height_21_mm_depth/3dpr.scad) · [Piece manifest](../../../../../../../../parts/oobb_part_wire_trunking_upright_1_width_10_height_21_mm_depth/pieces.json)
+[Full print project](../../../../../../../../parts/oobb_part_wire_trunking_upright_1_width_10_height_21_mm_depth/working.3mf) · [Print STL](../../../../../../../../parts/oobb_part_wire_trunking_upright_1_width_10_height_21_mm_depth/3dpr.stl) · [OpenSCAD](../../../../../../../../parts/oobb_part_wire_trunking_upright_1_width_10_height_21_mm_depth/3dpr.scad) · [Piece manifest](../../../../../../../../parts/oobb_part_wire_trunking_upright_1_width_10_height_21_mm_depth/pieces.json)
 
 | Printed piece | Name | Plate | Alpha | Files |
 | --- | --- | ---: | --- | --- |
